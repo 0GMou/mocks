@@ -7,3 +7,8 @@ cpus = { minimum = 1, ideal = 2 }
 memory-mib = { minimum = 512, ideal = 1024 }
 disk-gib = 8
 extra-disks = [{ size-gib = 1 }]
+interfaces = [{ network = "office", address = "10.30.0.10" }]
+
+[[networks]]
+id = "office"
+cidr = "10.30.0.0/24"

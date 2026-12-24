@@ -309,7 +309,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "d78fa3a654c83069a1d6818c38ed015f1d0745d473fe82387c3c0d913237adaf",
+          "sha256": "68ffd30d76a5377aea48e4c8d317d276d201e6230f526b0dce919807763efee3",
           "size": 340
         },
         {
@@ -354,8 +354,8 @@
         },
         {
           "path": "labs/server.toml",
-          "sha256": "81e085288fa25ba67cd5de5d1760329fa1d95bae08c43774511ea82269cfab7d",
-          "size": 192
+          "sha256": "00b878cc2181e2562d92e99762e932ed592e4ecfd38a02d26615c3c55ea1906e",
+          "size": 304
         },
         {
           "path": "scenarios/crew.toml",
@@ -483,7 +483,7 @@
           "title": "The server of Lumen"
         }
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "description": "Three machines, two networks and a full mock exam. Partly translated on purpose.",

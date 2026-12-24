@@ -1,6 +1,6 @@
 standard = "0.2"
 id = "single-server"
-version = "1.0.0"
+version = "1.1.0"
 language = "es"
 title = "El servidor de Lumen"
 description = "Ejercicios encadenados en una sola máquina, sin teoría ni preguntas."
