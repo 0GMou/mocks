@@ -1,0 +1,23 @@
+block = "accounts"
+title = "Borrar el usuario"
+order = 4
+scenario = "crew"
+minutes = 3
+requires = ["create-user"]
+undoes = ["create-user"]
+statement = "Borra el usuario `{{var.user}}` y su carpeta personal."
+hints = ["`userdel` tiene una opción para borrar también la carpeta."]
+solution = "Ejecuta `sudo userdel -r {{var.user}}`."
+
+[[solve]]
+run = "userdel -r {{var.user}} 2>/dev/null"
+
+[[objectives]]
+id = "user"
+title = "El usuario no existe"
+checks = [{ kind = "user", name = "{{var.user}}", exists = false }]
+
+[[objectives]]
+id = "home"
+title = "Su carpeta no existe"
+checks = [{ kind = "file", path = "/home/{{var.user}}", exists = false }]

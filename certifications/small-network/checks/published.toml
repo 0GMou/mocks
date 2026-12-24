@@ -1,0 +1,16 @@
+parameters = ["port"]
+
+[[checks]]
+kind = "service"
+machine = "web"
+name = "web"
+running = true
+enabled = true
+retry-seconds = 30
+
+[[checks]]
+kind = "port"
+machine = "web"
+port = "{{param.port}}"
+from = "client"
+retry-seconds = 30

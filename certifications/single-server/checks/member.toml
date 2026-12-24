@@ -1,0 +1,6 @@
+parameters = ["user", "group"]
+
+[[checks]]
+kind = "user"
+name = "{{param.user}}"
+groups = ["{{param.group}}"]

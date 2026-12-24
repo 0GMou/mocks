@@ -1,0 +1,4 @@
+title = "Mock exam of accounts"
+instructions = "Three tasks in 20 minutes, without hints."
+sections.tasks.title = "Tasks"
+allowed-material.help.title = "Help of the system itself"

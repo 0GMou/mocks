@@ -1,0 +1,10 @@
+block = "container"
+title = "Write a note"
+scenario = "container"
+statement = "Write `Lumen` in the file `/srv/note`."
+solution = "Run `echo Lumen | sudo tee /srv/note`."
+
+[[objectives]]
+id = "note"
+title = "The note is right"
+checks = [{ kind = "file", path = "/srv/note", matches = "^Lumen$" }]

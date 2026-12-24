@@ -1,0 +1,57 @@
+block = "geography"
+title = "Lugares de Lumen"
+
+[[questions]]
+id = "lighthouse"
+kind = "single"
+text = "¿Dónde está el faro?"
+answer = "north"
+explanation = "Aparece al norte en el [mapa](lessons/island.md)."
+options = [
+  { id = "north", text = "Al norte" },
+  { id = "east", text = "Al este" },
+  { id = "west", text = "Al oeste" },
+]
+
+[[questions]]
+id = "harbours"
+kind = "multiple"
+text = "¿Qué lugares están a menos de 10 m de altura?"
+answers = ["brisa", "cantil"]
+grading = "partial"
+points = 2
+explanation = "Los dos puertos. El faro está a 80 m."
+options = [
+  { id = "brisa", text = "Puerto Brisa" },
+  { id = "cantil", text = "Puerto Cantil" },
+  { id = "lighthouse", text = "Faro del Norte" },
+]
+
+[[questions]]
+id = "sides"
+kind = "match"
+text = "Une cada lugar con su situación."
+grading = "partial"
+points = 2
+decoys = ["Sur"]
+pairs = [
+  { id = "lighthouse", left = "Faro del Norte", right = "Norte" },
+  { id = "brisa", left = "Puerto Brisa", right = "Oeste" },
+  { id = "cantil", left = "Puerto Cantil", right = "Este" },
+]
+
+[[questions]]
+id = "height"
+kind = "order"
+text = "Ordena los lugares, del más bajo al más alto."
+options = [
+  { id = "brisa", text = "Puerto Brisa" },
+  { id = "cantil", text = "Puerto Cantil" },
+  { id = "lighthouse", text = "Faro del Norte" },
+]
+
+[[questions]]
+id = "name"
+kind = "text"
+text = "¿Cómo se llama la isla?"
+accepted = ["Lumen", "Isla de Lumen"]

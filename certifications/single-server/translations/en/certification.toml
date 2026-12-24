@@ -1,0 +1,4 @@
+title = "The server of Lumen"
+description = "Linked exercises in a single machine, without theory or questions."
+blocks.accounts.title = "Accounts"
+blocks.storage.title = "Storage"

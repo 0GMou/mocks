@@ -1,0 +1,9 @@
+block = "cloud"
+title = "Create a network"
+scenario = "cloud"
+statement = "Create the network `lumen`, with the range `10.20.0.0/16`."
+
+[[objectives]]
+id = "network"
+title = "The network exists"
+checks = [{ kind = "cloud-resource", resource = "network", name = "lumen", properties = { cidr = "10.20.0.0/16" } }]

@@ -1,0 +1,16 @@
+block = "services"
+title = "Retire the notice"
+order = 4
+scenario = "notice"
+minutes = 5
+requires = ["publish-notice"]
+undoes = ["publish-notice"]
+statement = "The service `web` must be stopped and must not start with the system."
+
+[[objectives]]
+id = "stopped"
+title = "The service is stopped"
+checks = [
+  { kind = "service", machine = "web", name = "web", running = false, enabled = false },
+  { kind = "port", machine = "web", port = "{{var.web-port}}", open = false },
+]

@@ -1,0 +1,20 @@
+block = "windows"
+title = "Share a folder"
+scenario = "windows"
+statement = "Create the folder `C:\\Archive` and share it with the name `Archive`, only for reading."
+solution = '''
+Run this in PowerShell, as administrator:
+
+    New-Item -ItemType Directory C:\Archive
+    New-SmbShare -Name Archive -Path C:\Archive -ReadAccess Everyone
+'''
+
+[[objectives]]
+id = "folder"
+title = "The folder exists"
+checks = [{ kind = "file", path = 'C:\Archive', type = "directory" }]
+
+[[objectives]]
+id = "share"
+title = "It is shared only for reading"
+checks = [{ kind = "script", script = "scripts/shared-folder.ps1" }]

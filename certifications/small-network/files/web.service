@@ -1,0 +1,9 @@
+[Unit]
+Description=Published notice
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server {{var.web-port}} --directory /srv/web
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

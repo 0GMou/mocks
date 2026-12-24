@@ -1,0 +1,5 @@
+title = "Share a folder"
+statement = "Create the folder `{{var.folder}}`. It must belong to `{{var.user}}` and to the group `{{var.team}}`, and nobody else can enter."
+hints = ["You need `mkdir`, `chown` and `chmod`."]
+solution = "Run `sudo install -d -o {{var.user}} -g {{var.team}} -m 770 {{var.folder}}`."
+objectives.folder.title = "The folder has the right owner and permissions"

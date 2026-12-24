@@ -1,0 +1,18 @@
+title = "The notice"
+introduction = "The original notice is at `http://{{machine.storage.address}}:{{var.storage-port}}/notice.txt`, which only `web` can reach."
+lab = "network"
+variables = ["notice"]
+
+[[prepare]]
+machine = "storage"
+script = "scripts/prepare-storage.sh"
+
+[[prepare]]
+machine = "storage"
+file = "files/storage.service"
+to = "/etc/systemd/system/storage.service"
+substitute = true
+
+[[prepare]]
+machine = "storage"
+run = "systemctl enable --now storage.service"

@@ -1,0 +1,8 @@
+title = "Mock exam of Lumen"
+instructions = "There are 6 questions in 10 minutes. You cannot go back."
+
+[sections.geography]
+title = "Geography"
+
+[sections.routes]
+title = "Routes"

@@ -1,0 +1,4 @@
+title = "La tripulación"
+introduction = "Gestionas el servidor del equipo **{{var.team}}**."
+lab = "server"
+variables = ["crew"]

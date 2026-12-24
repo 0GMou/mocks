@@ -1,0 +1,32 @@
+title = "Places of Lumen"
+
+[questions.lighthouse]
+text = "Where is the lighthouse?"
+explanation = "It is in the north of the [map](lessons/island.md)."
+options.north.text = "In the north"
+options.east.text = "In the east"
+options.west.text = "In the west"
+
+[questions.harbours]
+text = "Which places are less than 10 m high?"
+explanation = "Both harbours. The lighthouse is 80 m high."
+options.brisa.text = "Brisa Harbour"
+options.cantil.text = "Cantil Harbour"
+options.lighthouse.text = "North Lighthouse"
+
+[questions.sides]
+text = "Join each place with its position."
+decoys = ["South"]
+pairs.lighthouse = { left = "North Lighthouse", right = "North" }
+pairs.brisa = { left = "Brisa Harbour", right = "West" }
+pairs.cantil = { left = "Cantil Harbour", right = "East" }
+
+[questions.height]
+text = "Sort the places, from the lowest to the highest."
+options.brisa.text = "Brisa Harbour"
+options.cantil.text = "Cantil Harbour"
+options.lighthouse.text = "North Lighthouse"
+
+[questions.name]
+text = "What is the island called?"
+accepted = ["Lumen", "Island of Lumen"]

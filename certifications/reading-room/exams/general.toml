@@ -1,0 +1,21 @@
+title = "Simulacro de Lumen"
+instructions = "Son 6 preguntas en 10 minutos. No se puede volver atrás."
+duration-minutes = 10
+pass = { score = 700, minimum = 100, maximum = 1000, official = false }
+feedback = "blocks"
+navigation = "forward-only"
+timer = "page"
+
+[[sections]]
+id = "geography"
+title = "Geografía"
+questions = ["geography"]
+count = 3
+weight = 60
+
+[[sections]]
+id = "routes"
+title = "Rutas"
+questions = ["routes"]
+shuffle = false
+weight = 40

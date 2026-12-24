@@ -1,0 +1,36 @@
+title = "Mock exam of the network"
+instructions = "Four tasks in 45 minutes. Restarting does not stop the clock."
+duration-minutes = 45
+pass = { score = 66, official = false }
+feedback = "none"
+internet = "computer-offline"
+reboot = true
+max-restores = 2
+
+[[sections]]
+id = "tasks"
+title = "Tasks"
+exercises = ["copy-notice", "publish-notice", "name-server", "retire-notice"]
+count = 3
+
+[[allowed-material]]
+id = "services"
+kind = "document"
+title = "Services"
+document = "reference/services.md"
+
+[[allowed-material]]
+id = "notes"
+kind = "own-notes"
+title = "Your own notes"
+
+[[tool-limits]]
+program = "tmux"
+max-machines = 1
+on-breach = "warn"
+
+[deliverable]
+title = "Report"
+instructions = "Explain what you changed in each machine and how to undo it."
+minutes = 15
+checklist = ["It names every machine changed.", "It says how to undo each change."]

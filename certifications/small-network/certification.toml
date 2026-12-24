@@ -1,0 +1,13 @@
+standard = "0.2"
+id = "small-network"
+version = "1.0.0"
+language = "en"
+title = "The network of Lumen"
+description = "Three machines, two networks and a full mock exam. Partly translated on purpose."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "services"
+title = "Services"
+description = "Publish a page and find it by name."

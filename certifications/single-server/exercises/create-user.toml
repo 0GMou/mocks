@@ -1,0 +1,42 @@
+block = "accounts"
+title = "Crear un usuario"
+order = 2
+scenario = "crew"
+minutes = 5
+requires = ["create-group"]
+statement = """
+Crea el usuario `{{var.user}}`:
+
+- con el número {{var.number}};
+- con carpeta personal;
+- dentro del grupo `{{var.team}}`, además del suyo.
+
+Usa `useradd`.
+"""
+hints = [
+  "Consulta `man useradd`.",
+  "La opción `-u` fija el número y `-m` crea la carpeta.",
+]
+solution = "Ejecuta `sudo useradd -m -u {{var.number}} -G {{var.team}} {{var.user}}`."
+
+[[solve]]
+run = "useradd -m -u {{var.number}} -G {{var.team}} {{var.user}}"
+
+[[objectives]]
+id = "user"
+title = "El usuario {{var.user}} tiene el número {{var.number}}"
+points = 2
+checks = [
+  { kind = "user", name = "{{var.user}}", uid = "{{var.number}}" },
+  { kind = "file", path = "/home/{{var.user}}", type = "directory", owner = "{{var.user}}" },
+]
+
+[[objectives]]
+id = "member"
+title = "Pertenece al grupo {{var.team}}"
+checks = [{ use = "member", with = { user = "{{var.user}}", group = "{{var.team}}" } }]
+
+[[objectives]]
+id = "tool"
+title = "Se usó useradd"
+checks = [{ kind = "procedure", used = [{ program = "useradd" }] }]

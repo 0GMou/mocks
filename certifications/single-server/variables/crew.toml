@@ -1,0 +1,16 @@
+[team]
+type = "choice"
+values = ["harbour", "lighthouse", "archive"]
+
+[user]
+type = "choice"
+values = ["nora", "iker", "vega"]
+
+[number]
+type = "integer"
+minimum = 2000
+maximum = 2999
+
+[folder]
+type = "text"
+value = "/srv/{{var.team}}"

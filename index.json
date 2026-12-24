@@ -1,0 +1,682 @@
+{
+  "certifications": [
+    {
+      "description": "A Windows machine that the learner provides, a container and an invented cloud.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "51219f335ae6ff877165f83efa399aa7bf2f29092ff2736b5aa1c6071a73ebe4",
+          "size": 271
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "4d538f8806eefe1349909b0a7fc814b64c89894ecc62c81c4d2cec9ce712d583",
+          "size": 391
+        },
+        {
+          "path": "exercises/create-network.toml",
+          "sha256": "572bdc8e8dd03b91fb024842d0617a8f946699261d7e8cb25481e4beb613da99",
+          "size": 312
+        },
+        {
+          "path": "exercises/share-archive.toml",
+          "sha256": "67dfc6d5905171b24e7453abae993e20d609faf7291e407722d2abd61b2882fd",
+          "size": 607
+        },
+        {
+          "path": "exercises/write-note.toml",
+          "sha256": "8b6b310c4966e1f6605de8e219d6794f3937d908a99c9aca99e78d0538cf1c2b",
+          "size": 297
+        },
+        {
+          "path": "images/debian-container.toml",
+          "sha256": "2c37d4a65f89e01b94ef9dc97127135e8a1ec0f60e3dee0182c2dfd497fc2dad",
+          "size": 228
+        },
+        {
+          "path": "images/windows-server.toml",
+          "sha256": "cfea7566695f0ec1a3883b4b4ad22f20042ddf3ed644a77397336ab9e3496184",
+          "size": 659
+        },
+        {
+          "path": "labs/cloud.toml",
+          "sha256": "c9cae48bf83a29d532f981f1f0d90a476dd4e4df1a81debbceadc435788c8149",
+          "size": 125
+        },
+        {
+          "path": "labs/container.toml",
+          "sha256": "926be1fa6fa783697bb335b883df73b9486ed921a3e6798295899bb5fbc0a86f",
+          "size": 165
+        },
+        {
+          "path": "labs/windows.toml",
+          "sha256": "8b4c74fff59573c09447be63b5995debdbefb11ed66ca7d4070473324f43316f",
+          "size": 308
+        },
+        {
+          "path": "scenarios/cloud.toml",
+          "sha256": "feee12b36ca710d9f00bc1f89d0b65327a48ccd233d5ca96be4189004743345c",
+          "size": 42
+        },
+        {
+          "path": "scenarios/container.toml",
+          "sha256": "65f79d23fea0a08995c3ba6e9a37b4e41048ed78c391e57f97d5945e07d42c4b",
+          "size": 40
+        },
+        {
+          "path": "scenarios/windows.toml",
+          "sha256": "ed0f354d85414224de79c755a2bedf98f1d41bbc5ceff3deeb7fb849868a3198",
+          "size": 43
+        },
+        {
+          "path": "scripts/shared-folder.ps1",
+          "sha256": "1503c8c029db9a94ccac88b199f05ac93034502af8823bbc729a90d1839dcb4d",
+          "size": 208
+        }
+      ],
+      "folder": "certifications/other-environments",
+      "id": "other-environments",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "id": "debian-container",
+          "sources": [
+            {
+              "kind": "container",
+              "size-mib": 48
+            }
+          ],
+          "title": "Debian 13, container"
+        },
+        {
+          "architecture": "x86-64",
+          "id": "windows-server",
+          "license": {
+            "expires-days": 180,
+            "name": "Windows Server evaluation",
+            "notice": "It works for 180 days and must be activated over the internet in the first 10.",
+            "online-activation": true,
+            "url": "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+          },
+          "sources": [
+            {
+              "kind": "learner",
+              "providers": [
+                "hyper-v"
+              ]
+            }
+          ],
+          "title": "Windows Server 2025, evaluation"
+        }
+      ],
+      "labs": [
+        {
+          "cloud": {
+            "permissions": [
+              "Create and delete networks in its own space"
+            ],
+            "service": "example-cloud"
+          },
+          "cpus": 0,
+          "disk-gib": 0,
+          "id": "cloud",
+          "internet": false,
+          "machines": 0,
+          "memory-mib": {
+            "ideal": 0,
+            "minimum": 0
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "cloud:example-cloud"
+          ],
+          "title": "An invented cloud"
+        },
+        {
+          "cpus": 1,
+          "disk-gib": 1,
+          "id": "container",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 256,
+            "minimum": 128
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "container"
+          ],
+          "title": "A container"
+        },
+        {
+          "cpus": 2,
+          "disk-gib": 64,
+          "id": "windows",
+          "internet": true,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 4096,
+            "minimum": 2048
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v"
+          ],
+          "title": "A Windows server"
+        }
+      ],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "hints",
+        "license-notices",
+        "practice"
+      ],
+      "standard": "0.2",
+      "title": "The offices of Lumen",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
+      "description": "Teoría y preguntas sobre una isla inventada. No usa laboratorios.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "27333f8ba4df2c66827f568c5c8db0f48d5ce624248ea3628dce21f2d8b4749c",
+          "size": 252
+        },
+        {
+          "path": "assets/map.svg",
+          "sha256": "9ae400191e9304d7643fabf4eff89af564bafa657a38e720432af661f6e6e315",
+          "size": 510
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "f1e311c5208354f973a0544cdc4afb7a8afe269595ad71c40e61bfaec6f60ee9",
+          "size": 402
+        },
+        {
+          "path": "exams/general.toml",
+          "sha256": "5807765dcdc7190cf1b287e14ca62fad4d6f3234d1ce5ed84b8cdd34c8a6104a",
+          "size": 456
+        },
+        {
+          "path": "lessons/island.md",
+          "sha256": "8eea14980f3c4e6deb37bcfc87c6a349e7771c1fe8d4098dd3b2dc5fd03e6add",
+          "size": 386
+        },
+        {
+          "path": "lessons/island.toml",
+          "sha256": "581a646536094791f8a2eb4b82297745fd9fc6d33ebb2d37425aad39c677616c",
+          "size": 69
+        },
+        {
+          "path": "lessons/routes.md",
+          "sha256": "8cec1833226877ae12b197e32584308c6793497ca59302d6dede088079581915",
+          "size": 212
+        },
+        {
+          "path": "lessons/routes.toml",
+          "sha256": "c55bc23f2c671bb405574a252541fa8ad1c86227161f04a81a7f3ddc330ed5ce",
+          "size": 53
+        },
+        {
+          "path": "questions/geography.toml",
+          "sha256": "ab103059e63cfdf8e2f2b3fe85edc4299f7589c9cb3f2aad66ee6cc04dbe854a",
+          "size": 1416
+        },
+        {
+          "path": "questions/routes.toml",
+          "sha256": "7a94a32089ef2d7e247668c79d7cf7fb3ffa553f0ec0883d94f5b323b78abb1e",
+          "size": 862
+        },
+        {
+          "path": "translations/en/certification.toml",
+          "sha256": "8fecc179e607330b57a43f3673590b5d31db79453bb07c66877210976e53497e",
+          "size": 256
+        },
+        {
+          "path": "translations/en/exams/general.toml",
+          "sha256": "b8331514b31b9c771a762419f34f330a19d6447ebb08e628fdecec6d32e1ea5b",
+          "size": 181
+        },
+        {
+          "path": "translations/en/lessons/island.md",
+          "sha256": "ab2db27097e14c4f38f1da7f6373492b992be59c21684b6e3ad927c517aa6ae0",
+          "size": 419
+        },
+        {
+          "path": "translations/en/lessons/island.toml",
+          "sha256": "166b429cacb80d0baa320470b6cc507e6731d95dfd482b1d91fafcd64c9dbdd0",
+          "size": 30
+        },
+        {
+          "path": "translations/en/lessons/routes.md",
+          "sha256": "0cdc49726aa2f7fb92bffdc531d5b2448df6affddede88001dfe2daadd61e331",
+          "size": 224
+        },
+        {
+          "path": "translations/en/lessons/routes.toml",
+          "sha256": "079f5029edabe5b0a5eb86045be00ec02bf61c77303d42f9ed25a8fdaaa1e236",
+          "size": 25
+        },
+        {
+          "path": "translations/en/questions/geography.toml",
+          "sha256": "4fa1bddb6ee9d7ee4e1aad9efb9ddd6c79b29545117af39ab7061848ad7d7ea6",
+          "size": 1063
+        },
+        {
+          "path": "translations/en/questions/routes.toml",
+          "sha256": "67fe855e5c6e0914594cf52ff8f33b81f6ca0ea4fd9bfc13321f5349af704890",
+          "size": 646
+        },
+        {
+          "path": "variables/journey.toml",
+          "sha256": "2b26289b1b0e2d6f0c800ad19a3db31c5220fa34ebfc48015905ca0631ca76fa",
+          "size": 114
+        }
+      ],
+      "folder": "certifications/reading-room",
+      "id": "reading-room",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": [],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "exam",
+        "tests",
+        "theory"
+      ],
+      "standard": "0.2",
+      "title": "Cartografía de Lumen",
+      "translations": {
+        "en": {
+          "description": "Theory and questions about an invented island. It uses no labs.",
+          "title": "Cartography of Lumen"
+        }
+      },
+      "version": "1.0.0"
+    },
+    {
+      "description": "Ejercicios encadenados en una sola máquina, sin teoría ni preguntas.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "2e5dd1768686c849bc2d7d5ce04a63bcc1819f4a783b8409681a9f40504fd47f",
+          "size": 270
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "d78fa3a654c83069a1d6818c38ed015f1d0745d473fe82387c3c0d913237adaf",
+          "size": 340
+        },
+        {
+          "path": "checks/member.toml",
+          "sha256": "8ead11ccb25a43021165287d608a591aff3e7aee30147f4bcf6ef50b98ac772f",
+          "size": 110
+        },
+        {
+          "path": "exams/accounts.toml",
+          "sha256": "3f8798b9ad0406d9d847d5a12f29e3d9fe561999406c8e0de9c38c58d7d05d32",
+          "size": 381
+        },
+        {
+          "path": "exercises/create-group.toml",
+          "sha256": "2294f2f4c731ec9f142a2d1b06c77052b3a02b0d327e69b89276307681e9b2e0",
+          "size": 373
+        },
+        {
+          "path": "exercises/create-user.toml",
+          "sha256": "f0d74195667e22a54b90d447b0fa2bec220559b9e85f1ea7573248abd7215c68",
+          "size": 1121
+        },
+        {
+          "path": "exercises/delete-user.toml",
+          "sha256": "a9bdc8429e9c5fea9f061afc7d51f4021440b5221e3a78c558c1b093e770f5a4",
+          "size": 649
+        },
+        {
+          "path": "exercises/mount-disk.toml",
+          "sha256": "f7dd26506f49edd1fb7e7ef09ea2ea3606a8ac13d9eeddb4b0b8d11c9c68ca16",
+          "size": 796
+        },
+        {
+          "path": "exercises/share-folder.toml",
+          "sha256": "da3a2388868323aff16779491de93a4d10f44e5bbd0ca843a1f0804ba47f202c",
+          "size": 736
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "9b9980efdbf65d50fcea1d6a57af3291f2278213fb0024ac83e65aac0cd5be2b",
+          "size": 473
+        },
+        {
+          "path": "labs/server.toml",
+          "sha256": "81e085288fa25ba67cd5de5d1760329fa1d95bae08c43774511ea82269cfab7d",
+          "size": 192
+        },
+        {
+          "path": "scenarios/crew.toml",
+          "sha256": "8ac60629995aae53fe7784bbe73e641a40f89131ecb2d8ac8997426fca475500",
+          "size": 130
+        },
+        {
+          "path": "scenarios/disk.toml",
+          "sha256": "4c8348b4b1cee7cae2f59052f16d16ea2a27cea727d258dbb348e88febacd6a2",
+          "size": 61
+        },
+        {
+          "path": "translations/en/certification.toml",
+          "sha256": "f5f5db63f36c3d0e40e393d918417211fcb0e4c54439795a76b3ef5c490856e9",
+          "size": 181
+        },
+        {
+          "path": "translations/en/exams/accounts.toml",
+          "sha256": "b421284b2017e3f356509581775c81e146ce681e87a0a7e6c377abeadeb52187",
+          "size": 180
+        },
+        {
+          "path": "translations/en/exercises/create-group.toml",
+          "sha256": "2cd17198188d8ddd04173da8be1451328d795a0363d156293749be0432d176fd",
+          "size": 209
+        },
+        {
+          "path": "translations/en/exercises/create-user.toml",
+          "sha256": "88f23bf6e33ed99794c9a40233de4ae0db4e4295ebe645e27b003d3cb062bc9c",
+          "size": 561
+        },
+        {
+          "path": "translations/en/exercises/delete-user.toml",
+          "sha256": "916e27e165f9df5d6c9c893df022854f02491e62851e278ee56b048683b44790",
+          "size": 305
+        },
+        {
+          "path": "translations/en/exercises/mount-disk.toml",
+          "sha256": "bbf714bb7d0edfe6c382ce3c68743b0f18255fc4fda903ab205e6fccdd67ce08",
+          "size": 561
+        },
+        {
+          "path": "translations/en/exercises/share-folder.toml",
+          "sha256": "2f9b430000d9c46e01bfaa4b3de62a1d76b9170cfba83854f6d978dc9bef85f6",
+          "size": 384
+        },
+        {
+          "path": "translations/en/labs/server.toml",
+          "sha256": "f5f89c49a12733a85b72915905fee8ad1dc89904e997c41a943f068340655df5",
+          "size": 21
+        },
+        {
+          "path": "translations/en/scenarios/crew.toml",
+          "sha256": "92c4b985ebcc8eebe6c80b2776daa9a4f406014e3fa7716553e8523128eba819",
+          "size": 88
+        },
+        {
+          "path": "translations/en/scenarios/disk.toml",
+          "sha256": "45b42e432f26cf3e4b65305dcd40dab75d28f4146e6afb2e5b451bd394cc3fd4",
+          "size": 23
+        },
+        {
+          "path": "variables/crew.toml",
+          "sha256": "29f7ef3200d397d07c10e4d396c8cc357f142bbb21b68ee45226ff05d4652412",
+          "size": 236
+        }
+      ],
+      "folder": "certifications/single-server",
+      "id": "single-server",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            }
+          ],
+          "title": "Debian 13"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 9,
+          "id": "server",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 1024,
+            "minimum": 512
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Un servidor"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "exam",
+        "floating-timer",
+        "hints",
+        "internet-cut",
+        "practice",
+        "procedure-log",
+        "reference-material"
+      ],
+      "standard": "0.2",
+      "title": "El servidor de Lumen",
+      "translations": {
+        "en": {
+          "description": "Linked exercises in a single machine, without theory or questions.",
+          "title": "The server of Lumen"
+        }
+      },
+      "version": "1.0.0"
+    },
+    {
+      "description": "Three machines, two networks and a full mock exam. Partly translated on purpose.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "dcd474225447a3cabaa71180d53d1741c767eebe09568e6254f158416f117b58",
+          "size": 352
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "3689664ee68e788bff540215c77dacfee1b78923778862f4269168b1f17947ad",
+          "size": 351
+        },
+        {
+          "path": "checks/published.toml",
+          "sha256": "63a01c93083dfb759e3292d6c601f21ca27bdcc5b4d137a093db0d94cd9f0d92",
+          "size": 230
+        },
+        {
+          "path": "exams/network.toml",
+          "sha256": "21a3958dcd52463254ce0abdb848d24721b59a10c02a71e2841877eeb6ff403e",
+          "size": 852
+        },
+        {
+          "path": "exercises/copy-notice.toml",
+          "sha256": "1b8c438e775deb2922a6ea870096d21b9dbed05c66b87ce30a68a80f8c6fe69a",
+          "size": 773
+        },
+        {
+          "path": "exercises/name-server.toml",
+          "sha256": "cccb42953f0e2558e4acc2339f119bcd37dd94df232a8c4273ce4ecfd0069a34",
+          "size": 727
+        },
+        {
+          "path": "exercises/publish-notice.toml",
+          "sha256": "a310a42513979195958c3b3c02cfe31d3d8c22af4d62b5205af71671b3ef0cce",
+          "size": 790
+        },
+        {
+          "path": "exercises/retire-notice.toml",
+          "sha256": "a9aa6930638fda5e4a8e0d935ac3b40ef01cb3f5cf70d2ab3b61e30feeb9c115",
+          "size": 476
+        },
+        {
+          "path": "files/storage.service",
+          "sha256": "e957cc68622150b821a6034741f849cee8a620ac80af98ecc2d51faf635f81f8",
+          "size": 188
+        },
+        {
+          "path": "files/web.service",
+          "sha256": "542869d34a77c203ddd4a3050693ca9184301066f112b8193a52a70bb125f718",
+          "size": 181
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "9b9980efdbf65d50fcea1d6a57af3291f2278213fb0024ac83e65aac0cd5be2b",
+          "size": 473
+        },
+        {
+          "path": "labs/network.toml",
+          "sha256": "d6e82b4a899c8c0cc04da1370a385f251eab3b69ee79414f2f31de5a048c5008",
+          "size": 866
+        },
+        {
+          "path": "lessons/machines.md",
+          "sha256": "e4b54188ca7a971ae84c609a59366579c86dd79008810531899fbdec103d14d5",
+          "size": 274
+        },
+        {
+          "path": "lessons/machines.toml",
+          "sha256": "d8bab8d594345317eadd7c987b282abeca4f3138e3c7a352d7d4ee2a3a029f4f",
+          "size": 63
+        },
+        {
+          "path": "reference/services.md",
+          "sha256": "5316f9eace43cf508cf4805aff8b3bd403301959e748851b9f7f74fa7976a38d",
+          "size": 162
+        },
+        {
+          "path": "scenarios/notice.toml",
+          "sha256": "d2d580bbc1e0fd22d0781642846cbf7fec3fac8794c13f0bd9f56f31052455e3",
+          "size": 477
+        },
+        {
+          "path": "scripts/prepare-storage.sh",
+          "sha256": "74b66c1cd73c34a9e90f505d0fc4c71bb43d4c5b76159260d3835d282f644265",
+          "size": 160
+        },
+        {
+          "path": "scripts/read-notice.sh",
+          "sha256": "457678149f63d965d1cb9f5896ea9bb20f0ef384901192d9add5a394b56a2a4b",
+          "size": 323
+        },
+        {
+          "path": "translations/es/certification.toml",
+          "sha256": "b961397f65f27d1a4f123c2b91275f466d45924505e04475b3cdfb06a31a2272",
+          "size": 168
+        },
+        {
+          "path": "translations/es/exercises/copy-notice.toml",
+          "sha256": "7bb027a994dc2438ba4b96022bdef385c977722142c26df3500714b8e9bbd523",
+          "size": 245
+        },
+        {
+          "path": "translations/es/lessons/machines.md",
+          "sha256": "0872fc2563f82b8a48c7fd15b3dbf4be30eeb32ed8adb1e75570796cbdcc8ffd",
+          "size": 284
+        },
+        {
+          "path": "translations/es/lessons/machines.toml",
+          "sha256": "d3e55235d88d3e1dc70b17bb43627c059b73f3ef63315f7371b2d7835c1107ef",
+          "size": 33
+        },
+        {
+          "path": "variables/network.toml",
+          "sha256": "00b946a99deaae95cb9362cb5e704485a43a4ccb43f5d257532a61fde707e26c",
+          "size": 440
+        },
+        {
+          "path": "variables/notice.toml",
+          "sha256": "7e85aabbffe669d3333e6b64d73083bf6ff59bad03daf9ceaf75b8713e4a4ac8",
+          "size": 266
+        }
+      ],
+      "folder": "certifications/small-network",
+      "id": "small-network",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            }
+          ],
+          "title": "Debian 13"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 12,
+          "id": "network",
+          "internet": false,
+          "machines": 3,
+          "memory-mib": {
+            "ideal": 4096,
+            "minimum": 1536
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Two networks"
+        }
+      ],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "deliverable",
+        "exam",
+        "floating-timer",
+        "hints",
+        "internet-cut",
+        "lab-map",
+        "practice",
+        "procedure-log",
+        "reference-material",
+        "theory"
+      ],
+      "standard": "0.2",
+      "title": "The network of Lumen",
+      "translations": {
+        "es": {
+          "description": "Tres máquinas, dos redes y un simulacro completo. Traducida solo en parte, a propósito.",
+          "title": "La red de Lumen"
+        }
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "description": "Certificaciones ficticias para probar la aplicación.",
+  "language": "es",
+  "standard": "0.2",
+  "title": "Pruebas"
+}

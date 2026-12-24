@@ -1,0 +1,2 @@
+title = "The crew"
+introduction = "You manage the server of the team **{{var.team}}**."

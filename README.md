@@ -4,7 +4,16 @@
 
 Fictional certifications for testing the [application](https://github.com/0GMou/platform). It is linked like any third-party catalog, and nothing here corresponds to a real certification.
 
-**Status:** empty. The first fictional certifications arrive in version 0.2, once the [standard](https://github.com/0GMou/standard) is defined.
+## Content
+
+| Certification | What it tests |
+| --- | --- |
+| `reading-room` | Theory, every kind of question and a test exam. No labs. Spanish, with a full English translation |
+| `single-server` | One machine, linked exercises, a restart before checking and a practical exam. No theory or questions |
+| `small-network` | Three machines, two networks, a full exam with report and forbidden tools. English, partly translated into Spanish on purpose |
+| `other-environments` | A Windows machine whose disk the learner provides, a container and an invented cloud |
+
+After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard/releases).
 
 ## Contributing and security
 

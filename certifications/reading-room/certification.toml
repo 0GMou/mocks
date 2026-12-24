@@ -1,0 +1,18 @@
+standard = "0.2"
+id = "reading-room"
+version = "1.0.0"
+language = "es"
+title = "Cartografía de Lumen"
+description = "Teoría y preguntas sobre una isla inventada. No usa laboratorios."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "geography"
+title = "Geografía"
+description = "Dónde está cada cosa."
+
+[[blocks]]
+id = "routes"
+title = "Rutas"
+description = "Cómo se llega."

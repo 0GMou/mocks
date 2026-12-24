@@ -1,0 +1,18 @@
+block = "accounts"
+title = "Compartir una carpeta"
+order = 3
+scenario = "crew"
+minutes = 8
+requires = ["create-user"]
+grading = "all-or-nothing"
+statement = "Crea la carpeta `{{var.folder}}`. Debe pertenecer a `{{var.user}}` y al grupo `{{var.team}}`, y nadie más puede entrar."
+hints = ["Necesitas `mkdir`, `chown` y `chmod`."]
+solution = "Ejecuta `sudo install -d -o {{var.user}} -g {{var.team}} -m 770 {{var.folder}}`."
+
+[[solve]]
+run = "install -d -o {{var.user}} -g {{var.team}} -m 770 {{var.folder}}"
+
+[[objectives]]
+id = "folder"
+title = "La carpeta tiene el dueño y los permisos correctos"
+checks = [{ kind = "file", path = "{{var.folder}}", type = "directory", owner = "{{var.user}}", group = "{{var.team}}", mode = "770" }]

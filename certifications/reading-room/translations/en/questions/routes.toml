@@ -1,0 +1,18 @@
+title = "A journey at night"
+introduction = "**{{var.traveller}}** must take {{var.parcels}} parcels from Brisa Harbour to Cantil Harbour. It is night."
+
+[questions.which]
+text = "Which route can {{var.traveller}} take?"
+explanation = "The one past the lighthouse closes at night."
+options.coast.text = "Along the coast"
+options.lighthouse.text = "Past the lighthouse"
+options.none.text = "Neither"
+
+[questions.distance]
+text = "How many kilometres is the journey? Write only the number."
+accepted = ["12"]
+
+[questions.trial]
+text = "Which route is shorter?"
+options.coast.text = "Along the coast"
+options.lighthouse.text = "Past the lighthouse"

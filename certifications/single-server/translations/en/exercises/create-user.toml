@@ -1,0 +1,18 @@
+title = "Create a user"
+statement = """
+Create the user `{{var.user}}`:
+
+- with number {{var.number}};
+- with a home folder;
+- in the group `{{var.team}}`, besides its own.
+
+Use `useradd`.
+"""
+hints = [
+  "Read `man useradd`.",
+  "The option `-u` sets the number and `-m` creates the folder.",
+]
+solution = "Run `sudo useradd -m -u {{var.number}} -G {{var.team}} {{var.user}}`."
+objectives.user.title = "The user {{var.user}} has number {{var.number}}"
+objectives.member.title = "It belongs to the group {{var.team}}"
+objectives.tool.title = "useradd was used"

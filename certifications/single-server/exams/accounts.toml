@@ -1,0 +1,16 @@
+title = "Simulacro de cuentas"
+instructions = "Tres tareas en 20 minutos, sin pistas."
+duration-minutes = 20
+pass = { score = 70, official = false }
+feedback = "full"
+internet = "lab-offline"
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["create-group", "create-user", "share-folder"]
+
+[[allowed-material]]
+id = "help"
+kind = "system"
+title = "Ayuda del propio sistema"

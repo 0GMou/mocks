@@ -1,0 +1,17 @@
+title = "Mount a disk"
+statement = """
+The server has a second, empty disk of 1 GB.
+
+Format it as `ext4` and mount it in `{{var.folder}}`. It must still be mounted after a restart.
+"""
+hints = [
+  "`lsblk` shows the disks.",
+  "What is mounted at startup is in `/etc/fstab`.",
+]
+solution = """
+1. Find the disk without partitions with `lsblk`.
+2. Format it with `sudo mkfs.ext4`.
+3. Create the folder `{{var.folder}}`.
+4. Add the disk to `/etc/fstab`, by its UUID, and run `sudo mount -a`.
+"""
+objectives.mounted.title = "The disk is mounted in {{var.folder}}"

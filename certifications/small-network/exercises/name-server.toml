@@ -1,0 +1,23 @@
+block = "services"
+title = "Give the server a name"
+order = 3
+scenario = "notice"
+minutes = 5
+requires = ["publish-notice"]
+statement = "In `client`, the name `{{var.host}}` must lead to {{machine.web.address}}. Edit `/etc/hosts` without using `ansible`."
+
+[[tool-limits]]
+program = "ansible"
+
+[[solve]]
+machine = "client"
+run = "echo '{{machine.web.address}} {{var.host}}' >> /etc/hosts"
+
+[[objectives]]
+id = "name"
+title = "The notice can be read by its name"
+points = 2
+checks = [
+  { kind = "command", machine = "client", run = "getent hosts {{var.host}}", output-contains = "{{machine.web.address}}" },
+  { kind = "script", machine = "client", script = "scripts/read-notice.sh", as-learner = true, retry-seconds = 30 },
+]

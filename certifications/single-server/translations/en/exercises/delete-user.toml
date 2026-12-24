@@ -1,0 +1,6 @@
+title = "Delete the user"
+statement = "Delete the user `{{var.user}}` and its home folder."
+hints = ["`userdel` has an option to delete the folder too."]
+solution = "Run `sudo userdel -r {{var.user}}`."
+objectives.user.title = "The user does not exist"
+objectives.home.title = "Its folder does not exist"

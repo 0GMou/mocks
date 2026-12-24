@@ -1,0 +1,22 @@
+block = "services"
+title = "Copy the notice"
+order = 1
+scenario = "notice"
+minutes = 5
+statement = "Copy the original notice to `/srv/web/notice.txt` in `web`."
+hints = ["`python3` can download a file with `urllib.request`."]
+solution = """
+Run this in `web`:
+
+    sudo mkdir -p /srv/web
+    python3 -c 'import urllib.request as r; print(r.urlopen("http://{{machine.storage.address}}:{{var.storage-port}}/notice.txt").read().decode(), end="")' | sudo tee /srv/web/notice.txt
+"""
+
+[[solve]]
+machine = "web"
+run = "mkdir -p /srv/web && echo 'Notice {{var.code}}' > /srv/web/notice.txt"
+
+[[objectives]]
+id = "copied"
+title = "The copy has the code of the original"
+checks = [{ kind = "file", machine = "web", path = "/srv/web/notice.txt", matches = "^Notice {{var.code}}$" }]

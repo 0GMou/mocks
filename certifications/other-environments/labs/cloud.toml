@@ -1,0 +1,5 @@
+title = "An invented cloud"
+
+[cloud]
+service = "example-cloud"
+permissions = ["Create and delete networks in its own space"]

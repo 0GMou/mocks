@@ -1,0 +1,8 @@
+title = "A container"
+
+[[machines]]
+id = "box"
+image = "debian-container"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 128, ideal = 256 }
+disk-gib = 1

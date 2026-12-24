@@ -1,0 +1,33 @@
+[front]
+type = "network"
+pool = "10.0.0.0/9"
+prefix = 24
+
+[back]
+type = "network"
+pool = "10.128.0.0/9"
+prefix = 24
+
+[client-address]
+type = "address"
+network = "front"
+minimum = 100
+maximum = 199
+
+[web-front-address]
+type = "address"
+network = "front"
+minimum = 10
+maximum = 99
+
+[web-back-address]
+type = "address"
+network = "back"
+minimum = 10
+maximum = 99
+
+[storage-address]
+type = "address"
+network = "back"
+minimum = 100
+maximum = 199

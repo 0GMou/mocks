@@ -1,0 +1,26 @@
+block = "storage"
+title = "Montar un disco"
+scenario = "disk"
+minutes = 15
+reboot = true
+statement = """
+El servidor tiene un segundo disco vacío de 1 GB.
+
+Dale formato `ext4` y móntalo en `{{var.folder}}`. Debe seguir montado después de reiniciar.
+"""
+hints = [
+  "`lsblk` muestra los discos.",
+  "Lo que se monta al arrancar está en `/etc/fstab`.",
+]
+solution = """
+1. Busca el disco sin particiones con `lsblk`.
+2. Dale formato con `sudo mkfs.ext4`.
+3. Crea la carpeta `{{var.folder}}`.
+4. Añade el disco a `/etc/fstab`, por su UUID, y ejecuta `sudo mount -a`.
+"""
+
+[[objectives]]
+id = "mounted"
+title = "El disco está montado en {{var.folder}}"
+points = 3
+checks = [{ kind = "command", run = "findmnt --noheadings --output FSTYPE --mountpoint {{var.folder}}", output-equals = "ext4" }]

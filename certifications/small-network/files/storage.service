@@ -1,0 +1,9 @@
+[Unit]
+Description=Original notice
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server {{var.storage-port}} --directory /srv/storage
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

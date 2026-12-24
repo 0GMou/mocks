@@ -1,0 +1,32 @@
+block = "services"
+title = "Publish the notice"
+order = 2
+scenario = "notice"
+minutes = 15
+requires = ["copy-notice"]
+reboot = true
+statement = """
+Publish the folder `/srv/web` on port {{var.web-port}} of `web`, with a service called `web`.
+
+It must start with the system, and `client` must be able to reach it.
+"""
+hints = [
+  "`python3 -m http.server` publishes a folder.",
+  "The services of the administrator are in `/etc/systemd/system`.",
+]
+
+[[solve]]
+machine = "web"
+file = "files/web.service"
+to = "/etc/systemd/system/web.service"
+substitute = true
+
+[[solve]]
+machine = "web"
+run = "systemctl enable --now web.service"
+
+[[objectives]]
+id = "published"
+title = "The service answers after a restart"
+points = 3
+checks = [{ use = "published", with = { port = "{{var.web-port}}" } }]

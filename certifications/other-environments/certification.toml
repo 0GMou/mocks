@@ -1,0 +1,20 @@
+standard = "0.2"
+id = "other-environments"
+version = "1.0.0"
+language = "en"
+title = "The offices of Lumen"
+description = "A Windows machine that the learner provides, a container and an invented cloud."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "windows"
+title = "Windows"
+
+[[blocks]]
+id = "container"
+title = "Container"
+
+[[blocks]]
+id = "cloud"
+title = "Cloud"

@@ -1,0 +1,34 @@
+block = "routes"
+title = "Un viaje de noche"
+introduction = "**{{var.traveller}}** debe llevar {{var.parcels}} paquetes de Puerto Brisa a Puerto Cantil. Es de noche."
+variables = ["journey"]
+
+[[questions]]
+id = "which"
+kind = "single"
+text = "¿Qué ruta puede seguir {{var.traveller}}?"
+answer = "coast"
+penalty = 0.5
+explanation = "La del faro cierra de noche."
+options = [
+  { id = "coast", text = "La de la costa" },
+  { id = "lighthouse", text = "La del faro" },
+  { id = "none", text = "Ninguna" },
+]
+
+[[questions]]
+id = "distance"
+kind = "text"
+text = "¿Cuántos kilómetros recorrerá? Escribe solo el número."
+accepted = ["12"]
+
+[[questions]]
+id = "trial"
+kind = "single"
+text = "¿Qué ruta es más corta?"
+answer = "lighthouse"
+scored = false
+options = [
+  { id = "coast", text = "La de la costa" },
+  { id = "lighthouse", text = "La del faro" },
+]

@@ -1,0 +1,10 @@
+title = "Cartography of Lumen"
+description = "Theory and questions about an invented island. It uses no labs."
+
+[blocks.geography]
+title = "Geography"
+description = "Where everything is."
+
+[blocks.routes]
+title = "Routes"
+description = "How to get there."

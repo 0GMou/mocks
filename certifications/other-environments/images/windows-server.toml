@@ -1,0 +1,19 @@
+title = "Windows Server 2025, evaluation"
+os = "windows"
+architecture = "x86-64"
+initialization = "windows-unattend"
+
+[[sources]]
+id = "evaluation"
+kind = "learner"
+providers = ["hyper-v"]
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+format = "vhdx"
+instructions = "Download the 64-bit VHD edition in English and choose the file when the application asks for it."
+
+[license]
+name = "Windows Server evaluation"
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+notice = "It works for 180 days and must be activated over the internet in the first 10."
+expires-days = 180
+online-activation = true

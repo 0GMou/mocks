@@ -1,0 +1,5 @@
+title = "Create a group"
+statement = "Create the group `{{var.team}}`."
+hints = ["The program is called `groupadd`."]
+solution = "Run `sudo groupadd {{var.team}}`."
+objectives.group.title = "The group exists"

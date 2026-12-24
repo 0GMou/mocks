@@ -1,0 +1,16 @@
+block = "accounts"
+title = "Crear un grupo"
+order = 1
+scenario = "crew"
+minutes = 3
+statement = "Crea el grupo `{{var.team}}`."
+hints = ["El programa se llama `groupadd`."]
+solution = "Ejecuta `sudo groupadd {{var.team}}`."
+
+[[solve]]
+run = "groupadd {{var.team}}"
+
+[[objectives]]
+id = "group"
+title = "El grupo existe"
+checks = [{ kind = "group", name = "{{var.team}}" }]

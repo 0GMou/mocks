@@ -1,0 +1,38 @@
+title = "Two networks"
+variables = ["network"]
+
+[[networks]]
+id = "front"
+cidr = "{{var.front}}"
+
+[[networks]]
+id = "back"
+cidr = "{{var.back}}"
+
+[[machines]]
+id = "client"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "front", address = "{{var.client-address}}" }]
+
+[[machines]]
+id = "web"
+image = "debian"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 512, ideal = 2048 }
+disk-gib = 4
+interfaces = [
+  { network = "front", address = "{{var.web-front-address}}" },
+  { network = "back", address = "{{var.web-back-address}}" },
+]
+
+[[machines]]
+id = "storage"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+learner-access = false
+interfaces = [{ network = "back", address = "{{var.storage-address}}" }]
