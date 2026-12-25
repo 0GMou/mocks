@@ -210,8 +210,8 @@
         },
         {
           "path": "labs/offices.toml",
-          "sha256": "587ae8c8c8a2358919f7bb200936cee7fd255cb8971ccd4e902b7a49c9f9a5b3",
-          "size": 1762
+          "sha256": "fddcac8de5c1fec19cd489dd12ff9d37e1992d9b00429d13826ef516c9a63a1a",
+          "size": 1766
         },
         {
           "path": "lessons/console.md",
@@ -326,8 +326,8 @@
           "internet": false,
           "machines": 4,
           "memory-mib": {
-            "ideal": 2048,
-            "minimum": 2048
+            "ideal": 3072,
+            "minimum": 3072
           },
           "nested-virtualization": false,
           "providers": [
