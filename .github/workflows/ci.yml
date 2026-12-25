@@ -16,4 +16,4 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - uses: 0GMou/standard@cc75507f70db6e18bb494bd9a22083d70631e8b6 # Format 0.3
+      - uses: 0GMou/standard@77897c2720a1e325c4ec8c3f13fea533f27d9fbc # Format 0.3
