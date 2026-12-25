@@ -1,5 +1,5 @@
 title = "The domain of the office"
-introduction = "`dc1` is the domain controller of `vela.example`, and `desk` belongs to it."
+introduction = "`dc1` is the domain controller of `vela.test`, and `desk` belongs to it."
 lab = "domain"
 variables = ["people"]
 
