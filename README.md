@@ -13,7 +13,7 @@ Fictional certifications for testing the [application](https://github.com/0GMou/
 | `small-network` | Three machines, two networks, a full exam with report and forbidden tools. English, partly translated into Spanish on purpose |
 | `other-environments` | A Windows machine whose disk the learner provides, a container and an invented cloud |
 
-After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard/releases).
+After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard#validator).
 
 ## Contributing and security
 
