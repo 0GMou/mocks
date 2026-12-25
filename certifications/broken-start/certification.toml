@@ -1,0 +1,12 @@
+standard = "0.3"
+id = "broken-start"
+version = "1.0.0"
+language = "es"
+title = "El arranque de Lumen"
+description = "Una máquina que no arranca o a la que nadie puede entrar, y solo su consola para arreglarla."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "start"
+title = "Arranque"

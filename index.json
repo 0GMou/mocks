@@ -1,6 +1,156 @@
 {
   "certifications": [
     {
+      "description": "Una máquina que no arranca o a la que nadie puede entrar, y solo su consola para arreglarla.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "2e5dd1768686c849bc2d7d5ce04a63bcc1819f4a783b8409681a9f40504fd47f",
+          "size": 270
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "2c17ea334c0ce386b530a8a583d87150cd008b748a0453b5fcff545baeed508e",
+          "size": 308
+        },
+        {
+          "path": "exams/start.toml",
+          "sha256": "1b66a3bbe9d2f0f10b7078358b8ac89678f8492d17490a0d41fdc13555350e25",
+          "size": 286
+        },
+        {
+          "path": "exercises/recover-root.toml",
+          "sha256": "6dff5855fd9952c40ce55623715ca22f5007a1af70c3f593ff8456811ec7a82f",
+          "size": 1280
+        },
+        {
+          "path": "exercises/repair-mounts.toml",
+          "sha256": "c23b4a9882d09a3bdf8f81dcfc8ba7b290467775f75567b844c969c8d7291907",
+          "size": 1106
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "1e70fa0ec292a43b8c11ed8c4aa420e484c5eaae67ff8f86d6967923cc56c868",
+          "size": 782
+        },
+        {
+          "path": "labs/server.toml",
+          "sha256": "b833f2d3acefa7fa3b69c0a50d033151e34f7f3c862ca9d23a47d0d57150e1f4",
+          "size": 159
+        },
+        {
+          "path": "scenarios/start.toml",
+          "sha256": "4746e6a860efafbeb5150a834669907dd028e9d90a964dbdfe685d59380d43bc",
+          "size": 53
+        },
+        {
+          "path": "translations/en/certification.toml",
+          "sha256": "9cc35cf4ec56536bb7ecd3b40cec9998fe95ae5215eb8d30a4cdfd2082c69bf6",
+          "size": 165
+        },
+        {
+          "path": "translations/en/exams/start.toml",
+          "sha256": "f30e1306f1542e3ffd92fcfba9098e67c6cf82178f62901d88e9fad700d8dd03",
+          "size": 120
+        },
+        {
+          "path": "translations/en/exercises/recover-root.toml",
+          "sha256": "7a8dc7da651ddc8b843272cf2395e1f9c78fbde6fd1377ec77aad5962556193f",
+          "size": 926
+        },
+        {
+          "path": "translations/en/exercises/repair-mounts.toml",
+          "sha256": "0e691b1c5e4f2ca530f9c670c600559faef34ffbc576e188243c289b0bdb79f4",
+          "size": 601
+        },
+        {
+          "path": "translations/en/labs/server.toml",
+          "sha256": "f5f89c49a12733a85b72915905fee8ad1dc89904e997c41a943f068340655df5",
+          "size": 21
+        },
+        {
+          "path": "translations/en/scenarios/start.toml",
+          "sha256": "e58c6807f3f4f43fca1f79a885ac495979b8753009c8c12cfa24235bfd202959",
+          "size": 42
+        },
+        {
+          "path": "variables/keys.toml",
+          "sha256": "4bcb0bd9ca47ee3d037ae82d9d7a31e1927dbfaa1cead18886783d8ab07861aa",
+          "size": 67
+        }
+      ],
+      "folder": "certifications/broken-start",
+      "id": "broken-start",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            },
+            {
+              "kind": "cloud",
+              "service": "aws"
+            },
+            {
+              "architecture": "arm64",
+              "kind": "cloud",
+              "service": "oci"
+            }
+          ],
+          "title": "Debian 13 / Ubuntu 24.04"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 8,
+          "id": "server",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 1024,
+            "minimum": 512
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "cloud:aws",
+            "cloud:oci",
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Un servidor"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "exam",
+        "floating-timer",
+        "hints",
+        "internet-cut",
+        "practice"
+      ],
+      "standard": "0.3",
+      "title": "El arranque de Lumen",
+      "translations": {
+        "en": {
+          "description": "A machine that does not start or that nobody can enter, and only its console to repair it.",
+          "title": "The start of Lumen"
+        }
+      },
+      "version": "1.0.0"
+    },
+    {
       "description": "Routers y conmutadores de Cisco, dentro de Cisco Modeling Labs.",
       "files": [
         {
