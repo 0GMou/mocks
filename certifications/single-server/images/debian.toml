@@ -11,3 +11,8 @@ format = "raw"
 packaging = "tar-xz"
 checksum = "sha512:fa99a94c20404b39599616709aecb30b5fdc44097d140d81f1d69073b9d17dbf5ecc7118fbf546c5e9237e5f0a1626cd96ef8a4efbb07757393e8b35d0f6197e"
 size-mib = 218
+
+[[sources]]
+kind = "cloud"
+service = "aws"
+reference = "136693071363/debian-13-amd64-20261217-2695"

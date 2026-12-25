@@ -3,7 +3,7 @@ id = "other-environments"
 version = "1.0.0"
 language = "en"
 title = "The offices of Lumen"
-description = "A Windows machine that the learner provides, a container and an invented cloud."
+description = "A Windows machine that the learner provides, a container and the account of the learner in a cloud."
 image = "assets/card.svg"
 license = "AGPL-3.0-only"
 

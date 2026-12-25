@@ -1,9 +1,14 @@
 block = "cloud"
 title = "Create a network"
 scenario = "cloud"
-statement = "Create the network `lumen`, with the range `10.20.0.0/16`."
+statement = "Create the network `lumen`, with the range `10.20.0.0/16`, and in it the part `offices`, with the range `10.20.30.0/24`."
 
 [[objectives]]
 id = "network"
 title = "The network exists"
-checks = [{ kind = "cloud-resource", resource = "network", name = "lumen", properties = { cidr = "10.20.0.0/16" } }]
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::VPC", name = "lumen", properties = { CidrBlock = "10.20.0.0/16" } }]
+
+[[objectives]]
+id = "part"
+title = "The part of the offices exists"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "offices", properties = { CidrBlock = "10.20.30.0/24" } }]

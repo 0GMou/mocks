@@ -1,5 +1,6 @@
-title = "An invented cloud"
+title = "The account of the learner"
 
 [cloud]
-service = "example-cloud"
-permissions = ["Create and delete networks in its own space"]
+service = "aws"
+permissions = ["Create and delete networks and their parts, in one region"]
+resources = ["AWS::EC2::Subnet", "AWS::EC2::VPC"]

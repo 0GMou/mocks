@@ -1,7 +1,7 @@
 {
   "certifications": [
     {
-      "description": "A Windows machine that the learner provides, a container and an invented cloud.",
+      "description": "A Windows machine that the learner provides, a container and the account of the learner in a cloud.",
       "files": [
         {
           "path": "assets/card.svg",
@@ -10,13 +10,13 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "4d538f8806eefe1349909b0a7fc814b64c89894ecc62c81c4d2cec9ce712d583",
-          "size": 391
+          "sha256": "e62d7388a2b8de39bf6f1580e2769a73a85f044d4d803b25c05cd6db5fe76bd8",
+          "size": 411
         },
         {
           "path": "exercises/create-network.toml",
-          "sha256": "572bdc8e8dd03b91fb024842d0617a8f946699261d7e8cb25481e4beb613da99",
-          "size": 312
+          "sha256": "b379ca1c2d5678e2d33b113a52392e7e8e6f807b4e3ea50d9aa1f908e8dc88b6",
+          "size": 588
         },
         {
           "path": "exercises/share-archive.toml",
@@ -40,8 +40,8 @@
         },
         {
           "path": "labs/cloud.toml",
-          "sha256": "c9cae48bf83a29d532f981f1f0d90a476dd4e4df1a81debbceadc435788c8149",
-          "size": 125
+          "sha256": "3a4c7901f7ad1170b7e38e2494105bb9261c81051226d318c823cb31a0097a93",
+          "size": 188
         },
         {
           "path": "labs/container.toml",
@@ -55,8 +55,8 @@
         },
         {
           "path": "scenarios/cloud.toml",
-          "sha256": "feee12b36ca710d9f00bc1f89d0b65327a48ccd233d5ca96be4189004743345c",
-          "size": 42
+          "sha256": "225f2108d910adfd4e67e3035bfea74ed4ab909840570c7e27b60d41c72dc8b6",
+          "size": 51
         },
         {
           "path": "scenarios/container.toml",
@@ -114,9 +114,13 @@
         {
           "cloud": {
             "permissions": [
-              "Create and delete networks in its own space"
+              "Create and delete networks and their parts, in one region"
             ],
-            "service": "example-cloud"
+            "resources": [
+              "AWS::EC2::Subnet",
+              "AWS::EC2::VPC"
+            ],
+            "service": "aws"
           },
           "cpus": 0,
           "disk-gib": 0,
@@ -129,9 +133,9 @@
           },
           "nested-virtualization": false,
           "providers": [
-            "cloud:example-cloud"
+            "cloud:aws"
           ],
-          "title": "An invented cloud"
+          "title": "The account of the learner"
         },
         {
           "cpus": 1,
@@ -349,8 +353,8 @@
         },
         {
           "path": "images/debian.toml",
-          "sha256": "9b9980efdbf65d50fcea1d6a57af3291f2278213fb0024ac83e65aac0cd5be2b",
-          "size": 473
+          "sha256": "6225559c85bdda35ba4e82b99776bcec3cfe5ff885dfbea61d483455c7e4233e",
+          "size": 574
         },
         {
           "path": "labs/server.toml",
@@ -439,6 +443,10 @@
                 "proxmox"
               ],
               "size-mib": 218
+            },
+            {
+              "kind": "cloud",
+              "service": "aws"
             }
           ],
           "title": "Debian 13"
@@ -457,6 +465,7 @@
           },
           "nested-virtualization": false,
           "providers": [
+            "cloud:aws",
             "hyper-v",
             "kvm",
             "proxmox"
@@ -540,8 +549,8 @@
         },
         {
           "path": "images/debian.toml",
-          "sha256": "9b9980efdbf65d50fcea1d6a57af3291f2278213fb0024ac83e65aac0cd5be2b",
-          "size": 473
+          "sha256": "6225559c85bdda35ba4e82b99776bcec3cfe5ff885dfbea61d483455c7e4233e",
+          "size": 574
         },
         {
           "path": "labs/network.toml",
@@ -625,6 +634,10 @@
                 "proxmox"
               ],
               "size-mib": 218
+            },
+            {
+              "kind": "cloud",
+              "service": "aws"
             }
           ],
           "title": "Debian 13"
@@ -643,6 +656,7 @@
           },
           "nested-virtualization": false,
           "providers": [
+            "cloud:aws",
             "hyper-v",
             "kvm",
             "proxmox"
