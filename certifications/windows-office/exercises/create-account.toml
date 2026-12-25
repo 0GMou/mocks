@@ -24,7 +24,8 @@ New-ADUser {{var.user}} -Path 'OU=Archive,DC=vela,DC=test' -AccountPassword (Con
 [[objectives]]
 id = "account"
 title = "The account exists and is enabled"
-checks = [{ kind = "command", machine = "dc1", run = "(Get-ADUser -Identity 'CN={{var.user}},OU=Archive,DC=vela,DC=test').Enabled", output-equals = "True", retry-seconds = 60 }]
+# `Get-ADUser` can take more than a minute to work after a start. This asks the directory itself.
+checks = [{ kind = "command", machine = "dc1", run = "-not ([adsi]'LDAP://localhost/CN={{var.user}},OU=Archive,DC=vela,DC=test').InvokeGet('AccountDisabled')", output-equals = "True", retry-seconds = 30 }]
 
 [[objectives]]
 id = "found"

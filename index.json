@@ -903,8 +903,8 @@
         },
         {
           "path": "exercises/create-account.toml",
-          "sha256": "304314320bc1f4600017eff261b4852512bd5afbfe016ae482a84a04f20e8e85",
-          "size": 1100
+          "sha256": "bc99f418b977e9449da6bfcc2622eb57688518d695641136a9f78005d9b99677",
+          "size": 1226
         },
         {
           "path": "exercises/create-user.toml",
@@ -963,8 +963,8 @@
         },
         {
           "path": "scripts/create-domain.ps1",
-          "sha256": "7e331c7d215fb798339491f98e6590942ce44b4a07c8177000c693a1a5b888fe",
-          "size": 291
+          "sha256": "1878762b08dcb2feb57f3ac4bf0c93d0849437038d5c8442302fb3901e0cc6f2",
+          "size": 390
         },
         {
           "path": "scripts/join-domain.ps1",
