@@ -1,0 +1,19 @@
+title = "Recover the password of root"
+statement = """
+Nobody remembers the password of `root` in `server`, and there is no other way to enter.
+
+Make it `{{var.key}}`. The machine must start as always afterwards.
+"""
+hints = [
+  "In the menu of the start, the key `e` lets you change an entry only for this time.",
+  "If you add `init=/bin/bash` at the end of the line that begins with `linux`, the system opens a console instead of starting.",
+  "In that console the disk can only be read.",
+]
+solution = """
+1. Turn the machine off and on, and press `e` when the menu appears.
+2. Go to the end of the line that begins with `linux`, write ` init=/bin/bash` and press Ctrl+X.
+3. Run `mount -o remount,rw /` and then `passwd`.
+4. In a system with SELinux, run `touch /.autorelabel` too.
+5. Run `sync` and turn the machine off and on again.
+"""
+objectives.password.title = "The password of `root` is the one that was asked for"
