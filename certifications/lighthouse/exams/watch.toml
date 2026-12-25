@@ -1,0 +1,28 @@
+title = "A whole watch"
+instructions = "Two parts with their own time. You can rest between them."
+duration-minutes = 40
+pass = { score = 60, official = false }
+navigation = "by-section"
+feedback = "full"
+
+[[sections]]
+id = "theory"
+title = "Before going up"
+questions = ["lamp", "storm"]
+quotas = { lamp = 3 }
+minimum = 50
+duration-minutes = 15
+break-minutes = 5
+allowed-material = []
+
+[[sections]]
+id = "practice"
+title = "In the tower"
+exercises = ["automate-beacon"]
+allowed-material = ["signatures"]
+
+[[allowed-material]]
+id = "signatures"
+kind = "document"
+title = "Table of signatures"
+document = "reference/signatures.md"

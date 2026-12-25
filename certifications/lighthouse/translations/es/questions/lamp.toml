@@ -1,0 +1,26 @@
+title = "La lámpara"
+
+[questions.turns]
+text = "¿Cuántas vueltas da la lámpara de Cantil en un minuto?"
+unit = "vueltas"
+explanation = "Da una vuelta cada 4 segundos, y 60 / 4 = 15."
+
+[questions.dark]
+text = "¿Qué parte de cada vuelta está a oscuras, en porcentaje?"
+unit = "%"
+explanation = "Medio segundo de cada cuatro: 0,5 / 4 = 12,5 %."
+
+[questions.who]
+text = "¿Qué máquina hace girar la lámpara?"
+areas.control.title = "Máquina de la izquierda"
+areas.beacon.title = "Máquina de la derecha"
+explanation = "`control` solo da las órdenes."
+
+[questions.best]
+text = "`beacon` se estropea cada invierno y se vuelve a hacer. ¿Cuál es la mejor forma de dejarla lista?"
+options.script.text = "Escribir en `control` lo que necesita y dejar que lo aplique"
+options.script.explanation = "Da el mismo resultado tantas veces como se haga."
+options.notes.text = "Seguir a mano una lista de pasos"
+options.notes.explanation = "Funciona, pero depende de quien la siga."
+options.memory.text = "Recordar cómo estaba"
+options.memory.explanation = "Nadie lo recuerda el segundo invierno."

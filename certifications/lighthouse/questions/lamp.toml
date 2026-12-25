@@ -1,0 +1,46 @@
+block = "lamp"
+title = "The lamp"
+order = 1
+covers = ["signature"]
+
+[[questions]]
+id = "turns"
+kind = "number"
+text = "How many times does the lamp of Cantil turn in a minute?"
+value = 15
+unit = "turns"
+explanation = "It turns once every 4 seconds, and 60 / 4 = 15."
+
+[[questions]]
+id = "dark"
+kind = "number"
+text = "What part of each turn is it dark, as a percentage?"
+value = 12.5
+tolerance = 0.5
+unit = "%"
+explanation = "Half a second of every four: 0.5 / 4 = 12.5 %."
+
+[[questions]]
+id = "who"
+kind = "hotspot"
+text = "Which machine turns the lamp?"
+image = "assets/plan.svg"
+covers = ["orders"]
+answers = ["beacon"]
+areas = [
+  { id = "control", title = "Machine on the left", x = 7, y = 28, width = 26, height = 44 },
+  { id = "beacon", title = "Machine on the right", x = 67, y = 28, width = 26, height = 44 },
+]
+explanation = "`control` only gives the orders."
+
+[[questions]]
+id = "best"
+kind = "single"
+text = "`beacon` breaks every winter and is made again. What is the best way to leave it ready?"
+covers = ["orders"]
+answer = "script"
+options = [
+  { id = "script", text = "Write what it needs in `control` and let it apply it", explanation = "It gives the same result as many times as it is made." },
+  { id = "notes", text = "Follow by hand a list of steps", explanation = "It works, but it depends on whoever follows it.", credit = 0.5 },
+  { id = "memory", text = "Remember how it was", explanation = "Nobody remembers it the second winter." },
+]

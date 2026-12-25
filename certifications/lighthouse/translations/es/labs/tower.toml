@@ -1,0 +1,4 @@
+title = "La torre"
+
+[machines.control]
+pages.panel.title = "El panel"

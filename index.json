@@ -151,6 +151,263 @@
       "version": "1.0.0"
     },
     {
+      "description": "Two machines that keep a lamp on. It uses everything that a certification can have since the version 0.3 of the format.",
+      "files": [
+        {
+          "path": "CHANGELOG.es.md",
+          "sha256": "99b4677d4b9ae169e2937c15df981a8429be07450828c25eb34b5e3dda408eee",
+          "size": 39
+        },
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "b9bdd1a4a76ceb2fd66ada10a5bb455ab584480b312c60ecd6ba6f06886825bc",
+          "size": 36
+        },
+        {
+          "path": "assets/card.svg",
+          "sha256": "5c5a957a5c76a8b0308ed5f30e6a61b6965c20924b501698604e3bb9b613458e",
+          "size": 350
+        },
+        {
+          "path": "assets/lamp.vtt",
+          "sha256": "f0bdc717bca4530a55cbffc0a5016bb3143c82be33cdd754fe6d69328024576d",
+          "size": 156
+        },
+        {
+          "path": "assets/lamp.webm",
+          "sha256": "9b1cc0ec31e10b973e6e9e7bbb9f13e34daf09fe4c3a354b5804841bbe63fe24",
+          "size": 65264
+        },
+        {
+          "path": "assets/plan.svg",
+          "sha256": "5f5b65c064c4eee85837a79c2bd548971c60840f1730ce1c4968b550ceb43528",
+          "size": 559
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "62b4fecb647f2060ef2a2e76d724ca1b198bea188255fb7c16b37ebb7a56a12f",
+          "size": 1135
+        },
+        {
+          "path": "exams/watch.toml",
+          "sha256": "7a4e4fd1451146c374970552f0be7ddb6815b46363ee849be562c1245d2a8f55",
+          "size": 630
+        },
+        {
+          "path": "exercises/automate-beacon.toml",
+          "sha256": "3c637d4fe877d7ca765b9743127b6200324f4995a850bb7f914ee8ba979860d7",
+          "size": 1537
+        },
+        {
+          "path": "exercises/publish-panel.toml",
+          "sha256": "38b22e2b54bf94178013f08248179305bd598a0c5f51bbd9b02362cd38cb26df",
+          "size": 1613
+        },
+        {
+          "path": "files/panel.service",
+          "sha256": "499d34bedabc6bd437cd8b76726f70c1663702b1a98254faf4dab4dc61be69cc",
+          "size": 186
+        },
+        {
+          "path": "files/setup.service",
+          "sha256": "59f1763f94ea0e67af4b72709b7d070423649330e2bc95ae963318465c64fb7c",
+          "size": 180
+        },
+        {
+          "path": "files/signatures.txt",
+          "sha256": "bcdb5a11f6e28f23e5816aa42a7e7d6f5fe1a1922c43200bd781071c7204813a",
+          "size": 85
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "6225559c85bdda35ba4e82b99776bcec3cfe5ff885dfbea61d483455c7e4233e",
+          "size": 574
+        },
+        {
+          "path": "labs/tower.toml",
+          "sha256": "f8759aa55a3bcafc3221168db591c5e0a3c213c5b57f23000ad7936b31a839ad",
+          "size": 565
+        },
+        {
+          "path": "lessons/lamp.md",
+          "sha256": "b1c25f3a7c171741fb30130a5386bbfc1e9ae2fb7a0e0a66b9006bb2ec4596a8",
+          "size": 766
+        },
+        {
+          "path": "lessons/lamp.toml",
+          "sha256": "db50eca0155c0a6c49ec1f19d4c3875e4ef21d3c948f3c4d1803a198b2156d86",
+          "size": 98
+        },
+        {
+          "path": "questions/lamp.toml",
+          "sha256": "dee4c69ed93318be9a4aa8b8f94c3ef319602d56570f233ba4d1fb62f9eba738",
+          "size": 1465
+        },
+        {
+          "path": "questions/storm.toml",
+          "sha256": "a2868627d33782fdca219930798b0c17c58d8ac91005faffa63027c4d40ca77c",
+          "size": 781
+        },
+        {
+          "path": "reference/signatures.md",
+          "sha256": "970b5b136f43279bd412172a42e87bb9418e9b6da6eef09536dea941b5894b9e",
+          "size": 137
+        },
+        {
+          "path": "scenarios/tower.toml",
+          "sha256": "0b5b79c6fca8bcef54bc42ef6984c6953a82132d20a8991eef8ced7523155303",
+          "size": 451
+        },
+        {
+          "path": "translations/es/assets/lamp.vtt",
+          "sha256": "83333920ca19741d94d85971ee9945971aaecb93ec9e553cefe5194710ba0d60",
+          "size": 148
+        },
+        {
+          "path": "translations/es/assets/plan.svg",
+          "sha256": "c9098c6509e3ce48d6a78b4f586d0f6512d434202c3875b75e5e0d7bbd0f7c71",
+          "size": 561
+        },
+        {
+          "path": "translations/es/certification.toml",
+          "sha256": "584e9f9890695b222c12bc2567eead59a7e2efd9aa6d5555cd3b819948482cbe",
+          "size": 625
+        },
+        {
+          "path": "translations/es/exams/watch.toml",
+          "sha256": "4a206b490c3c910c5d30aa23273b3d979d73390f41e4d6c037f8c5ac4018ea14",
+          "size": 244
+        },
+        {
+          "path": "translations/es/exercises/automate-beacon.toml",
+          "sha256": "f4441143c67a81c3282387b1649702cc629fcaf57f30232a623fefc4a2505be7",
+          "size": 897
+        },
+        {
+          "path": "translations/es/exercises/publish-panel.toml",
+          "sha256": "fcb50b5a9acdc65268362d332d5e2de8f9c528138f655caf933ccd56f4714c68",
+          "size": 852
+        },
+        {
+          "path": "translations/es/files/signatures.txt",
+          "sha256": "cf1bbe6d864bc01d53329583f12e20a0b34d5e38b284ed912095f6b2eb4c738d",
+          "size": 99
+        },
+        {
+          "path": "translations/es/labs/tower.toml",
+          "sha256": "4bb5a9f30e5943b5d91ab71f30e8c1d4d4084717aa4e34a82812dbac03fbf88f",
+          "size": 70
+        },
+        {
+          "path": "translations/es/lessons/lamp.md",
+          "sha256": "957b3ff57ec61f1665510bfd1bd75b87cf090c71b31987d57cfa6da8f6312170",
+          "size": 779
+        },
+        {
+          "path": "translations/es/lessons/lamp.toml",
+          "sha256": "78ed14d60888f9acbeffae85424355551d7bbddcf8760d83b347613f180bd188",
+          "size": 35
+        },
+        {
+          "path": "translations/es/questions/lamp.toml",
+          "sha256": "65a4ad27627ced30f096099759a268f2a9e68d28e5bab0bb85cc29d7015e1a5d",
+          "size": 1093
+        },
+        {
+          "path": "translations/es/questions/storm.toml",
+          "sha256": "82a4be1184d1d6064fee60e870d7c1542646273197353e291d10f164e257446d",
+          "size": 578
+        },
+        {
+          "path": "translations/es/reference/signatures.md",
+          "sha256": "5e6fdab29bcc6321927d06ebe86cbba734fc7a988d1b7da7068b3d36351b79fe",
+          "size": 144
+        },
+        {
+          "path": "translations/es/scenarios/tower.toml",
+          "sha256": "20ca9bbb77cc2eca044563ccabcf58ab8ca433341c827732a7fbc7d0205fde63",
+          "size": 162
+        },
+        {
+          "path": "variables/storm.toml",
+          "sha256": "e3533e3df765d1eef446e009e793095fd2cda7bd6302009c319e5368919e2fd3",
+          "size": 54
+        },
+        {
+          "path": "variables/tower.toml",
+          "sha256": "de218bd46410f6b52ad4cba1004004d34a9bbc4cf47134a54ce5f1d60d8952b1",
+          "size": 194
+        }
+      ],
+      "folder": "certifications/lighthouse",
+      "id": "lighthouse",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            },
+            {
+              "kind": "cloud",
+              "service": "aws"
+            }
+          ],
+          "title": "Debian 13"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 8,
+          "id": "tower",
+          "internet": false,
+          "machines": 2,
+          "memory-mib": {
+            "ideal": 2048,
+            "minimum": 1024
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "cloud:aws",
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "The tower"
+        }
+      ],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "exam",
+        "floating-timer",
+        "hints",
+        "lab-map",
+        "practice",
+        "reference-material",
+        "tests",
+        "theory"
+      ],
+      "standard": "0.3",
+      "title": "The lighthouse of Cantil",
+      "translations": {
+        "es": {
+          "description": "Dos máquinas que mantienen encendida una lámpara. Usa todo lo que puede tener una certificación desde la versión 0.3 del formato.",
+          "title": "El faro de Cantil"
+        }
+      },
+      "version": "1.0.0"
+    },
+    {
       "description": "A Windows machine that the learner provides, a container and the account of the learner in a cloud.",
       "files": [
         {

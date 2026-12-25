@@ -1,0 +1,16 @@
+title = "El faro de Cantil"
+description = "Dos máquinas que mantienen encendida una lámpara. Usa todo lo que puede tener una certificación desde la versión 0.3 del formato."
+
+[blocks.lamp]
+title = "La lámpara"
+description = "Cómo gira y quién le da órdenes."
+
+[blocks.keeping]
+title = "La guardia"
+description = "Haz el trabajo una vez, para que lo repita una máquina."
+
+[syllabus]
+signature.title = "Reconocer la firma de una lámpara"
+orders.title = "Distinguir quién da las órdenes y quién obedece"
+panel.title = "Publicar el panel de un servicio"
+automation.title = "Preparar una máquina sin entrar en ella"

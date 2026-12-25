@@ -1,0 +1,46 @@
+standard = "0.3"
+id = "lighthouse"
+version = "1.0.0"
+language = "en"
+title = "The lighthouse of Cantil"
+description = "Two machines that keep a lamp on. It uses everything that a certification can have since the version 0.3 of the format."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+authors = ["The keepers of Cantil"]
+report = "https://github.com/0GMou/mocks/issues"
+# The keys that start with `x-` belong to whoever writes it, and nobody else reads them.
+x-reviewed-by = "Second keeper"
+
+[[blocks]]
+id = "lamp"
+title = "The lamp"
+description = "How it turns and who gives it orders."
+
+[[blocks]]
+id = "keeping"
+title = "The keeping"
+description = "Do the work once, so that a machine repeats it."
+
+[[syllabus]]
+id = "signature"
+block = "lamp"
+number = "1.1"
+title = "Recognize the signature of a lamp"
+
+[[syllabus]]
+id = "orders"
+block = "lamp"
+number = "1.2"
+title = "Tell who gives the orders and who obeys"
+
+[[syllabus]]
+id = "panel"
+block = "keeping"
+number = "2.1"
+title = "Publish the panel of a service"
+
+[[syllabus]]
+id = "automation"
+block = "keeping"
+number = "2.2"
+title = "Prepare a machine without entering it"

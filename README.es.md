@@ -13,6 +13,7 @@ Certificaciones ficticias para probar la [aplicación](https://github.com/0GMou/
 | `small-network` | Tres máquinas, dos redes y un simulacro completo con informe y herramientas prohibidas. También dos máquinas unidas por un enlace sin direcciones. En inglés, traducida al español solo en parte, a propósito |
 | `broken-start` | Una máquina que no arranca o a la que nadie puede entrar, solo con su consola, y un simulacro. En español, con traducción al inglés |
 | `other-environments` | Una máquina Windows cuyo disco aporta el alumno, un contenedor y la cuenta del alumno en AWS, con ejercicios que parten de algo ya creado |
+| `lighthouse` | Todo lo que añadió la versión 0.3 del formato: temario, vídeos, avisos, descargas y archivos traducidos, los tipos nuevos de pregunta, un examen por partes con sus tiempos y un descanso, un ejercicio que se comprueba en una máquina limpia y la página de una máquina. En inglés, con traducción completa al español |
 
 Después de cualquier cambio, ejecuta `validator index .` con el [validador](https://github.com/0GMou/standard/blob/main/README.es.md#validador).
 

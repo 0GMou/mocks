@@ -1,0 +1,9 @@
+[Unit]
+Description=Panel of the lamp
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server {{var.panel-port}} --directory /srv/panel
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

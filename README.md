@@ -13,6 +13,7 @@ Fictional certifications for testing the [application](https://github.com/0GMou/
 | `small-network` | Three machines, two networks, a full exam with report and forbidden tools. Also two machines joined by a link without addresses. English, partly translated into Spanish on purpose |
 | `broken-start` | A machine that does not start or that nobody can enter, with only its console, and a mock exam. In Spanish, with an English translation |
 | `other-environments` | A Windows machine whose disk the learner provides, a container and the account of the learner in AWS, with exercises that begin with something already made |
+| `lighthouse` | Everything that the version 0.3 of the format added: a syllabus, videos, notices, downloads and translated files, the new kinds of question, an exam by parts with its own times and a rest, an exercise that is checked in a clean machine and the page of a machine. English, with a full Spanish translation |
 
 After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard#validator).
 

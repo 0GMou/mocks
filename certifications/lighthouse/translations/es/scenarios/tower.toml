@@ -1,0 +1,2 @@
+title = "La torre"
+introduction = "`control` publica en `http://{{machine.control.address}}:8000` lo que haya en `/srv/setup`. `beacon` le pide lo que necesita."
