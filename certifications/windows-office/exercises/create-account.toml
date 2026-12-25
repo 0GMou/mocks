@@ -11,20 +11,20 @@ solution = '''
 In `dc1`:
 
     New-ADOrganizationalUnit Archive
-    New-ADUser {{var.user}} -Path 'OU=Archive,DC=vela,DC=example' -AccountPassword (Read-Host -AsSecureString) -Enabled $true
+    New-ADUser {{var.user}} -Path 'OU=Archive,DC=vela,DC=test' -AccountPassword (Read-Host -AsSecureString) -Enabled $true
 '''
 
 [[solve]]
 machine = "dc1"
 run = '''
 New-ADOrganizationalUnit Archive
-New-ADUser {{var.user}} -Path 'OU=Archive,DC=vela,DC=example' -AccountPassword (ConvertTo-SecureString 'Example-2025' -AsPlainText -Force) -Enabled $true
+New-ADUser {{var.user}} -Path 'OU=Archive,DC=vela,DC=test' -AccountPassword (ConvertTo-SecureString 'Example-2025' -AsPlainText -Force) -Enabled $true
 '''
 
 [[objectives]]
 id = "account"
 title = "The account exists and is enabled"
-checks = [{ kind = "command", machine = "dc1", run = "(Get-ADUser -Identity 'CN={{var.user}},OU=Archive,DC=vela,DC=example').Enabled", output-equals = "True" }]
+checks = [{ kind = "command", machine = "dc1", run = "(Get-ADUser -Identity 'CN={{var.user}},OU=Archive,DC=vela,DC=test').Enabled", output-equals = "True", retry-seconds = 60 }]
 
 [[objectives]]
 id = "found"
