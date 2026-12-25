@@ -12,7 +12,7 @@ kind = "link"
 id = "s1"
 image = "switch"
 cpus = { minimum = 1, ideal = 1 }
-memory-mib = { minimum = 768, ideal = 768 }
+memory-mib = { minimum = 1024, ideal = 1024 }
 disk-gib = 1
 interfaces = [{ network = "sales" }, { network = "stock" }]
 

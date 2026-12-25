@@ -205,8 +205,8 @@
         },
         {
           "path": "labs/floor.toml",
-          "sha256": "86cd2987792d9a9e02454a2541ba49c4e3376e2da5d31d27aabfa35cbd6c98ae",
-          "size": 946
+          "sha256": "cc18612d3607dd33605ad18296f07cbdfa1cc6a24a8bb18e310e8ce09ef8db18",
+          "size": 948
         },
         {
           "path": "labs/offices.toml",
@@ -310,8 +310,8 @@
           "internet": false,
           "machines": 3,
           "memory-mib": {
-            "ideal": 1792,
-            "minimum": 1792
+            "ideal": 2048,
+            "minimum": 2048
           },
           "nested-virtualization": false,
           "providers": [
