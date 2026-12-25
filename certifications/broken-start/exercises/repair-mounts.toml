@@ -1,0 +1,39 @@
+block = "start"
+title = "Reparar un arranque que se detiene"
+scenario = "start"
+variables = ["keys"]
+minutes = 15
+order = 2
+console = ["server"]
+statement = """
+Alguien quitó un disco de `server` y desde entonces no termina de arrancar.
+
+Haz que arranque con normalidad. La contraseña de `root` es `{{var.key}}`.
+"""
+hints = [
+  "La consola dice qué está esperando el sistema.",
+  "Lo que se monta al arrancar está en `/etc/fstab`.",
+]
+solution = """
+1. Apaga y enciende la máquina y espera a que pida la contraseña de `root`.
+2. Borra de `/etc/fstab` la línea de `/srv/archive`.
+3. Ejecuta `systemctl reboot`.
+"""
+
+[[prepare]]
+run = "echo 'root:{{var.key}}' | chpasswd"
+
+[[prepare]]
+run = """
+mkdir -p /srv/archive
+echo 'UUID=5b1c9a3e-0d5f-4c55-9c39-3f6f0e5d2a71 /srv/archive ext4 defaults,x-systemd.device-timeout=5s 0 2' >> /etc/fstab
+"""
+
+[[solve]]
+run = "sed -i '/archive/d' /etc/fstab"
+
+[[objectives]]
+id = "starts"
+title = "La máquina arranca y no espera ningún disco que no existe"
+points = 2
+checks = [{ kind = "command", run = "findmnt --verify --tab-file /etc/fstab", exit-code = 0 }]

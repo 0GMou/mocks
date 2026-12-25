@@ -1,0 +1,16 @@
+title = "Repair a start that stops"
+statement = """
+Someone took a disk out of `server`, and since then it does not end its start.
+
+Make it start as always. The password of `root` is `{{var.key}}`.
+"""
+hints = [
+  "The console says what the system is waiting for.",
+  "What is mounted at startup is in `/etc/fstab`.",
+]
+solution = """
+1. Turn the machine off and on, and wait until it asks for the password of `root`.
+2. Delete the line of `/srv/archive` from `/etc/fstab`.
+3. Run `systemctl reboot`.
+"""
+objectives.starts.title = "The machine starts and does not wait for a disk that does not exist"

@@ -1,0 +1,11 @@
+title = "Simulacro de arranque"
+instructions = "Dos averías en 30 minutos, sin pistas."
+duration-minutes = 30
+pass = { score = 70, official = false }
+feedback = "full"
+internet = "lab-offline"
+
+[[sections]]
+id = "tasks"
+title = "Averías"
+exercises = ["recover-root", "repair-mounts"]

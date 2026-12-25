@@ -1,0 +1,36 @@
+block = "start"
+title = "Recuperar la contraseña de root"
+scenario = "start"
+variables = ["keys"]
+minutes = 15
+order = 1
+console = ["server"]
+statement = """
+Nadie recuerda la contraseña de `root` de `server`, y no hay otra forma de entrar.
+
+Haz que sea `{{var.key}}`. La máquina debe arrancar con normalidad después.
+"""
+hints = [
+  "En el menú de arranque, la tecla `e` deja cambiar una entrada solo por esta vez.",
+  "Si añades `init=/bin/bash` al final de la línea que empieza por `linux`, el sistema abre una consola en lugar de arrancar.",
+  "En esa consola el disco está montado solo para leer.",
+]
+solution = """
+1. Apaga y enciende la máquina, y pulsa `e` cuando aparezca el menú.
+2. Ve al final de la línea que empieza por `linux`, escribe ` init=/bin/bash` y pulsa Ctrl+X.
+3. Ejecuta `mount -o remount,rw /` y después `passwd`.
+4. En un sistema con SELinux, ejecuta también `touch /.autorelabel`.
+5. Ejecuta `sync` y vuelve a apagar y encender la máquina.
+"""
+
+[[prepare]]
+run = 'echo "root:$(head -c 18 /dev/urandom | base64)" | chpasswd'
+
+[[solve]]
+run = "echo 'root:{{var.key}}' | chpasswd"
+
+[[objectives]]
+id = "password"
+title = "La contraseña de `root` es la pedida"
+points = 2
+checks = [{ kind = "user", name = "root", password = "{{var.key}}" }]
