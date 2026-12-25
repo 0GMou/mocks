@@ -1,4 +1,4 @@
-title = "Windows Server 2025, evaluation"
+title = "Windows Server 2025"
 os = "windows"
 architecture = "x86-64"
 initialization = "windows-unattend"
@@ -10,11 +10,10 @@ providers = ["hyper-v"]
 url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
 format = "iso"
 instructions = "Fill in the form, download the 64-bit ISO in English and choose the file here."
-installation = { edition = "Windows Server 2025 Standard Evaluation (Desktop Experience)", disk-gib = 64 }
+installation = { editions = ["Windows Server 2025 Standard (Desktop Experience)"], disk-gib = 64 }
 
 [license]
-name = "Windows Server 2025, evaluation"
+name = "Windows Server 2025"
 url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
-notice = "It works for 180 days and must be activated over the internet in the first 10."
-expires-days = 180
+notice = "The evaluation works for 180 days and must be activated over the internet in the first 10."
 online-activation = true

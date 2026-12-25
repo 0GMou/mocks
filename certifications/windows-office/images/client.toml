@@ -1,4 +1,4 @@
-title = "Windows 11 Enterprise, evaluation"
+title = "Windows 11"
 os = "windows"
 architecture = "x86-64"
 initialization = "windows-unattend"
@@ -10,11 +10,10 @@ providers = ["hyper-v"]
 url = "https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise"
 format = "iso"
 instructions = "Fill in the form, download the 64-bit ISO in English and choose the file here."
-installation = { edition = "Windows 11 Enterprise Evaluation", disk-gib = 64 }
+installation = { editions = ["Windows 11 Enterprise", "Windows 11 Pro"], disk-gib = 64 }
 
 [license]
-name = "Windows 11 Enterprise, evaluation"
+name = "Windows 11"
 url = "https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise"
-notice = "It works for 90 days. After that, it turns off every hour."
-expires-days = 90
+notice = "The evaluation works for 90 days. After that, it turns off every hour."
 online-activation = true

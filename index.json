@@ -773,13 +773,13 @@
         },
         {
           "path": "images/client.toml",
-          "sha256": "5b9f17a1713661d184e4e164876287219a29265406b3a95bf95e0d6eade9ccaa",
-          "size": 711
+          "sha256": "abb60d51ce231f60b1d225d4c333566e1a24f2ea0e37c5b870b21bf4884028dc",
+          "size": 669
         },
         {
           "path": "images/server.toml",
-          "sha256": "c8a23ba160c2b3d7271470bb3d5a7691ed64f2d396ca26d2eaac9d7546253df6",
-          "size": 752
+          "sha256": "1df028c7c03de6b565f5a723fbe167b0edbb556355bd000fb04f96593a40f444",
+          "size": 713
         },
         {
           "path": "labs/client.toml",
@@ -845,9 +845,8 @@
           "architecture": "x86-64",
           "id": "client",
           "license": {
-            "expires-days": 90,
-            "name": "Windows 11 Enterprise, evaluation",
-            "notice": "It works for 90 days. After that, it turns off every hour.",
+            "name": "Windows 11",
+            "notice": "The evaluation works for 90 days. After that, it turns off every hour.",
             "online-activation": true,
             "url": "https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise"
           },
@@ -859,15 +858,14 @@
               ]
             }
           ],
-          "title": "Windows 11 Enterprise, evaluation"
+          "title": "Windows 11"
         },
         {
           "architecture": "x86-64",
           "id": "server",
           "license": {
-            "expires-days": 180,
-            "name": "Windows Server 2025, evaluation",
-            "notice": "It works for 180 days and must be activated over the internet in the first 10.",
+            "name": "Windows Server 2025",
+            "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10.",
             "online-activation": true,
             "url": "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
           },
@@ -879,7 +877,7 @@
               ]
             }
           ],
-          "title": "Windows Server 2025, evaluation"
+          "title": "Windows Server 2025"
         }
       ],
       "labs": [
