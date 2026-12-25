@@ -10,13 +10,18 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "e62d7388a2b8de39bf6f1580e2769a73a85f044d4d803b25c05cd6db5fe76bd8",
+          "sha256": "b275eb27168be921a1c62887293d2291006e90d28deb87e527a358ff830771c3",
           "size": 411
         },
         {
           "path": "exercises/create-network.toml",
-          "sha256": "b379ca1c2d5678e2d33b113a52392e7e8e6f807b4e3ea50d9aa1f908e8dc88b6",
-          "size": 588
+          "sha256": "663b5da150b7a654a2f7e93a7430b76acb17434cb271c6479ada2fe3fc5dafd6",
+          "size": 835
+        },
+        {
+          "path": "exercises/divide-network.toml",
+          "sha256": "86b6fde84a4b3b3c23295c4d49e88848a05d7de84b7e4237f0b49697a7c5cca8",
+          "size": 852
         },
         {
           "path": "exercises/share-archive.toml",
@@ -55,8 +60,8 @@
         },
         {
           "path": "scenarios/cloud.toml",
-          "sha256": "225f2108d910adfd4e67e3035bfea74ed4ab909840570c7e27b60d41c72dc8b6",
-          "size": 51
+          "sha256": "aa67024e729a875f95b84ed7b767285b93cf9103bdabd31e7f263427bda6389b",
+          "size": 245
         },
         {
           "path": "scenarios/container.toml",
@@ -177,10 +182,10 @@
         "license-notices",
         "practice"
       ],
-      "standard": "0.2",
+      "standard": "0.3",
       "title": "The offices of Lumen",
       "translations": {},
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "description": "Teoría y preguntas sobre una isla inventada. No usa laboratorios.",
@@ -510,8 +515,8 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "3689664ee68e788bff540215c77dacfee1b78923778862f4269168b1f17947ad",
-          "size": 351
+          "sha256": "f13727052f94c8470ebfdc69c5a76b72aeff0cfec157a41286c0e6e4422da145",
+          "size": 452
         },
         {
           "path": "checks/published.toml",
@@ -527,6 +532,11 @@
           "path": "exercises/copy-notice.toml",
           "sha256": "1b8c438e775deb2922a6ea870096d21b9dbed05c66b87ce30a68a80f8c6fe69a",
           "size": 773
+        },
+        {
+          "path": "exercises/join-machines.toml",
+          "sha256": "07cd8cadd0dbf1103f33f5d8d7312f8eed29c080e0c63723b3a523f2e67aef31",
+          "size": 820
         },
         {
           "path": "exercises/name-server.toml",
@@ -559,6 +569,11 @@
           "size": 574
         },
         {
+          "path": "labs/cable.toml",
+          "sha256": "65c8b341d5bdc66069315559509b7e88858d959b0147c542d39a43920921b383",
+          "size": 487
+        },
+        {
           "path": "labs/network.toml",
           "sha256": "d6e82b4a899c8c0cc04da1370a385f251eab3b69ee79414f2f31de5a048c5008",
           "size": 866
@@ -577,6 +592,11 @@
           "path": "reference/services.md",
           "sha256": "5316f9eace43cf508cf4805aff8b3bd403301959e748851b9f7f74fa7976a38d",
           "size": 162
+        },
+        {
+          "path": "scenarios/cable.toml",
+          "sha256": "427123efdb952681b12ca28d9fd1dd6b3a3a51123df21957958de59397e4d9ab",
+          "size": 129
         },
         {
           "path": "scenarios/notice.toml",
@@ -652,6 +672,25 @@
       "labs": [
         {
           "cpus": 1,
+          "disk-gib": 8,
+          "id": "cable",
+          "internet": false,
+          "machines": 2,
+          "memory-mib": {
+            "ideal": 2048,
+            "minimum": 1024
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "cloud:aws",
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Two machines and a cable"
+        },
+        {
+          "cpus": 1,
           "disk-gib": 12,
           "id": "network",
           "internet": false,
@@ -684,7 +723,7 @@
         "reference-material",
         "theory"
       ],
-      "standard": "0.2",
+      "standard": "0.3",
       "title": "The network of Lumen",
       "translations": {
         "es": {
@@ -692,11 +731,11 @@
           "title": "La red de Lumen"
         }
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ],
   "description": "Certificaciones ficticias para probar la aplicación.",
   "language": "es",
-  "standard": "0.2",
+  "standard": "0.3",
   "title": "Pruebas"
 }

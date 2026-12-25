@@ -1,2 +1,8 @@
 title = "The account of the learner"
+introduction = "The network `warehouse` is already in the account, and it stays as it is."
 lab = "cloud"
+
+[[prepare]]
+resource = "AWS::EC2::VPC"
+name = "warehouse"
+properties = { CidrBlock = "10.30.0.0/16" }

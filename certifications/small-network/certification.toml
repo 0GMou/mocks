@@ -1,6 +1,6 @@
-standard = "0.2"
+standard = "0.3"
 id = "small-network"
-version = "1.0.0"
+version = "1.1.0"
 language = "en"
 title = "The network of Lumen"
 description = "Three machines, two networks and a full mock exam. Partly translated on purpose."
@@ -11,3 +11,8 @@ license = "AGPL-3.0-only"
 id = "services"
 title = "Services"
 description = "Publish a page and find it by name."
+
+[[blocks]]
+id = "links"
+title = "Links"
+description = "Give an address to machines that have none."

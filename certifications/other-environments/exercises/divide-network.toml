@@ -1,0 +1,25 @@
+block = "cloud"
+title = "Divide a network"
+scenario = "cloud"
+requires = ["create-network"]
+statement = "The network `lumen` has a new part, `archive`. Add another one, `workshop`, with the range `10.20.50.0/24`."
+
+[[prepare]]
+resource = "AWS::EC2::Subnet"
+name = "archive"
+properties = { CidrBlock = "10.20.40.0/24", VpcId = "{{resource.network}}" }
+
+[[solve]]
+resource = "AWS::EC2::Subnet"
+name = "workshop"
+properties = { CidrBlock = "10.20.50.0/24", VpcId = "{{resource.network}}" }
+
+[[objectives]]
+id = "archive"
+title = "The archive is still there"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "archive" }]
+
+[[objectives]]
+id = "workshop"
+title = "The part of the workshop exists"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "workshop", properties = { CidrBlock = "10.20.50.0/24" } }]

@@ -3,6 +3,17 @@ title = "Create a network"
 scenario = "cloud"
 statement = "Create the network `lumen`, with the range `10.20.0.0/16`, and in it the part `offices`, with the range `10.20.30.0/24`."
 
+[[solve]]
+resource = "AWS::EC2::VPC"
+id = "network"
+name = "lumen"
+properties = { CidrBlock = "10.20.0.0/16" }
+
+[[solve]]
+resource = "AWS::EC2::Subnet"
+name = "offices"
+properties = { CidrBlock = "10.20.30.0/24", VpcId = "{{resource.network}}" }
+
 [[objectives]]
 id = "network"
 title = "The network exists"

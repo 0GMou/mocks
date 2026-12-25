@@ -1,0 +1,22 @@
+title = "Two machines and a cable"
+
+# It only joins them: giving the addresses is up to the exercise.
+[[networks]]
+id = "cable"
+kind = "link"
+
+[[machines]]
+id = "left"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "cable" }]
+
+[[machines]]
+id = "right"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "cable" }]
