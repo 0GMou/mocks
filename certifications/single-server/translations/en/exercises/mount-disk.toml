@@ -1,6 +1,6 @@
 title = "Mount a disk"
 statement = """
-The server has a second, empty disk of 1 GB.
+The server has a second, empty disk.
 
 Format it as `ext4` and mount it in `{{var.folder}}`. It must still be mounted after a restart.
 """

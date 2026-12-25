@@ -4,7 +4,7 @@ scenario = "disk"
 minutes = 15
 reboot = true
 statement = """
-El servidor tiene un segundo disco vacío de 1 GB.
+El servidor tiene un segundo disco vacío.
 
 Dale formato `ext4` y móntalo en `{{var.folder}}`. Debe seguir montado después de reiniciar.
 """

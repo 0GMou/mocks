@@ -1,4 +1,4 @@
-title = "Debian 13"
+title = "Debian 13 / Ubuntu 24.04"
 os = "linux"
 architecture = "x86-64"
 initialization = "cloud-init"
@@ -16,3 +16,10 @@ size-mib = 218
 kind = "cloud"
 service = "aws"
 reference = "136693071363/debian-13-amd64-20261217-2695"
+
+# Oracle does not have Debian, and what it gives for free has another processor.
+[[sources]]
+kind = "cloud"
+service = "oci"
+reference = "Canonical-Ubuntu-24.04-aarch64"
+architecture = "arm64"

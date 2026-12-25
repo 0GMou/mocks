@@ -343,8 +343,8 @@
         },
         {
           "path": "exercises/mount-disk.toml",
-          "sha256": "f7dd26506f49edd1fb7e7ef09ea2ea3606a8ac13d9eeddb4b0b8d11c9c68ca16",
-          "size": 796
+          "sha256": "773f2865587af599bd772d4af884e16d7aeff2e6444b940776b4f7c9ff180482",
+          "size": 788
         },
         {
           "path": "exercises/share-folder.toml",
@@ -353,8 +353,8 @@
         },
         {
           "path": "images/debian.toml",
-          "sha256": "6225559c85bdda35ba4e82b99776bcec3cfe5ff885dfbea61d483455c7e4233e",
-          "size": 574
+          "sha256": "1e70fa0ec292a43b8c11ed8c4aa420e484c5eaae67ff8f86d6967923cc56c868",
+          "size": 782
         },
         {
           "path": "labs/server.toml",
@@ -398,8 +398,8 @@
         },
         {
           "path": "translations/en/exercises/mount-disk.toml",
-          "sha256": "bbf714bb7d0edfe6c382ce3c68743b0f18255fc4fda903ab205e6fccdd67ce08",
-          "size": 561
+          "sha256": "8a08aa964556941d2532781b0ecf833a4d393a69b06dc5df65978cbec3bc8822",
+          "size": 553
         },
         {
           "path": "translations/en/exercises/share-folder.toml",
@@ -447,9 +447,14 @@
             {
               "kind": "cloud",
               "service": "aws"
+            },
+            {
+              "architecture": "arm64",
+              "kind": "cloud",
+              "service": "oci"
             }
           ],
-          "title": "Debian 13"
+          "title": "Debian 13 / Ubuntu 24.04"
         }
       ],
       "labs": [
@@ -466,6 +471,7 @@
           "nested-virtualization": false,
           "providers": [
             "cloud:aws",
+            "cloud:oci",
             "hyper-v",
             "kvm",
             "proxmox"
