@@ -1,0 +1,13 @@
+block = "routing"
+title = "Protege el router"
+order = 3
+scenario = "offices"
+minutes = 5
+statement = "Protege el modo privilegiado de `r1` con la contraseña `{{var.password}}`, guardada de forma que no se pueda leer."
+hints = ["`enable password` la guarda a la vista. `enable secret` no."]
+credentials = [{ machine = "r1", password = "{{var.password}}" }]
+
+[[objectives]]
+id = "secret"
+title = "La contraseña está puesta y no se puede leer"
+checks = [{ kind = "command", machine = "r1", run = "show running-config", output-matches = "(?m)^enable secret [589] " }]

@@ -1,0 +1,16 @@
+standard = "0.3"
+id = "network-devices"
+version = "1.0.0"
+language = "es"
+title = "La red de Faro"
+description = "Routers y conmutadores de Cisco, dentro de Cisco Modeling Labs."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "routing"
+title = "Encaminamiento"
+
+[[blocks]]
+id = "switching"
+title = "Conmutación"

@@ -1,0 +1,38 @@
+block = "routing"
+title = "Publica las redes con OSPF"
+order = 2
+scenario = "offices"
+minutes = 10
+requires = ["join-routers"]
+reboot = true
+statement = "Configura OSPF en el área 0 de los dos routers, para que `pc1` alcance a `pc2`. La configuración tiene que seguir ahí después de apagarlos."
+hints = ["Lo que no se guarda se pierde al apagar el router."]
+
+[[solve]]
+machine = "r1"
+run = """
+configure terminal
+router ospf 1
+network 0.0.0.0 255.255.255.255 area 0
+end
+write memory"""
+
+[[solve]]
+machine = "r2"
+run = """
+configure terminal
+router ospf 1
+network 0.0.0.0 255.255.255.255 area 0
+end
+write memory"""
+
+[[objectives]]
+id = "neighbour"
+title = "Los dos routers son vecinos"
+checks = [{ kind = "command", machine = "r1", run = "show ip ospf neighbor", output-matches = "(?i)full/", retry-seconds = 90 }]
+
+[[objectives]]
+id = "reach"
+title = "pc1 alcanza a pc2"
+points = 2
+checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 {{machine.pc2.address}}", output-contains = " 0% packet loss", retry-seconds = 60 }]

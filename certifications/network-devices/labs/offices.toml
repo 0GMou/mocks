@@ -1,0 +1,75 @@
+title = "Dos oficinas"
+variables = ["offices"]
+
+[[networks]]
+id = "north"
+cidr = "{{var.north}}"
+
+[[networks]]
+id = "south"
+cidr = "{{var.south}}"
+
+# A cable between both routers, as in a rack.
+[[networks]]
+id = "cable"
+kind = "link"
+
+[[machines]]
+id = "r1"
+image = "router"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "cable" }, { network = "north", address = "{{var.north-router}}" }]
+
+[[machines]]
+id = "r2"
+image = "router"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "cable" }, { network = "south", address = "{{var.south-router}}" }]
+
+[[machines]]
+id = "pc1"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "north", address = "{{var.north-computer}}" }]
+
+[[machines]]
+id = "pc2"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "south", address = "{{var.south-computer}}" }]
+
+[[prepare]]
+machine = "r1"
+run = """
+configure terminal
+hostname R1
+interface Ethernet0/1
+ip address {{var.north-router}} 255.255.255.0
+no shutdown
+end"""
+
+[[prepare]]
+machine = "r2"
+run = """
+configure terminal
+hostname R2
+interface Ethernet0/1
+ip address {{var.south-router}} 255.255.255.0
+no shutdown
+end"""
+
+[[prepare]]
+machine = "pc1"
+run = "sudo ip link set eth0 up; sudo ip address add {{var.north-computer}}/24 dev eth0; sudo ip route replace default via {{var.north-router}}"
+
+[[prepare]]
+machine = "pc2"
+run = "sudo ip link set eth0 up; sudo ip address add {{var.south-computer}}/24 dev eth0; sudo ip route replace default via {{var.south-router}}"

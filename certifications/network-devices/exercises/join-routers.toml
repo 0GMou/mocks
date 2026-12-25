@@ -1,0 +1,36 @@
+block = "routing"
+title = "Une los dos routers"
+order = 1
+scenario = "offices"
+minutes = 5
+statement = "Da la dirección `172.20.0.1/30` a `Ethernet0/0` de `r1` y `172.20.0.2/30` a la de `r2`, de forma que se alcancen."
+hints = ["Una interfaz de un router empieza apagada: `no shutdown`."]
+
+[[solve]]
+machine = "r1"
+run = """
+configure terminal
+interface Ethernet0/0
+ip address 172.20.0.1 255.255.255.252
+no shutdown
+end"""
+
+[[solve]]
+machine = "r2"
+run = """
+configure terminal
+interface Ethernet0/0
+ip address 172.20.0.2 255.255.255.252
+no shutdown
+end"""
+
+[[objectives]]
+id = "address"
+title = "r1 tiene su dirección"
+checks = [{ kind = "command", machine = "r1", run = "show running-config", output-contains = "ip address 172.20.0.1" }]
+
+[[objectives]]
+id = "reach"
+title = "r1 alcanza a r2"
+points = 2
+checks = [{ kind = "command", machine = "r1", run = "ping 172.20.0.2", output-matches = "Success rate is [1-9]", retry-seconds = 10 }]

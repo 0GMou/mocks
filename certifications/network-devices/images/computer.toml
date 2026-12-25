@@ -1,0 +1,17 @@
+title = "Alpine"
+os = "other"
+architecture = "x86-64"
+credentials = { user = "cisco", password = "cisco" }
+
+[shell]
+prompt = '^[\w.-]+:\S+[$#] ?$'
+error = '(not found|invalid|Usage: )'
+# What it reads when it starts is a script.
+configuration = """echo "hostname $(hostname)"; echo USERNAME=cisco; echo PASSWORD=cisco; \
+ip -o -4 address show dev eth0 | awk '{ print "ip address add " $4 " dev eth0" }'; echo ip link set eth0 up; \
+ip route show default | awk '{ print "ip route add default via " $3 }'"""
+
+[[sources]]
+kind = "simulator"
+service = "cml"
+node = "alpine"

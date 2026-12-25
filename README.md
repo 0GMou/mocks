@@ -14,6 +14,7 @@ Fictional certifications for testing the [application](https://github.com/0GMou/
 | `broken-start` | A machine that does not start or that nobody can enter, with only its console, and a mock exam. In Spanish, with an English translation |
 | `other-environments` | A Windows machine whose disk the learner provides, a container and the account of the learner in AWS, with exercises that begin with something already made |
 | `windows-office` | A Windows server, a client and a domain with both, installed from the ISO that the learner provides. Restarts while it is prepared |
+| `network-devices` | Routers, a switch and two computers in Cisco Modeling Labs, with an exam of two labs. Spanish |
 | `lighthouse` | Everything that the version 0.3 of the format added: a syllabus, videos, notices, downloads and translated files, the new kinds of question, an exam by parts with its own times and a rest, an exercise that is checked in a clean machine and the page of a machine. English, with a full Spanish translation |
 
 After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard#validator).
