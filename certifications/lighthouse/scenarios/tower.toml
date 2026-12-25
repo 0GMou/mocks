@@ -1,0 +1,16 @@
+title = "The tower"
+introduction = "`control` publishes in `http://{{machine.control.address}}:8000` whatever is in `/srv/setup`. `beacon` asks it for what it needs."
+lab = "tower"
+
+[[prepare]]
+machine = "control"
+run = "mkdir -p /srv/setup && chown student /srv/setup"
+
+[[prepare]]
+machine = "control"
+file = "files/setup.service"
+to = "/etc/systemd/system/setup.service"
+
+[[prepare]]
+machine = "control"
+run = "systemctl enable --now setup.service"

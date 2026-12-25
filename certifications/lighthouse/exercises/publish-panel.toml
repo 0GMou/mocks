@@ -1,0 +1,44 @@
+block = "keeping"
+title = "Publish the panel"
+order = 1
+scenario = "tower"
+minutes = 10
+covers = ["panel"]
+statement = """
+Publish the folder `/srv/panel` of `control` in the port {{var.panel-port}}, with a service called `panel` that starts with the system.
+
+When it works, open the panel from the list of machines.
+"""
+hints = ["`python3 -m http.server` publishes a folder.", "`setup.service` is an example that is already in `control`."]
+solution = """
+Copy `/etc/systemd/system/setup.service` as `panel.service`, change its port and its folder, and run `sudo systemctl enable --now panel`.
+"""
+
+[[prepare]]
+machine = "control"
+run = "mkdir -p /srv/panel && echo '<h1>Cantil {{var.signature}}</h1>' > /srv/panel/index.html"
+
+[[solve]]
+machine = "control"
+file = "files/panel.service"
+to = "/etc/systemd/system/panel.service"
+substitute = true
+
+[[solve]]
+machine = "control"
+run = "systemctl enable --now panel.service"
+
+[[objectives]]
+id = "service"
+title = "The service starts with the system"
+advice = "Turning on a service now and leaving it for the next start are two things. `systemctl enable --now` does both."
+checks = [{ kind = "service", machine = "control", name = "panel", running = true, enabled = true }]
+
+[[objectives]]
+id = "answers"
+title = "The panel answers in its port"
+points = 2
+advice = "Look at what the service says with `journalctl -u panel`."
+checks = [
+  { kind = "command", machine = "control", run = "python3 -c 'import urllib.request as r; print(r.urlopen(\"http://127.0.0.1:{{var.panel-port}}\").read().decode())'", output-contains = "{{var.signature}}", retry-seconds = 20 },
+]

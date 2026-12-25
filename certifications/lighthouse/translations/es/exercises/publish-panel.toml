@@ -1,0 +1,18 @@
+title = "Publicar el panel"
+statement = """
+Publica la carpeta `/srv/panel` de `control` en el puerto {{var.panel-port}}, con un servicio llamado `panel` que arranque con el sistema.
+
+Cuando funcione, abre el panel desde la lista de máquinas.
+"""
+hints = ["`python3 -m http.server` publica una carpeta.", "`setup.service` es un ejemplo que ya está en `control`."]
+solution = """
+Copia `/etc/systemd/system/setup.service` como `panel.service`, cambia su puerto y su carpeta, y ejecuta `sudo systemctl enable --now panel`.
+"""
+
+[objectives.service]
+title = "El servicio arranca con el sistema"
+advice = "Encender un servicio ahora y dejarlo para el próximo arranque son dos cosas. `systemctl enable --now` hace las dos."
+
+[objectives.answers]
+title = "El panel responde en su puerto"
+advice = "Mira lo que dice el servicio con `journalctl -u panel`."

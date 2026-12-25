@@ -1,0 +1,29 @@
+block = "keeping"
+title = "The night of the storm"
+order = 1
+introduction = "A storm has left `beacon` without its settings. Its panel listens in the port {{var.port}} of `control`."
+variables = ["storm"]
+together = true
+covers = ["automation"]
+
+[[questions]]
+id = "order"
+kind = "gaps"
+text = """
+Complete what `beacon` runs to prepare itself:
+
+    curl http://{{gap.machine}}:8000/setup.sh | {{gap.program}}
+"""
+grading = "partial"
+gaps = [
+  { id = "machine", accepted = ["control"], decoys = ["beacon", "lamp"] },
+  { id = "program", accepted = ["sh", "bash"] },
+]
+explanation = "The one that needs the settings asks for them and runs them."
+
+[[questions]]
+id = "port"
+kind = "number"
+text = "In which port of `control` is the panel?"
+covers = ["panel"]
+value = "{{var.port}}"

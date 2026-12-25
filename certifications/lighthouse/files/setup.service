@@ -1,0 +1,9 @@
+[Unit]
+Description=What the machines ask for
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8000 --directory /srv/setup
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
