@@ -13,7 +13,7 @@ Certificaciones ficticias para probar la [aplicación](https://github.com/0GMou/
 | `small-network` | Tres máquinas, dos redes y un simulacro completo con informe y herramientas prohibidas. En inglés, traducida al español solo en parte, a propósito |
 | `other-environments` | Una máquina Windows cuyo disco aporta el alumno, un contenedor y la cuenta del alumno en AWS |
 
-Después de cualquier cambio, ejecuta `validator index .` con el [validador](https://github.com/0GMou/standard/releases).
+Después de cualquier cambio, ejecuta `validator index .` con el [validador](https://github.com/0GMou/standard/blob/main/README.es.md#validador).
 
 ## Contribuir y seguridad
 
