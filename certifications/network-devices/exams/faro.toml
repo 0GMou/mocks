@@ -1,5 +1,6 @@
 title = "Simulacro de Faro"
 duration-minutes = 30
+pausable = true
 pass = { score = 70, official = false }
 
 [[sections]]

@@ -12,6 +12,7 @@ Fictional certifications for testing the [application](https://github.com/0GMou/
 | `single-server` | One machine, linked exercises, a restart before checking and a practical exam. No theory or questions |
 | `small-network` | Three machines, two networks, a full exam with report and forbidden tools. Also two machines joined by a link without addresses. English, partly translated into Spanish on purpose |
 | `other-environments` | A Windows machine whose disk the learner provides, a container and the account of the learner in AWS, with exercises that begin with something already made |
+| `network-devices` | Routers, a switch and two computers in Cisco Modeling Labs, with an exam of two labs. Spanish |
 
 After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard#validator).
 

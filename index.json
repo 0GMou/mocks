@@ -15,8 +15,8 @@
         },
         {
           "path": "exams/faro.toml",
-          "sha256": "896e9eb2334a0a81075dec7b3ac16f8ad853a3522b3366e3405bae522df70c88",
-          "size": 175
+          "sha256": "e984f632d21e3295e8248e09924abba264bfbadca5de3ad63377bd472f595c5b",
+          "size": 191
         },
         {
           "path": "exercises/join-routers.toml",
