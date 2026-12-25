@@ -923,13 +923,13 @@
         },
         {
           "path": "images/client.toml",
-          "sha256": "abb60d51ce231f60b1d225d4c333566e1a24f2ea0e37c5b870b21bf4884028dc",
-          "size": 669
+          "sha256": "fc0ece7b8d7f948078bbf7a9870f61531083137d76c377a32f7351ba2ba60ec7",
+          "size": 676
         },
         {
           "path": "images/server.toml",
-          "sha256": "1df028c7c03de6b565f5a723fbe167b0edbb556355bd000fb04f96593a40f444",
-          "size": 713
+          "sha256": "46a9ba128918e89522a6846479fed26aa0bb0f8d906a34804bef9cf619e901b3",
+          "size": 720
         },
         {
           "path": "labs/client.toml",
@@ -1004,7 +1004,8 @@
             {
               "kind": "learner",
               "providers": [
-                "hyper-v"
+                "hyper-v",
+                "kvm"
               ]
             }
           ],
@@ -1023,7 +1024,8 @@
             {
               "kind": "learner",
               "providers": [
-                "hyper-v"
+                "hyper-v",
+                "kvm"
               ]
             }
           ],
@@ -1043,7 +1045,8 @@
           },
           "nested-virtualization": false,
           "providers": [
-            "hyper-v"
+            "hyper-v",
+            "kvm"
           ],
           "title": "A desk"
         },
@@ -1059,7 +1062,8 @@
           },
           "nested-virtualization": false,
           "providers": [
-            "hyper-v"
+            "hyper-v",
+            "kvm"
           ],
           "title": "A domain with a server and a desk"
         },
@@ -1075,7 +1079,8 @@
           },
           "nested-virtualization": false,
           "providers": [
-            "hyper-v"
+            "hyper-v",
+            "kvm"
           ],
           "title": "A server"
         }
