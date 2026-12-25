@@ -1,0 +1,16 @@
+title = "La noche de la tormenta"
+introduction = "Una tormenta ha dejado a `beacon` sin su configuración. Su panel escucha en el puerto {{var.port}} de `control`."
+
+[questions.order]
+text = """
+Completa lo que ejecuta `beacon` para prepararse:
+
+    curl http://{{gap.machine}}:8000/setup.sh | {{gap.program}}
+"""
+gaps.machine.accepted = ["control"]
+gaps.machine.decoys = ["beacon", "lampara"]
+gaps.program.accepted = ["sh", "bash"]
+explanation = "La que necesita la configuración la pide y la ejecuta."
+
+[questions.port]
+text = "¿En qué puerto de `control` está el panel?"

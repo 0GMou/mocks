@@ -1,0 +1,9 @@
+title = "Una guardia entera"
+instructions = "Dos partes, cada una con su tiempo. Puedes descansar entre ellas."
+
+[sections]
+theory.title = "Antes de subir"
+practice.title = "En la torre"
+
+[allowed-material]
+signatures.title = "Tabla de firmas"

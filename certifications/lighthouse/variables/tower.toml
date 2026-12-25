@@ -1,0 +1,13 @@
+[panel-port]
+type = "integer"
+minimum = 8100
+maximum = 8900
+
+[team]
+type = "choice"
+values = ["keepers", "watchers", "pilots"]
+
+[signature]
+type = "string"
+length = 8
+characters = "hexadecimal"

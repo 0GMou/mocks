@@ -1,0 +1,23 @@
+title = "Automatizar el faro"
+statement = """
+Escribe `/srv/setup/setup.sh` en `control`. Cuando `beacon` lo ejecute como administrador, tiene que:
+
+- crear el grupo `{{var.team}}`;
+- escribir `{{var.signature}}` en `/etc/signature`.
+
+Se comprueba en una `beacon` como la encontraste, así que lo que hagas en ella a mano no cuenta.
+"""
+hints = ["Para probarlo, ejecuta esto en `beacon`: `python3 -c 'import urllib.request as r; print(r.urlopen(\"http://{{machine.control.address}}:8000/setup.sh\").read().decode())' | sudo sh`."]
+solution = """
+El script solo necesita dos líneas:
+
+    groupadd {{var.team}}
+    echo {{var.signature}} > /etc/signature
+"""
+
+[objectives.team]
+title = "Existe el grupo {{var.team}}"
+advice = "Vuelve a [quién da las órdenes](lessons/lamp.md): cuenta lo que hace el script, y no lo que haces en `beacon`."
+
+[objectives.signature]
+title = "La firma está escrita"

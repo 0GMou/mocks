@@ -1,0 +1,42 @@
+block = "keeping"
+title = "Automate the beacon"
+order = 2
+scenario = "tower"
+minutes = 15
+covers = ["automation"]
+statement = """
+Write `/srv/setup/setup.sh` in `control`. When `beacon` runs it as administrator, it has to:
+
+- make the group `{{var.team}}`;
+- write `{{var.signature}}` in `/etc/signature`.
+
+It is checked in a `beacon` as you found it, so what you do there by hand does not count.
+"""
+hints = ["To try it, run this in `beacon`: `python3 -c 'import urllib.request as r; print(r.urlopen(\"http://{{machine.control.address}}:8000/setup.sh\").read().decode())' | sudo sh`."]
+solution = """
+The script only needs two lines:
+
+    groupadd {{var.team}}
+    echo {{var.signature}} > /etc/signature
+"""
+clean = ["beacon"]
+
+[[solve]]
+machine = "control"
+as-learner = true
+run = "printf 'groupadd {{var.team}}\\necho {{var.signature}} > /etc/signature\\n' > /srv/setup/setup.sh"
+
+[[apply]]
+machine = "beacon"
+run = "python3 -c 'import urllib.request as r; print(r.urlopen(\"http://{{machine.control.address}}:8000/setup.sh\").read().decode())' > /tmp/setup.sh && sh -e /tmp/setup.sh"
+
+[[objectives]]
+id = "team"
+title = "The group {{var.team}} exists"
+advice = "Go back to [who gives the orders](lessons/lamp.md): what counts is what the script does, and not what you do in `beacon`."
+checks = [{ kind = "group", machine = "beacon", name = "{{var.team}}" }]
+
+[[objectives]]
+id = "signature"
+title = "The signature is written"
+checks = [{ kind = "file", machine = "beacon", path = "/etc/signature", contains = "{{var.signature}}" }]

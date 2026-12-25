@@ -1,0 +1,5 @@
+block = "lamp"
+title = "How a lamp speaks"
+order = 1
+minutes = 4
+covers = ["signature", "orders"]

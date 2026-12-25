@@ -1,0 +1,23 @@
+title = "The tower"
+variables = ["tower"]
+
+[[networks]]
+id = "tower"
+cidr = "10.40.0.0/24"
+
+[[machines]]
+id = "control"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "tower", address = "10.40.0.10" }]
+pages = [{ id = "panel", title = "The panel", port = "{{var.panel-port}}" }]
+
+[[machines]]
+id = "beacon"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "tower", address = "10.40.0.20" }]
