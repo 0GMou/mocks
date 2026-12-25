@@ -6,7 +6,7 @@ initialization = "windows-unattend"
 [[sources]]
 id = "installer"
 kind = "learner"
-providers = ["hyper-v", "kvm"]
+providers = ["hyper-v", "kvm", "proxmox"]
 url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
 format = "iso"
 instructions = "Fill in the form, download the 64-bit ISO in English and choose the file here."
