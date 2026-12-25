@@ -1,0 +1,49 @@
+title = "Una planta"
+
+[[networks]]
+id = "sales"
+kind = "link"
+
+[[networks]]
+id = "stock"
+kind = "link"
+
+[[machines]]
+id = "s1"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 768, ideal = 768 }
+disk-gib = 1
+interfaces = [{ network = "sales" }, { network = "stock" }]
+
+[[machines]]
+id = "pc1"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "sales" }]
+
+[[machines]]
+id = "pc2"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "stock" }]
+
+[[prepare]]
+machine = "s1"
+run = """
+configure terminal
+hostname S1
+vtp mode transparent
+end"""
+
+[[prepare]]
+machine = "pc1"
+run = "sudo ip link set eth0 up; sudo ip address add 10.60.0.1/24 dev eth0"
+
+[[prepare]]
+machine = "pc2"
+run = "sudo ip link set eth0 up; sudo ip address add 10.60.0.2/24 dev eth0"

@@ -1,0 +1,21 @@
+title = "Router de Cisco"
+os = "other"
+architecture = "x86-64"
+
+[shell]
+prompt = '^[\w.-]+(\([\w./-]+\))?[>#] ?$'
+begin = ["enable", "terminal length 0"]
+error = '^% '
+answers = [{ when = '\[yes/no\]: ?$', write = "no" }]
+save = ["write memory"]
+configuration = "show running-config"
+
+[[sources]]
+kind = "simulator"
+service = "cml"
+node = "iol-xe"
+
+[license]
+name = "Cisco Modeling Labs"
+url = "https://www.cisco.com/c/en/us/products/cloud-systems-management/modeling-labs/index.html"
+notice = "Las imágenes de Cisco solo se pueden usar dentro de Cisco Modeling Labs. La edición gratuita es para uso personal y necesita que te registres."

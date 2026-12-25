@@ -1,0 +1,4 @@
+[password]
+type = "string"
+length = 10
+characters = "hexadecimal"

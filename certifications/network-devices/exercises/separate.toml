@@ -1,0 +1,37 @@
+block = "switching"
+title = "Separa los departamentos"
+scenario = "floor"
+minutes = 10
+statement = "En `s1`, pon `Ethernet0/0` en la VLAN {{var.sales-vlan}}, llamada `VENTAS`, y `Ethernet0/1` en la VLAN {{var.stock-vlan}}, llamada `ALMACEN`."
+hints = ["`show vlan brief` dice qué puertos tiene cada VLAN."]
+
+[[solve]]
+machine = "s1"
+run = """
+configure terminal
+vlan {{var.sales-vlan}}
+name VENTAS
+vlan {{var.stock-vlan}}
+name ALMACEN
+interface Ethernet0/0
+switchport mode access
+switchport access vlan {{var.sales-vlan}}
+interface Ethernet0/1
+switchport mode access
+switchport access vlan {{var.stock-vlan}}
+end"""
+
+[[objectives]]
+id = "sales"
+title = "Ventas está en su VLAN"
+checks = [{ kind = "command", machine = "s1", run = "show vlan brief", output-matches = "(?m)^{{var.sales-vlan}} +VENTAS +active +Et0/0" }]
+
+[[objectives]]
+id = "stock"
+title = "El almacén está en la suya"
+checks = [{ kind = "command", machine = "s1", run = "show vlan brief", output-matches = "(?m)^{{var.stock-vlan}} +ALMACEN +active +Et0/1" }]
+
+[[objectives]]
+id = "separated"
+title = "pc1 ya no alcanza a pc2"
+checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.60.0.2", output-contains = "100% packet loss" }]

@@ -1,0 +1,4 @@
+title = "La planta"
+introduction = "`pc1` está en `Ethernet0/0` de `s1`, y `pc2` en `Ethernet0/1`."
+lab = "floor"
+variables = ["vlan"]

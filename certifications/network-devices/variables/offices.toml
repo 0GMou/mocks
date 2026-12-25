@@ -1,0 +1,33 @@
+[north]
+type = "network"
+pool = "10.0.0.0/9"
+prefix = 24
+
+[south]
+type = "network"
+pool = "10.128.0.0/9"
+prefix = 24
+
+[north-router]
+type = "address"
+network = "north"
+minimum = 1
+maximum = 9
+
+[south-router]
+type = "address"
+network = "south"
+minimum = 1
+maximum = 9
+
+[north-computer]
+type = "address"
+network = "north"
+minimum = 100
+maximum = 199
+
+[south-computer]
+type = "address"
+network = "south"
+minimum = 100
+maximum = 199

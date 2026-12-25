@@ -1,6 +1,208 @@
 {
   "certifications": [
     {
+      "description": "Routers y conmutadores de Cisco, dentro de Cisco Modeling Labs.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "3dac1fdf548690e051d4d07bcd4d29f193c39ed8c9455648fdffce6b238c2535",
+          "size": 280
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "cea96d60abf2c3abc4934bea1729a74b657ef8b6249febb8e4694b87a4dc3cc6",
+          "size": 335
+        },
+        {
+          "path": "exams/faro.toml",
+          "sha256": "896e9eb2334a0a81075dec7b3ac16f8ad853a3522b3366e3405bae522df70c88",
+          "size": 175
+        },
+        {
+          "path": "exercises/join-routers.toml",
+          "sha256": "8be2c16e49bec02a3f6494e2d13e468922c47af3829106987d87d19779441df4",
+          "size": 943
+        },
+        {
+          "path": "exercises/protect-router.toml",
+          "sha256": "60d14c145d4fbc14411aa176439dbeb4230d02de3e196b5aca32673d2e130e3a",
+          "size": 567
+        },
+        {
+          "path": "exercises/routes.toml",
+          "sha256": "a021b9863ccee980700625a37cc91d9314d65fb679205989afb2c7ef2e9221ed",
+          "size": 1040
+        },
+        {
+          "path": "exercises/separate.toml",
+          "sha256": "5641ccd4a6e147e1775d8a40b715f9b72c2bc5a88e0a2dab2afe6ead123a5ea9",
+          "size": 1217
+        },
+        {
+          "path": "images/computer.toml",
+          "sha256": "6666666dedeac28e54acb9ec27faf90be8efcbc1b20a2a0149fe31e5a86c72ba",
+          "size": 570
+        },
+        {
+          "path": "images/router.toml",
+          "sha256": "2be11b7201cd20446cd04112dfaf9cb658ec998934f7f2f1a34beee4168ac69e",
+          "size": 641
+        },
+        {
+          "path": "images/switch.toml",
+          "sha256": "27046eae3857d57a17669d6776e248515822f699e3132b99ad619baf2d29ee38",
+          "size": 647
+        },
+        {
+          "path": "labs/floor.toml",
+          "sha256": "86cd2987792d9a9e02454a2541ba49c4e3376e2da5d31d27aabfa35cbd6c98ae",
+          "size": 946
+        },
+        {
+          "path": "labs/offices.toml",
+          "sha256": "587ae8c8c8a2358919f7bb200936cee7fd255cb8971ccd4e902b7a49c9f9a5b3",
+          "size": 1762
+        },
+        {
+          "path": "lessons/console.md",
+          "sha256": "378f43f190f116ad546276cc2be41d8a1f1064d2873a66031a46be3f7bfc0b55",
+          "size": 272
+        },
+        {
+          "path": "lessons/console.toml",
+          "sha256": "58154e0ec145eb86860615c7f544932d22108a1ea826ad83089da218c8c807de",
+          "size": 64
+        },
+        {
+          "path": "scenarios/floor.toml",
+          "sha256": "d6a2d3bed3dfee7e7997e9bc7c0bc06c91ae97f810de51b8f5a6b92a031418d2",
+          "size": 136
+        },
+        {
+          "path": "scenarios/offices.toml",
+          "sha256": "a179ab7dc739249b86258494fcd751f4122f2447b0a77984e84ed8424f8e01d4",
+          "size": 213
+        },
+        {
+          "path": "variables/offices.toml",
+          "sha256": "96b076f1d961127e0aebff9a62b522813791f8fcd159f9b7d30916d121afb76e",
+          "size": 429
+        },
+        {
+          "path": "variables/vlan.toml",
+          "sha256": "60e280259628a5a915edd90b9fe93a661e9770acb4a1b7ec7d25dada90039f3b",
+          "size": 115
+        },
+        {
+          "path": "variables/wide.toml",
+          "sha256": "dd8811e8ebfd872b611f831f356cb1d93f30caa1a6e6211328c5097e08258d1f",
+          "size": 66
+        }
+      ],
+      "folder": "certifications/network-devices",
+      "id": "network-devices",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "id": "computer",
+          "sources": [
+            {
+              "kind": "simulator",
+              "node": "alpine",
+              "service": "cml"
+            }
+          ],
+          "title": "Alpine"
+        },
+        {
+          "architecture": "x86-64",
+          "id": "router",
+          "license": {
+            "name": "Cisco Modeling Labs",
+            "notice": "Las imágenes de Cisco solo se pueden usar dentro de Cisco Modeling Labs. La edición gratuita es para uso personal y necesita que te registres.",
+            "online-activation": false,
+            "url": "https://www.cisco.com/c/en/us/products/cloud-systems-management/modeling-labs/index.html"
+          },
+          "sources": [
+            {
+              "kind": "simulator",
+              "node": "iol-xe",
+              "service": "cml"
+            }
+          ],
+          "title": "Router de Cisco"
+        },
+        {
+          "architecture": "x86-64",
+          "id": "switch",
+          "license": {
+            "name": "Cisco Modeling Labs",
+            "notice": "Las imágenes de Cisco solo se pueden usar dentro de Cisco Modeling Labs. La edición gratuita es para uso personal y necesita que te registres.",
+            "online-activation": false,
+            "url": "https://www.cisco.com/c/en/us/products/cloud-systems-management/modeling-labs/index.html"
+          },
+          "sources": [
+            {
+              "kind": "simulator",
+              "node": "ioll2-xe",
+              "service": "cml"
+            }
+          ],
+          "title": "Conmutador de Cisco"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 3,
+          "id": "floor",
+          "internet": false,
+          "machines": 3,
+          "memory-mib": {
+            "ideal": 1792,
+            "minimum": 1792
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "simulator:cml"
+          ],
+          "title": "Una planta"
+        },
+        {
+          "cpus": 1,
+          "disk-gib": 4,
+          "id": "offices",
+          "internet": false,
+          "machines": 4,
+          "memory-mib": {
+            "ideal": 2048,
+            "minimum": 2048
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "simulator:cml"
+          ],
+          "title": "Dos oficinas"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "exam",
+        "floating-timer",
+        "hints",
+        "lab-map",
+        "license-notices",
+        "practice",
+        "theory"
+      ],
+      "standard": "0.3",
+      "title": "La red de Faro",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
       "description": "A Windows machine that the learner provides, a container and the account of the learner in a cloud.",
       "files": [
         {

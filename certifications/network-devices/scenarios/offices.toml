@@ -1,0 +1,4 @@
+title = "Las dos oficinas"
+introduction = "`r1` y `r2` están unidos por un cable en `Ethernet0/0`. Detrás de cada uno hay un ordenador: `pc1` en el norte y `pc2` en el sur."
+lab = "offices"
+variables = ["wide"]
