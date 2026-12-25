@@ -903,8 +903,8 @@
         },
         {
           "path": "exercises/create-account.toml",
-          "sha256": "c865c1f7157d761cddb8affd3cf2d8e465ea2d3ca7f6f50b82d22c0669cace76",
-          "size": 1089
+          "sha256": "304314320bc1f4600017eff261b4852512bd5afbfe016ae482a84a04f20e8e85",
+          "size": 1100
         },
         {
           "path": "exercises/create-user.toml",
@@ -923,13 +923,13 @@
         },
         {
           "path": "images/client.toml",
-          "sha256": "fc0ece7b8d7f948078bbf7a9870f61531083137d76c377a32f7351ba2ba60ec7",
-          "size": 676
+          "sha256": "4b21e86070235ea6f2e4e780db1756315d2b3adea1fb098ad2bafdcefb81eec5",
+          "size": 687
         },
         {
           "path": "images/server.toml",
-          "sha256": "46a9ba128918e89522a6846479fed26aa0bb0f8d906a34804bef9cf619e901b3",
-          "size": 720
+          "sha256": "9eaf89d124afeec3c17264dc0ba9fd2b07bdf7c0d1bc08796aca3ec62db8c754",
+          "size": 731
         },
         {
           "path": "labs/client.toml",
@@ -953,8 +953,8 @@
         },
         {
           "path": "scenarios/domain.toml",
-          "sha256": "f5a244cbc05ca0b263ed75deed9797e64eee60aba2f26544d2669e35f73762b1",
-          "size": 464
+          "sha256": "6059d065d353c4d0ac94bfb00917f667081af90f940cdd20e55685355d4c7421",
+          "size": 461
         },
         {
           "path": "scenarios/server.toml",
@@ -963,13 +963,13 @@
         },
         {
           "path": "scripts/create-domain.ps1",
-          "sha256": "1753b4121e0c64932779bfe33d4acf14ecab120d1f508af1247b1cfe96001c79",
-          "size": 294
+          "sha256": "7e331c7d215fb798339491f98e6590942ce44b4a07c8177000c693a1a5b888fe",
+          "size": 291
         },
         {
           "path": "scripts/join-domain.ps1",
-          "sha256": "43c94b6c7209e8381a546ee92ce3a740de3d1f9ae9661126422ef39b169ef387",
-          "size": 299
+          "sha256": "e55dd6247e3babd3c8bbad60ed769f2bdd321bbadd73288c94eb1debe4201951",
+          "size": 293
         },
         {
           "path": "scripts/shared-folder.ps1",
@@ -978,8 +978,8 @@
         },
         {
           "path": "scripts/wait-for-domain.ps1",
-          "sha256": "7d7be3e80822b22423fc7e414501fa50eaeefcf1e26a3145c2972c97fd2edb69",
-          "size": 283
+          "sha256": "ad77121c949a31befab25d2db07ad8c7ad9bad2dc607a2a7df9a0064ddd26da8",
+          "size": 437
         },
         {
           "path": "variables/people.toml",
@@ -1005,7 +1005,8 @@
               "kind": "learner",
               "providers": [
                 "hyper-v",
-                "kvm"
+                "kvm",
+                "proxmox"
               ]
             }
           ],
@@ -1025,7 +1026,8 @@
               "kind": "learner",
               "providers": [
                 "hyper-v",
-                "kvm"
+                "kvm",
+                "proxmox"
               ]
             }
           ],
@@ -1046,7 +1048,8 @@
           "nested-virtualization": false,
           "providers": [
             "hyper-v",
-            "kvm"
+            "kvm",
+            "proxmox"
           ],
           "title": "A desk"
         },
@@ -1063,7 +1066,8 @@
           "nested-virtualization": false,
           "providers": [
             "hyper-v",
-            "kvm"
+            "kvm",
+            "proxmox"
           ],
           "title": "A domain with a server and a desk"
         },
@@ -1080,7 +1084,8 @@
           "nested-virtualization": false,
           "providers": [
             "hyper-v",
-            "kvm"
+            "kvm",
+            "proxmox"
           ],
           "title": "A server"
         }
