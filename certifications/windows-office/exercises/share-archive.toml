@@ -1,0 +1,30 @@
+block = "machines"
+title = "Share a folder"
+order = 2
+scenario = "server"
+requires = ["create-user"]
+reboot = true
+statement = 'Create the folder `C:\Archive` and share it with the name `Archive`, only for reading.'
+solution = '''
+    New-Item -ItemType Directory C:\Archive
+    New-SmbShare -Name Archive -Path C:\Archive -ReadAccess Everyone
+'''
+
+[[solve]]
+run = '''
+New-Item -ItemType Directory C:\Archive
+New-SmbShare -Name Archive -Path C:\Archive -ReadAccess Everyone
+'''
+
+[[objectives]]
+id = "folder"
+title = "The folder exists"
+checks = [{ kind = "file", path = 'C:\Archive', type = "directory" }]
+
+[[objectives]]
+id = "share"
+title = "It is shared only for reading after a restart"
+checks = [
+  { kind = "script", script = "scripts/shared-folder.ps1", retry-seconds = 60 },
+  { kind = "port", port = 445, retry-seconds = 60 },
+]

@@ -1,0 +1,14 @@
+block = "machines"
+title = "Stop printing"
+order = 3
+scenario = "desk"
+statement = "Nobody prints in this desk. Stop the service `Spooler`, also for the next starts."
+solution = "`Set-Service Spooler -StartupType Disabled -Status Stopped`"
+
+[[solve]]
+run = "Set-Service Spooler -StartupType Disabled; Stop-Service Spooler -Force"
+
+[[objectives]]
+id = "stopped"
+title = "The service is stopped, also after a restart"
+checks = [{ kind = "service", name = "Spooler", running = false, enabled = false }]

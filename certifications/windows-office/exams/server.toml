@@ -1,0 +1,9 @@
+title = "Mock exam of the server"
+duration-minutes = 30
+pass = { score = 70, official = false }
+shared-machines = true
+
+[[sections]]
+id = "tasks"
+title = "Tasks"
+exercises = ["create-user", "share-archive"]

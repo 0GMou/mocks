@@ -1,0 +1,14 @@
+title = "A server"
+
+[[networks]]
+id = "office"
+cidr = "192.168.77.0/24"
+internet = true
+
+[[machines]]
+id = "server"
+image = "server"
+cpus = { minimum = 2, ideal = 4 }
+memory-mib = { minimum = 2048, ideal = 4096 }
+disk-gib = 64
+interfaces = [{ network = "office", address = "192.168.77.10" }]

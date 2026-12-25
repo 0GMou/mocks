@@ -1,0 +1,25 @@
+block = "machines"
+title = "Create a user"
+order = 1
+scenario = "server"
+statement = "Create the local user `{{var.user}}`, with any password, and add it to the group `Archivists`. Use PowerShell."
+solution = '''
+    New-LocalUser {{var.user}} -Password (Read-Host -AsSecureString)
+    Add-LocalGroupMember Archivists {{var.user}}
+'''
+
+[[solve]]
+run = '''
+New-LocalUser {{var.user}} -Password (ConvertTo-SecureString 'Example-2025' -AsPlainText -Force)
+Add-LocalGroupMember Archivists {{var.user}}
+'''
+
+[[objectives]]
+id = "user"
+title = "The user exists and belongs to the group"
+checks = [{ kind = "user", name = "{{var.user}}", groups = ["Archivists"] }]
+
+[[objectives]]
+id = "tool"
+title = "It has been done with PowerShell"
+checks = [{ kind = "procedure", used = [{ program = "New-LocalUser" }] }]

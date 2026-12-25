@@ -12,6 +12,7 @@ Certificaciones ficticias para probar la [aplicación](https://github.com/0GMou/
 | `single-server` | Una máquina, ejercicios encadenados, reinicio antes de corregir y un simulacro práctico. Sin teoría ni preguntas |
 | `small-network` | Tres máquinas, dos redes y un simulacro completo con informe y herramientas prohibidas. También dos máquinas unidas por un enlace sin direcciones. En inglés, traducida al español solo en parte, a propósito |
 | `other-environments` | Una máquina Windows cuyo disco aporta el alumno, un contenedor y la cuenta del alumno en AWS, con ejercicios que parten de algo ya creado |
+| `windows-office` | Un servidor y un cliente Windows, y un dominio con los dos, instalados desde la ISO que aporta el alumno. Reinicios durante la preparación |
 
 Después de cualquier cambio, ejecuta `validator index .` con el [validador](https://github.com/0GMou/standard/blob/main/README.es.md#validador).
 

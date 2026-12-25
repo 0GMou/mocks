@@ -1,0 +1,6 @@
+title = "A server"
+lab = "server"
+variables = ["people"]
+
+[[prepare]]
+run = "New-LocalGroup Archivists"

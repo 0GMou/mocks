@@ -732,6 +732,221 @@
         }
       },
       "version": "1.1.0"
+    },
+    {
+      "description": "A Windows server, a Windows client and a domain with both. The learner provides the installers.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "08193ea01400630219d4a559c95642ede246858f96fe397d2cbe1ca32acd6af5",
+          "size": 273
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "9c894b4e5335d17fc005e29239d5368c36281b0335d98b5ef7ffa535c5534372",
+          "size": 358
+        },
+        {
+          "path": "exams/server.toml",
+          "sha256": "56c23749b8ae8a23d52da9e7d59cb466eb6afbe75a9546fa816fc378fd70b4f6",
+          "size": 207
+        },
+        {
+          "path": "exercises/create-account.toml",
+          "sha256": "abdf02f5f622862722fb545b31d90923f46644999567c14d4f64db43a67c779d",
+          "size": 1087
+        },
+        {
+          "path": "exercises/create-user.toml",
+          "sha256": "de926a0b9240b6330d055ee46374d9c8fd93e429cd2c9536df8114c4b3cd39a6",
+          "size": 803
+        },
+        {
+          "path": "exercises/share-archive.toml",
+          "sha256": "8b9af2705b2aa8a7141db698e4246822a5b21debaca2a7f2eeab2d388e909fb7",
+          "size": 838
+        },
+        {
+          "path": "exercises/stop-printing.toml",
+          "sha256": "170c0da245255d0a976767adc4004cd4dbfe22796535e4ff1d4ea08375cb2f29",
+          "size": 500
+        },
+        {
+          "path": "images/client.toml",
+          "sha256": "5b9f17a1713661d184e4e164876287219a29265406b3a95bf95e0d6eade9ccaa",
+          "size": 711
+        },
+        {
+          "path": "images/server.toml",
+          "sha256": "c8a23ba160c2b3d7271470bb3d5a7691ed64f2d396ca26d2eaac9d7546253df6",
+          "size": 752
+        },
+        {
+          "path": "labs/client.toml",
+          "sha256": "56d8542efa9ee3e463a98fea0502b1bea7df0f4cf8be589eef7516b353c61071",
+          "size": 288
+        },
+        {
+          "path": "labs/domain.toml",
+          "sha256": "27c9e5003bd64057971e923e981a4e443ab66c69509be74b45df7955ac138d4e",
+          "size": 500
+        },
+        {
+          "path": "labs/server.toml",
+          "sha256": "79b1cd8b1ca36cbc64169f5502d71e0ab65d3d71684d20b5f3f0ce4fb8a53bc4",
+          "size": 292
+        },
+        {
+          "path": "scenarios/desk.toml",
+          "sha256": "60f1a09f8a2bbf10686ecb1e02b8e741d0e572b69e91a9e1c690080525343b02",
+          "size": 32
+        },
+        {
+          "path": "scenarios/domain.toml",
+          "sha256": "f5a244cbc05ca0b263ed75deed9797e64eee60aba2f26544d2669e35f73762b1",
+          "size": 464
+        },
+        {
+          "path": "scenarios/server.toml",
+          "sha256": "1a2b63a104f8dff2f6060885f64b2d79e7cc5ea367614b3e9f8ca6f94bc8ed2a",
+          "size": 104
+        },
+        {
+          "path": "scripts/create-domain.ps1",
+          "sha256": "1753b4121e0c64932779bfe33d4acf14ecab120d1f508af1247b1cfe96001c79",
+          "size": 294
+        },
+        {
+          "path": "scripts/join-domain.ps1",
+          "sha256": "43c94b6c7209e8381a546ee92ce3a740de3d1f9ae9661126422ef39b169ef387",
+          "size": 299
+        },
+        {
+          "path": "scripts/shared-folder.ps1",
+          "sha256": "1503c8c029db9a94ccac88b199f05ac93034502af8823bbc729a90d1839dcb4d",
+          "size": 208
+        },
+        {
+          "path": "scripts/wait-for-domain.ps1",
+          "sha256": "7d7be3e80822b22423fc7e414501fa50eaeefcf1e26a3145c2972c97fd2edb69",
+          "size": 283
+        },
+        {
+          "path": "variables/people.toml",
+          "sha256": "6558bf6d7ffbea8943c9e2450ce1b1e365d903f27853c0eef25e1ffc1e1a3575",
+          "size": 59
+        }
+      ],
+      "folder": "certifications/windows-office",
+      "id": "windows-office",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "id": "client",
+          "license": {
+            "expires-days": 90,
+            "name": "Windows 11 Enterprise, evaluation",
+            "notice": "It works for 90 days. After that, it turns off every hour.",
+            "online-activation": true,
+            "url": "https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise"
+          },
+          "sources": [
+            {
+              "kind": "learner",
+              "providers": [
+                "hyper-v"
+              ]
+            }
+          ],
+          "title": "Windows 11 Enterprise, evaluation"
+        },
+        {
+          "architecture": "x86-64",
+          "id": "server",
+          "license": {
+            "expires-days": 180,
+            "name": "Windows Server 2025, evaluation",
+            "notice": "It works for 180 days and must be activated over the internet in the first 10.",
+            "online-activation": true,
+            "url": "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+          },
+          "sources": [
+            {
+              "kind": "learner",
+              "providers": [
+                "hyper-v"
+              ]
+            }
+          ],
+          "title": "Windows Server 2025, evaluation"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 2,
+          "disk-gib": 64,
+          "id": "client",
+          "internet": true,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 4096,
+            "minimum": 3072
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v"
+          ],
+          "title": "A desk"
+        },
+        {
+          "cpus": 2,
+          "disk-gib": 128,
+          "id": "domain",
+          "internet": false,
+          "machines": 2,
+          "memory-mib": {
+            "ideal": 8192,
+            "minimum": 5120
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v"
+          ],
+          "title": "A domain with a server and a desk"
+        },
+        {
+          "cpus": 2,
+          "disk-gib": 64,
+          "id": "server",
+          "internet": true,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 4096,
+            "minimum": 2048
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v"
+          ],
+          "title": "A server"
+        }
+      ],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "exam",
+        "floating-timer",
+        "hints",
+        "lab-map",
+        "license-notices",
+        "practice",
+        "procedure-log"
+      ],
+      "standard": "0.3",
+      "title": "The desks of Vela",
+      "translations": {},
+      "version": "1.0.0"
     }
   ],
   "description": "Certificaciones ficticias para probar la aplicación.",

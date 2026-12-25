@@ -1,0 +1,3 @@
+[user]
+type = "choice"
+values = ["ines", "bruno", "salma"]

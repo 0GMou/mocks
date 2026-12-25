@@ -1,0 +1,20 @@
+title = "Windows 11 Enterprise, evaluation"
+os = "windows"
+architecture = "x86-64"
+initialization = "windows-unattend"
+
+[[sources]]
+id = "installer"
+kind = "learner"
+providers = ["hyper-v"]
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise"
+format = "iso"
+instructions = "Fill in the form, download the 64-bit ISO in English and choose the file here."
+installation = { edition = "Windows 11 Enterprise Evaluation", disk-gib = 64 }
+
+[license]
+name = "Windows 11 Enterprise, evaluation"
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise"
+notice = "It works for 90 days. After that, it turns off every hour."
+expires-days = 90
+online-activation = true

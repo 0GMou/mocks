@@ -1,0 +1,21 @@
+title = "The domain of the office"
+introduction = "`dc1` is the domain controller of `vela.example`, and `desk` belongs to it."
+lab = "domain"
+variables = ["people"]
+
+[[prepare]]
+machine = "dc1"
+script = "scripts/create-domain.ps1"
+timeout-seconds = 1800
+restart = true
+
+[[prepare]]
+machine = "dc1"
+script = "scripts/wait-for-domain.ps1"
+timeout-seconds = 1200
+
+[[prepare]]
+machine = "desk"
+script = "scripts/join-domain.ps1"
+timeout-seconds = 1200
+restart = true

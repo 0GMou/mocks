@@ -1,0 +1,32 @@
+block = "domain"
+title = "Create an account of the domain"
+order = 1
+scenario = "domain"
+statement = """
+Create the organizational unit `Archive` in the domain and, inside, the user `{{var.user}}`, with any password and enabled.
+
+`desk` must be able to find it.
+"""
+solution = '''
+In `dc1`:
+
+    New-ADOrganizationalUnit Archive
+    New-ADUser {{var.user}} -Path 'OU=Archive,DC=vela,DC=example' -AccountPassword (Read-Host -AsSecureString) -Enabled $true
+'''
+
+[[solve]]
+machine = "dc1"
+run = '''
+New-ADOrganizationalUnit Archive
+New-ADUser {{var.user}} -Path 'OU=Archive,DC=vela,DC=example' -AccountPassword (ConvertTo-SecureString 'Example-2025' -AsPlainText -Force) -Enabled $true
+'''
+
+[[objectives]]
+id = "account"
+title = "The account exists and is enabled"
+checks = [{ kind = "command", machine = "dc1", run = "(Get-ADUser -Identity 'CN={{var.user}},OU=Archive,DC=vela,DC=example').Enabled", output-equals = "True" }]
+
+[[objectives]]
+id = "found"
+title = "`desk` finds it"
+checks = [{ kind = "command", machine = "desk", run = "net user {{var.user}} /domain", retry-seconds = 60 }]
