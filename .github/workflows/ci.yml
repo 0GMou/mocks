@@ -12,8 +12,8 @@ jobs:
   check:
     strategy:
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-2025, ubuntu-26.04]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: 0GMou/standard@df3b595224e0dc5036dfe17c1c4d24df08e58ec7 # Format 0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: 0GMou/standard@854cafe1bcc7d7ce3e8225514e20992564e8741b # v1.0.0
