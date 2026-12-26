@@ -17,6 +17,16 @@ Fictional certifications for testing the [application](https://github.com/0GMou/
 | `network-devices` | Routers, a switch and two computers in Cisco Modeling Labs, with an exam of two labs. Spanish |
 | `lighthouse` | Everything that the version 0.3 of the format added: a syllabus, videos, notices, downloads and translated files, the new kinds of question, an exam by parts with its own times and a rest, an exercise that is checked in a clean machine and the page of a machine. English, with a full Spanish translation |
 
+Some environments cannot be used in every test, because they cost money or need a license. `servers/` has what answers instead of them, and nothing in it is a certification:
+
+| Folder | What it behaves like |
+| --- | --- |
+| `servers/cloud` | AWS and Oracle Cloud |
+| `servers/cml` | Cisco Modeling Labs |
+| `servers/proxmox` | A server of Proxmox VE, with its own packages |
+
+The [application](https://github.com/0GMou/platform#build) says which test uses each one.
+
 After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard#validator).
 
 ## Contributing and security

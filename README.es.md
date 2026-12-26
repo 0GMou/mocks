@@ -17,6 +17,16 @@ Certificaciones ficticias para probar la [aplicación](https://github.com/0GMou/
 | `network-devices` | Routers, un conmutador y dos ordenadores en Cisco Modeling Labs, con un examen de dos laboratorios. En español |
 | `lighthouse` | Todo lo que añadió la versión 0.3 del formato: temario, vídeos, avisos, descargas y archivos traducidos, los tipos nuevos de pregunta, un examen por partes con sus tiempos y un descanso, un ejercicio que se comprueba en una máquina limpia y la página de una máquina. En inglés, con traducción completa al español |
 
+Hay entornos que no pueden usarse en todas las pruebas, porque cuestan dinero o necesitan una licencia. En `servers/` está lo que contesta en su lugar, y nada de lo que contiene es una certificación:
+
+| Carpeta | Como qué se comporta |
+| --- | --- |
+| `servers/cloud` | AWS y Oracle Cloud |
+| `servers/cml` | Cisco Modeling Labs |
+| `servers/proxmox` | Un servidor Proxmox VE, con sus propios paquetes |
+
+La [aplicación](https://github.com/0GMou/platform/blob/main/README.es.md#compilar) dice qué prueba usa cada uno.
+
 Después de cualquier cambio, ejecuta `validator index .` con el [validador](https://github.com/0GMou/standard/blob/main/README.es.md#validador).
 
 ## Contribuir y seguridad
