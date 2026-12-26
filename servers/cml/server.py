@@ -708,6 +708,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         fields = dict(urllib.parse.parse_qsl(address.query))
         if address.path == "/ws/dispatch/frontend/console":
             return self.open_console(fields.get("uuid", ""))
+        if "Transfer-Encoding" in self.headers:
+            # What would be left unread would be taken for another request.
+            self.close_connection = True
+            return self.reply(501, {"code": 501, "description": "Only with the size of the content"})
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         body = json.loads(body) if body else None
         parts = [part for part in address.path.split("/") if part]

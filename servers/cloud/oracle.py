@@ -1112,6 +1112,10 @@ class Door(http.server.BaseHTTPRequestHandler):
 
     def handle_one(self):
         oracle, method = self.oracle, self.command
+        if "transfer-encoding" in self.headers:
+            # What would be left unread would be taken for another request.
+            self.close_connection = True
+            return self.reply(501, {"code": "NotImplemented", "message": "Only with the size of the content"})
         size = int(self.headers.get("content-length") or 0)
         body = self.rfile.read(size)
         path, _, query = self.path.partition("?")
