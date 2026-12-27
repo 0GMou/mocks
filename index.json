@@ -659,8 +659,8 @@
         },
         {
           "path": "exercises/close-folder.toml",
-          "sha256": "ad11fe78839aeac8ff4eff84cd228a562033f623bd23edaedf6995ab2e915379",
-          "size": 458
+          "sha256": "50bad7c0e988d19628a18e300ced2babb3ce912e17a18917595208565828c3c6",
+          "size": 630
         },
         {
           "path": "exercises/create-guest.toml",
@@ -694,8 +694,8 @@
         },
         {
           "path": "exercises/share-folder.toml",
-          "sha256": "6acf937f4f5615b27586ecc2e1e5703d88e03c4851eaeb603d2a2e1af82277c9",
-          "size": 596
+          "sha256": "1ce8282cc35a25703d4d5bf1452035893eca032f386a92a7290b5b7b75d09877",
+          "size": 742
         },
         {
           "path": "images/debian.toml",
@@ -1144,8 +1144,8 @@
         },
         {
           "path": "exercises/share-folder.toml",
-          "sha256": "74d914b5ef32919ad8f77aff29df0b24c9e14884c4d61cea47188de0de905d44",
-          "size": 778
+          "sha256": "dbf25b586493ef23ecdac42ab0d950cff01e0089ef631a3f4d8aa67ceba90323",
+          "size": 915
         },
         {
           "path": "images/debian.toml",
@@ -1317,8 +1317,8 @@
         },
         {
           "path": "exams/network.toml",
-          "sha256": "21a3958dcd52463254ce0abdb848d24721b59a10c02a71e2841877eeb6ff403e",
-          "size": 852
+          "sha256": "224c5970a46a45ea268652ee06082f990df010ea215436a9d247131328aa6144",
+          "size": 872
         },
         {
           "path": "exercises/copy-notice.toml",

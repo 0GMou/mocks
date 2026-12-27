@@ -1,5 +1,5 @@
 title = "Mock exam of the network"
-instructions = "Four tasks in 45 minutes. Restarting does not stop the clock."
+instructions = "Three tasks in 45 minutes, and then a report. Restarting does not stop the clock."
 duration-minutes = 45
 pass = { score = 66, official = false }
 feedback = "none"

@@ -11,4 +11,8 @@ run = "install -d -o root -g root -m 700 /srv/archivo-{{var.code}}"
 [[objectives]]
 id = "folder"
 title = "Solo root entra en la carpeta"
-checks = [{ kind = "file", path = "/srv/archivo-{{var.code}}", type = "directory", owner = "root", mode = "700" }]
+checks = [
+  { kind = "file", path = "/srv/archivo-{{var.code}}", type = "directory", owner = "root" },
+  # Only the last two digits are of the others: `root` enters in any case.
+  { kind = "command", run = "stat -c %03a /srv/archivo-{{var.code}} | tail -c 3", output-equals = "00" },
+]

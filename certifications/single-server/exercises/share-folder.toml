@@ -15,4 +15,8 @@ run = "install -d -o {{var.user}} -g {{var.team}} -m 770 {{var.folder}}"
 [[objectives]]
 id = "folder"
 title = "La carpeta tiene el dueño y los permisos correctos"
-checks = [{ kind = "file", path = "{{var.folder}}", type = "directory", owner = "{{var.user}}", group = "{{var.team}}", mode = "770" }]
+checks = [
+  { kind = "file", path = "{{var.folder}}", type = "directory", owner = "{{var.user}}", group = "{{var.team}}" },
+  # Only the last three digits say who can enter.
+  { kind = "command", run = "stat -c %03a {{var.folder}} | tail -c 4", output-equals = "770" },
+]
