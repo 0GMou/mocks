@@ -200,6 +200,11 @@
           "size": 1537
         },
         {
+          "path": "exercises/find-culprit.toml",
+          "sha256": "46a7e270b6df599bf8bdcbd66037bd377f6f98fe6705474c6f6c8f4266ad2fe8",
+          "size": 1342
+        },
+        {
           "path": "exercises/publish-panel.toml",
           "sha256": "38b22e2b54bf94178013f08248179305bd598a0c5f51bbd9b02362cd38cb26df",
           "size": 1613
@@ -285,6 +290,11 @@
           "size": 897
         },
         {
+          "path": "translations/es/exercises/find-culprit.toml",
+          "sha256": "936e38c4de9c3c638c77e1777401145b3783797445b2d4dc5112d1ba62a3c166",
+          "size": 802
+        },
+        {
           "path": "translations/es/exercises/publish-panel.toml",
           "sha256": "fcb50b5a9acdc65268362d332d5e2de8f9c528138f655caf933ccd56f4714c68",
           "size": 852
@@ -336,8 +346,8 @@
         },
         {
           "path": "variables/tower.toml",
-          "sha256": "c4556a460326325fcde196f5835fb53906eda86d427b97b6b6f2b17a3fd747fc",
-          "size": 194
+          "sha256": "cc5ddbc49b950eefcd8688f964195e9570809e612fe24997b08efda5bf4ceb54",
+          "size": 267
         }
       ],
       "folder": "certifications/lighthouse",

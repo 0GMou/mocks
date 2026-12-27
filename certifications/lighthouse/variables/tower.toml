@@ -11,3 +11,7 @@ values = ["keepers", "watchers", "pilots"]
 kind = "string"
 length = 8
 characters = "hexadecimal"
+
+[culprit]
+kind = "choice"
+values = ["bruno", "celia", "dario", "irene"]

@@ -1,0 +1,19 @@
+title = "Averiguar quién apagó la lámpara"
+statement = """
+Anoche alguien apagó la lámpara sin permiso. `beacon` guarda todo lo que se hace con ella en `/var/log/lamp.log`, y los permisos están en `/etc/lamp-permissions`.
+
+Averigua quién fue y enciende la lámpara: `/etc/lamp` tiene que decir `on`.
+"""
+hints = ["Busca `off` en el registro.", "`grep off /var/log/lamp.log` deja solo unas pocas líneas."]
+solution = """
+`grep off /var/log/lamp.log` enseña a todos los que la apagaron. Solo uno no está en `/etc/lamp-permissions`. Después:
+
+    echo on | sudo tee /etc/lamp
+"""
+
+[objectives.culprit]
+title = "Nombre de quien la apagó sin permiso"
+advice = "Lo dicen los dos archivos juntos: quién la apagó y quién podía hacerlo."
+
+[objectives.lamp]
+title = "La lámpara está encendida"
