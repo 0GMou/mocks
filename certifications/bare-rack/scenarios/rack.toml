@@ -1,0 +1,7 @@
+title = "Un ordenador sin nada"
+introduction = """
+`blank` acaba de llegar y no tiene ningún sistema. Arranca con UEFI, primero de su disco y después de la red, y la dirección de su tarjeta es `{{machine.blank.mac}}`.
+
+`server` está en `{{machine.server.address}}`. Sale a internet por otra tarjeta, y `blank` no: lo que necesite le tiene que llegar por `server`.
+"""
+lab = "rack"

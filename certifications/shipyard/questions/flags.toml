@@ -1,0 +1,142 @@
+block = "signals"
+title = "Banderas"
+order = 1
+count = 6
+introduction = "En el astillero mandan las banderas del [código internacional](https://www.imo.org/en/OurWork/Safety/Pages/IntCodeSignals.aspx)."
+variables = ["signals"]
+
+[[questions]]
+id = "ordered-single"
+kind = "single"
+text = "¿Qué se iza **antes** de repostar? Las opciones no cambian de sitio."
+shuffle = false
+answer = "bravo"
+penalty = 0.5
+explanation = "Bravo es roja y avisa de una carga peligrosa."
+
+[[questions.options]]
+id = "alfa"
+text = "Alfa"
+explanation = "Alfa avisa de un buzo."
+
+[[questions.options]]
+id = "bravo"
+text = "Bravo"
+
+[[questions.options]]
+id = "none"
+text = "Ninguna, y se avisa por radio"
+credit = 0.5
+explanation = "No está mal, pero no lo ve quien no escucha la radio."
+
+[[questions.options]]
+id = "all"
+text = "Todas las anteriores"
+
+[[questions]]
+id = "ordered-multiple"
+kind = "multiple"
+text = "¿Cuáles tienen algo **rojo**?"
+shuffle = false
+grading = "partial"
+answers = ["bravo", "oscar"]
+points = 2
+options = [
+  { id = "alfa", text = "Alfa" },
+  { id = "bravo", text = "Bravo" },
+  { id = "oscar", text = "Oscar" },
+  { id = "quebec", text = "Quebec" },
+]
+
+[[questions]]
+id = "steps"
+kind = "order"
+text = "Ordena lo que se hace para izar una bandera."
+grading = "partial"
+points = 2
+options = [
+  { id = "choose", text = "Elegirla en el `pañol`" },
+  { id = "hook", text = "Engancharla a la driza" },
+  { id = "raise", text = "Subirla" },
+  { id = "tie", text = "Amarrar la driza" },
+]
+
+[[questions]]
+id = "meanings"
+kind = "match"
+text = "Une cada aviso con su color. Dos comparten el suyo."
+grading = "partial"
+points = 3
+decoys = ["Verde"]
+pairs = [
+  { id = "cargo", left = "Carga peligrosa", right = "Rojo" },
+  { id = "stop", left = "Prohibido el paso", right = "Rojo" },
+  { id = "health", left = "Barco sano", right = "Amarillo" },
+]
+
+[[questions]]
+id = "code"
+kind = "text"
+text = "¿Con qué letra, en **mayúscula**, se escribe {{var.flag}}?"
+case-sensitive = true
+accepted = ["{{var.flag-code}}"]
+penalty = 0.25
+
+[[questions]]
+id = "order-to-write"
+kind = "gaps"
+text = """
+Completa la orden que iza {{var.flag}}. Cuentan las mayúsculas.
+
+```bash
+izar --bandera {{gap.flag}} --mastil {{gap.mast}}
+```
+
+Después se avisa por {{gap.radio}}.
+"""
+case-sensitive = true
+grading = "partial"
+points = 3
+gaps = [
+  { id = "flag", accepted = ["{{var.flag-code}}"] },
+  { id = "mast", accepted = ["Mayor", "Trinquete"] },
+  { id = "radio", accepted = ["VHF"], decoys = ["vhf", "AM", "correo"] },
+]
+
+[[questions]]
+id = "lights"
+kind = "hotspot"
+text = "Marca **las dos** luces que lleva un barco a los lados."
+image = "assets/lights.png"
+grading = "partial"
+points = 2
+answers = ["left", "right"]
+areas = [
+  { id = "left", title = "Luz de la izquierda", x = 12.5, y = 55, width = 15, height = 22 },
+  { id = "right", title = "Luz de la derecha", x = 72.5, y = 55, width = 15, height = 22 },
+  { id = "top", title = "Luz de lo alto", x = 42.5, y = 8, width = 15, height = 22 },
+]
+
+[[questions]]
+id = "anchors"
+kind = "number"
+text = "Hay {{var.boats}} barcos, cada uno con dos anclas. ¿Cuántas anclas hay?"
+value = "{{var.anchors}}"
+unit = "anclas"
+revision = 2
+
+[[questions]]
+id = "trial"
+kind = "single"
+text = """
+¿Qué dice este aviso?
+
+![Bandera a cuadros azules y blancos](assets/november.webp)
+
+| Letra | Color |
+| --- | --- |
+| N | Azul y blanco |
+"""
+scored = false
+answer = "no"
+options = [{ id = "yes", text = "Sí" }, { id = "no", text = "No" }]

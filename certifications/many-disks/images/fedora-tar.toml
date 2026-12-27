@@ -1,0 +1,13 @@
+title = "Fedora 44 (para Google)"
+os = "linux"
+architecture = "x86-64"
+initialization = "cloud-init"
+
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Cloud/x86_64/images/Fedora-Cloud-Base-GCE-44-1.7.x86_64.tar.gz"
+format = "raw"
+packaging = "tar-gzip"
+checksum = "sha256:aa8a42604416e16e15195df06b7b848ae23e87431de47ea39eb7ab2c7e3b5521"
+size-mib = 553

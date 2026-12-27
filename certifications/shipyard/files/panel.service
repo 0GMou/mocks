@@ -1,0 +1,8 @@
+[Unit]
+Description=Panel del taller
+
+[Service]
+ExecStart=/usr/local/bin/panel {{var.panel-port}}
+
+[Install]
+WantedBy=multi-user.target

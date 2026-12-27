@@ -1,0 +1,15 @@
+block = "storage"
+title = "Firmar el disco"
+scenario = "own-debian"
+order = 1
+minutes = 3
+level = "easy"
+statement = "Escribe en `/etc/firma` la versión de Debian que trae tu disco, como la dice `/etc/debian_version`."
+
+[[solve]]
+run = "cp /etc/debian_version /etc/firma"
+
+[[objectives]]
+id = "signature"
+title = "La firma dice la versión"
+checks = [{ kind = "command", run = "cmp /etc/debian_version /etc/firma" }]

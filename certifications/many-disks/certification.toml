@@ -1,0 +1,16 @@
+standard = "1.0"
+id = "many-disks"
+version = "1.0.0"
+language = "es"
+title = "Cada disco de una forma"
+description = "Sistemas que se reparten con otros formatos y empaquetados, que arrancan con BIOS o que solo tienen consola."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "routers"
+title = "Routers"
+
+[[blocks]]
+id = "systems"
+title = "Sistemas"

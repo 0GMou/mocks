@@ -1,0 +1,39 @@
+block = "network"
+title = "Ofrecer el arranque por la red"
+scenario = "rack"
+order = 1
+minutes = 20
+level = "hard"
+statement = """
+Con `dnsmasq`, y solo por la tarjeta del armario:
+
+- da a `blank` la dirección `{{machine.blank.address}}` por DHCP, con `server` como puerta de enlace y como servidor de nombres;
+- ofrécele por TFTP el instalador de Debian 13 (`bootnetx64.efi`), desde `/srv/tftp`.
+
+`dnsmasq` arranca con el sistema.
+"""
+hints = [
+  "El instalador está en `https://deb.debian.org/debian/dists/trixie/main/installer-amd64/current/images/netboot/netboot.tar.gz`.",
+  "`dhcp-host`, `dhcp-boot`, `enable-tftp` y `tftp-root` son las opciones de `dnsmasq` que hacen falta.",
+]
+
+[[solve]]
+script = "scripts/serve-network.sh"
+timeout-seconds = 600
+
+[[objectives]]
+id = "addresses"
+title = "Reparte la dirección de blank"
+checks = [
+  { kind = "service", name = "dnsmasq", running = true, enabled = true },
+  { kind = "port", protocol = "udp", port = 67 },
+  { kind = "command", run = "cat /etc/dnsmasq.conf /etc/dnsmasq.d/* 2>/dev/null | grep -v '^ *#' | grep -i 'dhcp-host.*{{machine.blank.mac}}'", output-contains = "{{machine.blank.address}}" },
+]
+
+[[objectives]]
+id = "files"
+title = "Ofrece el instalador"
+checks = [
+  { kind = "port", protocol = "udp", port = 69 },
+  { kind = "command", run = "curl -s tftp://{{machine.server.address}}/$(cd /srv/tftp && find . -name bootnetx64.efi | head -1 | cut -c3-) | head -c 2", output-equals = "MZ" },
+]

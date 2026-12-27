@@ -1,0 +1,8 @@
+title = "Un ordenador antiguo"
+
+[[machines]]
+id = "old"
+image = "debian-bios"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4

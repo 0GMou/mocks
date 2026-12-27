@@ -1,0 +1,28 @@
+block = "gate"
+title = "Leer el cartel"
+scenario = "gate"
+order = 1
+minutes = 5
+statement = """
+- El cartel está en `/etc/cartel`. Escribe aquí lo que dice.
+- Haz `/home/guardia/ronda.txt`, que solo tú puedas leer, con las personas que hay hoy en el turno, que lo dice `/etc/turno`. Escribe aquí con qué orden se le quita a un archivo el permiso de los demás.
+"""
+
+[[solve]]
+as-learner = true
+run = "umask 077; cat /etc/turno > ~/ronda.txt"
+
+[[objectives]]
+id = "sign"
+title = "Lo que dice el cartel, con sus mayúsculas"
+accepted = ["{{var.seal}}"]
+case-sensitive = true
+
+[[objectives]]
+id = "round"
+title = "La ronda solo la lees tú. Orden que cambia los permisos"
+accepted = ["chmod"]
+checks = [
+  { kind = "file", path = "/home/guardia/ronda.txt", owner = "guardia", mode = "600" },
+  { kind = "command", run = "cmp /etc/turno /home/guardia/ronda.txt" },
+]

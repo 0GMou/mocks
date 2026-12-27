@@ -1,0 +1,10 @@
+[Unit]
+Description=Puerta %i
+
+[Service]
+EnvironmentFile=/etc/door/%i
+ExecStart=/usr/bin/python3 -m http.server %i --bind ${ADDRESS} --directory /usr/share/doc
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -17,6 +17,10 @@ Material para las pruebas automáticas de la [aplicación](https://github.com/0G
 | `network-devices` | Routers, un conmutador y dos ordenadores en Cisco Modeling Labs, con un examen de dos laboratorios. En español |
 | `lighthouse` | Lo que no tienen las demás: temario, vídeos, avisos, descargas y archivos traducidos, los tipos nuevos de pregunta, un examen por partes con sus tiempos y un descanso, un ejercicio que se comprueba en una máquina limpia, otro en el que se contesta con lo que se averigua y la página de una máquina. En inglés, con traducción completa al español |
 | `night-shift` | Prácticas, simulacros y tests que se sortean de una batería de ejercicios unidos por estados. En español |
+| `shipyard` | Lo que no tienen las demás en una máquina Linux: datos del alumno, registro de lo que se hace, cuentas al detalle, puertos UDP, máquinas que se guardan preparadas, dos máquinas limpias a la vez, cada variante de las preguntas y todos los tipos de imagen, vídeo y sonido. En español |
+| `bare-rack` | Un ordenador vacío que se instala por la red desde otro. En español |
+| `many-disks` | Sistemas con otros formatos y empaquetados, uno que arranca con BIOS y tres routers que solo tienen consola. En español |
+| `own-system` | Un disco y un instalador que aporta el alumno, de los que solo se admiten unos archivos concretos. En español |
 
 ## Lo que hace de nube y de servidor
 

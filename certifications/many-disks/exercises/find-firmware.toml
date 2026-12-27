@@ -1,0 +1,18 @@
+block = "systems"
+title = "Averiguar cómo arranca"
+scenario = "bios"
+order = 1
+minutes = 4
+statement = "Este Debian no arranca como los demás. Averigua si lo hace con `uefi` o con `bios`, y escribe en `/etc/arranque` esa palabra."
+
+[[solve]]
+run = "if [ -d /sys/firmware/efi ]; then echo uefi; else echo bios; fi > /etc/arranque"
+
+[[objectives]]
+id = "firmware"
+title = "Con qué arranca, aquí y en su archivo"
+accepted = ["bios"]
+checks = [
+  { kind = "command", run = "test -d /sys/firmware/efi", exit-code = 1 },
+  { kind = "file", path = "/etc/arranque", matches = "^bios$" },
+]

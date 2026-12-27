@@ -1,0 +1,47 @@
+block = "routers"
+title = "Unir el OpenWrt y el MikroTik"
+scenario = "routers"
+order = 2
+minutes = 15
+statement = """
+Usa la red `{{var.subnet}}` en el cable que une `wrt` y `chr`:
+
+- `{{var.near}}` en `wrt`, en su interfaz `lan`;
+- `{{var.far}}` en `chr`, en `ether1`.
+
+Los dos se tienen que alcanzar.
+"""
+
+[[credentials]]
+machine = "chr"
+user = "admin+ct"
+password = "Brisa-2026"
+
+[[solve]]
+machine = "wrt"
+run = """
+uci delete network.lan.ipaddr
+uci set network.lan.ipaddr={{var.near}}
+uci set network.lan.netmask=255.255.255.252
+uci commit network
+/etc/init.d/network restart
+"""
+
+[[solve]]
+machine = "chr"
+run = "/ip address add address={{var.far}}/30 interface=ether1"
+
+[[objectives]]
+id = "wrt"
+title = "Wrt tiene su dirección"
+checks = [{ kind = "command", machine = "wrt", run = "ip -4 address show", output-contains = "{{var.near}}/30" }]
+
+[[objectives]]
+id = "chr"
+title = "Chr tiene la suya"
+checks = [{ kind = "command", machine = "chr", run = "/ip address print where interface=ether1", output-contains = "{{var.far}}/30" }]
+
+[[objectives]]
+id = "reach"
+title = "Se alcanzan"
+checks = [{ kind = "command", machine = "wrt", run = "ping -c 2 -W 2 {{var.far}}", output-contains = "2 packets received", retry-seconds = 30 }]

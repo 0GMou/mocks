@@ -1,0 +1,7 @@
+parameters = ["machine"]
+
+[[checks]]
+kind = "command"
+machine = "{{param.machine}}"
+run = "readlink -f /etc/localtime"
+output-equals = "/usr/share/zoneinfo/Atlantic/Azores"

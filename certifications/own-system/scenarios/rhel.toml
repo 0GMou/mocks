@@ -1,0 +1,3 @@
+title = "Con tu propio instalador"
+lab = "rhel"
+variables = ["storage"]

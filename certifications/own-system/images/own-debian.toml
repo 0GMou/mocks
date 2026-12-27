@@ -1,0 +1,21 @@
+title = "Debian 13 del alumno"
+os = "linux"
+architecture = "x86-64"
+initialization = "cloud-init"
+
+[license]
+name = "Debian Free Software Guidelines"
+url = "https://www.debian.org/social_contract"
+notice = "El plazo es inventado: Debian **no** caduca."
+expires-days = 30
+
+[[sources]]
+kind = "learner"
+id = "official-disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://cloud.debian.org/images/cloud/trixie/20261217-2695/"
+format = "qcow2"
+instructions = "Descarga `debian-13-genericcloud-amd64-20261217-2695.qcow2`. Los demás archivos de esa página **no** se admiten."
+admitted = [
+  { name = "debian-13-genericcloud-amd64-20261217-2695.qcow2", checksum = "sha256:439392024a2d372cd83d32f115196f3eec70436ae98a5d3adbf3f9232b1b4369" },
+]

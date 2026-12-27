@@ -1,0 +1,8 @@
+title = "Fedora, en un vhd con xz"
+
+[[machines]]
+id = "hat"
+image = "fedora-vhd"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 8

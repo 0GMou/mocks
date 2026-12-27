@@ -1,0 +1,18 @@
+block = "gate"
+title = "Mirar si caben máquinas dentro"
+scenario = "gate"
+order = 2
+minutes = 4
+statement = "En `/proc/cpuinfo` se ve si el procesador puede encender máquinas virtuales: tiene la marca `vmx` o la `svm`. Escribe la que tenga en `/home/guardia/marca.txt`, y nada más."
+
+[[solve]]
+as-learner = true
+run = "grep -owE 'vmx|svm' /proc/cpuinfo | head -1 > ~/marca.txt"
+
+[[objectives]]
+id = "mark"
+title = "La marca es la del procesador"
+checks = [
+  { kind = "file", path = "/home/guardia/marca.txt", matches = "^(vmx|svm)$" },
+  { kind = "command", run = "grep -qwf /home/guardia/marca.txt /proc/cpuinfo" },
+]

@@ -1,0 +1,7 @@
+title = "La ronda de la puerta"
+introduction = "Eres `guardia` en `booth`, que está en `{{machine.booth.address}}`. No puedes administrarla: `sudo` no te deja."
+lab = "gate"
+variables = ["crew"]
+
+[[prepare]]
+run = "echo '{{var.seal}}' > /etc/cartel; echo \"Turno de ${LEARNER_CREW_SIZE} personas\" > /etc/motd"

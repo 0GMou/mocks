@@ -1,0 +1,22 @@
+[service]
+kind = "choice"
+values = ["faro", "grua", "sirena"]
+
+[service-port]
+kind = "lookup"
+from = "service"
+values = { faro = 5140, grua = 6140, sirena = 7140 }
+
+[old-port]
+kind = "integer"
+minimum = 4000
+maximum = 4999
+
+[label]
+kind = "text"
+value = "{{var.service}}-{{var.old-port}}"
+
+# What is between the braces has to reach the learner as it is.
+[mark]
+kind = "choice"
+values = ["{{var.name}}"]

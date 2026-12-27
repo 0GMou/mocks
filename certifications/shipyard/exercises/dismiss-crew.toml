@@ -1,0 +1,26 @@
+block = "workshop"
+title = "Dar de baja a la cuadrilla vieja"
+scenario = "workshop"
+order = 3
+minutes = 3
+level = "easy"
+statement = "La cuadrilla `calafates` ya no trabaja aquí. Borra el grupo y a `remigio`, que era de ella, con su carpeta personal."
+
+[[prepare]]
+run = "groupadd -f calafates; id remigio || useradd -m -g calafates remigio"
+
+[[solve]]
+run = "userdel -r remigio; groupdel calafates"
+
+[[objectives]]
+id = "user"
+title = "Remigio no tiene cuenta ni carpeta"
+checks = [
+  { kind = "user", name = "remigio", exists = false },
+  { kind = "file", path = "/home/remigio", exists = false },
+]
+
+[[objectives]]
+id = "group"
+title = "El grupo no existe"
+checks = [{ kind = "group", name = "calafates", exists = false }]

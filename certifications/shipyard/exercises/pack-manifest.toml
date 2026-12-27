@@ -1,0 +1,45 @@
+block = "workshop"
+title = "Empaquetar el manifiesto"
+scenario = "workshop"
+order = 5
+minutes = 8
+grading = "all-or-nothing"
+statement = """
+En `/srv/manifiesto` está la carga del barco.
+
+1. Comprueba con `sha256sum -c` las sumas de `/srv/manifiesto/sumas`.
+2. Después, y no antes, empaqueta la carpeta con `tar` en `/srv/manifiesto-{{var.badge}}.tar`, sin comprimir.
+
+No copies la carpeta con `cp -r`, y mejor si no usas `perl`.
+"""
+
+[deliverable]
+title = "Parte de carga"
+instructions = "Escribe en dos líneas qué has comprobado y cómo lo repetiría otra persona."
+minutes = 5
+checklist = ["Dice qué se ha comprobado.", "Se puede repetir sin preguntar nada."]
+
+[[tool-limits]]
+program = "perl"
+on-breach = "warn"
+
+[[prepare]]
+run = "mkdir -p /srv/manifiesto && cd /srv/manifiesto && for n in 1 2 3; do echo \"Caja $n de {{var.seal}}\" > caja$n; done && sha256sum caja1 caja2 caja3 > sumas"
+
+[[solve]]
+as-learner = true
+run = "cd /srv/manifiesto && sha256sum -c sumas && sudo tar -cf /srv/manifiesto-{{var.badge}}.tar -C /srv manifiesto"
+
+[[objectives]]
+id = "package"
+title = "El paquete tiene la carga"
+checks = [
+  { kind = "command", run = "tar -tf /srv/manifiesto-{{var.badge}}.tar", output-matches = "(?m)manifiesto/caja3$" },
+  { kind = "command", run = "tar -xOf /srv/manifiesto-{{var.badge}}.tar --wildcards '*/caja1'", output-equals = "Caja 1 de {{var.seal}}" },
+]
+
+[[objectives]]
+id = "way"
+title = "Primero las sumas y después el paquete, sin copiar la carpeta"
+advice = "Lo que cuenta es el orden en que se usaron `sha256sum` y `tar`. Si lo hiciste al revés, repite los dos."
+checks = [{ kind = "procedure", in-order = true, used = [{ program = "sha256sum", arguments = "(-c|--check)" }, { program = "tar", arguments = "manifiesto-{{var.badge}}\\.tar" }], not-used = [{ program = "cp", arguments = "(^| )(-[a-zA-Z]*[rRa]|--recursive|--archive)" }] }]

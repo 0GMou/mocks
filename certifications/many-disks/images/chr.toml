@@ -1,0 +1,30 @@
+title = "MikroTik CHR 7.24 (vhdx)"
+os = "other"
+architecture = "x86-64"
+firmware = "bios"
+# What follows the user asks for a console without colours.
+credentials = { user = "admin+ct", password = "" }
+
+[shell]
+prompt = '\[admin@[^\]]+\] [^>]*> $'
+error = '(bad command name|expected |failure:|input does not match|syntax error|invalid value|no such item)'
+answers = [
+  { when = 'software license\? \[Y/n\]:\s*$', write = "n" },
+  { when = 'new password>\s*$', write = "Brisa-2026" },
+]
+configuration = "/export"
+start-seconds = 240
+
+[license]
+name = "CHR Free"
+url = "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+notice = "La licencia libre no caduca, y deja pasar 1 Mbit/s por cada tarjeta."
+
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://download.mikrotik.com/routeros/7.24.8/chr-7.24.8.vhdx.zip"
+format = "vhdx"
+packaging = "zip"
+checksum = "sha256:fb9c575d437d2a2d2e291b97e7e5f183c8f9044bf0eeee72eec7aedf56bf4731"
+size-mib = 46

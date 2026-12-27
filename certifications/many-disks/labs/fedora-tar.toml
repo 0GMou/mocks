@@ -1,0 +1,8 @@
+title = "Fedora, en un tar con gzip"
+
+[[machines]]
+id = "hat"
+image = "fedora-tar"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 8

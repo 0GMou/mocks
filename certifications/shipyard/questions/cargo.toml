@@ -1,0 +1,32 @@
+block = "signals"
+title = "Carga"
+order = 2
+
+[[questions]]
+id = "heaviest"
+kind = "single"
+text = "¿Dónde va lo que más pesa?"
+answer = "bottom"
+penalty = 1
+options = [{ id = "bottom", text = "Abajo" }, { id = "top", text = "Arriba" }, { id = "bow", text = "En la proa" }]
+
+[[questions]]
+id = "density"
+kind = "number"
+text = "¿Cuánto pesa un metro cúbico de agua de mar?"
+value = 1.025
+tolerance = 0.005
+unit = "t"
+
+[[questions]]
+id = "papers"
+kind = "multiple"
+text = "¿Qué papeles lleva la carga?"
+answers = ["manifest", "bill"]
+options = [{ id = "manifest", text = "Manifiesto" }, { id = "bill", text = "Conocimiento de embarque" }, { id = "menu", text = "Menú" }]
+
+[[questions]]
+id = "knot"
+kind = "text"
+text = "¿Qué nudo hace un lazo que no se corre?"
+accepted = ["as de guía", "as de guia"]

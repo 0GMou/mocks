@@ -1,0 +1,46 @@
+block = "piers"
+title = "Amarrar los dos muelles a la vez"
+scenario = "piers"
+order = 2
+minutes = 15
+level = "hard"
+reboot = true
+statement = """
+Escribe en `crane` el guion `/srv/ordenes/amarrar.sh`. Cuando un muelle lo ejecute como administrador tiene que:
+
+- crear el grupo `estibadores`;
+- dejar en `/etc/amarre` el nombre del propio muelle, seguido de `{{var.badge}}`: en `dock1`, `dock1 {{var.badge}}`.
+
+Se comprueba en muelles recién hechos y después de reiniciarlos, así que lo que hagas en ellos a mano no cuenta.
+"""
+hints = ["Para probarlo, en un muelle: `curl -s http://{{machine.crane.address}}:8000/amarrar.sh | sudo sh`."]
+clean = ["dock1", "dock2"]
+
+[[solve]]
+machine = "crane"
+as-learner = true
+run = "printf 'groupadd estibadores\\necho \"$(hostname) {{var.badge}}\" > /etc/amarre\\n' > /srv/ordenes/amarrar.sh"
+
+[[apply]]
+machine = "dock1"
+script = "scripts/moor.sh"
+
+[[apply]]
+machine = "dock2"
+script = "scripts/moor.sh"
+
+[[objectives]]
+id = "first"
+title = "dock1 queda amarrado"
+checks = [
+  { kind = "group", machine = "dock1", name = "estibadores" },
+  { kind = "command", machine = "dock1", run = "cat /etc/amarre", output-equals = "dock1 {{var.badge}}" },
+]
+
+[[objectives]]
+id = "second"
+title = "dock2 queda amarrado"
+checks = [
+  { kind = "group", machine = "dock2", name = "estibadores" },
+  { kind = "command", machine = "dock2", run = "cat /etc/amarre", output-equals = "dock2 {{var.badge}}" },
+]

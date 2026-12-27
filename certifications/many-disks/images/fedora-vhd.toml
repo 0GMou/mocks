@@ -1,0 +1,13 @@
+title = "Fedora 44 (para Azure)"
+os = "linux"
+architecture = "x86-64"
+initialization = "cloud-init"
+
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Cloud/x86_64/images/Fedora-Cloud-Base-Azure-44-1.7.x86_64.vhdfixed.xz"
+format = "vhd"
+packaging = "xz"
+checksum = "sha256:daa212a316a94d7a4584a704cad89dfd0bac45e70ee83c4212c095b3b8d55ce5"
+size-mib = 618
