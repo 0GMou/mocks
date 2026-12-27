@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "night-shift"
-version = "1.0.0"
+version = "1.0.1"
 language = "es"
 title = "El turno de noche"
 description = "Prácticas, simulacros y tests que se sortean de una batería de ejercicios unidos por estados."

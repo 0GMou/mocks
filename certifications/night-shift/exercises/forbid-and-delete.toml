@@ -19,12 +19,12 @@ run = "userdel -r {{var.guest}}"
 [[objectives]]
 id = "forbidden"
 title = "{{var.user}} no puede administrar el servidor"
-checks = [
-  { kind = "command", run = "id -nG {{var.user}} | grep -qw sudo", exit-code = 1 },
-  { kind = "file", path = "/etc/sudoers.d/{{var.user}}", exists = false },
-]
+checks = [{ kind = "command", run = "LC_ALL=C sudo -l -U {{var.user}} 2>&1", output-contains = "is not allowed to run sudo" }]
 
 [[objectives]]
 id = "guest"
-title = "No existe el usuario {{var.guest}}"
-checks = [{ kind = "user", name = "{{var.guest}}", exists = false }]
+title = "No existe el usuario {{var.guest}}, ni su carpeta"
+checks = [
+  { kind = "user", name = "{{var.guest}}", exists = false },
+  { kind = "file", path = "/home/{{var.guest}}", exists = false },
+]

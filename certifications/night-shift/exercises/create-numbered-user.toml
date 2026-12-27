@@ -10,5 +10,8 @@ run = "useradd -m -u {{var.number}} {{var.user}}"
 
 [[objectives]]
 id = "user"
-title = "El usuario {{var.user}} tiene el número {{var.number}}"
-checks = [{ kind = "user", name = "{{var.user}}", uid = "{{var.number}}" }]
+title = "El usuario {{var.user}} tiene el número {{var.number}} y su carpeta"
+checks = [
+  { kind = "user", name = "{{var.user}}", uid = "{{var.number}}" },
+  { kind = "file", path = "/home/{{var.user}}", type = "directory", owner = "{{var.user}}" },
+]

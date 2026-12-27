@@ -11,5 +11,8 @@ run = "useradd -m {{var.guest}}"
 
 [[objectives]]
 id = "guest"
-title = "Existe el usuario {{var.guest}}"
-checks = [{ kind = "user", name = "{{var.guest}}" }]
+title = "Existe el usuario {{var.guest}}, con su carpeta"
+checks = [
+  { kind = "user", name = "{{var.guest}}" },
+  { kind = "file", path = "/home/{{var.guest}}", type = "directory", owner = "{{var.guest}}" },
+]

@@ -5,6 +5,10 @@ import sys
 import urllib.request
 
 address, code = sys.argv[1:]
-content = urllib.request.urlopen(address, timeout=5).read().decode()
-sys.exit(content != f"Notice {code}\n")
+try:
+    content = urllib.request.urlopen(address, timeout=5).read().decode()
+except OSError as error:
+    sys.exit(f"{address}: {error}")
+if content != f"Notice {code}\n":
+    sys.exit(f"{address} says {content!r}")
 PYTHON

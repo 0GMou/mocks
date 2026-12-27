@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "other-environments"
-version = "1.1.0"
+version = "1.1.1"
 language = "en"
 title = "The offices of Lumen"
 description = "A Windows machine that the learner provides, a container and the account of the learner in a cloud."

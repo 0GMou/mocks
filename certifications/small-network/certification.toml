@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "small-network"
-version = "1.1.0"
+version = "1.1.1"
 language = "en"
 title = "The network of Lumen"
 description = "Three machines, two networks and a full mock exam. Partly translated on purpose."

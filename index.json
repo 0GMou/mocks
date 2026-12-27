@@ -634,7 +634,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "cb73844b40614c1f3a8989c294e5820674fc881a2af21767bf44c7cf1948b456",
+          "sha256": "8c7f5bc8c0d0132d65c0cfc7a2b0b96de6e8bd6f2cf49e27919cde0922abad7b",
           "size": 352
         },
         {
@@ -649,8 +649,8 @@
         },
         {
           "path": "exercises/allow-by-file.toml",
-          "sha256": "645bd371bec8b6519e49de5616c0ad03bd17599ede34e1ac8b1c60ccfac4cca1",
-          "size": 514
+          "sha256": "b76632f8c9d637e0e61fae664937c505be217aab231b250e6924883089b5785b",
+          "size": 768
         },
         {
           "path": "exercises/allow-by-group.toml",
@@ -664,13 +664,13 @@
         },
         {
           "path": "exercises/create-guest.toml",
-          "sha256": "76d7ffc676d2fb8b3b705f5ddbb426a02743ff80629972e05dc9198429371d75",
-          "size": 360
+          "sha256": "3b3918d0990a5aabdb8d52dc2d6ec334bc8b156bfd36ac68b39e325831c76b6b",
+          "size": 477
         },
         {
           "path": "exercises/create-numbered-user.toml",
-          "sha256": "39996657c333d6bea33f82fec94c3b4384ac37b31fc19b6f487e88f4b8a81eb4",
-          "size": 448
+          "sha256": "1f2939463744f7223a7df1c03fba7147761e0e26ed28e719d27f9ec03ae6c3c6",
+          "size": 560
         },
         {
           "path": "exercises/create-user.toml",
@@ -679,13 +679,13 @@
         },
         {
           "path": "exercises/forbid-and-delete.toml",
-          "sha256": "641535f78442c24bc9eda9d4ec946e8e12aafe74a905c2417752a0b6865fa76d",
-          "size": 896
+          "sha256": "da4f3052aebf298eef05b3d2e8b3f9336f1d5eb6adefb44e7957cfe13d591985",
+          "size": 938
         },
         {
           "path": "exercises/forbid.toml",
-          "sha256": "4402fb392959360b1c4f22758c70643cd55f808d0cb2bd68272311f823c8a455",
-          "size": 619
+          "sha256": "eabaf4edc4a667c8ef14a0d053e79a7811759eb2ad3b9014e003c9e5cd22c007",
+          "size": 574
         },
         {
           "path": "exercises/leave-note.toml",
@@ -694,8 +694,8 @@
         },
         {
           "path": "exercises/share-folder.toml",
-          "sha256": "b422dbe7f2f9b2b01c9cf2d09fe4f37582d4f596f5a2cb9ef3dc9fa6c0995861",
-          "size": 562
+          "sha256": "6acf937f4f5615b27586ecc2e1e5703d88e03c4851eaeb603d2a2e1af82277c9",
+          "size": 596
         },
         {
           "path": "images/debian.toml",
@@ -709,8 +709,8 @@
         },
         {
           "path": "questions/accounts.toml",
-          "sha256": "95c51c2bc3bded4c54b2c65e378c626f6f6362937a347d405487c21b4c1f27f7",
-          "size": 769
+          "sha256": "deb66a93346e0d2062e624788aea56f7e21d50f5fd3bc710ad81a7350ca7317f",
+          "size": 824
         },
         {
           "path": "scenarios/shift.toml",
@@ -787,7 +787,7 @@
       "standard": "1.0",
       "title": "El turno de noche",
       "translations": {},
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "description": "A Windows machine that the learner provides, a container and the account of the learner in a cloud.",
@@ -799,7 +799,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "7e20f4b049427ea903b41fcd2c366c41835c9a356f5b9e86c7a1cd15df0b5e26",
+          "sha256": "673f8441c710388b1822c2725459d57a6e76ff51c3868c5ff6a90e8b04a6c609",
           "size": 411
         },
         {
@@ -864,8 +864,8 @@
         },
         {
           "path": "scripts/shared-folder.ps1",
-          "sha256": "1503c8c029db9a94ccac88b199f05ac93034502af8823bbc729a90d1839dcb4d",
-          "size": 208
+          "sha256": "39fb7b4fcac46ebe7a5610e8c8bebf6bb439bdb48f49fa39750dd51ad9e8c39f",
+          "size": 281
         }
       ],
       "folder": "certifications/other-environments",
@@ -976,7 +976,7 @@
       "standard": "1.0",
       "title": "The offices of Lumen",
       "translations": {},
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "description": "Teoría y preguntas sobre una isla inventada. No usa laboratorios.",
@@ -1109,7 +1109,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "6aed3ffef9b807ccae0b37fcc5c8383be938762e58793594747fa4df1269e2ff",
+          "sha256": "a542ec518d43cb5f5002bfdf941174d79778d64837f50017f6f3fef359778975",
           "size": 340
         },
         {
@@ -1144,8 +1144,8 @@
         },
         {
           "path": "exercises/share-folder.toml",
-          "sha256": "da3a2388868323aff16779491de93a4d10f44e5bbd0ca843a1f0804ba47f202c",
-          "size": 736
+          "sha256": "74d914b5ef32919ad8f77aff29df0b24c9e14884c4d61cea47188de0de905d44",
+          "size": 778
         },
         {
           "path": "images/debian.toml",
@@ -1199,8 +1199,8 @@
         },
         {
           "path": "translations/en/exercises/share-folder.toml",
-          "sha256": "2f9b430000d9c46e01bfaa4b3de62a1d76b9170cfba83854f6d978dc9bef85f6",
-          "size": 384
+          "sha256": "3c0e77dbf488fa0b555abbb9924998e996848f2a28da69f49646629ced8b59cb",
+          "size": 416
         },
         {
           "path": "translations/en/labs/server.toml",
@@ -1295,7 +1295,7 @@
           "title": "The server of Lumen"
         }
       },
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "description": "Three machines, two networks and a full mock exam. Partly translated on purpose.",
@@ -1307,7 +1307,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "617ae2b4d201dd9eb325fe8567bb7618a2a587dfb960cceedc502c2a056f6ff4",
+          "sha256": "54379a232a3c6ada24ffbd105be112c536d6442be391590e1528e0410ea47b47",
           "size": 452
         },
         {
@@ -1402,8 +1402,8 @@
         },
         {
           "path": "scripts/read-notice.sh",
-          "sha256": "457678149f63d965d1cb9f5896ea9bb20f0ef384901192d9add5a394b56a2a4b",
-          "size": 323
+          "sha256": "2633ac11b96c34316e7f977a2abf4f0d49775b0a1e7c4964fbf28a8bc543ed84",
+          "size": 431
         },
         {
           "path": "translations/es/certification.toml",
@@ -1524,7 +1524,7 @@
           "title": "La red de Lumen"
         }
       },
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "description": "A Windows server, a Windows client and a domain with both. The learner provides the installers.",
@@ -1536,7 +1536,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "f2be8f125c9ff8768c56e817689b12d51e34a1d1b60c95c56be486693e2fc06b",
+          "sha256": "7979899dcf16d36e0a825668c04d0db052304013c9fec807159b096d7cb9a455",
           "size": 358
         },
         {
@@ -1616,8 +1616,8 @@
         },
         {
           "path": "scripts/shared-folder.ps1",
-          "sha256": "1503c8c029db9a94ccac88b199f05ac93034502af8823bbc729a90d1839dcb4d",
-          "size": 208
+          "sha256": "39fb7b4fcac46ebe7a5610e8c8bebf6bb439bdb48f49fa39750dd51ad9e8c39f",
+          "size": 281
         },
         {
           "path": "scripts/wait-for-domain.ps1",
@@ -1749,7 +1749,7 @@
       "standard": "1.0",
       "title": "The desks of Vela",
       "translations": {},
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ],
   "description": "Certificaciones ficticias para probar la aplicación.",

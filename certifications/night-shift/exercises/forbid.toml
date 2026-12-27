@@ -15,7 +15,4 @@ run = "rm -f /etc/sudoers.d/{{var.user}}"
 [[objectives]]
 id = "forbidden"
 title = "{{var.user}} no puede administrar el servidor"
-checks = [
-  { kind = "command", run = "id -nG {{var.user}} | grep -qw sudo", exit-code = 1 },
-  { kind = "file", path = "/etc/sudoers.d/{{var.user}}", exists = false },
-]
+checks = [{ kind = "command", run = "LC_ALL=C sudo -l -U {{var.user}} 2>&1", output-contains = "is not allowed to run sudo" }]

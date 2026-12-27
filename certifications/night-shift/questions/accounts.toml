@@ -6,13 +6,13 @@ count = 2
 id = "create"
 kind = "text"
 text = "¿Qué programa crea un usuario?"
-accepted = ["useradd"]
+accepted = ["useradd", "adduser"]
 
 [[questions]]
 id = "delete"
 kind = "text"
 text = "¿Qué programa borra un usuario?"
-accepted = ["userdel"]
+accepted = ["userdel", "deluser"]
 
 [[questions]]
 id = "change"
@@ -24,16 +24,16 @@ accepted = ["usermod"]
 id = "group"
 kind = "text"
 text = "¿Qué programa añade a alguien a un grupo?"
-accepted = ["gpasswd", "usermod"]
+accepted = ["gpasswd", "usermod", "adduser"]
 
 [[questions]]
 id = "password"
 kind = "text"
 text = "¿Qué programa cambia una contraseña?"
-accepted = ["passwd"]
+accepted = ["passwd", "chpasswd"]
 
 [[questions]]
 id = "who"
 kind = "text"
 text = "¿Qué programa dice en qué grupos está alguien?"
-accepted = ["id"]
+accepted = ["id", "groups"]

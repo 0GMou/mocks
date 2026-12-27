@@ -13,4 +13,9 @@ run = "echo '{{var.user}} ALL=(ALL) ALL' > /etc/sudoers.d/{{var.user}}"
 [[objectives]]
 id = "file"
 title = "El archivo da permiso a {{var.user}}"
-checks = [{ kind = "file", path = "/etc/sudoers.d/{{var.user}}", contains = "{{var.user}}" }]
+# A line that is a comment, or a file that has a mistake or that `sudo` refuses, does not give anything.
+checks = [
+  { kind = "file", path = "/etc/sudoers.d/{{var.user}}", contains = "{{var.user}}" },
+  { kind = "command", run = "visudo -cf /etc/sudoers.d/{{var.user}} 2>&1" },
+  { kind = "command", run = "sudo -l -U {{var.user}} true 2>&1" },
+]
