@@ -1,8 +1,30 @@
-# Pruebas
+<div align="center">
 
-[English](README.md)
+<img src="https://raw.githubusercontent.com/0GMou/platform/main/brand/banner.svg" alt="" width="100%">
 
-Certificaciones ficticias para probar la [aplicación](https://github.com/0GMou/platform). Se vincula como cualquier catálogo de terceros, y nada de lo que contiene corresponde a una certificación real.
+# Certificaciones de mentira, pruebas de verdad
+
+El catálogo ficticio con el que se prueba la aplicación.<br>
+Nada de lo que contiene corresponde a una certificación real.
+
+[![CI](https://img.shields.io/github/actions/workflow/status/0GMou/mocks/ci.yml?branch=main&style=flat-square&label=pruebas&labelColor=181818)](https://github.com/0GMou/mocks/actions/workflows/ci.yml?query=branch%3Amain)
+[![Licencia](https://img.shields.io/github/license/0GMou/mocks?style=flat-square&label=licencia&labelColor=181818&color=d1121c)](LICENSE)
+
+[English](README.md) · **Español**
+
+[Probarlo](#probarlo) · [Contenido](#contenido) · [La aplicación](https://github.com/0GMou/platform/blob/main/README.es.md)
+
+</div>
+
+## Probarlo
+
+En la [aplicación](https://github.com/0GMou/platform/blob/main/README.es.md#empezar), abre **Catálogo**, elige **Vincular un catálogo** y escribe:
+
+```text
+https://github.com/0GMou/mocks
+```
+
+Se vincula como cualquier catálogo de terceros. Si no quieres crear máquinas todavía, empieza por «Cartografía de Lumen» (`reading-room`). Si quieres un laboratorio, «El servidor de Lumen» (`single-server`) es el más sencillo.
 
 ## Contenido
 
@@ -17,6 +39,8 @@ Certificaciones ficticias para probar la [aplicación](https://github.com/0GMou/
 | `network-devices` | Routers, un conmutador y dos ordenadores en Cisco Modeling Labs, con un examen de dos laboratorios. En español |
 | `lighthouse` | Lo que no tienen las demás: temario, vídeos, avisos, descargas y archivos traducidos, los tipos nuevos de pregunta, un examen por partes con sus tiempos y un descanso, un ejercicio que se comprueba en una máquina limpia, otro en el que se contesta con lo que se averigua y la página de una máquina. En inglés, con traducción completa al español |
 
+## Lo que hace de nube y de servidor
+
 Hay entornos que no pueden usarse en todas las pruebas, porque cuestan dinero o necesitan una licencia. En `servers/` está lo que contesta en su lugar, y nada de lo que contiene es una certificación:
 
 | Carpeta | Como qué se comporta |
@@ -25,7 +49,9 @@ Hay entornos que no pueden usarse en todas las pruebas, porque cuestan dinero o 
 | `servers/cml` | Cisco Modeling Labs |
 | `servers/proxmox` | Un servidor Proxmox VE, con sus propios paquetes |
 
-La [aplicación](https://github.com/0GMou/platform/blob/main/README.es.md#compilar) dice qué prueba usa cada uno.
+La [aplicación](https://github.com/0GMou/platform/blob/main/docs/development.es.md#pruebas) dice qué prueba usa cada uno.
+
+## Cambiar algo
 
 Después de cualquier cambio, ejecuta `validator index .` con el [validador](https://github.com/0GMou/standard/blob/main/README.es.md#validador).
 
