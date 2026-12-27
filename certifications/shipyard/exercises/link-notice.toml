@@ -4,6 +4,7 @@ scenario = "workshop"
 order = 1
 minutes = 5
 level = "easy"
+revision = 2
 statement = """
 En `/srv/avisos` está el aviso `{{var.label}}.txt`.
 

@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "shipyard"
-version = "1.0.0"
+version = "1.0.2"
 language = "es"
 title = "El astillero de Brisa"
 description = "Lo que no prueba ninguna otra: datos del alumno, registro de lo que se hace, cuentas al detalle y cada variante de las preguntas."

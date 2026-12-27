@@ -15,7 +15,7 @@ program = "perl"
 [[sections]]
 id = "shift"
 title = "El turno"
-exercises = ["link-notice", "enlist-worker", "listen-udp", "close-safe"]
+exercises = ["link-notice", "enlist-worker", "listen-udp", "pack-manifest", "close-safe"]
 
 [[allowed-material]]
 id = "help"

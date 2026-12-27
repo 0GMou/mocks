@@ -1742,7 +1742,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "39f82b566351d657b1146f8c2e0ae0592ae3b67b649f1a185721e5979c83e0e2",
+          "sha256": "5d305209921b3b36143395622eb62ad34fe21c538f2083a73fc8b5328690ee3f",
           "size": 1146
         },
         {
@@ -1757,8 +1757,8 @@
         },
         {
           "path": "exams/workshop-shift.toml",
-          "sha256": "a9d05aa794fc37bf1d470709986bb76528ec91d25cd00a300c2e229fcf362f80",
-          "size": 619
+          "sha256": "6836fa6d4354fd47c82b7a82c86b3d6147708ec0c76e3f75717e6f8c256cf054",
+          "size": 636
         },
         {
           "path": "exercises/close-safe.toml",
@@ -1782,8 +1782,8 @@
         },
         {
           "path": "exercises/link-notice.toml",
-          "sha256": "2ae2769ca763a7fa6752d5e297a95a0fda9419de26d964f50292611f80a9fc5c",
-          "size": 1534
+          "sha256": "1199e6d70fed228b5fada1732475ad3763fc2fce4e03eaf25adb36322fc93dbb",
+          "size": 1547
         },
         {
           "path": "exercises/listen-udp.toml",
@@ -1902,7 +1902,7 @@
         },
         {
           "path": "questions/flags.toml",
-          "sha256": "5985ee7461081adf9eeef21ee2392fa56c539ffd5d554b1a7cdfbbe37b73b93e",
+          "sha256": "17127bdafaf0c14a00f914fa9a234fdfe4fa35db064a073fc38948fa8e681089",
           "size": 3472
         },
         {
@@ -2067,7 +2067,7 @@
       "standard": "1.0",
       "title": "El astillero de Brisa",
       "translations": {},
-      "version": "1.0.0"
+      "version": "1.0.2"
     },
     {
       "description": "Ejercicios encadenados en una sola máquina, sin teoría ni preguntas.",

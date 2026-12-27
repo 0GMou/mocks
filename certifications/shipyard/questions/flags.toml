@@ -123,7 +123,7 @@ kind = "number"
 text = "Hay {{var.boats}} barcos, cada uno con dos anclas. ¿Cuántas anclas hay?"
 value = "{{var.anchors}}"
 unit = "anclas"
-revision = 2
+revision = 4
 
 [[questions]]
 id = "trial"
