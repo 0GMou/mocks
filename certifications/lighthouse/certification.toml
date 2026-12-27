@@ -1,9 +1,9 @@
-standard = "0.3"
+standard = "1.0"
 id = "lighthouse"
 version = "1.0.0"
 language = "en"
 title = "The lighthouse of Cantil"
-description = "Two machines that keep a lamp on. It uses everything that a certification can have since the version 0.3 of the format."
+description = "Two machines that keep a lamp on. It uses the parts of the format that the other certifications do not have."
 image = "assets/card.svg"
 license = "AGPL-3.0-only"
 authors = ["The keepers of Cantil"]

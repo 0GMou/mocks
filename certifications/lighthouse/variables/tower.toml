@@ -1,13 +1,13 @@
 [panel-port]
-type = "integer"
+kind = "integer"
 minimum = 8100
 maximum = 8900
 
 [team]
-type = "choice"
+kind = "choice"
 values = ["keepers", "watchers", "pilots"]
 
 [signature]
-type = "string"
+kind = "string"
 length = 8
 characters = "hexadecimal"

@@ -1,8 +1,8 @@
 [traveller]
-type = "choice"
+kind = "choice"
 values = ["Nora", "Iker", "Vega"]
 
 [parcels]
-type = "integer"
+kind = "integer"
 minimum = 2
 maximum = 9

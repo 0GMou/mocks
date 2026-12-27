@@ -1,4 +1,4 @@
 [port]
-type = "integer"
+kind = "integer"
 minimum = 8100
 maximum = 8900

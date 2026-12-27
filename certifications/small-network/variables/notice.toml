@@ -1,18 +1,18 @@
 [code]
-type = "string"
+kind = "string"
 length = 8
 characters = "hexadecimal"
 
 [web-port]
-type = "integer"
+kind = "integer"
 minimum = 8000
 maximum = 8999
 
 [storage-port]
-type = "integer"
+kind = "integer"
 minimum = 9000
 maximum = 9999
 
 [host]
-type = "choice"
+kind = "choice"
 values = ["notice.lumen.example", "harbour.lumen.example"]
