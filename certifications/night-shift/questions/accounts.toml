@@ -1,0 +1,39 @@
+block = "accounts"
+title = "Programas de las cuentas"
+count = 2
+
+[[questions]]
+id = "create"
+kind = "text"
+text = "¿Qué programa crea un usuario?"
+accepted = ["useradd"]
+
+[[questions]]
+id = "delete"
+kind = "text"
+text = "¿Qué programa borra un usuario?"
+accepted = ["userdel"]
+
+[[questions]]
+id = "change"
+kind = "text"
+text = "¿Qué programa cambia un usuario que ya existe?"
+accepted = ["usermod"]
+
+[[questions]]
+id = "group"
+kind = "text"
+text = "¿Qué programa añade a alguien a un grupo?"
+accepted = ["gpasswd", "usermod"]
+
+[[questions]]
+id = "password"
+kind = "text"
+text = "¿Qué programa cambia una contraseña?"
+accepted = ["passwd"]
+
+[[questions]]
+id = "who"
+kind = "text"
+text = "¿Qué programa dice en qué grupos está alguien?"
+accepted = ["id"]

@@ -1,0 +1,14 @@
+block = "files"
+title = "Dejar una nota"
+scenario = "shift"
+minutes = 2
+level = "easy"
+statement = "Escribe `turno {{var.code}}` en el archivo `/srv/nota`."
+
+[[solve]]
+run = "echo 'turno {{var.code}}' > /srv/nota"
+
+[[objectives]]
+id = "note"
+title = "La nota dice el turno"
+checks = [{ kind = "file", path = "/srv/nota", contains = "turno {{var.code}}" }]

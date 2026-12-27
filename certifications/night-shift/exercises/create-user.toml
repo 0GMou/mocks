@@ -1,0 +1,18 @@
+block = "accounts"
+title = "Crear a quien hace el turno"
+scenario = "shift"
+minutes = 3
+level = "easy"
+gives = ["user"]
+statement = "Crea el usuario `{{var.user}}`, con carpeta personal."
+
+[[solve]]
+run = "useradd -m {{var.user}}"
+
+[[objectives]]
+id = "user"
+title = "Existe el usuario {{var.user}}, con su carpeta"
+checks = [
+  { kind = "user", name = "{{var.user}}" },
+  { kind = "file", path = "/home/{{var.user}}", type = "directory", owner = "{{var.user}}" },
+]

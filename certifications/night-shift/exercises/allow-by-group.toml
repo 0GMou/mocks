@@ -1,0 +1,15 @@
+block = "accounts"
+title = "Dar permiso con un grupo"
+scenario = "shift"
+minutes = 3
+requires = ["user"]
+gives = ["administrator"]
+statement = "Haz que `{{var.user}}` pueda administrar el servidor, con el grupo `sudo`."
+
+[[solve]]
+run = "gpasswd -a {{var.user}} sudo"
+
+[[objectives]]
+id = "member"
+title = "{{var.user}} pertenece al grupo sudo"
+checks = [{ kind = "user", name = "{{var.user}}", groups = ["sudo"] }]

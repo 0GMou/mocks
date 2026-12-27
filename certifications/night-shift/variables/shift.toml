@@ -1,0 +1,17 @@
+[user]
+kind = "choice"
+values = ["nora", "iker", "vega", "unai"]
+
+[guest]
+kind = "choice"
+values = ["visita", "revisor", "prueba"]
+
+[number]
+kind = "integer"
+minimum = 2000
+maximum = 2999
+
+[code]
+kind = "integer"
+minimum = 100
+maximum = 999

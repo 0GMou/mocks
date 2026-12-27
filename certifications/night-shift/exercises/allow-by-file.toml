@@ -1,0 +1,16 @@
+block = "accounts"
+title = "Dar permiso con un archivo"
+scenario = "shift"
+minutes = 5
+level = "hard"
+requires = ["user"]
+gives = ["administrator"]
+statement = "Haz que `{{var.user}}` pueda administrar el servidor, con el archivo `/etc/sudoers.d/{{var.user}}`."
+
+[[solve]]
+run = "echo '{{var.user}} ALL=(ALL) ALL' > /etc/sudoers.d/{{var.user}}"
+
+[[objectives]]
+id = "file"
+title = "El archivo da permiso a {{var.user}}"
+checks = [{ kind = "file", path = "/etc/sudoers.d/{{var.user}}", contains = "{{var.user}}" }]

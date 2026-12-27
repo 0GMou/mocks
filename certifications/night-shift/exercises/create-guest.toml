@@ -1,0 +1,15 @@
+block = "accounts"
+title = "Crear a quien viene de visita"
+scenario = "shift"
+minutes = 3
+level = "easy"
+gives = ["guest"]
+statement = "Crea el usuario `{{var.guest}}`, con carpeta personal."
+
+[[solve]]
+run = "useradd -m {{var.guest}}"
+
+[[objectives]]
+id = "guest"
+title = "Existe el usuario {{var.guest}}"
+checks = [{ kind = "user", name = "{{var.guest}}" }]

@@ -1,0 +1,14 @@
+block = "files"
+title = "Cerrar el archivo del faro"
+scenario = "shift"
+minutes = 3
+level = "easy"
+statement = "Crea la carpeta `/srv/archivo-{{var.code}}`, en la que solo puede entrar `root`."
+
+[[solve]]
+run = "install -d -o root -g root -m 700 /srv/archivo-{{var.code}}"
+
+[[objectives]]
+id = "folder"
+title = "Solo root entra en la carpeta"
+checks = [{ kind = "file", path = "/srv/archivo-{{var.code}}", type = "directory", owner = "root", mode = "700" }]

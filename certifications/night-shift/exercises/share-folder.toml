@@ -1,0 +1,14 @@
+block = "files"
+title = "Preparar la carpeta del turno"
+scenario = "shift"
+minutes = 3
+requires = ["user"]
+statement = "Crea la carpeta `/srv/turno-{{var.code}}`, de `{{var.user}}` y de su grupo, en la que nadie más puede entrar."
+
+[[solve]]
+run = "install -d -o {{var.user}} -g {{var.user}} -m 770 /srv/turno-{{var.code}}"
+
+[[objectives]]
+id = "folder"
+title = "La carpeta tiene su dueño, su grupo y sus permisos"
+checks = [{ kind = "file", path = "/srv/turno-{{var.code}}", type = "directory", owner = "{{var.user}}", group = "{{var.user}}", mode = "770" }]

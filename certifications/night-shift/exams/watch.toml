@@ -1,0 +1,17 @@
+title = "La guardia"
+instructions = "Tres tareas a la vez en el mismo servidor, y dos preguntas."
+duration-minutes = 20
+pass = { score = 60, official = false }
+shared-machines = true
+
+[[sections]]
+id = "questions"
+title = "Preguntas"
+questions = ["accounts"]
+quotas = { accounts = 2 }
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["create-user", "create-numbered-user", "create-guest", "allow-by-group", "allow-by-file", "forbid", "forbid-and-delete", "share-folder", "close-folder", "leave-note"]
+draw = { accounts = 1, files = 2 }

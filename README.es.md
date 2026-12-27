@@ -16,6 +16,7 @@ Material para las pruebas automáticas de la [aplicación](https://github.com/0G
 | `windows-office` | Un servidor y un cliente Windows, y un dominio con los dos, instalados desde la ISO que aporta el alumno. Reinicios durante la preparación |
 | `network-devices` | Routers, un conmutador y dos ordenadores en Cisco Modeling Labs, con un examen de dos laboratorios. En español |
 | `lighthouse` | Lo que no tienen las demás: temario, vídeos, avisos, descargas y archivos traducidos, los tipos nuevos de pregunta, un examen por partes con sus tiempos y un descanso, un ejercicio que se comprueba en una máquina limpia, otro en el que se contesta con lo que se averigua y la página de una máquina. En inglés, con traducción completa al español |
+| `night-shift` | Prácticas, simulacros y tests que se sortean de una batería de ejercicios unidos por estados. En español |
 
 ## Lo que hace de nube y de servidor
 

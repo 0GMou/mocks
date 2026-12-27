@@ -1,0 +1,5 @@
+title = "El turno"
+introduction = "Cuidas esta noche el servidor del faro."
+lab = "server"
+variables = ["shift"]
+draw = { accounts = 4, files = 1 }

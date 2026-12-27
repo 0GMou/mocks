@@ -1,0 +1,14 @@
+block = "accounts"
+title = "Crear a quien hace el turno, con su número"
+scenario = "shift"
+minutes = 3
+gives = ["user"]
+statement = "Crea el usuario `{{var.user}}`, con carpeta personal y el número {{var.number}}."
+
+[[solve]]
+run = "useradd -m -u {{var.number}} {{var.user}}"
+
+[[objectives]]
+id = "user"
+title = "El usuario {{var.user}} tiene el número {{var.number}}"
+checks = [{ kind = "user", name = "{{var.user}}", uid = "{{var.number}}" }]

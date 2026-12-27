@@ -1,0 +1,10 @@
+title = "La ronda"
+instructions = "Tres tareas, cada una desde su propio punto de partida."
+duration-minutes = 20
+pass = { score = 60, official = false }
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["create-user", "create-numbered-user", "create-guest", "allow-by-group", "allow-by-file", "forbid", "forbid-and-delete", "share-folder", "close-folder", "leave-note"]
+draw = { accounts = 2, files = 1 }

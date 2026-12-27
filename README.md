@@ -16,6 +16,7 @@ Material for the automatic tests of the [application](https://github.com/0GMou/p
 | `windows-office` | A Windows server, a client and a domain with both, installed from the ISO that the learner provides. Restarts while it is prepared |
 | `network-devices` | Routers, a switch and two computers in Cisco Modeling Labs, with an exam of two labs. Spanish |
 | `lighthouse` | What the others do not have: a syllabus, videos, notices, downloads and translated files, the new kinds of question, an exam by parts with its own times and a rest, an exercise that is checked in a clean machine, another one that is answered with what is found out and the page of a machine. English, with a full Spanish translation |
+| `night-shift` | Practices, mock exams and tests that are drawn from a battery of exercises linked by states. Spanish |
 
 ## What stands in for clouds and servers
 

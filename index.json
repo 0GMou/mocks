@@ -625,6 +625,171 @@
       "version": "1.0.0"
     },
     {
+      "description": "Prácticas, simulacros y tests que se sortean de una batería de ejercicios unidos por estados.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "2e5dd1768686c849bc2d7d5ce04a63bcc1819f4a783b8409681a9f40504fd47f",
+          "size": 270
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "cb73844b40614c1f3a8989c294e5820674fc881a2af21767bf44c7cf1948b456",
+          "size": 352
+        },
+        {
+          "path": "exams/round.toml",
+          "sha256": "2d70fb864d47c931abdc0b894ec47e33603c3473ecb537c2d27417ff393a4d09",
+          "size": 413
+        },
+        {
+          "path": "exams/watch.toml",
+          "sha256": "ce01f698cf837f19418fb4156e39d795a7aa440612aa3b7cedd76948f217338f",
+          "size": 544
+        },
+        {
+          "path": "exercises/allow-by-file.toml",
+          "sha256": "645bd371bec8b6519e49de5616c0ad03bd17599ede34e1ac8b1c60ccfac4cca1",
+          "size": 514
+        },
+        {
+          "path": "exercises/allow-by-group.toml",
+          "sha256": "67be99b048ba836d6e37331611ea01aa9aaa9964ded3ab2eba627052933a365c",
+          "size": 416
+        },
+        {
+          "path": "exercises/close-folder.toml",
+          "sha256": "ad11fe78839aeac8ff4eff84cd228a562033f623bd23edaedf6995ab2e915379",
+          "size": 458
+        },
+        {
+          "path": "exercises/create-guest.toml",
+          "sha256": "76d7ffc676d2fb8b3b705f5ddbb426a02743ff80629972e05dc9198429371d75",
+          "size": 360
+        },
+        {
+          "path": "exercises/create-numbered-user.toml",
+          "sha256": "39996657c333d6bea33f82fec94c3b4384ac37b31fc19b6f487e88f4b8a81eb4",
+          "size": 448
+        },
+        {
+          "path": "exercises/create-user.toml",
+          "sha256": "8f9abc4d3cb596b62e4c42a5f1a2f9b90dfa289b1329b6f0299bb1d47d391bb1",
+          "size": 467
+        },
+        {
+          "path": "exercises/forbid-and-delete.toml",
+          "sha256": "641535f78442c24bc9eda9d4ec946e8e12aafe74a905c2417752a0b6865fa76d",
+          "size": 896
+        },
+        {
+          "path": "exercises/forbid.toml",
+          "sha256": "4402fb392959360b1c4f22758c70643cd55f808d0cb2bd68272311f823c8a455",
+          "size": 619
+        },
+        {
+          "path": "exercises/leave-note.toml",
+          "sha256": "61a54dff4ee09e89aecb16251633ea76253ac78375ad1974cd2f6754955f39f6",
+          "size": 356
+        },
+        {
+          "path": "exercises/share-folder.toml",
+          "sha256": "b422dbe7f2f9b2b01c9cf2d09fe4f37582d4f596f5a2cb9ef3dc9fa6c0995861",
+          "size": 562
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "1e70fa0ec292a43b8c11ed8c4aa420e484c5eaae67ff8f86d6967923cc56c868",
+          "size": 782
+        },
+        {
+          "path": "labs/server.toml",
+          "sha256": "5aa7463500a57aa0467dd360677287717853f5c14f14f531fc8df0634ae43eaa",
+          "size": 280
+        },
+        {
+          "path": "questions/accounts.toml",
+          "sha256": "95c51c2bc3bded4c54b2c65e378c626f6f6362937a347d405487c21b4c1f27f7",
+          "size": 769
+        },
+        {
+          "path": "scenarios/shift.toml",
+          "sha256": "ac3c1c85cf7e5fffefb55db9f94a09fa522c292931aae598822b5bfef95e4877",
+          "size": 148
+        },
+        {
+          "path": "variables/shift.toml",
+          "sha256": "4c28706412c05cba17272d1212f5259520caf325b10021ccacca528fc6198d8c",
+          "size": 241
+        }
+      ],
+      "folder": "certifications/night-shift",
+      "id": "night-shift",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "firmware": "uefi",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            },
+            {
+              "kind": "cloud",
+              "service": "aws"
+            },
+            {
+              "architecture": "arm64",
+              "kind": "cloud",
+              "service": "oci"
+            }
+          ],
+          "title": "Debian 13 / Ubuntu 24.04"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 8,
+          "id": "server",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 1024,
+            "minimum": 512
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "cloud:aws",
+            "cloud:oci",
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "El servidor del faro"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "exam",
+        "floating-timer",
+        "practice",
+        "tests"
+      ],
+      "standard": "1.0",
+      "title": "El turno de noche",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
       "description": "A Windows machine that the learner provides, a container and the account of the learner in a cloud.",
       "files": [
         {

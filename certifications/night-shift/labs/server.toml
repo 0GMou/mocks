@@ -1,0 +1,13 @@
+title = "El servidor del faro"
+
+[[machines]]
+id = "server"
+image = "debian"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 8
+interfaces = [{ network = "office", address = "10.31.0.10" }]
+
+[[networks]]
+id = "office"
+cidr = "10.31.0.0/24"

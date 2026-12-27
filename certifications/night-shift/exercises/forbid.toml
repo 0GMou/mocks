@@ -1,0 +1,21 @@
+block = "accounts"
+title = "Quitar el permiso"
+scenario = "shift"
+minutes = 3
+requires = ["administrator"]
+undoes = ["administrator"]
+statement = "`{{var.user}}` ya no debe poder administrar el servidor, de ninguna manera, pero conserva su cuenta."
+
+[[solve]]
+run = "gpasswd -d {{var.user}} sudo || true"
+
+[[solve]]
+run = "rm -f /etc/sudoers.d/{{var.user}}"
+
+[[objectives]]
+id = "forbidden"
+title = "{{var.user}} no puede administrar el servidor"
+checks = [
+  { kind = "command", run = "id -nG {{var.user}} | grep -qw sudo", exit-code = 1 },
+  { kind = "file", path = "/etc/sudoers.d/{{var.user}}", exists = false },
+]
