@@ -24,7 +24,7 @@ In the [application](https://github.com/0GMou/platform#get-started), open **Cata
 https://github.com/0GMou/mocks
 ```
 
-It is linked like any third-party catalog. If you do not want to create machines yet, start with `reading-room`. If you want a lab, `single-server` is the simplest one.
+It is linked like any third-party catalog. If you do not want to create machines yet, start with “Cartography of Lumen” (`reading-room`). If you want a lab, try “The lighthouse of Cantil” (`lighthouse`).
 
 ## Content
 

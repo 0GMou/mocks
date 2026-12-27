@@ -24,7 +24,7 @@ En la [aplicación](https://github.com/0GMou/platform/blob/main/README.es.md#emp
 https://github.com/0GMou/mocks
 ```
 
-Se vincula como cualquier catálogo de terceros. Si no quieres crear máquinas todavía, empieza por `reading-room`. Si quieres un laboratorio, `single-server` es el más sencillo.
+Se vincula como cualquier catálogo de terceros. Si no quieres crear máquinas todavía, empieza por «Cartografía de Lumen» (`reading-room`). Si quieres un laboratorio, «El servidor de Lumen» (`single-server`) es el más sencillo.
 
 ## Contenido
 
