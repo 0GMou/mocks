@@ -10,4 +10,8 @@ credentials = [{ machine = "r1", password = "{{var.password}}" }]
 [[objectives]]
 id = "secret"
 title = "La contraseña está puesta y no se puede leer"
-checks = [{ kind = "command", machine = "r1", run = "show running-config", output-matches = "(?m)^enable secret [589] " }]
+checks = [
+  { kind = "command", machine = "r1", run = "show running-config | include ^enable", output-matches = '^enable secret [589] \S+\s*$' },
+  # Whoever did not know it would stay outside.
+  { kind = "command", machine = "r1", run = "disable\nenable\nshow privilege", output-contains = "level is 15" },
+]

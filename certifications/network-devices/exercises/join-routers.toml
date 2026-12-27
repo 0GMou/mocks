@@ -27,7 +27,12 @@ end"""
 [[objectives]]
 id = "address"
 title = "r1 tiene su dirección"
-checks = [{ kind = "command", machine = "r1", run = "show running-config", output-contains = "ip address 172.20.0.1" }]
+checks = [{ kind = "command", machine = "r1", run = "show ip interface Ethernet0/0", output-matches = '(?s)Ethernet0/0 is up.*Internet address is 172\.20\.0\.1/30' }]
+
+[[objectives]]
+id = "other-address"
+title = "r2 tiene la suya"
+checks = [{ kind = "command", machine = "r2", run = "show ip interface Ethernet0/0", output-matches = '(?s)Ethernet0/0 is up.*Internet address is 172\.20\.0\.2/30' }]
 
 [[objectives]]
 id = "reach"

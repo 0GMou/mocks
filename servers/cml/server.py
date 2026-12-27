@@ -143,6 +143,8 @@ class Device(Console):
         self.asks = None
         self.secret = None
         self.is_awake = False
+        # Lines of the screen, and those that wait for a key to be shown.
+        self.height, self.left = 24, []
         self.vlans = {1: ["default", set(node.cards())]}
         self.others = []
         self.startup = node.folder / "startup"
@@ -178,6 +180,8 @@ class Device(Console):
         self.typed.put(content)
 
     def prompt(self):
+        if self.left:
+            return ""
         if self.asks:
             return self.asks[0]
         return f"{self.host}{self.mode}" if self.is_awake else ""
@@ -188,7 +192,9 @@ class Device(Console):
                 self.key(byte)
 
     def key(self, key):
-        if key == "\x03":
+        if self.left:
+            self.turn_page(key)
+        elif key == "\x03":
             self.line = ""
             if self.mode.startswith("("):
                 self.mode, self.place = "#", None
@@ -233,7 +239,7 @@ class Device(Console):
         elif words == ["exit"]:
             self.mode, self.is_awake = ">", False
         elif words[:2] == ["terminal", "length"]:
-            pass
+            self.height = int(words[2])
         elif words[0] == "ping" and len(words) == 2:
             self.ping(words[1])
         elif self.mode != "#":
@@ -244,15 +250,14 @@ class Device(Console):
         elif words == ["write", "memory"]:
             self.startup.write_text(self.written())
             self.say("Building configuration...\r\n[OK]\r\n")
-        elif words == ["show", "running-config"]:
-            text = self.written()
-            self.say(f"Building configuration...\r\n\r\nCurrent configuration : {len(text)} bytes\r\n")
-            self.say(text.replace("\n", "\r\n"))
-        elif words == ["show", "vlan", "brief"] and self.node.kind == "switch":
-            self.show_vlans()
-        elif words[0] == "show" and self.node.kind == "router":
-            said = self.node.frr("-c", line)
-            self.wrong() if "Unknown command" in said else self.say(said.replace("\n", "\r\n"))
+        elif words[0] == "show":
+            order, _, wanted = line.partition(" | include ")
+            said = self.shown(order)
+            if said is None:
+                self.wrong()
+            else:
+                self.left = [one for one in said.splitlines() if re.search(wanted, one)]
+                self.show_lines(self.height - 1 if self.height else len(self.left))
         else:
             self.wrong()
 
@@ -275,12 +280,67 @@ class Device(Console):
         came = int(came[1]) if came else 0
         self.say("!" * came + "." * (5 - came) + f"\r\nSuccess rate is {came * 20} percent ({came}/5)\r\n")
 
+    def shown(self, order):
+        """What an order that only looks says, or nothing if it is not one."""
+        words = order.split()[1:]
+        if words == ["running-config"]:
+            text = self.written()
+            return f"Building configuration...\n\nCurrent configuration : {len(text)} bytes\n{text}"
+        if words == ["privilege"]:
+            return "Current privilege level is 15\n"
+        if words == ["ip", "interface", "brief"]:
+            return self.show_cards()
+        if words[:2] == ["ip", "interface"] and (card := short("".join(words[2:]))) in self.node.cards():
+            return self.show_card(card)
+        if self.node.kind == "switch":
+            return self.show_vlans() if words == ["vlan", "brief"] else None
+        said = self.node.frr("-c", order)
+        return None if "Unknown command" in said else said
+
+    def show_lines(self, amount):
+        now, self.left = self.left[:amount], self.left[amount:]
+        self.say("".join(f"{line}\r\n" for line in now))
+        if self.left:
+            self.say(" --More-- ")
+
+    def turn_page(self, key):
+        self.say("\b" * 9 + " " * 9 + "\b" * 9)
+        if key not in "\r ":
+            self.left = []
+        self.show_lines(1 if key == "\r" else self.height - 1)
+        if not self.left:
+            self.say(self.prompt())
+
+    def state(self, card):
+        """Whether it is on, and its addresses."""
+        states = json.loads(run("ip", "-json", "address", "show", "dev", card, inside=self.node.space))
+        # Asked for one, older versions leave the rest empty.
+        found = next(one for one in states if one)
+        own = [f"{one['local']}/{one['prefixlen']}" for one in found["addr_info"] if one["family"] == "inet"]
+        return "UP" in found["flags"], own
+
+    def show_card(self, card):
+        is_on, own = self.state(card)
+        state = "up, line protocol is up" if is_on else "administratively down, line protocol is down"
+        address = f"Internet address is {own[0]}" if own else "Internet protocol processing disabled"
+        return f"Ethernet0/{card[3:]} is {state}\n  {address}\n"
+
+    def show_cards(self):
+        lines = ["Interface              IP-Address      OK? Method Status                Protocol"]
+        for card in self.node.cards():
+            is_on, own = self.state(card)
+            address = own[0].split("/")[0] if own else "unassigned"
+            state = "up                    up" if is_on else "administratively down down"
+            lines.append(f"Ethernet0/{card[3:]:<13}{address:<16}YES unset  {state}")
+        return "\n".join(lines)
+
     def show_vlans(self):
-        self.say("\r\nVLAN Name                             Status    Ports\r\n")
-        self.say("---- -------------------------------- --------- -------------------------------\r\n")
+        lines = ["", "VLAN Name                             Status    Ports"]
+        lines.append("---- -------------------------------- --------- -------------------------------")
         for number, (name, cards) in sorted(self.vlans.items()):
             ports = ", ".join(f"Et0/{card[3:]}" for card in sorted(cards))
-            self.say(f"{number:<4} {name:<32} active    {ports}\r\n")
+            lines.append(f"{number:<4} {name:<32} active    {ports}")
+        return "\n".join(lines)
 
     def configure(self, line):
         """Does one order of the configuration. Says whether it is one."""

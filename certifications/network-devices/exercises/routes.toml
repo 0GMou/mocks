@@ -35,4 +35,4 @@ checks = [{ kind = "command", machine = "r1", run = "show ip ospf neighbor", out
 id = "reach"
 title = "pc1 alcanza a pc2"
 points = 2
-checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 {{machine.pc2.address}}", output-contains = " 0% packet loss", retry-seconds = 60 }]
+checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 {{machine.pc2.address}}", output-contains = "1 packets received", retry-seconds = 60 }]

@@ -439,23 +439,23 @@
         },
         {
           "path": "exercises/join-routers.toml",
-          "sha256": "8be2c16e49bec02a3f6494e2d13e468922c47af3829106987d87d19779441df4",
-          "size": 943
+          "sha256": "dc09738f2f921f634c071bc253359d05aa963ab198a9ff6188790ef936b5bde8",
+          "size": 1221
         },
         {
           "path": "exercises/protect-router.toml",
-          "sha256": "60d14c145d4fbc14411aa176439dbeb4230d02de3e196b5aca32673d2e130e3a",
-          "size": 567
+          "sha256": "3dbcb4bab3a458aa3e152e11b6c8beea9c74357547495ad281bf40aa457c8941",
+          "size": 755
         },
         {
           "path": "exercises/routes.toml",
-          "sha256": "a021b9863ccee980700625a37cc91d9314d65fb679205989afb2c7ef2e9221ed",
-          "size": 1040
+          "sha256": "f6d4fa5b5e4eee119678321a84104e78be30d0d09221b8a62a2556efa3300a11",
+          "size": 1043
         },
         {
           "path": "exercises/separate.toml",
-          "sha256": "5641ccd4a6e147e1775d8a40b715f9b72c2bc5a88e0a2dab2afe6ead123a5ea9",
-          "size": 1217
+          "sha256": "655b8ae03adfec8f1ac5ce851fcca9c5b6f21fe93b33940601d60098b0ab2768",
+          "size": 1400
         },
         {
           "path": "images/computer.toml",
@@ -464,23 +464,23 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "67e1b3d254882506ae6f9ea01f62dd2c6075a5ef68886ba6413c8e9461e8035e",
-          "size": 747
+          "sha256": "5f12b1ea29d7e8a08d92eb01a66705b80caa3d185d3d6d037eb7a44c817fcaf2",
+          "size": 827
         },
         {
           "path": "images/switch.toml",
-          "sha256": "8718e57eaa4e26a95ea68ca5d2322d2279ee854aef3252b11356741dd8541df6",
-          "size": 753
+          "sha256": "27c640de3798cfe3840dbf86efe9c2c4bc14737b1ca9708fd0687faf1e3fd283",
+          "size": 833
         },
         {
           "path": "labs/floor.toml",
-          "sha256": "cc18612d3607dd33605ad18296f07cbdfa1cc6a24a8bb18e310e8ce09ef8db18",
-          "size": 948
+          "sha256": "307c6b3c3d4f8e0beda31b551e05da59046e879a2f42e2827520ff8391243d4e",
+          "size": 986
         },
         {
           "path": "labs/offices.toml",
-          "sha256": "fddcac8de5c1fec19cd489dd12ff9d37e1992d9b00429d13826ef516c9a63a1a",
-          "size": 1766
+          "sha256": "99ff448e2d0b8bd4d83a4032b6752d157b1a53a85e8bd47c319da66d37ec2a36",
+          "size": 1804
         },
         {
           "path": "lessons/console.md",

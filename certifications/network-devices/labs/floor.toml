@@ -42,8 +42,8 @@ end"""
 
 [[prepare]]
 machine = "pc1"
-run = "sudo ip link set eth0 up; sudo ip address add 10.60.0.1/24 dev eth0"
+run = "sudo ip link set eth0 up; sudo ip address add 10.60.0.1/24 dev eth0; sudo hostname pc1"
 
 [[prepare]]
 machine = "pc2"
-run = "sudo ip link set eth0 up; sudo ip address add 10.60.0.2/24 dev eth0"
+run = "sudo ip link set eth0 up; sudo ip address add 10.60.0.2/24 dev eth0; sudo hostname pc2"

@@ -68,8 +68,8 @@ end"""
 
 [[prepare]]
 machine = "pc1"
-run = "sudo ip link set eth0 up; sudo ip address add {{var.north-computer}}/24 dev eth0; sudo ip route replace default via {{var.north-router}}"
+run = "sudo ip link set eth0 up; sudo ip address add {{var.north-computer}}/24 dev eth0; sudo ip route replace default via {{var.north-router}}; sudo hostname pc1"
 
 [[prepare]]
 machine = "pc2"
-run = "sudo ip link set eth0 up; sudo ip address add {{var.south-computer}}/24 dev eth0; sudo ip route replace default via {{var.south-router}}"
+run = "sudo ip link set eth0 up; sudo ip address add {{var.south-computer}}/24 dev eth0; sudo ip route replace default via {{var.south-router}}; sudo hostname pc2"
