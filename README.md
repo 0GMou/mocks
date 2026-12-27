@@ -1,8 +1,30 @@
-# Mocks
+<div align="center">
 
-[Español](README.es.md)
+<img src="https://raw.githubusercontent.com/0GMou/platform/main/brand/banner.svg" alt="" width="100%">
 
-Fictional certifications for testing the [application](https://github.com/0GMou/platform). It is linked like any third-party catalog, and nothing here corresponds to a real certification.
+# Fake certifications, real tests
+
+The fictional catalog that the application is tested with.<br>
+Nothing in it corresponds to a real certification.
+
+[![CI](https://img.shields.io/github/actions/workflow/status/0GMou/mocks/ci.yml?branch=main&style=flat-square&label=tests&labelColor=181818)](https://github.com/0GMou/mocks/actions/workflows/ci.yml?query=branch%3Amain)
+[![License](https://img.shields.io/github/license/0GMou/mocks?style=flat-square&label=license&labelColor=181818&color=d1121c)](LICENSE)
+
+**English** · [Español](README.es.md)
+
+[Try it](#try-it) · [Content](#content) · [The application](https://github.com/0GMou/platform)
+
+</div>
+
+## Try it
+
+In the [application](https://github.com/0GMou/platform#get-started), open **Catalog**, choose **Link a catalog** and enter:
+
+```text
+https://github.com/0GMou/mocks
+```
+
+It is linked like any third-party catalog. If you do not want to create machines yet, start with `reading-room`. If you want a lab, `single-server` is the simplest one.
 
 ## Content
 
@@ -17,6 +39,8 @@ Fictional certifications for testing the [application](https://github.com/0GMou/
 | `network-devices` | Routers, a switch and two computers in Cisco Modeling Labs, with an exam of two labs. Spanish |
 | `lighthouse` | Everything that the version 0.3 of the format added: a syllabus, videos, notices, downloads and translated files, the new kinds of question, an exam by parts with its own times and a rest, an exercise that is checked in a clean machine and the page of a machine. English, with a full Spanish translation |
 
+## What stands in for clouds and servers
+
 Some environments cannot be used in every test, because they cost money or need a license. `servers/` has what answers instead of them, and nothing in it is a certification:
 
 | Folder | What it behaves like |
@@ -25,7 +49,9 @@ Some environments cannot be used in every test, because they cost money or need 
 | `servers/cml` | Cisco Modeling Labs |
 | `servers/proxmox` | A server of Proxmox VE, with its own packages |
 
-The [application](https://github.com/0GMou/platform#build) says which test uses each one.
+The [application](https://github.com/0GMou/platform/blob/main/docs/development.md#tests) says which test uses each one.
+
+## Change something
 
 After any change, run `validator index .` with the [validator](https://github.com/0GMou/standard#validator).
 
