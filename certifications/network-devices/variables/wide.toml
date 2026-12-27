@@ -1,4 +1,4 @@
 [password]
-type = "string"
+kind = "string"
 length = 10
 characters = "hexadecimal"

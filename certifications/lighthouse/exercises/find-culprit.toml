@@ -1,0 +1,46 @@
+block = "keeping"
+title = "Find who turned the lamp off"
+order = 3
+scenario = "tower"
+minutes = 5
+statement = """
+Last night somebody turned the lamp off without permission. `beacon` keeps everything that is done with it in `/var/log/lamp.log`, and the permissions are in `/etc/lamp-permissions`.
+
+Find out who it was, and turn the lamp on: `/etc/lamp` has to say `on`.
+"""
+hints = ["Look for `off` in the log.", "`grep off /var/log/lamp.log` leaves only a few lines."]
+solution = """
+`grep off /var/log/lamp.log` shows everybody who turned it off. Only one of them is not in `/etc/lamp-permissions`. Then:
+
+    echo on | sudo tee /etc/lamp
+"""
+
+[[prepare]]
+machine = "beacon"
+run = """
+echo off > /etc/lamp
+printf 'olga\\nsaul\\n' > /etc/lamp-permissions
+{
+  for hour in $(seq 10 23); do
+    echo "$hour:00 on olga"
+    echo "$hour:30 off saul"
+    [ "$hour" != 21 ] || echo "$hour:42 off {{var.culprit}}"
+  done
+} > /var/log/lamp.log
+"""
+
+[[solve]]
+machine = "beacon"
+run = "echo on > /etc/lamp"
+
+[[objectives]]
+id = "culprit"
+title = "Name of who turned it off without permission"
+points = 2
+advice = "The two files together say it: who turned it off, and who could."
+accepted = ["{{var.culprit}}"]
+
+[[objectives]]
+id = "lamp"
+title = "The lamp is on"
+checks = [{ kind = "file", machine = "beacon", path = "/etc/lamp", matches = "^on$" }]

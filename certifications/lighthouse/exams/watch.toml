@@ -3,6 +3,7 @@ instructions = "Two parts with their own time. You can rest between them."
 duration-minutes = 40
 pass = { score = 60, official = false }
 navigation = "by-section"
+penalty = 0.25
 feedback = "full"
 
 [[sections]]

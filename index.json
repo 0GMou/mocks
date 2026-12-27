@@ -10,7 +10,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "2c17ea334c0ce386b530a8a583d87150cd008b748a0453b5fcff545baeed508e",
+          "sha256": "d2448ecf6536ae73a61dbb6a1e2f96390ae4e27ea46c8acb424321de52b21766",
           "size": 308
         },
         {
@@ -75,7 +75,7 @@
         },
         {
           "path": "variables/keys.toml",
-          "sha256": "4bcb0bd9ca47ee3d037ae82d9d7a31e1927dbfaa1cead18886783d8ab07861aa",
+          "sha256": "bd0bd922e6c14437fc12160daf36a911eacb629468e05c234224870488d0280b",
           "size": 67
         }
       ],
@@ -85,6 +85,7 @@
       "images": [
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "debian",
           "sources": [
             {
@@ -140,7 +141,7 @@
         "internet-cut",
         "practice"
       ],
-      "standard": "0.3",
+      "standard": "1.0",
       "title": "El arranque de Lumen",
       "translations": {
         "en": {
@@ -151,7 +152,7 @@
       "version": "1.0.0"
     },
     {
-      "description": "Two machines that keep a lamp on. It uses everything that a certification can have since the version 0.3 of the format.",
+      "description": "Two machines that keep a lamp on. It uses the parts of the format that the other certifications do not have.",
       "files": [
         {
           "path": "CHANGELOG.es.md",
@@ -185,18 +186,23 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "62b4fecb647f2060ef2a2e76d724ca1b198bea188255fb7c16b37ebb7a56a12f",
-          "size": 1135
+          "sha256": "b8c5c64198a583ca56950216658523837e8d7a90b7ff7d05a94c5aa15e8901c7",
+          "size": 1124
         },
         {
           "path": "exams/watch.toml",
-          "sha256": "7a4e4fd1451146c374970552f0be7ddb6815b46363ee849be562c1245d2a8f55",
-          "size": 630
+          "sha256": "ccce3378e7bf8da8a0c3ef271c08f6696fd719b4e6dd891a80e2f7dc18cacf37",
+          "size": 645
         },
         {
           "path": "exercises/automate-beacon.toml",
           "sha256": "3c637d4fe877d7ca765b9743127b6200324f4995a850bb7f914ee8ba979860d7",
           "size": 1537
+        },
+        {
+          "path": "exercises/find-culprit.toml",
+          "sha256": "46a7e270b6df599bf8bdcbd66037bd377f6f98fe6705474c6f6c8f4266ad2fe8",
+          "size": 1342
         },
         {
           "path": "exercises/publish-panel.toml",
@@ -270,8 +276,8 @@
         },
         {
           "path": "translations/es/certification.toml",
-          "sha256": "584e9f9890695b222c12bc2567eead59a7e2efd9aa6d5555cd3b819948482cbe",
-          "size": 625
+          "sha256": "82761ffae98760ad684a87b3ad7aba5b0f95a492f041faa0a4674a424af1fd5c",
+          "size": 612
         },
         {
           "path": "translations/es/exams/watch.toml",
@@ -282,6 +288,11 @@
           "path": "translations/es/exercises/automate-beacon.toml",
           "sha256": "f4441143c67a81c3282387b1649702cc629fcaf57f30232a623fefc4a2505be7",
           "size": 897
+        },
+        {
+          "path": "translations/es/exercises/find-culprit.toml",
+          "sha256": "936e38c4de9c3c638c77e1777401145b3783797445b2d4dc5112d1ba62a3c166",
+          "size": 802
         },
         {
           "path": "translations/es/exercises/publish-panel.toml",
@@ -330,13 +341,13 @@
         },
         {
           "path": "variables/storm.toml",
-          "sha256": "e3533e3df765d1eef446e009e793095fd2cda7bd6302009c319e5368919e2fd3",
+          "sha256": "352922de359db7ec1a1d169a5744738b8991bb358d408c8af43f11c6b67c7088",
           "size": 54
         },
         {
           "path": "variables/tower.toml",
-          "sha256": "de218bd46410f6b52ad4cba1004004d34a9bbc4cf47134a54ce5f1d60d8952b1",
-          "size": 194
+          "sha256": "cc5ddbc49b950eefcd8688f964195e9570809e612fe24997b08efda5bf4ceb54",
+          "size": 267
         }
       ],
       "folder": "certifications/lighthouse",
@@ -345,6 +356,7 @@
       "images": [
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "debian",
           "sources": [
             {
@@ -397,11 +409,11 @@
         "tests",
         "theory"
       ],
-      "standard": "0.3",
+      "standard": "1.0",
       "title": "The lighthouse of Cantil",
       "translations": {
         "es": {
-          "description": "Dos máquinas que mantienen encendida una lámpara. Usa todo lo que puede tener una certificación desde la versión 0.3 del formato.",
+          "description": "Dos máquinas que mantienen encendida una lámpara. Usa las partes del formato que las demás certificaciones no tienen.",
           "title": "El faro de Cantil"
         }
       },
@@ -417,7 +429,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "cea96d60abf2c3abc4934bea1729a74b657ef8b6249febb8e4694b87a4dc3cc6",
+          "sha256": "e258bc9539ff3801f3fc5cd25b42c520ee9a9565eef28176626c744f7b99df61",
           "size": 335
         },
         {
@@ -492,17 +504,17 @@
         },
         {
           "path": "variables/offices.toml",
-          "sha256": "96b076f1d961127e0aebff9a62b522813791f8fcd159f9b7d30916d121afb76e",
+          "sha256": "58a861ddf25c709b4f3f6e312e2bdf1aac6de2a21f05cad10fe76072d86191e5",
           "size": 429
         },
         {
           "path": "variables/vlan.toml",
-          "sha256": "60e280259628a5a915edd90b9fe93a661e9770acb4a1b7ec7d25dada90039f3b",
+          "sha256": "0d19e983791d71fbd6ef13e2c43f4c552aea96089536612bf7c68bc5f4271c40",
           "size": 115
         },
         {
           "path": "variables/wide.toml",
-          "sha256": "dd8811e8ebfd872b611f831f356cb1d93f30caa1a6e6211328c5097e08258d1f",
+          "sha256": "719d5f87fe669c1652147114ab5f0305f2d3ae0cc617322aaa99b87f08cff93f",
           "size": 66
         }
       ],
@@ -512,6 +524,7 @@
       "images": [
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "computer",
           "sources": [
             {
@@ -524,6 +537,7 @@
         },
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "router",
           "license": {
             "name": "Cisco Modeling Labs",
@@ -542,6 +556,7 @@
         },
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "switch",
           "license": {
             "name": "Cisco Modeling Labs",
@@ -604,7 +619,7 @@
         "practice",
         "theory"
       ],
-      "standard": "0.3",
+      "standard": "1.0",
       "title": "La red de Faro",
       "translations": {},
       "version": "1.0.0"
@@ -619,7 +634,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "b275eb27168be921a1c62887293d2291006e90d28deb87e527a358ff830771c3",
+          "sha256": "7e20f4b049427ea903b41fcd2c366c41835c9a356f5b9e86c7a1cd15df0b5e26",
           "size": 411
         },
         {
@@ -694,6 +709,7 @@
       "images": [
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "debian-container",
           "sources": [
             {
@@ -705,6 +721,7 @@
         },
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "windows-server",
           "license": {
             "expires-days": 180,
@@ -791,7 +808,7 @@
         "license-notices",
         "practice"
       ],
-      "standard": "0.3",
+      "standard": "1.0",
       "title": "The offices of Lumen",
       "translations": {},
       "version": "1.1.0"
@@ -811,7 +828,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "f1e311c5208354f973a0544cdc4afb7a8afe269595ad71c40e61bfaec6f60ee9",
+          "sha256": "8260c7ede27ef53265f3ed5c5eae0c9c6e6e425de34869fe2955d88a0a6a43d0",
           "size": 402
         },
         {
@@ -891,7 +908,7 @@
         },
         {
           "path": "variables/journey.toml",
-          "sha256": "2b26289b1b0e2d6f0c800ad19a3db31c5220fa34ebfc48015905ca0631ca76fa",
+          "sha256": "d5ee5d4f49ba2430b9883bffa1ae310b00bd79b4d2362d05c451f44e0348ccc0",
           "size": 114
         }
       ],
@@ -907,7 +924,7 @@
         "tests",
         "theory"
       ],
-      "standard": "0.2",
+      "standard": "1.0",
       "title": "Cartografía de Lumen",
       "translations": {
         "en": {
@@ -927,7 +944,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "68ffd30d76a5377aea48e4c8d317d276d201e6230f526b0dce919807763efee3",
+          "sha256": "6aed3ffef9b807ccae0b37fcc5c8383be938762e58793594747fa4df1269e2ff",
           "size": 340
         },
         {
@@ -1037,7 +1054,7 @@
         },
         {
           "path": "variables/crew.toml",
-          "sha256": "29f7ef3200d397d07c10e4d396c8cc357f142bbb21b68ee45226ff05d4652412",
+          "sha256": "949857af428e187c2585d27d18a6fc45e89fd617ec10f66556669890b3cccef0",
           "size": 236
         }
       ],
@@ -1047,6 +1064,7 @@
       "images": [
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "debian",
           "sources": [
             {
@@ -1104,7 +1122,7 @@
         "procedure-log",
         "reference-material"
       ],
-      "standard": "0.2",
+      "standard": "1.0",
       "title": "El servidor de Lumen",
       "translations": {
         "en": {
@@ -1124,7 +1142,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "f13727052f94c8470ebfdc69c5a76b72aeff0cfec157a41286c0e6e4422da145",
+          "sha256": "617ae2b4d201dd9eb325fe8567bb7618a2a587dfb960cceedc502c2a056f6ff4",
           "size": 452
         },
         {
@@ -1244,12 +1262,12 @@
         },
         {
           "path": "variables/network.toml",
-          "sha256": "00b946a99deaae95cb9362cb5e704485a43a4ccb43f5d257532a61fde707e26c",
+          "sha256": "4133daada0a367ccf45fa4b9b13c1ee4096844fb965a34fb3bc25566d3fac1be",
           "size": 440
         },
         {
           "path": "variables/notice.toml",
-          "sha256": "7e85aabbffe669d3333e6b64d73083bf6ff59bad03daf9ceaf75b8713e4a4ac8",
+          "sha256": "91f2355f6b02fabacae2baaaf55cb0935dc0c63a72077d4095c479949a17507f",
           "size": 266
         }
       ],
@@ -1259,6 +1277,7 @@
       "images": [
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "debian",
           "sources": [
             {
@@ -1332,7 +1351,7 @@
         "reference-material",
         "theory"
       ],
-      "standard": "0.3",
+      "standard": "1.0",
       "title": "The network of Lumen",
       "translations": {
         "es": {
@@ -1352,7 +1371,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "9c894b4e5335d17fc005e29239d5368c36281b0335d98b5ef7ffa535c5534372",
+          "sha256": "f2be8f125c9ff8768c56e817689b12d51e34a1d1b60c95c56be486693e2fc06b",
           "size": 358
         },
         {
@@ -1442,7 +1461,7 @@
         },
         {
           "path": "variables/people.toml",
-          "sha256": "6558bf6d7ffbea8943c9e2450ce1b1e365d903f27853c0eef25e1ffc1e1a3575",
+          "sha256": "66622050c69d7c3555428055a7e4661ec0d5e515a3cf14de0cfd3cfa2ce71578",
           "size": 59
         }
       ],
@@ -1452,6 +1471,7 @@
       "images": [
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "client",
           "license": {
             "name": "Windows 11",
@@ -1473,6 +1493,7 @@
         },
         {
           "architecture": "x86-64",
+          "firmware": "uefi",
           "id": "server",
           "license": {
             "name": "Windows Server 2025",
@@ -1560,7 +1581,7 @@
         "practice",
         "procedure-log"
       ],
-      "standard": "0.3",
+      "standard": "1.0",
       "title": "The desks of Vela",
       "translations": {},
       "version": "1.0.0"
@@ -1568,6 +1589,6 @@
   ],
   "description": "Certificaciones ficticias para probar la aplicación.",
   "language": "es",
-  "standard": "0.3",
+  "standard": "1.0",
   "title": "Pruebas"
 }

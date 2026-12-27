@@ -1,9 +1,9 @@
 [sales-vlan]
-type = "integer"
+kind = "integer"
 minimum = 10
 maximum = 99
 
 [stock-vlan]
-type = "integer"
+kind = "integer"
 minimum = 100
 maximum = 199

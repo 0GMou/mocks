@@ -1,5 +1,5 @@
 title = "El faro de Cantil"
-description = "Dos máquinas que mantienen encendida una lámpara. Usa todo lo que puede tener una certificación desde la versión 0.3 del formato."
+description = "Dos máquinas que mantienen encendida una lámpara. Usa las partes del formato que las demás certificaciones no tienen."
 
 [blocks.lamp]
 title = "La lámpara"

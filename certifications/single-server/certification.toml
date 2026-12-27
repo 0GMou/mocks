@@ -1,4 +1,4 @@
-standard = "0.2"
+standard = "1.0"
 id = "single-server"
 version = "1.1.0"
 language = "es"
