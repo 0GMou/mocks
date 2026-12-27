@@ -1,30 +1,8 @@
-<div align="center">
+# Test catalog
 
-<img src="https://raw.githubusercontent.com/0GMou/platform/main/brand/banner.svg" alt="" width="100%">
+[Español](README.es.md)
 
-# Fake certifications, real tests
-
-The fictional catalog that the application is tested with.<br>
-Nothing in it corresponds to a real certification.
-
-[![CI](https://img.shields.io/github/actions/workflow/status/0GMou/mocks/ci.yml?branch=main&style=flat-square&label=tests&labelColor=181818)](https://github.com/0GMou/mocks/actions/workflows/ci.yml?query=branch%3Amain)
-[![License](https://img.shields.io/github/license/0GMou/mocks?style=flat-square&label=license&labelColor=181818&color=d1121c)](LICENSE)
-
-**English** · [Español](README.es.md)
-
-[Try it](#try-it) · [Content](#content) · [The application](https://github.com/0GMou/platform)
-
-</div>
-
-## Try it
-
-In the [application](https://github.com/0GMou/platform#get-started), open **Catalog**, choose **Link a catalog** and enter:
-
-```text
-https://github.com/0GMou/mocks
-```
-
-It is linked like any third-party catalog. If you do not want to create machines yet, start with “Cartography of Lumen” (`reading-room`). If you want a lab, try “The lighthouse of Cantil” (`lighthouse`).
+Material for the automatic tests of the [application](https://github.com/0GMou/platform). Its certifications are fictional, change without notice and are of no use for studying.
 
 ## Content
 
@@ -57,7 +35,7 @@ After any change, run `validator index .` with the [validator](https://github.co
 
 ## Contributing and security
 
-See the [contribution rules](https://github.com/0GMou/platform/blob/main/CONTRIBUTING.md) and the [security policy](https://github.com/0GMou/platform/blob/main/SECURITY.md), shared by the four repositories of the project.
+See the [contribution rules](https://github.com/0GMou/platform/blob/main/CONTRIBUTING.md) and the [security policy](https://github.com/0GMou/platform/blob/main/SECURITY.md).
 
 ## License
 

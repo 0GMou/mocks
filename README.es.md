@@ -1,30 +1,8 @@
-<div align="center">
+# Catálogo de pruebas
 
-<img src="https://raw.githubusercontent.com/0GMou/platform/main/brand/banner.svg" alt="" width="100%">
+[English](README.md)
 
-# Certificaciones de mentira, pruebas de verdad
-
-El catálogo ficticio con el que se prueba la aplicación.<br>
-Nada de lo que contiene corresponde a una certificación real.
-
-[![CI](https://img.shields.io/github/actions/workflow/status/0GMou/mocks/ci.yml?branch=main&style=flat-square&label=pruebas&labelColor=181818)](https://github.com/0GMou/mocks/actions/workflows/ci.yml?query=branch%3Amain)
-[![Licencia](https://img.shields.io/github/license/0GMou/mocks?style=flat-square&label=licencia&labelColor=181818&color=d1121c)](LICENSE)
-
-[English](README.md) · **Español**
-
-[Probarlo](#probarlo) · [Contenido](#contenido) · [La aplicación](https://github.com/0GMou/platform/blob/main/README.es.md)
-
-</div>
-
-## Probarlo
-
-En la [aplicación](https://github.com/0GMou/platform/blob/main/README.es.md#empezar), abre **Catálogo**, elige **Vincular un catálogo** y escribe:
-
-```text
-https://github.com/0GMou/mocks
-```
-
-Se vincula como cualquier catálogo de terceros. Si no quieres crear máquinas todavía, empieza por «Cartografía de Lumen» (`reading-room`). Si quieres un laboratorio, «El servidor de Lumen» (`single-server`) es el más sencillo.
+Material para las pruebas automáticas de la [aplicación](https://github.com/0GMou/platform/blob/main/README.es.md). Las certificaciones son ficticias, cambian sin aviso y no sirven para estudiar.
 
 ## Contenido
 
@@ -57,7 +35,7 @@ Después de cualquier cambio, ejecuta `validator index .` con el [validador](htt
 
 ## Contribuir y seguridad
 
-Consulta las [normas de contribución](https://github.com/0GMou/platform/blob/main/CONTRIBUTING.md) y la [política de seguridad](https://github.com/0GMou/platform/blob/main/SECURITY.md), comunes a los cuatro repositorios del proyecto.
+Consulta las [normas de contribución](https://github.com/0GMou/platform/blob/main/CONTRIBUTING.md) y la [política de seguridad](https://github.com/0GMou/platform/blob/main/SECURITY.md).
 
 ## Licencia
 
