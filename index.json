@@ -15,13 +15,13 @@
         },
         {
           "path": "exercises/install-blank.toml",
-          "sha256": "f0cb5a2452fcae7d82e00a68bd7239caf7efe97d0296eca609219721800199c5",
-          "size": 1272
+          "sha256": "edac358d3b8d7b603ba38bd128d81eae8bc0cce34db19fcda45d0ff9ebe596bd",
+          "size": 1575
         },
         {
           "path": "exercises/serve-network.toml",
-          "sha256": "8a3c9ab1b8e8ece1c19ab0c959bc27c7ef5aef13381ad7c67f9a6046c6483485",
-          "size": 1462
+          "sha256": "9c9562282e085e8381813c501bdcfa80e9e6d7a354949d79fba823b78551960b",
+          "size": 1557
         },
         {
           "path": "images/debian.toml",
@@ -40,8 +40,8 @@
         },
         {
           "path": "scripts/serve-network.sh",
-          "sha256": "39d7f512edcdbf1733265564599d469aa62340ab468ce87c8735a5fc8f52bf25",
-          "size": 829
+          "sha256": "3c0a0b7797ebb3848f9ed8323f56b5c26577282f375b0cd76f6d68477cbc1143",
+          "size": 1062
         }
       ],
       "folder": "certifications/bare-rack",
@@ -557,18 +557,18 @@
         },
         {
           "path": "exercises/name-router.toml",
-          "sha256": "7dfa64e9b4d76108c163f52bb155d07f2b4908b7969aee89dd9aea47d32342b8",
-          "size": 783
+          "sha256": "780b8f1368685bd9ef1fc0c404cde008ecc09199124e299d6b1047b82fe410ad",
+          "size": 885
         },
         {
           "path": "images/chr-old.toml",
-          "sha256": "ee6280c29abad7ae5d75260b919ef57a448915781eb2c7df9cf7c2942bba15d0",
-          "size": 1004
+          "sha256": "c016f88af5210def2e8f3a258e447d2fc9d958f9325df5cc0bf07b1e4d9fef94",
+          "size": 1104
         },
         {
           "path": "images/chr.toml",
-          "sha256": "7b4fab68a1d795ae52e492b134ca3d956ec51b6d816622b276e88652eb969f14",
-          "size": 1007
+          "sha256": "ff785ac718eec5c9b0d0baee79f995250bc0128c10670f19c13d028f3f7400f1",
+          "size": 1107
         },
         {
           "path": "images/debian-bios.toml",

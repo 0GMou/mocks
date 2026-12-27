@@ -15,6 +15,7 @@ Con `dnsmasq`, y solo por la tarjeta del armario:
 hints = [
   "El instalador está en `https://deb.debian.org/debian/dists/trixie/main/installer-amd64/current/images/netboot/netboot.tar.gz`.",
   "`dhcp-host`, `dhcp-boot`, `enable-tftp` y `tftp-root` son las opciones de `dnsmasq` que hacen falta.",
+  "Con `dhcp-no-override`, el cargador sabe de qué carpeta ha salido y busca ahí el resto.",
 ]
 
 [[solve]]

@@ -14,9 +14,9 @@ Instala Debian 13 en `blank` sin tocar nada en él más que su botón de encendi
 `server` tiene que darle también la salida a internet, y las respuestas del instalador.
 """
 hints = [
-  "El instalador lee sus respuestas de una dirección: `auto=true priority=critical url=http://…/preseed.cfg` detrás de `linux`, en `grub.cfg`.",
+  "El instalador lee sus respuestas de una dirección: `auto=true priority=critical hostname=blank domain= url=http://…/preseed.cfg` detrás de `linux`, en `grub.cfg`.",
   "Para que `blank` salga a internet, `server` tiene que reenviar lo suyo (`net.ipv4.ip_forward`) y ponerle su propia dirección (`masquerade`, en `nftables`).",
-  "En la consola serie no se ve nada si no se añade `console=ttyS0`.",
+  "Con la receta `atomic`, el instalador puede no encontrar sitio para la memoria de intercambio en un disco de 8 GiB: una sin ella (`expert_recipe` y `no_swap`) cabe.",
 ]
 
 [[objectives]]
@@ -24,6 +24,11 @@ id = "answers"
 title = "Blank contesta por SSH"
 points = 2
 checks = [{ kind = "port", machine = "blank", from = "server", port = 22, retry-seconds = 60 }]
+
+[[objectives]]
+id = "name"
+title = "Se llama blank"
+checks = [{ kind = "command", machine = "server", run = "grep -c ' blank ' /var/lib/misc/dnsmasq.leases", output-equals = "1" }]
 
 [[objectives]]
 id = "system"

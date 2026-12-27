@@ -7,6 +7,8 @@ level = "easy"
 reboot = true
 statement = """
 `wrt` se tiene que llamar `{{var.name}}`, también después de que se le vaya la luz. Hazlo con `uci`, sin editar `/etc/config/system` con `vi`.
+
+`uci commit` escribe el archivo, pero tarda unos segundos en llegar al disco: acaba con `sync`.
 """
 
 [[solve]]
@@ -14,6 +16,7 @@ machine = "wrt"
 run = """
 uci set system.@system[0].hostname={{var.name}}
 uci commit system
+sync
 """
 
 [[objectives]]

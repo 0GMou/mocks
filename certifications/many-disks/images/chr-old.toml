@@ -13,7 +13,8 @@ answers = [
   { when = 'new password>\s*$', write = "Brisa-2026" },
 ]
 configuration = "/export"
-start-seconds = 240
+# The keys that Anvil presses while it makes its own ones accept the licence, and it has 110 pages.
+start-seconds = 480
 
 [license]
 name = "CHR Free"

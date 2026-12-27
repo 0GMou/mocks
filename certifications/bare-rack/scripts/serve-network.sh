@@ -15,8 +15,12 @@ dhcp-host=$MACHINE_BLANK_MAC,$MACHINE_BLANK_ADDRESS
 dhcp-option=option:router,$MACHINE_SERVER_ADDRESS
 dhcp-option=option:dns-server,$MACHINE_SERVER_ADDRESS
 dhcp-boot=debian-installer/amd64/bootnetx64.efi
+# Without it the firmware does not tell the loader in which folder it was.
+dhcp-no-override
 enable-tftp
 tftp-root=/srv/tftp
+# What /etc/resolv.conf names is systemd-resolved, and dnsmasq does not ask this same computer.
+resolv-file=/run/systemd/resolve/resolv.conf
 END
 systemctl enable dnsmasq
 systemctl restart dnsmasq
