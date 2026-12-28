@@ -1,0 +1,16 @@
+title = "CentOS 7 (tar.gz)"
+os = "linux"
+architecture = "x86-64"
+# Its disk has nothing for UEFI.
+firmware = "bios"
+initialization = "cloud-init"
+
+# Its systemd is older than the way in of Hyper-V and KVM. Proxmox has another one.
+[[sources]]
+kind = "disk"
+providers = ["proxmox"]
+url = "https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud-2003.raw.tar.gz"
+format = "raw"
+packaging = "tar-gzip"
+checksum = "sha256:100e0fd9ffde6259fa9156090bf11258124a6ade8c91ea6f43cb47cca07f7b0e"
+size-mib = 352

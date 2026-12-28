@@ -1,0 +1,44 @@
+title = "Una puerta y un ordenador"
+keep-prepared = true
+
+[[networks]]
+id = "office"
+cidr = "10.82.0.0/24"
+
+[[networks]]
+id = "cable"
+kind = "link"
+
+[[machines]]
+id = "wrt"
+image = "openwrt"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 256 }
+disk-gib = 1
+interfaces = [{ network = "office", address = "10.82.0.1" }, { network = "cable" }]
+pages = [{ id = "luci", title = "El panel del router", port = 80 }]
+
+[[machines]]
+id = "desk"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "cable" }, { network = "office" }]
+
+[[prepare]]
+machine = "wrt"
+run = """
+uci set system.@system[0].hostname=puerta
+uci commit system
+sync
+"""
+
+[[prepare]]
+machine = "desk"
+file = "files/publish.service"
+to = "/etc/systemd/system/publish.service"
+
+[[prepare]]
+machine = "desk"
+run = "install -d -o student /srv/publico && systemctl enable --now publish"

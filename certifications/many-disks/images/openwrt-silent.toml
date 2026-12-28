@@ -1,0 +1,14 @@
+title = "OpenWrt 25.12 (sin más que su consola)"
+os = "other"
+architecture = "x86-64"
+credentials = { user = "root", password = "" }
+
+# Without `shell` nobody but the learner talks with it.
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/openwrt-25.12.7-x86-64-generic-ext4-combined-efi.img.gz"
+format = "raw"
+packaging = "gzip"
+checksum = "sha256:774ebdb6b35f7fc3e02f2ad6a5461854e90175c94ce896ac7ab5a960819f20a1"
+size-mib = 14

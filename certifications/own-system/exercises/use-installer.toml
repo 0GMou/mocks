@@ -1,0 +1,15 @@
+block = "systems"
+title = "Usar un instalador sin respuestas"
+scenario = "loose-installer"
+order = 5
+minutes = 1
+level = "easy"
+statement = "Este ejercicio no se puede empezar, y está aquí para ver cómo lo dice la aplicación: su sistema solo está en un instalador, y nadie ha escrito cómo se instala. Si empezara, bastaría con escribir `hola` en `/etc/motd`."
+
+[[solve]]
+run = "echo hola > /etc/motd"
+
+[[objectives]]
+id = "greeting"
+title = "Saluda"
+checks = [{ kind = "file", path = "/etc/motd", contains = "hola" }]

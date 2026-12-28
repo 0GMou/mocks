@@ -1,0 +1,4 @@
+title = "Con un disco o con un instalador"
+introduction = "`keeper` puede ser un AlmaLinux, si das su disco, o un Red Hat, si das su instalador. Para estos ejercicios son iguales."
+lab = "own-hat"
+variables = ["labels"]

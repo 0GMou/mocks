@@ -1,0 +1,13 @@
+title = "Debian 13, sin instalar"
+os = "linux"
+architecture = "x86-64"
+initialization = "cloud-init"
+
+# Nothing says how to install it, so no computer can use it. The validator warns about it.
+[[sources]]
+kind = "learner"
+id = "installer"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://www.debian.org/distrib/netinst"
+format = "iso"
+instructions = "No hace falta que lo descargues: esta certificación no sabe instalarlo."

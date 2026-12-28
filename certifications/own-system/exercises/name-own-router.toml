@@ -1,0 +1,25 @@
+block = "systems"
+title = "Dar nombre a tu router"
+scenario = "own-router"
+order = 1
+minutes = 5
+level = "easy"
+reboot = true
+statement = """
+`gate` se tiene que llamar `{{var.name}}`, también después de que se le vaya la luz.
+
+`uci commit` escribe el archivo, pero tarda unos segundos en llegar al disco: acaba con `sync`.
+"""
+hints = ["El nombre está en `system.@system[0].hostname`."]
+
+[[solve]]
+run = """
+uci set system.@system[0].hostname={{var.name}}
+uci commit system
+sync
+"""
+
+[[objectives]]
+id = "name"
+title = "Se llama como se pide"
+checks = [{ kind = "command", run = "uci get system.@system[0].hostname", output-equals = "{{var.name}}" }]

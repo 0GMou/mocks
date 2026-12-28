@@ -1,0 +1,45 @@
+title = "Un campus"
+
+[[networks]]
+id = "first"
+kind = "link"
+
+[[networks]]
+id = "second"
+kind = "link"
+
+[[networks]]
+id = "third"
+kind = "link"
+
+[[machines]]
+id = "s1"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "first" }]
+
+[[machines]]
+id = "s2"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "first" }, { network = "second" }]
+
+[[machines]]
+id = "s3"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "second" }, { network = "third" }]
+
+[[machines]]
+id = "s4"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "third" }]

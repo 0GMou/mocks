@@ -281,8 +281,9 @@ class Device(Console):
             self.say("Enter configuration commands, one per line.  End with CNTL/Z.\r\n")
             self.mode = "(config)#"
         elif words == ["write", "memory"]:
-            self.startup.write_text(self.written())
-            self.say("Building configuration...\r\n[OK]\r\n")
+            self.save()
+        elif words == ["copy", "running-config", "startup-config"]:
+            self.asks = ("Destination filename [startup-config]? ", self.save_as)
         elif words[0] == "show":
             order, _, wanted = line.partition(" | include ")
             said = self.shown(order)
@@ -291,6 +292,17 @@ class Device(Console):
             else:
                 self.left = [one for one in said.splitlines() if re.search(wanted, one)]
                 self.show_lines(self.height - 1 if self.height else len(self.left))
+        else:
+            self.wrong()
+
+    def save(self):
+        self.startup.write_text(self.written())
+        self.say("Building configuration...\r\n[OK]\r\n")
+
+    def save_as(self, name):
+        self.asks = None
+        if name in ("", "startup-config"):
+            self.save()
         else:
             self.wrong()
 
@@ -428,6 +440,8 @@ class Device(Console):
         elif words == ["switchport", "mode", "access"]:
             pass
         elif words[:3] == ["switchport", "access", "vlan"] and self.place:
+            if int(words[3]) not in self.vlans:
+                self.say(f"% Access VLAN does not exist. Creating vlan {words[3]}\r\n")
             self.move(self.place[1], int(words[3]))
         elif words[-1] == "shutdown" and self.place:
             state = "up" if words[0] == "no" else "down"

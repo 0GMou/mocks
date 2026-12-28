@@ -1,0 +1,9 @@
+[Unit]
+Description=Lo que este ordenador publica
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8000 --directory /srv/publico
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

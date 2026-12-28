@@ -1,0 +1,35 @@
+block = "systems"
+title = "Dar de alta a quien guarda el almacén"
+scenario = "own-hat"
+order = 2
+minutes = 6
+statement = """
+Crea en `keeper`, con `useradd`, el usuario `guarda`:
+
+- es también del grupo `almacen`, que todavía no existe;
+- su contraseña es `{{var.key}}`.
+
+Hazlo bien a la primera: usar `userdel` deja el ejercicio a cero.
+"""
+hints = ["Un usuario se añade a otros grupos con `useradd -G`, o después con `usermod -aG`."]
+
+[[tool-limits]]
+program = "userdel"
+
+[[solve]]
+run = "groupadd almacen && useradd -m -G almacen guarda && echo 'guarda:{{var.key}}' | chpasswd"
+
+[[objectives]]
+id = "user"
+title = "El usuario existe y es del grupo"
+checks = [{ kind = "user", name = "guarda", groups = ["almacen"] }]
+
+[[objectives]]
+id = "password"
+title = "Su contraseña es la que se pide"
+checks = [{ kind = "user", name = "guarda", password = "{{var.key}}" }]
+
+[[objectives]]
+id = "way"
+title = "Se ha hecho con useradd"
+checks = [{ kind = "procedure", used = [{ program = "useradd", arguments = "guarda" }] }]

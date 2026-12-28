@@ -1,0 +1,24 @@
+block = "systems"
+title = "Poner el reloj en marcha"
+scenario = "own-hat"
+order = 3
+minutes = 4
+level = "easy"
+statement = "El servicio `chronyd`, que pone `keeper` en hora, está apagado. Tiene que estar en marcha y arrancar con el sistema."
+hints = ["`systemctl enable --now` hace las dos cosas."]
+
+[[prepare]]
+run = "systemctl disable --now chronyd"
+
+[[solve]]
+run = "systemctl enable --now chronyd"
+
+[[objectives]]
+id = "clock"
+title = "El reloj está en marcha, y arrancará solo"
+checks = [{ kind = "service", name = "chronyd", running = true, enabled = true }]
+
+[[objectives]]
+id = "seen"
+title = "Cualquier usuario lo ve en marcha"
+checks = [{ kind = "command", as-learner = true, run = "id -un; systemctl is-active chronyd", output-equals = "student\nactive" }]

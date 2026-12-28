@@ -1,0 +1,5 @@
+title = "Start the clock"
+statement = "The service `chronyd`, which keeps the time of `keeper`, is off. It has to be running and to start with the system."
+hints = ["`systemctl enable --now` does both things."]
+objectives.clock.title = "The clock is running, and will start by itself"
+objectives.seen.title = "Any user sees it running"

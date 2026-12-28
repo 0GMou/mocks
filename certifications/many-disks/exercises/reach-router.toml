@@ -1,0 +1,37 @@
+block = "routers"
+title = "Dar al router su dirección"
+scenario = "gateway"
+order = 6
+minutes = 8
+reboot = true
+statement = """
+`wrt` todavía tiene la dirección de fábrica, `192.168.1.1`, y nadie de la oficina lo alcanza.
+
+Da a su interfaz `lan` la dirección `{{machine.wrt.address}}/24`, también después de que se le vaya la luz. Desde `desk` se tiene que ver su página, `http://{{machine.wrt.address}}`.
+"""
+hints = ["La dirección está en `network.lan.ipaddr`. Después de `uci commit network`, `/etc/init.d/network restart` la pone en marcha."]
+
+[[solve]]
+machine = "wrt"
+run = """
+uci delete network.lan.ipaddr
+uci set network.lan.ipaddr={{machine.wrt.address}}
+uci set network.lan.netmask=255.255.255.0
+uci commit network
+sync
+/etc/init.d/network restart
+"""
+
+[[objectives]]
+id = "address"
+title = "El router tiene su dirección"
+checks = [{ kind = "command", machine = "wrt", run = "ip -4 address show br-lan", output-contains = "{{machine.wrt.address}}/24", retry-seconds = 30 }]
+
+[[objectives]]
+id = "page"
+title = "Desde `desk` se ve su página"
+points = 2
+checks = [
+  { kind = "command", machine = "desk", run = "ping -c 1 -W 2 {{machine.wrt.address}}", retry-seconds = 60 },
+  { kind = "command", machine = "desk", run = "curl -sf -m 5 -o /dev/null http://{{machine.wrt.address}}/", retry-seconds = 30 },
+]

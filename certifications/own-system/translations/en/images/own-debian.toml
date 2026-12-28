@@ -1,0 +1,2 @@
+license.notice = "The term is invented: Debian does **not** expire."
+sources.official-disk.instructions = "Download `debian-13-genericcloud-amd64-20261217-2695.qcow2`. The other files of that page are **not** admitted."

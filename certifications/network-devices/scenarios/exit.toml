@@ -1,0 +1,3 @@
+title = "La salida"
+introduction = "`gate` está en `{{machine.gate.address}}` y `pc1` en `{{machine.pc1.address}}`, detrás de su `Ethernet0/0`. A internet se sale por `Ethernet0/2` de `gate`, que recibe su dirección de fuera."
+lab = "exit"

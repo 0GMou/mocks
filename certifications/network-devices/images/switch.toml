@@ -6,7 +6,7 @@ architecture = "x86-64"
 prompt = '^[\w.-]+(\([\w./-]+\))?[>#] ?$'
 begin = ["disable", "enable", "terminal length 0"]
 error = '^%( |[A-Z][a-z])'
-notice = '^% ?(Use |Warning|Generating |Applying |Access VLAN does not exist|Only classful)'
+notice = '^% ?(Use |Warning|Generating |Applying |Access VLAN does not exist|Only classful|The key modulus size)'
 answers = [
   { when = '\[yes/no\]: ?$', write = "no" },
   # What the learner was reading.

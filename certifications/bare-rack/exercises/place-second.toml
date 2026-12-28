@@ -1,0 +1,31 @@
+block = "network"
+title = "Reservar la dirección del segundo"
+scenario = "rows"
+order = 4
+minutes = 12
+statement = """
+`server` tiene que dar siempre a `blank2` la dirección `{{machine.blank2.address}}`. Resérvasela y apaga y enciende `blank2` en su consola, para que pida una.
+
+`{{machine.blank2.mac}}` es la tarjeta que va al cable en el que no hay nadie, así que no sirve. Averigua cuál es la otra.
+"""
+hints = [
+  "`journalctl -u dnsmasq` enseña quién ha pedido una dirección (`DHCPDISCOVER`), con su tarjeta. La de `blank1` es `{{machine.blank1.mac}}`.",
+  "La reserva es una línea `dhcp-host` como la de `blank1`, y `dnsmasq` la lee cuando se reinicia.",
+]
+solution = """
+1. Ejecuta `journalctl -u dnsmasq | grep DISCOVER` y busca la tarjeta que no es `{{machine.blank1.mac}}`. Si no está, enciende `blank2` y espera a que pruebe su segunda tarjeta.
+2. Añade a `/etc/dnsmasq.d/row.conf` una línea `dhcp-host=…,{{machine.blank2.address}}` con esa tarjeta.
+3. Ejecuta `sudo systemctl restart dnsmasq`.
+4. Apaga y enciende `blank2`.
+"""
+
+[[objectives]]
+id = "reserved"
+title = "La dirección está reservada"
+checks = [{ kind = "command", machine = "server", run = "cat /etc/dnsmasq.conf /etc/dnsmasq.d/* | grep -v '^ *#' | grep '^ *dhcp-host=' | grep -wF '{{machine.blank2.address}}'" }]
+
+[[objectives]]
+id = "offered"
+title = "`blank2` la ha pedido, y es la que se le da"
+points = 2
+checks = [{ kind = "command", machine = "server", run = "journalctl -u dnsmasq -o cat | grep '^DHCPOFFER(' | grep -F ' {{machine.blank2.address}} ' | grep -viF '{{machine.blank1.mac}}'", retry-seconds = 10 }]

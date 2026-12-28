@@ -1,0 +1,17 @@
+block = "storage"
+title = "Averiguar en qué disco se instaló"
+scenario = "rhel-plain"
+order = 3
+minutes = 3
+level = "easy"
+statement = "Mientras se instalaba, `plain` apuntó en `/etc/disco` el tamaño que tenía su disco. Desde entonces ha crecido hasta 24 GiB. Y aquí no se usa LVM: `lsblk` enseña las particiones y ningún volumen."
+
+[[objectives]]
+id = "size"
+title = "Tamaño del disco cuando se instaló, en GiB"
+accepted = ["20", "20 GiB"]
+checks = [
+  { kind = "file", path = "/etc/disco", matches = "^20 GiB$" },
+  { kind = "command", run = "lsblk -nro TYPE | grep -c lvm", exit-code = 1, output-equals = "0" },
+  { kind = "command", run = "lsblk -dnbo SIZE | sort -n | tail -n 1", output-equals = "25769803776" },
+]

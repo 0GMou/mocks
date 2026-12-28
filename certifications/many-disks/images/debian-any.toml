@@ -1,0 +1,23 @@
+title = "Debian 13 (para Arm y para x86-64)"
+os = "linux"
+architecture = "arm64"
+initialization = "cloud-init"
+
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.tar.xz"
+format = "raw"
+packaging = "tar-xz"
+checksum = "sha512:01c43b2d68fdf077706b2bb8fff92a47937314d2f862cecfd1d7eab9cba7fe40d58c2bcc80cbe04bb77c2d0876b6448cc5ba23384ea2749af40c1b632c1ef094"
+size-mib = 206
+
+[[sources]]
+kind = "disk"
+architecture = "x86-64"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-amd64-20261217-2695.tar.xz"
+format = "raw"
+packaging = "tar-xz"
+checksum = "sha512:fa99a94c20404b39599616709aecb30b5fdc44097d140d81f1d69073b9d17dbf5ecc7118fbf546c5e9237e5f0a1626cd96ef8a4efbb07757393e8b35d0f6197e"
+size-mib = 218

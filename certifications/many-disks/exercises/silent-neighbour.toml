@@ -1,0 +1,25 @@
+block = "routers"
+title = "Hablar con el vecino callado"
+scenario = "silent"
+order = 9
+minutes = 10
+statement = """
+Usa la red `10.84.0.0/24` en el cable que une `mute` y `desk`:
+
+- `10.84.0.1` en `mute`, en su interfaz `lan`;
+- `10.84.0.2` en `desk`.
+
+Nadie mira dentro de `mute`: se comprueba desde `desk`, que lo tiene que alcanzar.
+"""
+hints = ["En `mute` se hace con `uci`, como en cualquier OpenWrt: `network.lan.ipaddr`."]
+
+[[objectives]]
+id = "desk"
+title = "El ordenador tiene su dirección"
+checks = [{ kind = "command", machine = "desk", run = "ip -4 -br address", output-contains = "10.84.0.2/24" }]
+
+[[objectives]]
+id = "reach"
+title = "El ordenador alcanza al vecino"
+points = 2
+checks = [{ kind = "command", machine = "desk", run = "ping -I 10.84.0.2 -c 1 -W 2 10.84.0.1", retry-seconds = 10 }]

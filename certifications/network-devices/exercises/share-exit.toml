@@ -1,0 +1,34 @@
+block = "routing"
+title = "Comparte la salida a internet"
+order = 7
+scenario = "exit"
+minutes = 10
+statement = "`gate` sale a internet y `pc1` no, porque nadie de fuera sabe volver a su red. Haz que `gate` traduzca las direcciones de `10.61.1.0/24` a la de su `Ethernet0/2`, de forma que `pc1` alcance `1.1.1.1`."
+hints = [
+  "Con `ping 1.1.1.1` en `gate` se ve que él sí sale.",
+  "Hace falta decir qué interfaz es `ip nat inside` y cuál `ip nat outside`, y una lista de acceso con la red de dentro.",
+]
+
+[[solve]]
+machine = "gate"
+run = """
+configure terminal
+access-list 1 permit 10.61.1.0 0.0.0.255
+interface Ethernet0/0
+ip nat inside
+interface Ethernet0/2
+ip nat outside
+exit
+ip nat inside source list 1 interface Ethernet0/2 overload
+end"""
+
+[[objectives]]
+id = "translates"
+title = "`gate` traduce las direcciones de dentro"
+checks = [{ kind = "command", machine = "gate", run = "show running-config | include ^ip nat inside source", output-matches = "Ethernet0/2 overload" }]
+
+[[objectives]]
+id = "reach"
+title = "`pc1` sale a internet"
+points = 2
+checks = [{ kind = "command", machine = "pc1", run = "ping -c 3 -W 3 1.1.1.1", output-matches = "[1-3] packets received", retry-seconds = 30 }]

@@ -5,20 +5,21 @@ minutes = 10
 statement = "En `s1`, pon `Ethernet0/0` en la VLAN {{var.sales-vlan}}, llamada `VENTAS`, y `Ethernet0/1` en la VLAN {{var.stock-vlan}}, llamada `ALMACEN`."
 hints = ["`show vlan brief` dice qué puertos tiene cada VLAN."]
 
+# A port can go to a VLAN that does not exist: the switch warns and makes it, and here it only gets its name.
 [[solve]]
 machine = "s1"
 run = """
 configure terminal
-vlan {{var.sales-vlan}}
-name VENTAS
-vlan {{var.stock-vlan}}
-name ALMACEN
 interface Ethernet0/0
 switchport mode access
 switchport access vlan {{var.sales-vlan}}
 interface Ethernet0/1
 switchport mode access
 switchport access vlan {{var.stock-vlan}}
+vlan {{var.sales-vlan}}
+name VENTAS
+vlan {{var.stock-vlan}}
+name ALMACEN
 end"""
 
 [[objectives]]

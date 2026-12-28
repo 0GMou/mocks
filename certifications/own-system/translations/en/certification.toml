@@ -1,0 +1,4 @@
+title = "What each one brings"
+description = "Systems that the learner provides, with a disk or with an installer, and which files each one admits."
+blocks.storage.title = "Disks"
+blocks.systems.title = "Systems"

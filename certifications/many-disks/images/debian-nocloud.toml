@@ -1,0 +1,15 @@
+title = "Debian 13 (sin cloud-init)"
+os = "linux"
+architecture = "x86-64"
+initialization = "none"
+# Nothing prepares its first start, so this is the only way in.
+credentials = { user = "root", password = "" }
+
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-nocloud-amd64-20261217-2695.tar.xz"
+format = "raw"
+packaging = "tar-xz"
+checksum = "sha512:ff2b5edcf87e7e31873243d5deeb58de0f9026fc6a6bbb3fe16ca98a7eb1c1a1b30f43d73f052b9abd272a8f2440e654e073a622cc176c89e9c0a547e3769234"
+size-mib = 292

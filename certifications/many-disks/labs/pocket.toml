@@ -1,0 +1,8 @@
+title = "Un ordenador o un contenedor"
+
+[[machines]]
+id = "post"
+image = "debian-everywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4

@@ -1,0 +1,4 @@
+title = "El campus"
+introduction = "Cuatro conmutadores en fila: `s1`, `s2`, `s3` y `s4`. La edición gratuita de Cisco Modeling Labs solo enciende cinco equipos de red a la vez, así que con ellos no cabe otro laboratorio con routers."
+lab = "campus"
+variables = ["campus"]

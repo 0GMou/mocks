@@ -1,0 +1,36 @@
+block = "systems"
+title = "Distinguir a dos gemelos"
+scenario = "twins"
+order = 14
+minutes = 6
+statement = """
+`first` y `second` han salido del mismo disco, pero no son el mismo ordenador. Escribe en `first`:
+
+- en `/etc/gemelo`, el identificador de `second`;
+- en `/etc/ssh/ssh_known_hosts`, la clave `ed25519` con la que `second` contesta por SSH en `{{machine.second.address}}`.
+"""
+hints = ["`curl` pide lo que se publica en una dirección, y `ssh-keyscan -t ed25519` pregunta su clave a un ordenador."]
+
+[[solve]]
+machine = "first"
+run = """
+curl -sf http://{{machine.second.address}}:8000/identificador > /etc/gemelo
+ssh-keyscan -t ed25519 {{machine.second.address}} > /etc/ssh/ssh_known_hosts
+"""
+
+# What is asked for is easy. If both had the same, it would never be achieved.
+[[objectives]]
+id = "identifier"
+title = "Tienen identificadores distintos"
+checks = [
+  { kind = "command", machine = "first", run = "curl -sf http://{{machine.second.address}}:8000/identificador | cmp - /etc/gemelo" },
+  { kind = "command", machine = "first", run = "cmp -s /etc/gemelo /etc/machine-id", exit-code = 1 },
+]
+
+[[objectives]]
+id = "key"
+title = "Tienen claves de SSH distintas"
+checks = [
+  { kind = "command", machine = "first", run = "key=$(ssh-keyscan -t ed25519 {{machine.second.address}} 2> /dev/null | awk '!/^#/ { print $3 }') && test -n \"$key\" && ssh-keygen -F {{machine.second.address}} -f /etc/ssh/ssh_known_hosts | grep -qF \"$key\"" },
+  { kind = "command", machine = "first", run = "grep -qF \"$(cut -d ' ' -f 2 /etc/ssh/ssh_host_ed25519_key.pub)\" /etc/ssh/ssh_known_hosts", exit-code = 1 },
+]

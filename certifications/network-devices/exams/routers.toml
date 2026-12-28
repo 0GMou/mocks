@@ -1,0 +1,11 @@
+title = "Simulacro de los dos routers"
+instructions = "Tres tareas, cada una en sus propios routers. Antes de corregir se apagan y se encienden todos: lo que no guardes en ellos se pierde."
+duration-minutes = 40
+pass = { score = 70, official = false }
+feedback = "full"
+reboot = true
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["join-routers", "routes", "protect-router"]

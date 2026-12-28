@@ -1,0 +1,33 @@
+title = "Cortafuegos de Cisco"
+os = "other"
+architecture = "x86-64"
+# It is what the simulator gives it. It asks for no user, and calls whoever enters like this.
+credentials = { user = "enable_15", password = "Cisco1@3" }
+
+[shell]
+prompt = '^[\w.-]+(/[\w-]+)?(\([\w.-]+\))?[>#] ?$'
+begin = ["disable", "enable", "terminal pager 0"]
+error = '^ERROR: '
+answers = [
+  { when = 'interactive prompts \[yes\]\? ?$', write = "no" },
+  # Without a password, it asks for a new one twice.
+  { when = '^Enter +Password: ?$', write = "Cisco1@3" },
+  { when = '^Repeat Password: ?$', write = "Cisco1@3" },
+  # Whether it can tell its maker how it goes, the first time that it is configured.
+  { when = '\[A\]sk later: ?$', write = "N" },
+  # What the learner was reading.
+  { when = '<--- More --->\s*$', write = "q" },
+]
+save = ["write memory"]
+configuration = "more system:running-config"
+start-seconds = 900
+
+[[sources]]
+kind = "simulator"
+service = "cml"
+node = "asav"
+
+[license]
+name = "Cisco Modeling Labs"
+url = "https://www.cisco.com/c/en/us/products/cloud-systems-management/modeling-labs/index.html"
+notice = "Las imágenes de Cisco solo se pueden usar dentro de Cisco Modeling Labs. La edición gratuita es para uso personal y necesita que te registres."

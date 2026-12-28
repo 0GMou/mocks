@@ -1,0 +1,10 @@
+title = "Add a logical volume"
+statement = """
+There is an empty disk of 1 GiB. With it:
+
+- make the volume group `carga`;
+- make in it the volume `{{var.volume}}`, of {{var.size}} MiB, with XFS;
+- mount it in `/srv/{{var.volume}}`, also after restarting.
+"""
+objectives.volume.title = "The volume has its size"
+objectives.mount.title = "It is mounted after restarting"

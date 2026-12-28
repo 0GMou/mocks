@@ -1,0 +1,8 @@
+title = "Un Debian que nadie prepara"
+
+[[machines]]
+id = "bare"
+image = "debian-nocloud"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4

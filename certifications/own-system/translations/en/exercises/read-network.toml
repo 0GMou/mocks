@@ -1,0 +1,4 @@
+title = "Find out whether it was installed with internet"
+statement = "While it was being installed, `hat` wrote in `/etc/red` what `ip route` said. With a way to the internet, one of its lines begins with `default`."
+objectives.internet.title = "Did it have a way to the internet? (yes or no)"
+objectives.internet.accepted = ["no"]

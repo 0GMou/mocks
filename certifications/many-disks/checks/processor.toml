@@ -1,0 +1,3 @@
+[[checks]]
+kind = "command"
+run = "test \"$(cat /etc/procesador)\" = \"$(uname -m)\""

@@ -5,11 +5,13 @@ order = 2
 minutes = 45
 level = "hard"
 requires = ["serve-network"]
+revision = 2
+reboot = true
 statement = """
 Instala Debian 13 en `blank` sin tocar nada en él más que su botón de encendido:
 
 - se llama `blank` y contesta por SSH en `{{machine.blank.address}}`;
-- cuando acaba, arranca de su disco.
+- cuando acaba, arranca solo de su disco. Se comprueba después de reiniciar los dos ordenadores.
 
 `server` tiene que darle también la salida a internet, y las respuestas del instalador.
 """
@@ -23,7 +25,7 @@ hints = [
 id = "answers"
 title = "Blank contesta por SSH"
 points = 2
-checks = [{ kind = "port", machine = "blank", from = "server", port = 22, retry-seconds = 60 }]
+checks = [{ kind = "port", machine = "blank", from = "server", port = 22, retry-seconds = 180 }]
 
 [[objectives]]
 id = "name"
@@ -33,4 +35,4 @@ checks = [{ kind = "command", machine = "server", run = "grep -c ' blank ' /var/
 [[objectives]]
 id = "system"
 title = "Lo que contesta es Debian"
-checks = [{ kind = "command", machine = "server", run = "timeout 5 bash -c 'exec 3<>/dev/tcp/{{machine.blank.address}}/22; head -1 <&3'", output-matches = "OpenSSH.*Debian", retry-seconds = 60 }]
+checks = [{ kind = "command", machine = "server", run = "timeout 5 bash -c 'exec 3<>/dev/tcp/{{machine.blank.address}}/22; head -1 <&3'", output-matches = "OpenSSH.*Debian", retry-seconds = 180 }]

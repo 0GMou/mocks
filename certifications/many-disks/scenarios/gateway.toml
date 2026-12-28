@@ -1,0 +1,8 @@
+title = "La puerta de la oficina"
+introduction = """
+`wrt` es un OpenWrt, y `desk`, un Debian. Por la red de la oficina, a `wrt` le toca `{{machine.wrt.address}}` en `eth0`, y `desk` ya tiene `{{machine.desk.address}}`. Además, un cable une `eth1` de `wrt` con la otra tarjeta de `desk`, que no tiene dirección.
+
+`desk` publica en `http://{{machine.desk.address}}:8000` lo que haya en su carpeta `/srv/publico`.
+"""
+lab = "gateway"
+variables = ["labels"]

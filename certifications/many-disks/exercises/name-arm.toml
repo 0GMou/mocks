@@ -1,0 +1,15 @@
+block = "systems"
+title = "Decir que es un Arm"
+scenario = "only-arm"
+order = 10
+minutes = 2
+level = "easy"
+statement = "Este Debian solo se reparte para procesadores Arm. Escribe en `/etc/procesador` lo que dice `uname -m`."
+
+[[solve]]
+run = "uname -m > /etc/procesador"
+
+[[objectives]]
+id = "processor"
+title = "El archivo dice de qué clase es el procesador"
+checks = [{ use = "processor" }]

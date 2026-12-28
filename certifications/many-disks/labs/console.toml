@@ -1,0 +1,8 @@
+title = "Un equipo con consola"
+
+[[machines]]
+id = "box"
+image = "console"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1

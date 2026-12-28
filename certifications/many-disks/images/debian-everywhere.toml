@@ -1,0 +1,24 @@
+title = "Debian 13 (ordenador, contenedor o nube)"
+os = "linux"
+architecture = "x86-64"
+firmware = "bios"
+initialization = "cloud-init"
+
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-amd64-20261217-2695.qcow2"
+format = "qcow2"
+checksum = "sha512:95353a3ba8480eb3560ccbb6cff82738d9d0fb066cc30fff9ce8d6978468f8cb82d5b935b8f150d3f481f33dba62be6b2236e7a79111e33569762269867a2e42"
+size-mib = 327
+
+# From here on, `firmware` does not count: each one starts its systems in its own way.
+[[sources]]
+kind = "container"
+reference = "docker.io/library/debian:13@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c"
+size-mib = 48
+
+[[sources]]
+kind = "cloud"
+service = "aws"
+reference = "136693071363/debian-13-amd64-20261217-2695"

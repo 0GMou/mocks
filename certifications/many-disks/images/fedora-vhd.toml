@@ -1,6 +1,7 @@
 title = "Fedora 44 (para Azure)"
 os = "linux"
 architecture = "x86-64"
+firmware = "uefi"
 initialization = "cloud-init"
 
 [[sources]]

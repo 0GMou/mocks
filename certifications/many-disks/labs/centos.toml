@@ -1,0 +1,8 @@
+title = "Un CentOS 7, en un tar.gz"
+
+[[machines]]
+id = "hat"
+image = "centos"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 10

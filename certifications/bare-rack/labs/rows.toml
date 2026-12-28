@@ -1,0 +1,45 @@
+title = "La fila"
+keep-prepared = true
+
+[[networks]]
+id = "row"
+cidr = "10.79.1.0/24"
+internet = true
+
+# Nobody answers in it.
+[[networks]]
+id = "dark"
+kind = "link"
+
+[[machines]]
+id = "server"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 8
+interfaces = [{ network = "row", address = "10.79.1.10" }]
+
+# Its console is always for the learner, whatever these keys say.
+[[machines]]
+id = "blank1"
+empty = true
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 2
+extra-disks = [{ size-gib = 1 }]
+learner-user = "nobody"
+learner-access = false
+interfaces = [{ network = "row" }]
+
+[[machines]]
+id = "blank2"
+empty = true
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 2
+interfaces = [{ network = "dark" }, { network = "row" }]
+
+[[prepare]]
+machine = "server"
+script = "scripts/prepare-rows.sh"
+timeout-seconds = 600

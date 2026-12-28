@@ -1,0 +1,45 @@
+title = "Una salida a internet"
+
+[[networks]]
+id = "inside"
+cidr = "10.61.1.0/24"
+
+# The computer is not in it, because each machine that is has its own way out.
+[[networks]]
+id = "street"
+cidr = "10.61.2.0/24"
+internet = true
+
+[[machines]]
+id = "gate"
+image = "router"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "inside", address = "10.61.1.1" }, { network = "street", address = "10.61.2.1" }]
+
+[[machines]]
+id = "pc1"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "inside", address = "10.61.1.10" }]
+
+# The card that goes to the internet is one more, after those of its networks.
+[[prepare]]
+machine = "gate"
+run = """
+configure terminal
+hostname GATE
+interface Ethernet0/0
+ip address {{machine.gate.address}} 255.255.255.0
+no shutdown
+interface Ethernet0/2
+ip address dhcp
+no shutdown
+end"""
+
+[[prepare]]
+machine = "pc1"
+run = "sudo ip link set eth0 up; sudo ip address add {{machine.pc1.address}}/24 dev eth0; sudo ip route replace default via {{machine.gate.address}}; sudo hostname pc1"

@@ -1,0 +1,63 @@
+title = "Una muralla"
+
+# The first card of this firewall is only to manage it.
+[[networks]]
+id = "management"
+kind = "link"
+
+[[networks]]
+id = "inside"
+kind = "link"
+
+[[networks]]
+id = "outside"
+kind = "link"
+
+[[machines]]
+id = "wall"
+image = "firewall"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 2048, ideal = 2048 }
+disk-gib = 1
+interfaces = [{ network = "management" }, { network = "inside" }, { network = "outside" }]
+
+[[machines]]
+id = "pc1"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "inside" }]
+
+[[machines]]
+id = "pc2"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "outside" }]
+
+[[prepare]]
+machine = "wall"
+run = """
+configure terminal
+hostname muralla
+interface GigabitEthernet0/0
+nameif dentro
+security-level 100
+ip address 10.63.1.1 255.255.255.0
+no shutdown
+interface GigabitEthernet0/1
+nameif fuera
+security-level 0
+ip address 10.63.2.1 255.255.255.0
+no shutdown
+end"""
+
+[[prepare]]
+machine = "pc1"
+run = "sudo ip link set eth0 up; sudo ip address add 10.63.1.10/24 dev eth0; sudo ip route replace default via 10.63.1.1; sudo hostname pc1"
+
+[[prepare]]
+machine = "pc2"
+run = "sudo ip link set eth0 up; sudo ip address add 10.63.2.10/24 dev eth0; sudo ip route replace default via 10.63.2.1; sudo hostname pc2"
