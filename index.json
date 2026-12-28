@@ -798,7 +798,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "e258bc9539ff3801f3fc5cd25b42c520ee9a9565eef28176626c744f7b99df61",
+          "sha256": "38f6ab3e1d3e988f215e73f083f78c972413349bacba52936c9e2ceab08b368c",
           "size": 335
         },
         {
@@ -991,7 +991,7 @@
       "standard": "1.0",
       "title": "La red de Faro",
       "translations": {},
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "description": "Prácticas, simulacros y tests que se sortean de una batería de ejercicios unidos por estados.",
@@ -2451,7 +2451,7 @@
         },
         {
           "path": "certification.toml",
-          "sha256": "7979899dcf16d36e0a825668c04d0db052304013c9fec807159b096d7cb9a455",
+          "sha256": "d1ceac47008af9d94c3c3527d22ef6fa5804b811ca9c6bda9e9be7a2c619ffac",
           "size": 358
         },
         {
@@ -2664,7 +2664,7 @@
       "standard": "1.0",
       "title": "The desks of Vela",
       "translations": {},
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ],
   "description": "Certificaciones ficticias para probar la aplicación.",

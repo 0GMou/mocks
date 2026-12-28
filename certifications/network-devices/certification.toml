@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "network-devices"
-version = "1.0.0"
+version = "1.0.1"
 language = "es"
 title = "La red de Faro"
 description = "Routers y conmutadores de Cisco, dentro de Cisco Modeling Labs."

@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "windows-office"
-version = "1.0.1"
+version = "1.0.2"
 language = "en"
 title = "The desks of Vela"
 description = "A Windows server, a Windows client and a domain with both. The learner provides the installers."
