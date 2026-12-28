@@ -23,10 +23,10 @@ run = "echo norte > /etc/rumbo"
 
 [[objectives]]
 id = "flagship"
-title = "`flagship` tiene rumbo"
+title = "flagship tiene rumbo"
 checks = [{ kind = "file", machine = "flagship", path = "/etc/rumbo", matches = '^norte\s*$' }]
 
 [[objectives]]
 id = "escort"
-title = "`escort` tiene el mismo"
+title = "escort tiene el mismo"
 checks = [{ kind = "file", machine = "escort", path = "/etc/rumbo", matches = '^norte\s*$' }]

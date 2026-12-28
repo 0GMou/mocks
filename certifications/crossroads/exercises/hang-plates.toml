@@ -21,7 +21,7 @@ run = "echo \"$(hostname) {{machine.archive.address}}\" > /srv/plate"
 
 [[objectives]]
 id = "front"
-title = "`front-office-01` has its plate"
+title = "front-office-01 has its plate"
 points = 2
 checks = [
   { kind = "command", machine = "front-office-01", run = "cat /srv/plate", output-equals = "front-office-01 {{machine.front-office-01.address}}" },
@@ -30,5 +30,5 @@ checks = [
 
 [[objectives]]
 id = "archive"
-title = "`archive` has its own"
+title = "archive has its own"
 checks = [{ kind = "command", machine = "archive", run = "cat /srv/plate", output-equals = "archive {{machine.archive.address}}" }]

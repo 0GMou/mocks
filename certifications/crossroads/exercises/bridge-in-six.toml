@@ -23,12 +23,12 @@ run = "card=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2; exit }'); 
 
 [[objectives]]
 id = "west"
-title = "`west` has its address"
+title = "west has its address"
 checks = [{ kind = "command", machine = "west", run = "ip -6 address show", output-contains = " {{var.west-end}}/64 " }]
 
 [[objectives]]
 id = "east"
-title = "`east` has its own"
+title = "east has its own"
 checks = [{ kind = "command", machine = "east", run = "ip -6 address show", output-contains = " {{var.east-end}}/64 " }]
 
 [[objectives]]

@@ -31,6 +31,6 @@ checks = [{ kind = "service", name = "vmms", running = true, enabled = true }]
 
 [[objectives]]
 id = "seed"
-title = "`seed` is on"
+title = "seed is on"
 points = 2
 checks = [{ kind = "command", run = "Get-VM seed | ForEach-Object { \"$($_.State) $($_.Generation) $($_.MemoryStartup / 1MB)\" }", output-equals = "Running 2 512" }]

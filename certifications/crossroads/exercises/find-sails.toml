@@ -15,7 +15,7 @@ run = "grep -o -w -e vmx -e svm /proc/cpuinfo | head -n 1 > /srv/sails"
 
 [[objectives]]
 id = "word"
-title = "`/srv/sails` has the word of its processor"
+title = "/srv/sails has the word of its processor"
 checks = [
   { kind = "file", path = "/srv/sails", matches = '^(vmx|svm)\s*$' },
   { kind = "command", run = "grep -q -w \"$(cat /srv/sails)\" /proc/cpuinfo" },

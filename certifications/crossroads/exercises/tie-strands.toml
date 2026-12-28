@@ -28,7 +28,7 @@ run = "cards=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2 }'); ip li
 
 [[objectives]]
 id = "reach"
-title = "`bow` and `stern` reach each other by `bond0`"
+title = "bow and stern reach each other by bond0"
 checks = [
   { kind = "command", machine = "bow", run = "ping -c 1 -W 2 -I bond0 10.100.0.2", retry-seconds = 10 },
   { kind = "command", machine = "stern", run = "ping -c 1 -W 2 -I bond0 10.100.0.1", retry-seconds = 10 },
@@ -36,10 +36,10 @@ checks = [
 
 [[objectives]]
 id = "bow"
-title = "`bow` has its two cables in `bond0`, and both work"
+title = "bow has its two cables in bond0, and both work"
 checks = [{ kind = "script", machine = "bow", script = "scripts/two-strands.sh" }]
 
 [[objectives]]
 id = "stern"
-title = "`stern` has its two cables in `bond0`, and both work"
+title = "stern has its two cables in bond0, and both work"
 checks = [{ kind = "script", machine = "stern", script = "scripts/two-strands.sh" }]

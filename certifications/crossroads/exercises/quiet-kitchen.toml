@@ -15,7 +15,7 @@ run = "serve 8100 /srv/kitchen 127.0.0.1"
 
 [[objectives]]
 id = "closed"
-title = "`stable` does not reach the kitchen, which is still on"
+title = "stable does not reach the kitchen, which is still on"
 points = 2
 checks = [
   { kind = "port", machine = "inn", port = 8100, from = "stable", open = false },

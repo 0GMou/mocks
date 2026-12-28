@@ -21,10 +21,10 @@ run = "/usr/local/bin/bodega > /etc/lastre"
 
 [[objectives]]
 id = "sloop"
-title = "`sloop` dice cuánta memoria tiene"
+title = "sloop dice cuánta memoria tiene"
 checks = [{ use = "memory", with = { machine = "sloop", path = "/etc/lastre" } }]
 
 [[objectives]]
 id = "ketch"
-title = "`ketch` dice cuánta memoria tiene"
+title = "ketch dice cuánta memoria tiene"
 checks = [{ use = "memory", with = { machine = "ketch", path = "/etc/lastre" } }]

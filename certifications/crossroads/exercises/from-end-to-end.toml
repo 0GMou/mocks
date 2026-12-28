@@ -21,7 +21,7 @@ run = "serve 8000 /srv/board"
 
 [[objectives]]
 id = "last"
-title = "`first` reads the board of `last`"
+title = "first reads the board of last"
 checks = [
   { kind = "port", machine = "last", port = 8000, from = "first", retry-seconds = 5 },
   { kind = "command", machine = "first", run = "fetch http://192.168.70.254:8000/", output-contains = "{{var.second-code}}" },
@@ -29,7 +29,7 @@ checks = [
 
 [[objectives]]
 id = "first"
-title = "`last` reads the board of `first`"
+title = "last reads the board of first"
 checks = [
   { kind = "port", machine = "first", port = 8000, from = "last", retry-seconds = 5 },
   { kind = "command", machine = "last", run = "fetch http://192.168.70.1:8000/", output-contains = "{{var.code}}" },

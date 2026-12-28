@@ -21,11 +21,11 @@ end"""
 
 [[objectives]]
 id = "area"
-title = "Número del área que usa `r2`"
+title = "Número del área que usa r2"
 accepted = ["{{var.area}}"]
 
 [[objectives]]
 id = "neighbour"
-title = "`r1` y `r2` son vecinos"
+title = "r1 y r2 son vecinos"
 points = 2
 checks = [{ kind = "command", machine = "r1", run = "show ip ospf neighbor", output-matches = "(?i)full/", retry-seconds = 120 }]

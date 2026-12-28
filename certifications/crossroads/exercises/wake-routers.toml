@@ -32,10 +32,10 @@ write memory"""
 
 [[objectives]]
 id = "reach"
-title = "`pc5` reaches `r1`"
+title = "pc5 reaches r1"
 checks = [{ kind = "command", machine = "pc5", run = "ping -c 1 -W 2 10.105.0.1", output-contains = "1 packets received", retry-seconds = 60 }]
 
 [[objectives]]
 id = "name"
-title = "`r2` has its name"
+title = "r2 has its name"
 checks = [{ kind = "command", machine = "r2", run = "show running-config | include ^hostname", output-matches = '(?m)^hostname {{var.code}}\s*$' }]

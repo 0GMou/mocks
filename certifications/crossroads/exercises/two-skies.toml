@@ -25,7 +25,7 @@ checks = [
 
 [[objectives]]
 id = "far"
-title = "The second one comes from the internet, where `resolver` does not arrive"
+title = "The second one comes from the internet, where resolver does not arrive"
 checks = [
   { kind = "command", machine = "visitor", run = "sed -n 2p /srv/skies", output-equals = "Suite: stable" },
   { kind = "command", machine = "visitor", run = "fetch http://deb.debian.org/debian/dists/stable/Release", output-contains = "Suite: stable", retry-seconds = 20 },

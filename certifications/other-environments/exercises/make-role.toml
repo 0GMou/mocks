@@ -7,5 +7,5 @@ statement = "Open this exercise. The application has to refuse it, say why and l
 
 [[objectives]]
 id = "role"
-title = "There is a role `visitor`"
+title = "There is a role visitor"
 checks = [{ kind = "cloud-resource", resource = "AWS::IAM::Role", name = "visitor" }]

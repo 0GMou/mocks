@@ -17,7 +17,7 @@ run = "for address in {{machine.router.address}} {{var.north-door}} {{var.south-
 
 [[objectives]]
 id = "doors"
-title = "`/srv/doors` has the four cards, in their order"
+title = "/srv/doors has the four cards, in their order"
 points = 2
 checks = [{ kind = "script", machine = "router", script = "scripts/doors.sh" }]
 

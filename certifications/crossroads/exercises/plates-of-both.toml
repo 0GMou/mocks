@@ -22,11 +22,11 @@ run = "hostname > /srv/plate"
 
 [[objectives]]
 id = "windows"
-title = "`C:\\plate.txt` says the whole name and the network of the adapter"
+title = "C:\\plate.txt says the whole name and the network of the adapter"
 points = 2
 checks = [{ kind = "command", machine = "front-office-01", run = "Get-Content C:\\plate.txt", output-matches = '(?i)^\s*front-office-01\s*\n\s*back-office\s*$' }]
 
 [[objectives]]
 id = "debian"
-title = "`/srv/plate` says the name of `cart`"
+title = "/srv/plate says the name of cart"
 checks = [{ kind = "command", machine = "cart", run = "cat /srv/plate", output-equals = "cart" }]

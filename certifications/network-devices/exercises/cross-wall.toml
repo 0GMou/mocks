@@ -21,7 +21,7 @@ end"""
 
 [[objectives]]
 id = "out"
-title = "`pc1` alcanza a `pc2`"
+title = "pc1 alcanza a pc2"
 checks = [{ kind = "command", machine = "pc1", run = "ping -c 3 -W 2 10.63.2.10", output-matches = "[1-3] packets received", retry-seconds = 20 }]
 
 [[objectives]]

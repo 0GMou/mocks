@@ -38,25 +38,25 @@ script = "scripts/obey.sh"
 
 [[objectives]]
 id = "boat2"
-title = "`boat2` has dropped its anchor"
+title = "boat2 has dropped its anchor"
 checks = [{ kind = "command", machine = "boat2", run = "cat /srv/anchor", output-equals = "boat2 {{var.second-code}}" }]
 
 [[objectives]]
 id = "boat3"
-title = "`boat3` has dropped its anchor"
+title = "boat3 has dropped its anchor"
 checks = [{ kind = "command", machine = "boat3", run = "cat /srv/anchor", output-equals = "boat3 {{var.second-code}}" }]
 
 [[objectives]]
 id = "boat4"
-title = "`boat4` has dropped its anchor"
+title = "boat4 has dropped its anchor"
 checks = [{ kind = "command", machine = "boat4", run = "cat /srv/anchor", output-equals = "boat4 {{var.second-code}}" }]
 
 [[objectives]]
 id = "boat5"
-title = "`boat5` has dropped its anchor"
+title = "boat5 has dropped its anchor"
 checks = [{ kind = "command", machine = "boat5", run = "cat /srv/anchor", output-equals = "boat5 {{var.second-code}}" }]
 
 [[objectives]]
 id = "boat6"
-title = "`boat6` has dropped its anchor"
+title = "boat6 has dropped its anchor"
 checks = [{ kind = "command", machine = "boat6", run = "cat /srv/anchor", output-equals = "boat6 {{var.second-code}}" }]

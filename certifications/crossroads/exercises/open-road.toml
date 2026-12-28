@@ -39,7 +39,7 @@ checks = [
 
 [[objectives]]
 id = "board"
-title = "`north-inn` reads the page of `south-inn`"
+title = "north-inn reads the page of south-inn"
 checks = [
   { kind = "port", machine = "south-inn", port = 8000, from = "north-inn" },
   { kind = "command", machine = "north-inn", run = "fetch http://{{var.south-inn}}:8000/", output-contains = "{{var.code}}" },

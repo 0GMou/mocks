@@ -8,5 +8,5 @@ solution = "It is `{{var.cellar-range}}`. The console shows it next to the name 
 
 [[objectives]]
 id = "range"
-title = "Range of `cellar`, such as `10.0.0.0/24`"
+title = "Range of cellar, such as 10.0.0.0/24"
 accepted = ["{{var.cellar-range}}"]

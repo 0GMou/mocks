@@ -32,6 +32,6 @@ run = "echo 'root:{{var.key}}' | chpasswd"
 
 [[objectives]]
 id = "password"
-title = "La contraseña de `root` es la pedida"
+title = "La contraseña de root es la pedida"
 points = 2
 checks = [{ kind = "user", name = "root", password = "{{var.key}}" }]

@@ -29,7 +29,7 @@ checks = [{ kind = "command", machine = "wrt", run = "ip -4 address show br-lan"
 
 [[objectives]]
 id = "page"
-title = "Desde `desk` se ve su página"
+title = "Desde desk se ve su página"
 points = 2
 checks = [
   { kind = "command", machine = "desk", run = "ping -c 1 -W 2 {{machine.wrt.address}}", retry-seconds = 60 },

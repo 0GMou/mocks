@@ -30,5 +30,5 @@ checks = [{ kind = "command", machine = "r1", run = "show ip interface Ethernet0
 
 [[objectives]]
 id = "reach"
-title = "`pc1` alcanza a `r1`"
+title = "pc1 alcanza a r1"
 checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 {{machine.r1.address}}", output-contains = "1 packets received", retry-seconds = 30 }]

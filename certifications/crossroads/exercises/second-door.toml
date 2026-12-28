@@ -13,7 +13,7 @@ run = "serve 8000 /srv/board 10.66.0.21"
 
 [[objectives]]
 id = "open"
-title = "`caller` reads the board by the second door"
+title = "caller reads the board by the second door"
 checks = [
   { kind = "command", machine = "caller", run = "fetch http://10.66.0.21:8000/", output-contains = "{{var.code}}", retry-seconds = 5 },
   { kind = "command", machine = "house", run = "ip -o -4 address show | awk '$4 ~ /^10\\.66\\.0\\.2[01]\\/24$/ { print $2 }' | sort -u | wc -l", output-equals = "2" },

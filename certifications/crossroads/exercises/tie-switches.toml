@@ -30,17 +30,17 @@ end"""
 
 [[objectives]]
 id = "first"
-title = "`s1` has the two cables in the group"
+title = "s1 has the two cables in the group"
 checks = [{ kind = "command", machine = "s1", run = "show etherchannel summary", output-matches = '(?m)^1 +Po1\(SU\) +LACP +Et0/0\(P\) +Et0/1\(P\)', retry-seconds = 60 }]
 
 [[objectives]]
 id = "second"
-title = "`s2` has its own"
+title = "s2 has its own"
 checks = [{ kind = "command", machine = "s2", run = "show etherchannel summary", output-matches = '(?m)^1 +Po1\(SU\) +LACP +Et0/0\(P\) +Et0/1\(P\)', retry-seconds = 60 }]
 
 [[objectives]]
 id = "reach"
-title = "They work as one, and `pc1` still reaches `pc3` and `pc4`"
+title = "They work as one, and pc1 still reaches pc3 and pc4"
 checks = [
   { kind = "command", machine = "s1", run = "show etherchannel summary", output-contains = "Po1(SU)", retry-seconds = 60 },
   { kind = "command", machine = "s2", run = "show etherchannel summary", output-contains = "Po1(SU)", retry-seconds = 60 },

@@ -5,5 +5,5 @@ Some programs for virtual machines only admit even amounts of memory. The applic
 Write in `/etc/lastre` of each one the number that `bodega` says. It is somewhat less than the one in the page of the lab, because the system keeps a part for itself. If you open or close another lab, it can change: do it just before grading.
 """
 solution = "In each machine: `bodega | sudo tee /etc/lastre`"
-objectives.sloop.title = "`sloop` says how much memory it has"
-objectives.ketch.title = "`ketch` says how much memory it has"
+objectives.sloop.title = "sloop says how much memory it has"
+objectives.ketch.title = "ketch says how much memory it has"

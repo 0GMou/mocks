@@ -12,7 +12,7 @@ Look at it with `ip -6 address`, and write what is asked below in the same way i
 
 [[objectives]]
 id = "bay"
-title = "Address of `boat` in `bay`"
+title = "Address of boat in bay"
 accepted = ["{{machine.boat.address}}"]
 checks = [
   { kind = "command", machine = "boat", run = "ip -6 -o address show", output-contains = " {{machine.boat.address}}/64 " },
@@ -21,7 +21,7 @@ checks = [
 
 [[objectives]]
 id = "lamp"
-title = "Address of `lighthouse` in `bay`"
+title = "Address of lighthouse in bay"
 accepted = ["{{var.lamp}}"]
 checks = [
   { kind = "command", machine = "lighthouse", run = "ip -6 -o address show", output-contains = " {{var.lamp}}/64 " },

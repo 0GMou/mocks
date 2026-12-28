@@ -26,12 +26,12 @@ run = "sudo ip link set eth0 up; sudo ip address add 10.99.0.3/24 dev eth0"
 
 [[objectives]]
 id = "pair"
-title = "`pc1` reaches `pc2`"
+title = "pc1 reaches pc2"
 checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.99.0.2", output-contains = "1 packets received", retry-seconds = 10 }]
 
 [[objectives]]
 id = "third"
-title = "`pc3` reaches the other two"
+title = "pc3 reaches the other two"
 points = 2
 checks = [
   { kind = "command", machine = "pc3", run = "ping -c 1 -W 2 10.99.0.1", output-contains = "1 packets received", retry-seconds = 10 },

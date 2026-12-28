@@ -13,7 +13,7 @@ hints = ["You enter `island` as any other machine. Its network has nothing to do
 
 [[objectives]]
 id = "message"
-title = "The message is in `island`, and it has not arrived by the network"
+title = "The message is in island, and it has not arrived by the network"
 checks = [
   { kind = "file", machine = "island", path = "/srv/message", contains = "{{var.code}}" },
   { kind = "command", machine = "island", run = "fetch http://{{machine.port.address}}:8000/", exit-code = 1 },

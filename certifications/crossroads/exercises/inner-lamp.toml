@@ -15,7 +15,7 @@ run = "serve {{var.lamp-port}} /srv/lamp ::1"
 
 [[objectives]]
 id = "inside"
-title = "It answers in `::1`"
+title = "It answers in ::1"
 checks = [
   { kind = "port", machine = "lighthouse", port = "{{var.lamp-port}}", retry-seconds = 5 },
   { kind = "command", machine = "lighthouse", run = "fetch 'http://[::1]:{{var.lamp-port}}/'", output-contains = "{{var.second-code}}" },

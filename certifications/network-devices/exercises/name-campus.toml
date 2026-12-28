@@ -37,20 +37,20 @@ end"""
 
 [[objectives]]
 id = "s1"
-title = "`s1` tiene su nombre"
+title = "s1 tiene su nombre"
 checks = [{ kind = "command", machine = "s1", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-1" }]
 
 [[objectives]]
 id = "s2"
-title = "`s2` tiene su nombre"
+title = "s2 tiene su nombre"
 checks = [{ kind = "command", machine = "s2", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-2" }]
 
 [[objectives]]
 id = "s3"
-title = "`s3` tiene su nombre"
+title = "s3 tiene su nombre"
 checks = [{ kind = "command", machine = "s3", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-3" }]
 
 [[objectives]]
 id = "s4"
-title = "`s4` tiene su nombre"
+title = "s4 tiene su nombre"
 checks = [{ kind = "command", machine = "s4", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-4" }]

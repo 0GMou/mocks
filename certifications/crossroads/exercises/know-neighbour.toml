@@ -31,5 +31,5 @@ checks = [
 
 [[objectives]]
 id = "hardware"
-title = "Hardware address of `front-office-01`"
+title = "Hardware address of front-office-01"
 accepted = ["{{machine.front-office-01.mac}}"]

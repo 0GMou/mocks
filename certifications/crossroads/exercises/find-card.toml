@@ -17,7 +17,7 @@ run = "ip -o link show | awk 'index($0, \"{{machine.front-office-01.mac}}\") { s
 
 [[objectives]]
 id = "name"
-title = "`/srv/card` has the name of that card"
+title = "/srv/card has the name of that card"
 checks = [
   { kind = "command", machine = "front-office-01", run = "cat \"/sys/class/net/$(cat /srv/card)/address\"", output-equals = "{{machine.front-office-01.mac}}" },
   { kind = "script", machine = "front-office-01", script = "scripts/card.sh" },

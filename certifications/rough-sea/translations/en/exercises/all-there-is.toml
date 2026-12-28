@@ -14,5 +14,5 @@ solution = """
     nproc | sudo tee /etc/remos
     bodega | sudo tee /etc/lastre
 """
-objectives.processors.title = "`/etc/remos` says how many processors it has"
-objectives.memory.title = "`/etc/lastre` says how much memory it has"
+objectives.processors.title = "/etc/remos says how many processors it has"
+objectives.memory.title = "/etc/lastre says how much memory it has"

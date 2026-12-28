@@ -25,7 +25,7 @@ checks = [
 
 [[objectives]]
 id = "read"
-title = "`cart` reads the page"
+title = "cart reads the page"
 points = 2
 checks = [
   { kind = "port", machine = "front-office-01", port = 80, from = "cart", retry-seconds = 10 },

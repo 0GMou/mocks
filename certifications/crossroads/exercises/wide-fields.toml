@@ -23,7 +23,7 @@ run = "serve 8000 /srv/board"
 
 [[objectives]]
 id = "address"
-title = "Address of `far` in `meadow`"
+title = "Address of far in meadow"
 accepted = ["{{var.far-gate}}"]
 checks = [
   { kind = "command", machine = "far", run = "ip -o -4 address show", output-contains = " {{var.far-gate}}/22 " },
@@ -33,7 +33,7 @@ checks = [
 
 [[objectives]]
 id = "plain"
-title = "`near` reads the board of `far` by `plain`"
+title = "near reads the board of far by plain"
 checks = [
   { kind = "port", machine = "far", port = 8000, from = "near", retry-seconds = 5 },
   { kind = "command", machine = "near", run = "fetch http://10.90.200.7:8000/", output-contains = "{{var.code}}" },
@@ -41,10 +41,10 @@ checks = [
 
 [[objectives]]
 id = "meadow"
-title = "`near` reads the board of `far` by `meadow`"
+title = "near reads the board of far by meadow"
 checks = [{ kind = "command", machine = "near", run = "fetch http://{{var.far-gate}}:8000/", output-contains = "{{var.code}}", retry-seconds = 5 }]
 
 [[objectives]]
 id = "back"
-title = "`far` reads the board of `near` by `meadow`"
+title = "far reads the board of near by meadow"
 checks = [{ kind = "command", machine = "far", run = "fetch http://{{var.near-gate}}:8000/", output-contains = "{{var.second-code}}", retry-seconds = 5 }]

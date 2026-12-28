@@ -17,7 +17,7 @@ run = "own=$(ip -o -4 address show | awk '{ print $4 }' | grep '^192.168.61.'); 
 
 [[objectives]]
 id = "one"
-title = "Address of `one` in `tight`"
+title = "Address of one in tight"
 accepted = ["{{machine.one.address}}"]
 checks = [
   { kind = "command", machine = "one", run = "ip -o -4 address show", output-contains = " {{machine.one.address}}/29 " },
@@ -26,7 +26,7 @@ checks = [
 
 [[objectives]]
 id = "two"
-title = "Address of `two` in `tight`"
+title = "Address of two in tight"
 accepted = ["{{machine.two.address}}"]
 checks = [
   { kind = "command", machine = "two", run = "ip -o -4 address show", output-contains = " {{machine.two.address}}/29 " },
@@ -35,7 +35,7 @@ checks = [
 
 [[objectives]]
 id = "three"
-title = "Address of `three` in `tight`"
+title = "Address of three in tight"
 accepted = ["{{machine.three.address}}"]
 checks = [
   { kind = "command", machine = "three", run = "ip -o -4 address show", output-contains = " {{machine.three.address}}/29 " },
@@ -44,7 +44,7 @@ checks = [
 
 [[objectives]]
 id = "neighbour"
-title = "`two` knows the address of `three` in `pair`"
+title = "two knows the address of three in pair"
 points = 2
 checks = [
   { kind = "file", machine = "two", path = "/srv/neighbour", matches = '^192\.168\.61\.[56]\s*$' },

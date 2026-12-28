@@ -26,6 +26,6 @@ checks = [{ kind = "command", machine = "server", run = "cat /etc/dnsmasq.conf /
 
 [[objectives]]
 id = "offered"
-title = "`blank2` la ha pedido, y es la que se le da"
+title = "blank2 la ha pedido, y es la que se le da"
 points = 2
 checks = [{ kind = "command", machine = "server", run = "journalctl -u dnsmasq -o cat | grep '^DHCPOFFER(' | grep -F ' {{machine.blank2.address}} ' | grep -viF '{{machine.blank1.mac}}'", retry-seconds = 10 }]

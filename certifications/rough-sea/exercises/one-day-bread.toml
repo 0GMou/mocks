@@ -21,5 +21,5 @@ run = 'date -d "$(cat /etc/zarpa) + 1 day" +%F > /etc/vence'
 
 [[objectives]]
 id = "date"
-title = "`/etc/vence` dice qué día caduca"
+title = "/etc/vence dice qué día caduca"
 checks = [{ kind = "command", run = '[ "$(cat /etc/vence)" = "$(date -d "$(cat /etc/zarpa) + 1 day" +%F)" ]' }]

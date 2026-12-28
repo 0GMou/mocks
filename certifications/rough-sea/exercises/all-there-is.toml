@@ -25,10 +25,10 @@ run = "nproc > /etc/remos; /usr/local/bin/bodega > /etc/lastre"
 
 [[objectives]]
 id = "processors"
-title = "`/etc/remos` dice cuántos procesadores tiene"
+title = "/etc/remos dice cuántos procesadores tiene"
 checks = [{ kind = "command", run = '[ "$(cat /etc/remos)" = "$(nproc)" ]' }]
 
 [[objectives]]
 id = "memory"
-title = "`/etc/lastre` dice cuánta memoria tiene"
+title = "/etc/lastre dice cuánta memoria tiene"
 checks = [{ use = "memory", with = { machine = "raft", path = "/etc/lastre" } }]

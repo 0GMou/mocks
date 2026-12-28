@@ -10,4 +10,4 @@ hints = ["`date -d '2030-01-31 + 1 day' +%F` says which day goes after that date
 solution = """
     date -d "$(cat /etc/zarpa) + 1 day" +%F | sudo tee /etc/vence
 """
-objectives.date.title = "`/etc/vence` says on which day it expires"
+objectives.date.title = "/etc/vence says on which day it expires"

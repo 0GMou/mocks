@@ -7,5 +7,5 @@ statement = "Open this exercise. The application has to refuse it, say why and l
 
 [[objectives]]
 id = "function"
-title = "There is a function `errand`"
+title = "There is a function errand"
 checks = [{ kind = "cloud-resource", resource = "AWS::Lambda::Function", name = "errand" }]

@@ -40,12 +40,12 @@ run = "systemctl daemon-reload && systemctl enable --now road"
 
 [[objectives]]
 id = "ready"
-title = "`router` passes on what is not for it"
+title = "router passes on what is not for it"
 checks = [{ kind = "command", machine = "router", run = "cat /proc/sys/net/ipv4/ip_forward", output-equals = "1", retry-seconds = 20 }]
 
 [[objectives]]
 id = "out"
-title = "`north-inn` reaches the internet through `router`"
+title = "north-inn reaches the internet through router"
 points = 3
 checks = [
   { kind = "command", machine = "router", run = "timeout 5 bash -c '</dev/tcp/1.1.1.1/443'", retry-seconds = 30 },

@@ -17,7 +17,7 @@ run = "serve 8000 /srv/board ::"
 
 [[objectives]]
 id = "sea"
-title = "`boat` reads it by `sea`"
+title = "boat reads it by sea"
 checks = [
   { kind = "port", machine = "lighthouse", port = 8000, from = "boat", retry-seconds = 5 },
   { kind = "command", machine = "boat", run = "fetch 'http://[{{machine.lighthouse.address}}]:8000/'", output-contains = "{{var.code}}" },
@@ -25,5 +25,5 @@ checks = [
 
 [[objectives]]
 id = "bay"
-title = "`boat` reads it by `bay`"
+title = "boat reads it by bay"
 checks = [{ kind = "command", machine = "boat", run = "fetch 'http://[{{var.lamp}}]:8000/'", output-contains = "{{var.code}}", retry-seconds = 5 }]

@@ -41,7 +41,7 @@ solution = """
 # told, so what counts is the script after the loader.
 [[objectives]]
 id = "first"
-title = "`blank1` ha arrancado y se ha llevado el guion"
+title = "blank1 ha arrancado y se ha llevado el guion"
 checks = [{ kind = "command", machine = "server", run = """
 journalctl -u dnsmasq -o cat | awk -v own={{machine.blank1.address}} '
 $1 == "sent" && $NF == own && /snponly[.]efi to / { loaded = 1 }
@@ -50,7 +50,7 @@ END { exit !started }'""", retry-seconds = 10 }]
 
 [[objectives]]
 id = "second"
-title = "`blank2` también"
+title = "blank2 también"
 checks = [{ kind = "command", machine = "server", run = """
 journalctl -u dnsmasq -o cat | awk -v other={{machine.blank1.address}} '
 $1 == "sent" && $NF != other && /snponly[.]efi to / { loaded = 1 }

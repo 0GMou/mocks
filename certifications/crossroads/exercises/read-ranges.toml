@@ -13,11 +13,11 @@ hints = ["If a card says `10.20.30.7/24`, the first three numbers are of the net
 
 [[objectives]]
 id = "back-office"
-title = "Range of `back-office`"
+title = "Range of back-office"
 accepted = ["10.{{var.site}}.0.0/24"]
 checks = [{ kind = "command", machine = "front-office-01", run = "ip -o -4 address show", output-contains = " {{machine.front-office-01.address}}/24 " }]
 
 [[objectives]]
 id = "hall"
-title = "Range of `hall`"
+title = "Range of hall"
 accepted = ["{{var.hall}}"]

@@ -19,12 +19,12 @@ run = "New-NetFirewallRule -DisplayName 'Ping by IPv6' -Protocol ICMPv6 -IcmpTyp
 
 [[objectives]]
 id = "address"
-title = "Address of `attic`"
+title = "Address of attic"
 accepted = ["{{machine.attic.address}}"]
 
 [[objectives]]
 id = "answer"
-title = "`attic` answers to `stairs`, with its firewall on"
+title = "attic answers to stairs, with its firewall on"
 points = 2
 checks = [
   { kind = "command", machine = "stairs", run = "ping -6 -c 1 -W 2 {{machine.attic.address}}", retry-seconds = 10 },
