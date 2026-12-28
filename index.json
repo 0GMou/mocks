@@ -238,13 +238,13 @@
         },
         {
           "path": "translations/en/labs/office.toml",
-          "sha256": "f36c2c4cc3c69ba37be2d8ea4c46bbd286c55819738542b5ed80ccd3dc858b5b",
-          "size": 37
+          "sha256": "5bb62e3e8cca5dfecea0f429f121e73660bb1cf4ce310f738e8df6ad6012bbd9",
+          "size": 163
         },
         {
           "path": "translations/en/labs/store.toml",
-          "sha256": "86f6462486bdb67b7c1af5b4a5b11c820f25bd72f87a929b52426616a0ab14af",
-          "size": 36
+          "sha256": "89689205b1c661c348359d1ca3b2edeb813f3c421a1cc1ab5a3205b1f3d55287",
+          "size": 123
         },
         {
           "path": "translations/en/scenarios/office.toml",
@@ -383,9 +383,16 @@
           "images": {},
           "labs": {
             "office": {
+              "permissions": [
+                "Create and delete networks in a single region",
+                "Create and delete the parts of those networks"
+              ],
               "title": "The office and the account"
             },
             "store": {
+              "permissions": [
+                "Create and delete networks and their parts, in a single region"
+              ],
               "title": "The store and the account"
             }
           },
