@@ -3,7 +3,7 @@
 # cards are also in that order in the system.
 fail() { echo "$*"; exit 1; }
 
-[ "$(grep -c . /srv/doors)" = 4 ] || fail "/srv/doors does not have four lines"
+[ "$(grep -c . /srv/doors 2> /dev/null)" = 4 ] || fail "/srv/doors does not have four lines"
 [ "$VAR_NORTH" != "$VAR_SOUTH" ] || fail "north and south are the same network"
 last=0
 line=0

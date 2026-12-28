@@ -2,6 +2,7 @@
 # The card that is written is the first one of the system and of the lab, and it has the address of its cable.
 fail() { echo "$*"; exit 1; }
 
+[ -s /srv/first ] || fail "/srv/first is empty, or it does not exist"
 card=$(cat /srv/first)
 index=$(cat "/sys/class/net/$card/ifindex") || fail "There is no card called $card"
 for other in /sys/class/net/*; do
