@@ -4333,8 +4333,8 @@
         },
         {
           "path": "exercises/recover-fedora.toml",
-          "sha256": "ecb94106f8921c10506e515236b1171c9fd3b74090c58e6ca256d5e3b408887d",
-          "size": 1473
+          "sha256": "9382d60b7082859e172f2c307df4453375483fe720a5f96d9105936e680a7159",
+          "size": 1766
         },
         {
           "path": "exercises/recover-old.toml",

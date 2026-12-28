@@ -35,3 +35,9 @@ id = "password"
 title = "La contraseña de root es la pedida"
 points = 2
 checks = [{ kind = "user", name = "root", password = "{{var.key}}" }]
+
+[[objectives]]
+id = "label"
+title = "El sistema puede leer la contraseña al entrar"
+# With another label, SELinux does not let `login` read it, and nobody enters although the password is right.
+checks = [{ kind = "command", run = "restorecon -nv /etc/shadow | wc -l", output-equals = "0" }]
