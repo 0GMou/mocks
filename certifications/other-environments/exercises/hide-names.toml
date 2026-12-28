@@ -1,0 +1,12 @@
+block = "door"
+title = "Stop giving names"
+scenario = "door"
+order = 3
+minutes = 3
+statement = "The network `front` gives a DNS name to each machine, and nobody uses them. Turn off its *DNS hostnames*, and leave its *DNS resolution* on."
+solution = "In the console of your account, edit the settings of the VPC. Or run `aws ec2 modify-vpc-attribute --vpc-id NETWORK --no-enable-dns-hostnames` with its identifier in place of `NETWORK`."
+
+[[objectives]]
+id = "names"
+title = "It gives no names, and still resolves them"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::VPC", name = "front", properties = { EnableDnsHostnames = false, EnableDnsSupport = true } }]

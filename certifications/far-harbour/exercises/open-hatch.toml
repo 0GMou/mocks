@@ -1,0 +1,36 @@
+block = "pier"
+title = "Open the hatch"
+scenario = "pier"
+order = 5
+minutes = 5
+statement = """
+In `depot`:
+
+- leave something listening in the TCP port {{var.hatch-port}}, which `crane` can reach;
+- leave something listening in the UDP port {{var.lamp-port}}.
+"""
+hints = ["What listens in `127.0.0.1` can only be reached from the same container."]
+solution = """
+    berth listen 0.0.0.0:{{var.hatch-port}}
+    berth listen-udp 0.0.0.0:{{var.lamp-port}}
+"""
+
+[[solve]]
+machine = "depot"
+run = "berth listen 0.0.0.0:{{var.hatch-port}} && berth listen-udp 0.0.0.0:{{var.lamp-port}}"
+
+[[objectives]]
+id = "hatch"
+title = "The crane reaches the hatch"
+checks = [
+  { kind = "port", machine = "depot", port = "{{var.hatch-port}}" },
+  { kind = "port", machine = "depot", port = "{{var.hatch-port}}", from = "crane" },
+]
+
+[[objectives]]
+id = "lamp"
+title = "The lamp listens with UDP, and not with TCP"
+checks = [
+  { kind = "port", machine = "depot", port = "{{var.lamp-port}}", protocol = "udp" },
+  { kind = "port", machine = "depot", port = "{{var.lamp-port}}", open = false },
+]

@@ -1,0 +1,2 @@
+title = "Solo en una nube"
+introduction = "El sistema de `abroad` solo lo ofrecen las nubes, así que no se puede hacer en tu equipo. No está en ninguna red del laboratorio, y su nube le da la dirección `{{machine.abroad.address}}`."

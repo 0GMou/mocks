@@ -1,0 +1,64 @@
+title = "The pier"
+variables = ["hold"]
+# A container cannot be kept, so `prepare` runs each time and the hour of `/etc/made` changes.
+keep-prepared = true
+
+[[networks]]
+id = "quay"
+cidr = "10.61.0.0/24"
+
+[[networks]]
+id = "hold"
+cidr = "{{var.hold}}"
+
+[[machines]]
+id = "crane"
+image = "box"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 64, ideal = 128 }
+disk-gib = 1
+interfaces = [{ network = "quay", address = "10.61.0.10" }]
+
+[[machines]]
+id = "depot"
+image = "box"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 64, ideal = 128 }
+disk-gib = 1
+interfaces = [{ network = "quay" }, { network = "hold" }]
+pages = [{ id = "board", title = "The board", port = 8000 }]
+
+[[machines]]
+id = "vault"
+image = "box"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 64, ideal = 64 }
+disk-gib = 1
+learner-access = false
+interfaces = [{ network = "hold", address = "{{var.vault-address}}" }]
+
+[[machines]]
+id = "tower"
+image = "box"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 64, ideal = 64 }
+disk-gib = 1
+learner-user = "keeper"
+learner-admin = false
+interfaces = [{ network = "quay" }]
+
+[[prepare]]
+machine = "crane"
+file = "files/berth.pl"
+to = "/usr/local/bin/berth"
+mode = "755"
+
+[[prepare]]
+machine = "depot"
+file = "files/berth.pl"
+to = "/usr/local/bin/berth"
+mode = "755"
+
+[[prepare]]
+machine = "crane"
+run = "date '+%F %T.%N' > /etc/made"

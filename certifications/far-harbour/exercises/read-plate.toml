@@ -1,0 +1,41 @@
+block = "islands"
+title = "Read the plate of a card"
+scenario = "crossing"
+order = 1
+minutes = 5
+statement = """
+Look in `ashore` for the card that has the address `{{machine.ashore.address}}`, and write in `/srv/plate`:
+
+- in the first line, that address;
+- in the second one, its hardware address, which looks like `02:1f:3c:00:5a:9e`.
+"""
+hints = [
+  "`hostname -I` says the addresses. The cards are in `/sys/class/net`, and each one has its hardware address in the file `address`.",
+  "Where the machine can also be entered by another card, `ip address` says which address each one has.",
+]
+solution = """
+With the name of the card in place of `CARD`:
+
+    echo {{machine.ashore.address}} | sudo tee /srv/plate
+    cat /sys/class/net/CARD/address | sudo tee -a /srv/plate
+"""
+
+[[solve]]
+machine = "ashore"
+script = "scripts/plate.sh"
+
+[[objectives]]
+id = "address"
+title = "The address is that of the machine"
+checks = [
+  { kind = "file", machine = "ashore", path = "/srv/plate", matches = '(?m)^{{machine.ashore.address}}$' },
+  { kind = "script", machine = "ashore", script = "scripts/own-address.sh" },
+]
+
+[[objectives]]
+id = "plate"
+title = "The hardware address is that of the card"
+checks = [
+  { kind = "file", machine = "ashore", path = "/srv/plate", matches = '(?mi)^{{machine.ashore.mac}}$' },
+  { kind = "script", machine = "ashore", script = "scripts/own-plate.sh" },
+]

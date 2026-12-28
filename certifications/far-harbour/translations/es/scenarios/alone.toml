@@ -1,0 +1,2 @@
+title = "Una máquina sin redes"
+introduction = "`alone` no está en ninguna red del laboratorio. La dirección que le da el sitio en el que se hace es `{{machine.alone.address}}`."

@@ -1,0 +1,30 @@
+block = "rooms"
+title = "Light the lamp again"
+scenario = "dark"
+order = 5
+minutes = 10
+console = ["lamp"]
+statement = "Someone took a disk away from `lamp`, and it still waits for it each time that it starts. Make it start as always. The password of `root` is `{{var.key}}`."
+hints = ["What is mounted when it starts is in `/etc/fstab`."]
+solution = """
+1. Turn `lamp` off and on, and wait until its console asks for the password of `root`.
+2. Delete from `/etc/fstab` the line of `/srv/oil`.
+3. Run `systemctl reboot`.
+"""
+
+[[prepare]]
+run = "echo 'root:{{var.key}}' | chpasswd"
+
+[[prepare]]
+run = """
+mkdir -p /srv/oil
+echo 'UUID=8d0f6b52-31c7-4e0a-9d44-2b7a5c1e6f90 /srv/oil ext4 defaults,x-systemd.device-timeout=5s 0 2' >> /etc/fstab
+"""
+
+[[solve]]
+run = "sed -i '/oil/d' /etc/fstab"
+
+[[objectives]]
+id = "starts"
+title = "It starts without waiting for a disk that is not there"
+checks = [{ kind = "command", run = "findmnt --verify --tab-file /etc/fstab" }]

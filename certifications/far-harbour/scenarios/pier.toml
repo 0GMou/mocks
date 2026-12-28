@@ -1,0 +1,37 @@
+title = "The pier"
+introduction = """
+Four containers:
+
+- `crane`, in `{{machine.crane.address}}`;
+- `depot`, in `{{machine.depot.address}}`, which also has a card in the hold, `{{var.hold}}`;
+- `vault`, in `{{machine.vault.address}}`, which is only in the hold and lets nobody in;
+- `tower`, in `{{machine.tower.address}}`, where you are `keeper` and cannot administer anything.
+
+`crane` and `depot` have the program `berth`, which listens in a port or publishes a folder. Run it alone to see how it is used. A container keeps its files when it is turned off, but not the programs that it had running.
+"""
+lab = "pier"
+variables = ["arrival"]
+
+[[prepare]]
+machine = "crane"
+file = "files/orders.txt"
+to = "/srv/orders.txt"
+mode = "640"
+owner = "daemon"
+substitute = true
+
+[[prepare]]
+machine = "tower"
+script = "scripts/log-in.sh"
+as-learner = true
+timeout-seconds = 20
+
+# After the restart, only the second mark has to be there.
+[[prepare]]
+machine = "depot"
+run = "touch /dev/shm/before; mkdir -p /srv/board; ln -s /dev/shm/tonight /srv/tonight"
+restart = true
+
+[[prepare]]
+machine = "depot"
+run = "if [ -e /dev/shm/before ]; then echo no; else echo yes; fi > /etc/restarted"

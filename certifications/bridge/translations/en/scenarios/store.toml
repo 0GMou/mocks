@@ -1,0 +1,2 @@
+title = "The store and the account"
+introduction = "`shelves` is in `{{machine.shelves.address}}` and does not go out to the internet. Your account has its network, `suelo`, with the range `10.61.0.0/16`, and its identifier is in `/etc/ground-network`."

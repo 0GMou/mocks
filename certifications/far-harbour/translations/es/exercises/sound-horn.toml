@@ -1,0 +1,6 @@
+title = "Tocar la sirena"
+statement = "Enciende el servicio `horn` de `office`, y haz que arranque con el sistema. Un contenedor no tiene servicios, así que esto necesita un ordenador completo."
+solution = "Ejecuta `sudo systemctl enable --now horn`."
+
+[objectives.horn]
+title = "La sirena suena, también después de reiniciar"

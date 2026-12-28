@@ -1,0 +1,18 @@
+block = "islands"
+title = "Look for room inside"
+scenario = "nested"
+order = 7
+minutes = 2
+statement = "A processor that can turn on virtual machines has in `/proc/cpuinfo` the mark `vmx` or the mark `svm`. Write in `/srv/mark` the one that `shell` has, and nothing else."
+solution = "Run `grep -owE 'vmx|svm' /proc/cpuinfo | head -n 1 | sudo tee /srv/mark`."
+
+[[solve]]
+run = "grep -owE 'vmx|svm' /proc/cpuinfo | head -n 1 > /srv/mark"
+
+[[objectives]]
+id = "mark"
+title = "The mark is that of the processor"
+checks = [
+  { kind = "file", path = "/srv/mark", matches = "^(vmx|svm)$" },
+  { kind = "command", run = "grep -qwf /srv/mark /proc/cpuinfo" },
+]

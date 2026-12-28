@@ -1,0 +1,3 @@
+title = "A container for another processor"
+introduction = "The container `stranger` is for the processors Arm. In a computer with another one, it cannot be made."
+lab = "foreign"

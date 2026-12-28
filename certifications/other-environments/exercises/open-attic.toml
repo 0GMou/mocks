@@ -1,0 +1,22 @@
+block = "cloud"
+title = "Open the attic"
+scenario = "annex"
+order = 4
+minutes = 3
+requires = ["add-room"]
+statement = """
+The network `annex` has a new part, `attic`, with the range `10.40.200.0/24`. Make its machines receive a public address too.
+
+If something of yours was already using that range, the part cannot be made and the exercise does not open: it has to say why.
+"""
+solution = "Turn on the public addresses in the settings of the subnet, or run `aws ec2 modify-subnet-attribute --subnet-id PART --map-public-ip-on-launch` with its identifier in place of `PART`."
+
+[[prepare]]
+resource = "AWS::EC2::Subnet"
+name = "attic"
+properties = { CidrBlock = "10.40.200.0/24", VpcId = "{{resource.annex}}" }
+
+[[objectives]]
+id = "attic"
+title = "The attic gives public addresses"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "attic", properties = { MapPublicIpOnLaunch = true }, retry-seconds = 10 }]

@@ -1,0 +1,20 @@
+standard = "1.0"
+id = "bridge"
+version = "1.0.0"
+language = "es"
+title = "El puente de Arcilla"
+description = "Una oficina que está a la vez en una máquina y en la cuenta del alumno en la nube."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+authors = ["Oficinas de Arcilla"]
+report = "https://github.com/0GMou/mocks/issues"
+
+[[blocks]]
+id = "office"
+title = "La oficina"
+description = "Una máquina que se guarda preparada y conoce lo que hay en la cuenta."
+
+[[blocks]]
+id = "store"
+title = "El almacén"
+description = "Una máquina que se reinicia antes de corregir, y que se prepara de nuevo cada vez que vuelve atrás."

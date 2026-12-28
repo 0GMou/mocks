@@ -1,0 +1,6 @@
+title = "Traer un programa de fuera"
+statement = "Instala en `raft` el programa `tree`, que está en los paquetes de Debian."
+solution = "Ejecuta `apt-get update && apt-get install -y tree`."
+
+[objectives.tree]
+title = "El programa está"

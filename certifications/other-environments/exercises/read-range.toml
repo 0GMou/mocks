@@ -1,0 +1,12 @@
+block = "cloud"
+title = "Read a range"
+scenario = "annex"
+order = 2
+minutes = 2
+statement = "Look in your account for the part `cellar` of the network `annex`, and find out its range. There is nothing to change: write the answer here."
+solution = "It is `{{var.cellar-range}}`. The console shows it next to the name of each subnet, and so does `aws ec2 describe-subnets`."
+
+[[objectives]]
+id = "range"
+title = "Range of `cellar`, such as `10.0.0.0/24`"
+accepted = ["{{var.cellar-range}}"]

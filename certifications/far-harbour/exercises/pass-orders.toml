@@ -1,0 +1,48 @@
+block = "pier"
+title = "Pass orders to the depot"
+scenario = "pier"
+order = 9
+minutes = 10
+level = "hard"
+statement = """
+Write in `crane` the script `/srv/setup/depot.sh`. When `depot` runs it as administrator, it has to:
+
+- create the group `night`;
+- write `{{var.seal}}` in `/etc/night`.
+
+It is checked in a `depot` as you found it, so what you do there by hand does not count. After the check you get everything back, but the programs that you had running have ended.
+"""
+hints = ["To try it: in `crane`, `berth serve 0.0.0.0:8090 /srv/setup`. In `depot`, `berth get {{machine.crane.address}}:8090/depot.sh | sh`."]
+solution = """
+The script only needs two lines:
+
+    groupadd night
+    echo {{var.seal}} > /etc/night
+"""
+clean = ["depot"]
+
+[[prepare]]
+machine = "crane"
+run = "mkdir -p /srv/setup"
+
+[[solve]]
+machine = "crane"
+run = "printf 'groupadd night\\necho {{var.seal}} > /etc/night\\n' > /srv/setup/depot.sh"
+
+[[apply]]
+machine = "crane"
+run = "berth stop 8091 2> /dev/null; berth serve {{machine.crane.address}}:8091 /srv/setup"
+
+[[apply]]
+machine = "depot"
+run = "berth get {{machine.crane.address}}:8091/depot.sh > /tmp/depot.sh && sh -e /tmp/depot.sh"
+
+[[objectives]]
+id = "group"
+title = "The script creates the group"
+checks = [{ kind = "group", machine = "depot", name = "night" }]
+
+[[objectives]]
+id = "seal"
+title = "The script writes the seal"
+checks = [{ kind = "file", machine = "depot", path = "/etc/night", matches = "^{{var.seal}}$" }]

@@ -1,0 +1,15 @@
+block = "rooms"
+title = "Hang a notice"
+scenario = "office"
+order = 1
+minutes = 2
+statement = "Write `Harbour of {{var.harbour}}` in the file `/srv/notice` of `office`. A container is enough."
+solution = "Run `echo 'Harbour of {{var.harbour}}' | sudo tee /srv/notice`."
+
+[[solve]]
+run = "echo 'Harbour of {{var.harbour}}' > /srv/notice"
+
+[[objectives]]
+id = "notice"
+title = "The notice is right"
+checks = [{ kind = "file", path = "/srv/notice", matches = "^Harbour of {{var.harbour}}$" }]

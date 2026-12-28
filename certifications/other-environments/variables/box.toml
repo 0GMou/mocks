@@ -1,0 +1,8 @@
+[word]
+kind = "choice"
+values = ["Lumen", "Brisa", "Umbra"]
+
+[floor]
+kind = "integer"
+minimum = 2
+maximum = 9

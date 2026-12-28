@@ -1,0 +1,6 @@
+title = "Abrir la primera puerta"
+statement = "Deja `first` escuchando en el puerto TCP 7000, para que `next` llegue a él en `{{machine.first.address}}`."
+solution = "En `first`, ejecuta `berth listen 0.0.0.0:7000`."
+
+[objectives.door]
+title = "La siguiente llega a la primera"

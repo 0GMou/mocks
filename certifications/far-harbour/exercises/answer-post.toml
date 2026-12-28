@@ -1,0 +1,20 @@
+block = "pier"
+title = "Answer the post"
+scenario = "pier"
+order = 12
+minutes = 3
+statement = "Enter in `tower`. In your folder, `arrival.txt` says who you are, which ship arrives and where `depot` is. Copy its line about `depot`, whole and alone, to `/home/keeper/answer.txt`."
+solution = "Run `grep depot ~/arrival.txt > ~/answer.txt`."
+
+[[solve]]
+machine = "tower"
+as-learner = true
+run = "grep depot ~/arrival.txt > ~/answer.txt"
+
+[[objectives]]
+id = "answer"
+title = "The answer is right, and yours"
+checks = [
+  { kind = "file", machine = "tower", path = "/home/keeper/answer.txt", owner = "keeper", matches = "^depot {{machine.depot.address}}$" },
+  { kind = "script", machine = "tower", script = "scripts/only-keeper.sh", as-learner = true },
+]

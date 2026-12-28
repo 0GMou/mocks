@@ -1,0 +1,2 @@
+title = "El contenedor más pequeño"
+introduction = "`skiff`, en `{{machine.skiff.address}}`, tiene Alpine, que solo trae lo esencial: sus programas son otros y hacen menos."

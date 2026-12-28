@@ -1,0 +1,22 @@
+title = "Pasar órdenes al almacén"
+statement = """
+Escribe en `crane` el guion `/srv/setup/depot.sh`. Cuando `depot` lo ejecute como administrador tiene que:
+
+- crear el grupo `night`;
+- escribir `{{var.seal}}` en `/etc/night`.
+
+Se comprueba en un `depot` como lo encontraste, así que lo que hagas ahí a mano no cuenta. Después lo recuperas todo, pero los programas que tenías en marcha habrán terminado.
+"""
+hints = ["Para probarlo: en `crane`, `berth serve 0.0.0.0:8090 /srv/setup`. En `depot`, `berth get {{machine.crane.address}}:8090/depot.sh | sh`."]
+solution = """
+El guion solo necesita dos líneas:
+
+    groupadd night
+    echo {{var.seal}} > /etc/night
+"""
+
+[objectives.group]
+title = "El guion crea el grupo"
+
+[objectives.seal]
+title = "El guion escribe el sello"

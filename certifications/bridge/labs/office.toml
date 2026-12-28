@@ -1,0 +1,28 @@
+title = "La oficina y la cuenta"
+keep-prepared = true
+
+[[networks]]
+id = "office"
+cidr = "10.50.0.0/24"
+internet = true
+
+[[machines]]
+id = "desk"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "office" }]
+
+# A network goes before its parts on purpose: they have to be deleted in another order.
+[cloud]
+service = "aws"
+permissions = [
+  "Crear y borrar redes en una sola región",
+  "Crear y borrar las partes de esas redes",
+]
+resources = ["AWS::EC2::VPC", "AWS::EC2::Subnet"]
+
+# Nothing of this is in the account, so the machine is kept as it leaves it: going back does not change the hour.
+[[prepare]]
+run = "date '+%F %T.%N' > /etc/ground"

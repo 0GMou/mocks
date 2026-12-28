@@ -1,0 +1,42 @@
+block = "office"
+title = "Ampliar la oficina"
+scenario = "office"
+order = 1
+minutes = 8
+statement = """
+La oficina necesita una parte más en la red `remota` de tu cuenta:
+
+- créala con el nombre `{{var.part}}` y el rango `{{var.part-range}}`;
+- escribe ese rango, y nada más, en `/etc/remote-range`, en `desk`.
+"""
+hints = ["El identificador de la red está en `/etc/remote.conf`."]
+solution = """
+En la consola de tu cuenta, crea la subred dentro de `remota`. O bien, en un terminal con la clave del laboratorio y el programa `aws`, con el identificador de `/etc/remote.conf` en lugar de `RED`:
+
+    aws ec2 create-subnet --vpc-id RED --cidr-block {{var.part-range}} --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value={{var.part}}}]'
+
+Y en `desk`:
+
+    echo {{var.part-range}} | sudo tee /etc/remote-range
+"""
+
+[[solve]]
+resource = "AWS::EC2::Subnet"
+name = "{{var.part}}"
+properties = { CidrBlock = "{{var.part-range}}", VpcId = "{{resource.remote}}" }
+
+[[solve]]
+run = "echo {{var.part-range}} > /etc/remote-range"
+
+[[objectives]]
+id = "account"
+title = "La parte está en la cuenta"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "{{var.part}}", properties = { CidrBlock = "{{var.part-range}}" }, retry-seconds = 10 }]
+
+[[objectives]]
+id = "desk"
+title = "La oficina sabe su rango"
+checks = [
+  { kind = "file", path = "/etc/remote-range", matches = "^{{var.part-range}}$" },
+  { kind = "file", path = "/etc/remote.conf", matches = "^network = vpc-[0-9a-f]+$" },
+]

@@ -1,0 +1,22 @@
+title = "Dar órdenes a quien está a flote"
+statement = """
+Escribe en `ashore` el guion `/srv/orders/afloat.sh`. Cuando `afloat` lo ejecute como administrador tiene que:
+
+- crear el grupo `lookout`;
+- escribir `{{var.vessel}}` en `/etc/vessel`.
+
+Se comprueba en un `afloat` como lo encontraste, así que lo que hagas ahí a mano no cuenta.
+"""
+hints = ["Para probarlo: en `ashore`, `berth serve 0.0.0.0:8090 /srv/orders`. En `afloat`, `berth get {{machine.ashore.address}}:8090/afloat.sh | sudo sh`."]
+solution = """
+El guion solo necesita dos líneas:
+
+    groupadd lookout
+    echo {{var.vessel}} > /etc/vessel
+"""
+
+[objectives.group]
+title = "El guion crea el grupo"
+
+[objectives.vessel]
+title = "El guion escribe el nombre"

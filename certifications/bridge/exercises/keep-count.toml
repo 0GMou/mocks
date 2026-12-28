@@ -1,0 +1,46 @@
+block = "store"
+title = "Una cuenta que no se pierda"
+scenario = "store"
+order = 1
+minutes = 10
+reboot = true
+statement = """
+Han llegado {{var.count}} cajas a la estantería `{{var.shelf}}`:
+
+- crea en la red `suelo` de tu cuenta la parte `{{var.shelf}}`, con el rango `{{var.shelf-range}}`;
+- haz que `/srv/count`, en `shelves`, sea un archivo que diga `{{var.count}}`. Ahora es un enlace a un sitio que se vacía cada vez que la máquina arranca.
+
+La máquina se reinicia antes de corregir.
+"""
+hints = ["`ls -l /srv/count` dice adónde lleva. Lo que escribas ahí va a parar al otro sitio."]
+solution = """
+En un terminal con la clave del laboratorio y el programa `aws`, con el identificador de `/etc/ground-network` en lugar de `RED`:
+
+    aws ec2 create-subnet --vpc-id RED --cidr-block {{var.shelf-range}} --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value={{var.shelf}}}]'
+
+En `shelves`:
+
+    sudo rm /srv/count
+    echo {{var.count}} | sudo tee /srv/count
+"""
+
+[[solve]]
+resource = "AWS::EC2::Subnet"
+name = "{{var.shelf}}"
+properties = { CidrBlock = "{{var.shelf-range}}", VpcId = "{{resource.ground}}" }
+
+[[solve]]
+run = "rm -f /srv/count && echo {{var.count}} > /srv/count"
+
+[[objectives]]
+id = "shelf"
+title = "La estantería está en la cuenta"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "{{var.shelf}}", properties = { CidrBlock = "{{var.shelf-range}}" }, retry-seconds = 10 }]
+
+[[objectives]]
+id = "count"
+title = "La cuenta sigue ahí después de reiniciar"
+checks = [
+  { kind = "file", path = "/srv/count", type = "file", matches = "^{{var.count}}$" },
+  { kind = "file", path = "/etc/restarted", matches = "^yes$" },
+]

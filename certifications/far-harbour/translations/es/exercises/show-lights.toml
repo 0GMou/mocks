@@ -1,0 +1,17 @@
+title = "Enseñar las luces"
+statement = """
+Publica en el puerto 8080 de `ashore` su carpeta `/srv/www`, con una página `lights/index.html` que diga `Lights of {{var.vessel}}`. `afloat` tiene que poder leerla.
+
+Cuando acabes, abre las luces desde aquí.
+"""
+hints = ["Lo que se publica en `127.0.0.1` se puede abrir desde aquí, pero `afloat` no llega."]
+solution = """
+    echo '<h1>Lights of {{var.vessel}}</h1>' > /srv/www/lights/index.html
+    berth serve 0.0.0.0:8080 /srv/www
+"""
+
+[objectives.page]
+title = "La página está escrita"
+
+[objectives.seen]
+title = "Se ve desde el mar"

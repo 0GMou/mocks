@@ -1,0 +1,39 @@
+title = "Two shores"
+
+[[networks]]
+id = "north"
+cidr = "10.44.0.0/24"
+
+[[networks]]
+id = "south"
+cidr = "192.168.44.0/24"
+
+[[machines]]
+id = "ferry"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "north", address = "10.44.0.20" }, { network = "south", address = "192.168.44.20" }]
+
+[[machines]]
+id = "pine"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "north", address = "10.44.0.10" }]
+
+[[machines]]
+id = "palm"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "south", address = "192.168.44.10" }]
+
+[[prepare]]
+machine = "ferry"
+file = "files/berth.pl"
+to = "/usr/local/bin/berth"
+mode = "755"

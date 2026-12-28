@@ -1,0 +1,19 @@
+block = "islands"
+title = "Where am I?"
+scenario = "abroad"
+order = 9
+minutes = 2
+statement = "Look in `abroad` itself for its address, and write it in `/srv/address`. It has to be the one that the lab says: `{{machine.abroad.address}}`."
+hints = ["`hostname -I` says the addresses of a machine."]
+solution = "Run `hostname -I`, and write the address of the lab with `echo ADDRESS | sudo tee /srv/address`."
+
+[[solve]]
+run = "hostname -I | cut -d ' ' -f 1 > /srv/address"
+
+[[objectives]]
+id = "address"
+title = "The machine and the lab say the same"
+checks = [
+  { kind = "file", path = "/srv/address", matches = "^{{machine.abroad.address}}$" },
+  { kind = "command", run = "hostname -I", output-contains = "{{machine.abroad.address}}" },
+]

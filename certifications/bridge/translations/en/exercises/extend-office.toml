@@ -1,0 +1,23 @@
+title = "Extend the office"
+statement = """
+The office needs one more part in the network `remota` of your account:
+
+- create it with the name `{{var.part}}` and the range `{{var.part-range}}`;
+- write that range, and nothing else, in `/etc/remote-range`, in `desk`.
+"""
+hints = ["The identifier of the network is in `/etc/remote.conf`."]
+solution = """
+In the console of your account, create the subnet inside `remota`. Or in a terminal with the key of the lab and the program `aws`, with the identifier of `/etc/remote.conf` in place of `RED`:
+
+    aws ec2 create-subnet --vpc-id RED --cidr-block {{var.part-range}} --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value={{var.part}}}]'
+
+And in `desk`:
+
+    echo {{var.part-range}} | sudo tee /etc/remote-range
+"""
+
+[objectives.account]
+title = "The part is in the account"
+
+[objectives.desk]
+title = "The office knows its range"

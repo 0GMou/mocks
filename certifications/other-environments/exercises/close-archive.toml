@@ -1,0 +1,21 @@
+block = "cloud"
+title = "Close the archive"
+scenario = "cloud"
+order = 1
+minutes = 3
+requires = ["divide-network"]
+undoes = ["divide-network"]
+statement = "Nobody uses the part `archive` of the network `lumen`. Delete it. The part `workshop` stays."
+solution = """
+In the console of your account, delete the subnet `archive`. Or in a terminal with the key of the lab and the program `aws`, with its identifier in place of `PART`:
+
+    aws ec2 delete-subnet --subnet-id PART
+"""
+
+[[objectives]]
+id = "archive"
+title = "The archive is closed, and the workshop is not"
+checks = [
+  { kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "archive", exists = false, retry-seconds = 60 },
+  { kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "workshop" },
+]

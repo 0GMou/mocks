@@ -1,0 +1,20 @@
+block = "rooms"
+title = "Sound the horn"
+scenario = "office"
+order = 2
+minutes = 3
+statement = "Turn on the service `horn` of `office`, and make it start with the system. A container has no services, so this needs a whole computer."
+solution = "Run `sudo systemctl enable --now horn`."
+
+[[prepare]]
+file = "files/horn.service"
+to = "/etc/systemd/system/horn.service"
+mode = "644"
+
+[[solve]]
+run = "systemctl daemon-reload && systemctl enable --now horn"
+
+[[objectives]]
+id = "horn"
+title = "The horn sounds, also after a restart"
+checks = [{ kind = "service", name = "horn", running = true, enabled = true }]

@@ -1,0 +1,19 @@
+block = "islands"
+title = "Look outside"
+scenario = "horizon"
+order = 4
+minutes = 3
+statement = "Keep in `/srv/outside.html`, in `buoy`, the page `https://deb.debian.org/`. Try the same in `wreck` to see what happens: it has no way out, and it is checked that it goes on without one."
+solution = "In `buoy`, run `curl -s https://deb.debian.org/ | sudo tee /srv/outside.html`."
+
+[[solve]]
+machine = "buoy"
+run = "curl -sSf -m 30 -o /srv/outside.html https://deb.debian.org/"
+
+[[objectives]]
+id = "outside"
+title = "Only the buoy has reached the page"
+checks = [
+  { kind = "file", machine = "buoy", path = "/srv/outside.html", contains = "Debian" },
+  { kind = "command", machine = "wreck", run = "timeout 5 bash -c 'exec 3<> /dev/tcp/1.1.1.1/443' 2> /dev/null && echo out || echo in", output-equals = "in" },
+]

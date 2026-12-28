@@ -1,0 +1,2 @@
+title = "La puerta"
+introduction = "Eres `guard` en `booth`, que está en `{{machine.booth.address}}`. No puedes administrarla: `sudo` no te deja."

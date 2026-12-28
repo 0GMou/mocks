@@ -1,0 +1,27 @@
+title = "Instalarse en la barca"
+statement = """
+En `skiff`:
+
+- crea el usuario `{{var.mate}}`, con el número {{var.mate-id}};
+- escribe su nombre en el archivo `/srv/log`, que tiene que ser de ese usuario;
+- deja algo escuchando en el puerto TCP 7000.
+"""
+hints = [
+  "`adduser --help` y `nc --help` dicen lo que saben hacer aquí. No hay `useradd`.",
+  "`nc -lk -p PUERTO -e PROGRAMA` sigue escuchando después de cada visita. Con `&` al final puedes seguir escribiendo.",
+]
+solution = """
+    adduser -D -u {{var.mate-id}} {{var.mate}}
+    echo {{var.mate}} > /srv/log
+    chown {{var.mate}} /srv/log
+    nohup nc -lk -p 7000 -e cat > /dev/null 2>&1 &
+"""
+
+[objectives.mate]
+title = "El marinero está a bordo"
+
+[objectives.log]
+title = "El diario es del marinero"
+
+[objectives.port]
+title = "Algo escucha"

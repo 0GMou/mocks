@@ -1,0 +1,20 @@
+block = "door"
+title = "Change the name of a gateway"
+scenario = "door"
+order = 4
+minutes = 3
+statement = "The account has a new internet gateway, `old-gate`, that is not joined to any network. Call it `gate`. Do not make another one."
+solution = "In the console of your account, change its tag `Name`. Or run `aws ec2 create-tags --resources GATEWAY --tags Key=Name,Value=gate` with its identifier in place of `GATEWAY`."
+
+# Its type asks for nothing, so it only has a name.
+[[prepare]]
+resource = "AWS::EC2::InternetGateway"
+name = "old-gate"
+
+[[objectives]]
+id = "gate"
+title = "The gateway is called as it has to"
+checks = [
+  { kind = "cloud-resource", resource = "AWS::EC2::InternetGateway", name = "gate" },
+  { kind = "cloud-resource", resource = "AWS::EC2::InternetGateway", name = "old-gate", exists = false },
+]

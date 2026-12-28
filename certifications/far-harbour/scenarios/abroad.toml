@@ -1,0 +1,3 @@
+title = "Only in a cloud"
+introduction = "The system of `abroad` is only offered by the clouds, so it cannot be made in your computer. It is in no network of the lab, and its cloud gives it the address `{{machine.abroad.address}}`."
+lab = "abroad"

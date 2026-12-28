@@ -1,0 +1,30 @@
+title = "El puerto lejano de Selkie"
+description = "Contenedores en sus propias redes, máquinas en las nubes y lo que dice cada sitio cuando no puede tener algo."
+
+[blocks.pier]
+title = "El muelle"
+description = "Cuatro contenedores y dos redes."
+
+[blocks.boats]
+title = "Barcas de otra clase"
+description = "Contenedores que no son como los del muelle."
+
+[blocks.rooms]
+title = "Un sitio para cada cosa"
+description = "Lo que tiene un ordenador completo y un contenedor no."
+
+[blocks.islands]
+title = "Las islas"
+description = "Máquinas que también se pueden hacer en una nube."
+
+[blocks.charts]
+title = "Cartas raras"
+description = "Redes y máquinas que no todos los sitios admiten."
+
+[learner-data.pass]
+title = "Pase del puerto"
+instructions = "Abre la puerta. Es inventado: sirve cualquiera con esta forma, `FAR-0000`."
+
+[learner-data.crew-size]
+title = "Personas de guardia"
+instructions = "Cuántas personas hay hoy de guardia, de 1 a 99."

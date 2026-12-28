@@ -1,0 +1,16 @@
+block = "boats"
+title = "Bring a program from outside"
+scenario = "outside"
+order = 1
+minutes = 5
+statement = "Install in `raft` the program `tree`, which is in the packages of Debian."
+solution = "Run `apt-get update && apt-get install -y tree`."
+
+[[solve]]
+run = "apt-get update && apt-get install -y tree"
+timeout-seconds = 300
+
+[[objectives]]
+id = "tree"
+title = "The program is there"
+checks = [{ kind = "command", run = "tree --version", output-matches = '^tree v[0-9]' }]

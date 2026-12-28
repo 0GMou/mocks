@@ -1,0 +1,2 @@
+title = "El dique seco"
+introduction = "`hull` es un ordenador sin ningún sistema, que espera su turno. La placa de su tarjeta es `{{machine.hull.mac}}`, y tendrá la dirección `{{machine.hull.address}}`. Tu sitio es `yard`."

@@ -1,0 +1,25 @@
+block = "container"
+title = "Keep the visitor"
+scenario = "sign"
+order = 2
+minutes = 3
+requires = ["copy-sign"]
+reboot = true
+statement = """
+`visitors.txt`, in your folder, has a line with the name of the door. Copy that line, whole, to `/srv/visitor`.
+
+`box` is restarted before checking. What is in `/dev/shm`, or running, is lost, and what is in `/srv` stays.
+"""
+hints = ["Your folder is `/home/student`."]
+solution = "Run `grep {{var.word}} /home/student/visitors.txt | sudo tee /srv/visitor`."
+
+[[solve]]
+run = "grep {{var.word}} /home/student/visitors.txt > /srv/visitor"
+
+[[objectives]]
+id = "visitor"
+title = "The visitor is still there after a restart"
+checks = [
+  { kind = "file", path = "/srv/visitor", matches = "^visitor {{var.word}}$" },
+  { kind = "file", path = "/srv/door", contains = "{{var.word}}" },
+]

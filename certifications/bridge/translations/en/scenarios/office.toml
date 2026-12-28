@@ -1,0 +1,6 @@
+title = "The office and the account"
+introduction = """
+`desk` is in `{{machine.desk.address}}` and goes out to the internet. Your account already has a network, `remota`, with the range `10.60.0.0/16`.
+
+`desk` knows which one it is: its identifier is in `/etc/remote.conf`.
+"""

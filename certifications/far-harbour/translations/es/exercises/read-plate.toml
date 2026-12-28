@@ -1,0 +1,23 @@
+title = "Leer la placa de una tarjeta"
+statement = """
+Busca en `ashore` la tarjeta que tiene la dirección `{{machine.ashore.address}}`, y escribe en `/srv/plate`:
+
+- en la primera línea, esa dirección;
+- en la segunda, su dirección física, que se parece a `02:1f:3c:00:5a:9e`.
+"""
+hints = [
+  "`hostname -I` dice las direcciones. Las tarjetas están en `/sys/class/net`, y cada una tiene su dirección física en el archivo `address`.",
+  "Donde también se puede entrar en la máquina por otra tarjeta, `ip address` dice qué dirección tiene cada una.",
+]
+solution = """
+Con el nombre de la tarjeta en lugar de `CARD`:
+
+    echo {{machine.ashore.address}} | sudo tee /srv/plate
+    cat /sys/class/net/CARD/address | sudo tee -a /srv/plate
+"""
+
+[objectives.address]
+title = "La dirección es la de la máquina"
+
+[objectives.plate]
+title = "La dirección física es la de la tarjeta"

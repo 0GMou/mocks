@@ -1,0 +1,6 @@
+title = "Nombrar el procesador"
+statement = "Escribe en `/srv/processor`, en `lefty`, el nombre que da el sistema a su procesador."
+solution = "Ejecuta `uname -m | sudo tee /srv/processor`."
+
+[objectives.processor]
+title = "El nombre es el del procesador"

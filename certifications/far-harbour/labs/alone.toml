@@ -1,0 +1,9 @@
+title = "A machine without networks"
+
+[[machines]]
+id = "alone"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+# An image of a cloud can have a larger disk, and then the machine has that one.
+disk-gib = 4

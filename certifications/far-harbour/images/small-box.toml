@@ -1,0 +1,9 @@
+# It has neither bash, nor perl, nor sudo, nor useradd.
+title = "Alpine 3.25 (container)"
+os = "linux"
+architecture = "x86-64"
+
+[[sources]]
+kind = "container"
+reference = "docker.io/library/alpine:3.25.1@sha256:4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1"
+size-mib = 4

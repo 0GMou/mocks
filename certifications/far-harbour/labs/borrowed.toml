@@ -1,0 +1,28 @@
+title = "Borrowed addresses"
+
+# It is one of those that are kept for the documentation, so it belongs to nobody.
+[[networks]]
+id = "fair"
+cidr = "203.0.113.0/24"
+
+[[machines]]
+id = "stall"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "fair", address = "203.0.113.10" }]
+
+[[machines]]
+id = "visitor"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "fair", address = "203.0.113.20" }]
+
+[[prepare]]
+machine = "stall"
+file = "files/berth.pl"
+to = "/usr/local/bin/berth"
+mode = "755"

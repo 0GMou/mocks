@@ -1,0 +1,3 @@
+title = "The first address"
+introduction = "`first` has the first address of its network, `{{machine.first.address}}`, and `next` is in `{{machine.next.address}}`. `first` has the program `berth`. Run it alone to see how it is used."
+lab = "first-address"

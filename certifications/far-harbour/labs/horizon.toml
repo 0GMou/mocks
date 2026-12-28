@@ -1,0 +1,26 @@
+title = "Inside and outside"
+
+[[networks]]
+id = "sea"
+cidr = "10.68.0.0/24"
+internet = true
+
+[[networks]]
+id = "deep"
+cidr = "10.69.0.0/24"
+
+[[machines]]
+id = "buoy"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "sea" }]
+
+[[machines]]
+id = "wreck"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "deep" }]

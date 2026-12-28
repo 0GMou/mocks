@@ -1,0 +1,18 @@
+title = "Abrir la escotilla"
+statement = """
+En `depot`:
+
+- deja algo escuchando en el puerto TCP {{var.hatch-port}}, al que `crane` pueda llegar;
+- deja algo escuchando en el puerto UDP {{var.lamp-port}}.
+"""
+hints = ["A lo que escucha en `127.0.0.1` solo se llega desde el mismo contenedor."]
+solution = """
+    berth listen 0.0.0.0:{{var.hatch-port}}
+    berth listen-udp 0.0.0.0:{{var.lamp-port}}
+"""
+
+[objectives.hatch]
+title = "La grúa llega a la escotilla"
+
+[objectives.lamp]
+title = "La lámpara escucha con UDP, y no con TCP"

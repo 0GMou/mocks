@@ -1,0 +1,16 @@
+block = "charts"
+title = "Open the stall"
+scenario = "borrowed"
+order = 3
+minutes = 3
+statement = "Leave `stall` listening in the TCP port 7000, so that `visitor` reaches it in `{{machine.stall.address}}`."
+solution = "In `stall`, run `berth listen 0.0.0.0:7000`."
+
+[[solve]]
+machine = "stall"
+run = "berth listen 0.0.0.0:7000"
+
+[[objectives]]
+id = "stall"
+title = "The visitor reaches the stall"
+checks = [{ kind = "port", machine = "stall", port = 7000, from = "visitor" }]

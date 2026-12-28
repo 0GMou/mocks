@@ -1,0 +1,34 @@
+block = "pier"
+title = "Enlist the foreman"
+scenario = "pier"
+order = 1
+minutes = 5
+statement = """
+In `crane`, create the group `crew`, with the number {{var.crew-id}}, and the user `{{var.foreman}}`:
+
+- with the number {{var.foreman-id}};
+- whose main group is `crew`, and who also belongs to `operator`;
+- whose home folder is `/srv/{{var.foreman}}`, already made;
+- whose shell is `/bin/sh`.
+"""
+solution = """
+    groupadd -g {{var.crew-id}} crew
+    useradd -u {{var.foreman-id}} -g crew -G operator -d /srv/{{var.foreman}} -m -s /bin/sh {{var.foreman}}
+"""
+
+[[solve]]
+machine = "crane"
+run = "groupadd -g {{var.crew-id}} crew && useradd -u {{var.foreman-id}} -g crew -G operator -d /srv/{{var.foreman}} -m -s /bin/sh {{var.foreman}}"
+
+[[objectives]]
+id = "group"
+title = "The group is right"
+checks = [{ kind = "group", machine = "crane", name = "crew", gid = "{{var.crew-id}}" }]
+
+[[objectives]]
+id = "user"
+title = "The foreman is right"
+checks = [
+  { kind = "user", machine = "crane", name = "{{var.foreman}}", uid = "{{var.foreman-id}}", group = "crew", groups = ["operator"], home = "/srv/{{var.foreman}}", shell = "/bin/sh" },
+  { kind = "file", machine = "crane", path = "/srv/{{var.foreman}}", type = "directory", owner = "{{var.foreman}}" },
+]

@@ -1,0 +1,10 @@
+title = "Test exam in the account"
+instructions = "Two tasks in 20 minutes. They happen in your account in the cloud, so the application can refuse it before it begins."
+duration-minutes = 20
+pass = { score = 50, official = false }
+internet = "allowed"
+
+[[sections]]
+id = "tasks"
+title = "Tasks"
+exercises = ["create-network", "divide-network"]

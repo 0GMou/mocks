@@ -1,0 +1,19 @@
+block = "pier"
+title = "Close the answer"
+scenario = "pier"
+order = 13
+minutes = 3
+requires = ["answer-post"]
+statement = "Nobody but `keeper` can read `/home/keeper/answer.txt`, in `tower`, and nobody can write in it: not even `keeper`."
+hints = ["The mode of a file has three numbers: that of its owner, that of its group and that of the others."]
+solution = "Run `chmod 400 ~/answer.txt`."
+
+[[solve]]
+machine = "tower"
+as-learner = true
+run = "chmod 400 ~/answer.txt"
+
+[[objectives]]
+id = "mode"
+title = "Only its owner reads it"
+checks = [{ kind = "file", machine = "tower", path = "/home/keeper/answer.txt", owner = "keeper", mode = "400", contains = "depot" }]

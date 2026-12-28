@@ -1,0 +1,26 @@
+block = "pier"
+title = "Sign the ledger"
+scenario = "pier"
+order = 3
+minutes = 5
+requires = ["open-ledger"]
+statement = "`/srv/orders.txt`, in `crane`, says which ship arrives today. As `{{var.foreman}}`, write in `/srv/ledger/today.txt` a line with its name, a space and the seal `{{var.seal}}`. Only `daemon` and its group can read the orders, and they have to go on that way."
+hints = ["`sudo -u {{var.foreman}} sh -c '…'` runs something as another user."]
+solution = "The ship is `{{var.ship}}`: `sudo -u {{var.foreman}} sh -c 'echo {{var.ship}} {{var.seal}} > /srv/ledger/today.txt'`."
+
+[[solve]]
+machine = "crane"
+run = "su -s /bin/sh {{var.foreman}} -c 'echo {{var.ship}} {{var.seal}} > /srv/ledger/today.txt'"
+
+[[objectives]]
+id = "line"
+title = "The ledger has the ship and the seal"
+checks = [
+  { kind = "script", machine = "crane", script = "scripts/same-line.sh" },
+  { kind = "file", machine = "crane", path = "/srv/orders.txt", owner = "daemon", group = "daemon", mode = "640" },
+]
+
+[[objectives]]
+id = "owner"
+title = "The foreman has written it"
+checks = [{ kind = "file", machine = "crane", path = "/srv/ledger/today.txt", type = "file", owner = "{{var.foreman}}", group = "crew" }]

@@ -1,0 +1,21 @@
+title = "Two machines and a rope"
+
+[[networks]]
+id = "rope"
+kind = "link"
+
+[[machines]]
+id = "tug"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "rope" }]
+
+[[machines]]
+id = "barge"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "rope" }]

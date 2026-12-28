@@ -1,0 +1,16 @@
+title = "The smallest container"
+
+# The same range as the quay, on purpose: not every program of containers admits both labs at once.
+[[networks]]
+id = "shore"
+cidr = "10.61.0.0/24"
+
+[[machines]]
+id = "skiff"
+image = "small-box"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 64, ideal = 64 }
+disk-gib = 1
+interfaces = [{ network = "shore", address = "10.61.0.40" }]
+# It cannot be opened: a page of a container needs bash.
+pages = [{ id = "log", title = "The log", port = 7000 }]

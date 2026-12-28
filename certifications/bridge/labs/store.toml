@@ -1,0 +1,35 @@
+title = "El almacén y la cuenta"
+
+[[networks]]
+id = "store"
+cidr = "10.51.0.0/24"
+
+[[machines]]
+id = "shelves"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "store", address = "10.51.0.10" }]
+
+[cloud]
+service = "aws"
+permissions = ["Crear y borrar redes y sus partes, en una sola región"]
+resources = ["AWS::EC2::VPC", "AWS::EC2::Subnet"]
+
+# With something in the account, all of this runs again when the lab goes back: the hour changes.
+[[prepare]]
+resource = "AWS::EC2::VPC"
+id = "ground"
+name = "suelo"
+properties = { CidrBlock = "10.61.0.0/16" }
+
+[[prepare]]
+run = "date '+%F %T.%N' > /etc/ground; echo {{resource.ground}} > /etc/ground-network"
+
+[[prepare]]
+run = "ln -sfn /dev/shm/count /srv/count; touch /dev/shm/before"
+restart = true
+
+[[prepare]]
+run = "if [ -e /dev/shm/before ]; then echo no; else echo yes; fi > /etc/restarted"

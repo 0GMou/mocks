@@ -1,0 +1,18 @@
+block = "container"
+title = "Copy the sign"
+scenario = "sign"
+order = 1
+minutes = 3
+statement = "`/srv/sign.txt` says the name that the offices have today, and their floor: `{{var.word}}` and {{var.floor}}. Write both in `/srv/door`, in one line and with a space between them."
+solution = "Run `echo '{{var.word}} {{var.floor}}' | sudo tee /srv/door`."
+
+[[solve]]
+run = "echo '{{var.word}} {{var.floor}}' > /srv/door"
+
+[[objectives]]
+id = "door"
+title = "The door says the same as the sign"
+checks = [
+  { kind = "command", run = "tail -n 1 /srv/sign.txt", output-equals = "Floor {{var.floor}}" },
+  { kind = "script", script = "scripts/same-door.sh" },
+]

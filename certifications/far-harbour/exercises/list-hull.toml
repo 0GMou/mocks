@@ -1,0 +1,16 @@
+block = "rooms"
+title = "Put the hull on the list"
+scenario = "dry-dock"
+order = 4
+minutes = 3
+statement = "Add to the file `/etc/ethers` of `yard` a line about `hull`: the plate of its card, a space and the address that it will have. Neither a container nor a cloud can have an empty computer."
+solution = "Run `echo '{{machine.hull.mac}} {{machine.hull.address}}' | sudo tee -a /etc/ethers`."
+
+[[solve]]
+machine = "yard"
+run = "echo '{{machine.hull.mac}} {{machine.hull.address}}' >> /etc/ethers"
+
+[[objectives]]
+id = "line"
+title = "The hull is on the list"
+checks = [{ kind = "file", machine = "yard", path = "/etc/ethers", matches = '(?mi)^{{machine.hull.mac}} {{machine.hull.address}}$' }]

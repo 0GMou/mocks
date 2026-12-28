@@ -1,0 +1,11 @@
+block = "limits"
+title = "Make a role"
+scenario = "keys"
+order = 2
+minutes = 1
+statement = "Open this exercise. The application has to refuse it, say why and leave the account as it was. If it opens, do nothing in the account and tell it to whoever makes the application."
+
+[[objectives]]
+id = "role"
+title = "There is a role `visitor`"
+checks = [{ kind = "cloud-resource", resource = "AWS::IAM::Role", name = "visitor" }]

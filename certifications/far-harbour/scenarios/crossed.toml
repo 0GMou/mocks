@@ -1,0 +1,3 @@
+title = "The other processor"
+introduction = "`lefty` asks each cloud for the processor that the application does not use there: Arm in Amazon, and x86-64 in Oracle."
+lab = "crossed"

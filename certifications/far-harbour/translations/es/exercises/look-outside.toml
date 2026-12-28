@@ -1,0 +1,6 @@
+title = "Mirar fuera"
+statement = "Guarda en `/srv/outside.html`, en `buoy`, la página `https://deb.debian.org/`. Prueba lo mismo en `wreck` para ver qué pasa: no tiene salida, y se comprueba que sigue sin ella."
+solution = "En `buoy`, ejecuta `curl -s https://deb.debian.org/ | sudo tee /srv/outside.html`."
+
+[objectives.outside]
+title = "Solo la boya ha llegado a la página"

@@ -1,0 +1,16 @@
+block = "charts"
+title = "Name the four winds"
+scenario = "four-winds"
+order = 4
+minutes = 3
+statement = "Write in `/srv/winds`, in `rose`, the four addresses that it has in the networks of the lab, one in each line and in any order."
+hints = ["`hostname -I` says the addresses of a machine. Those of the lab begin with `10.71`, `10.72`, `10.73` and `10.74`."]
+solution = "Run `hostname -I | tr ' ' '\\n' | grep -E '^10[.]7[1-4][.]' | sudo tee /srv/winds`."
+
+[[solve]]
+run = "hostname -I | tr ' ' '\\n' | grep -E '^10[.]7[1-4][.]' > /srv/winds"
+
+[[objectives]]
+id = "winds"
+title = "The four addresses are there"
+checks = [{ kind = "script", script = "scripts/four-winds.sh" }]

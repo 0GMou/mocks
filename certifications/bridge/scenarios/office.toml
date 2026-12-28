@@ -1,0 +1,17 @@
+title = "La oficina y la cuenta"
+introduction = """
+`desk` está en `{{machine.desk.address}}` y sale a internet. En tu cuenta ya hay una red, `remota`, con el rango `10.60.0.0/16`.
+
+`desk` sabe cuál es: su identificador está en `/etc/remote.conf`.
+"""
+lab = "office"
+variables = ["office"]
+
+[[prepare]]
+resource = "AWS::EC2::VPC"
+id = "remote"
+name = "remota"
+properties = { CidrBlock = "10.60.0.0/16" }
+
+[[prepare]]
+run = "echo 'network = {{resource.remote}}' > /etc/remote.conf"

@@ -1,0 +1,6 @@
+title = "Abrir el puesto"
+statement = "Deja `stall` escuchando en el puerto TCP 7000, para que `visitor` llegue a él en `{{machine.stall.address}}`."
+solution = "En `stall`, ejecuta `berth listen 0.0.0.0:7000`."
+
+[objectives.stall]
+title = "El visitante llega al puesto"

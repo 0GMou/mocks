@@ -1,0 +1,13 @@
+[shelf]
+kind = "choice"
+values = ["norte", "sur", "patio"]
+
+[shelf-range]
+kind = "network"
+pool = "10.61.128.0/17"
+prefix = 28
+
+[count]
+kind = "integer"
+minimum = 100
+maximum = 999

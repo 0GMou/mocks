@@ -1,0 +1,3 @@
+title = "The gate"
+introduction = "You are `guard` in `booth`, which is in `{{machine.booth.address}}`. You cannot administer it: `sudo` does not let you."
+lab = "gate"

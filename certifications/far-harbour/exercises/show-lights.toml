@@ -1,0 +1,33 @@
+block = "islands"
+title = "Show the lights"
+scenario = "crossing"
+order = 2
+minutes = 5
+statement = """
+Publish in the port 8080 of `ashore` its folder `/srv/www`, with a page `lights/index.html` that says `Lights of {{var.vessel}}`. `afloat` has to be able to read it.
+
+When you finish, open the lights from here.
+"""
+hints = ["What is published in `127.0.0.1` can be opened from here, but `afloat` does not reach it."]
+solution = """
+    echo '<h1>Lights of {{var.vessel}}</h1>' > /srv/www/lights/index.html
+    berth serve 0.0.0.0:8080 /srv/www
+"""
+
+[[solve]]
+machine = "ashore"
+as-learner = true
+run = "echo '<h1>Lights of {{var.vessel}}</h1>' > /srv/www/lights/index.html && berth serve 0.0.0.0:8080 /srv/www"
+
+[[objectives]]
+id = "page"
+title = "The page is written"
+checks = [{ kind = "file", machine = "ashore", path = "/srv/www/lights/index.html", contains = "Lights of {{var.vessel}}" }]
+
+[[objectives]]
+id = "seen"
+title = "It can be seen from the sea"
+checks = [
+  { kind = "port", machine = "ashore", port = 8080, from = "afloat" },
+  { kind = "command", machine = "afloat", run = "berth get {{machine.ashore.address}}:8080/lights/", output-contains = "Lights of {{var.vessel}}" },
+]

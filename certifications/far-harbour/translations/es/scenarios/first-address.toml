@@ -1,0 +1,2 @@
+title = "La primera dirección"
+introduction = "`first` tiene la primera dirección de su red, `{{machine.first.address}}`, y `next` está en `{{machine.next.address}}`. `first` tiene el programa `berth`. Ejecútalo solo para ver cómo se usa."

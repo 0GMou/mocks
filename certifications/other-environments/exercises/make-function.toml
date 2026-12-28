@@ -1,0 +1,11 @@
+block = "limits"
+title = "Make a function"
+scenario = "errand"
+order = 3
+minutes = 1
+statement = "Open this exercise. The application has to refuse it, say why and leave the account as it was. If it opens, do nothing in the account and tell it to whoever makes the application."
+
+[[objectives]]
+id = "function"
+title = "There is a function `errand`"
+checks = [{ kind = "cloud-resource", resource = "AWS::Lambda::Function", name = "errand" }]

@@ -1,0 +1,21 @@
+title = "The dry dock"
+
+[[networks]]
+id = "dock"
+cidr = "10.67.0.0/24"
+
+[[machines]]
+id = "yard"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "dock", address = "10.67.0.10" }]
+
+[[machines]]
+id = "hull"
+empty = true
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "dock" }]

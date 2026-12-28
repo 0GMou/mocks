@@ -1,0 +1,6 @@
+title = "Saludar al forastero"
+statement = "Escribe en `/srv/processor`, en `stranger`, el nombre que da el sistema a su procesador."
+solution = "Ejecuta `uname -m > /srv/processor`."
+
+[objectives.processor]
+title = "El nombre es correcto"

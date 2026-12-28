@@ -1,0 +1,21 @@
+title = "The front door"
+
+# A network goes before what it has inside on purpose: they have to be deleted in another order.
+[cloud]
+service = "aws"
+permissions = [
+  "Create and delete networks, in one region",
+  "Create and delete their doors and the rules of who comes in",
+]
+resources = [
+  "AWS::EC2::VPC",
+  "AWS::EC2::SecurityGroup",
+  "AWS::EC2::InternetGateway",
+  "AWS::EC2::DHCPOptions",
+]
+
+[[prepare]]
+resource = "AWS::EC2::VPC"
+id = "front"
+name = "front"
+properties = { CidrBlock = "10.53.0.0/16", EnableDnsSupport = true, EnableDnsHostnames = true }

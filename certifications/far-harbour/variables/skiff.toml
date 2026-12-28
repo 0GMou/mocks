@@ -1,0 +1,8 @@
+[mate]
+kind = "choice"
+values = ["hugo", "vera", "yan"]
+
+[mate-id]
+kind = "integer"
+minimum = 2500
+maximum = 2599

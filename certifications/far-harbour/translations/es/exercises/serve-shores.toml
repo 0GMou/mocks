@@ -1,0 +1,9 @@
+title = "Atender las dos orillas"
+statement = "Deja `ferry` escuchando en el puerto TCP 7000 de sus dos direcciones, para que `pine` y `palm` lleguen, cada una desde su orilla."
+solution = "En `ferry`, ejecuta `berth listen 0.0.0.0:7000`."
+
+[objectives.pine]
+title = "pine llega al transbordador"
+
+[objectives.palm]
+title = "palm llega al transbordador"

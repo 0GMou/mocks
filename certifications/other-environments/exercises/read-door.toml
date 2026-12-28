@@ -1,0 +1,17 @@
+block = "door"
+title = "Read the rules of the door"
+scenario = "door"
+order = 1
+minutes = 2
+statement = "Look in your account for the security group `door`, and find out which TCP port it lets in and from which range."
+solution = "It lets in 8443 from `10.0.0.0/8`. The console shows it in the inbound rules of the group, and so does `aws ec2 describe-security-groups`."
+
+[[objectives]]
+id = "port"
+title = "Port that it lets in"
+accepted = ["8443"]
+
+[[objectives]]
+id = "range"
+title = "Range from which it lets in"
+accepted = ["10.0.0.0/8"]

@@ -1,0 +1,16 @@
+title = "Abrir el libro"
+statement = """
+En `crane`, crea la carpeta `/srv/ledger`, de `{{var.foreman}}` y del grupo `crew`. Los dos pueden leer y escribir en ella y nadie más puede entrar, y lo que se cree dentro es del grupo `crew`: su modo es `2770`.
+
+`/srv/today` tiene que ser un enlace a esa carpeta.
+"""
+solution = """
+    install -d -o {{var.foreman}} -g crew -m 2770 /srv/ledger
+    ln -s /srv/ledger /srv/today
+"""
+
+[objectives.folder]
+title = "La carpeta es correcta"
+
+[objectives.link]
+title = "El enlace lleva a ella"

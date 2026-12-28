@@ -1,0 +1,4 @@
+title = "The dark lamp"
+introduction = "`lamp` does not finish starting, so nobody can enter in it. Only its console is left, and neither a container nor a cloud has one."
+lab = "dark"
+variables = ["dark"]

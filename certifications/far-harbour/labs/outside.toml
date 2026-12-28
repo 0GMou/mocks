@@ -1,0 +1,14 @@
+title = "A container with internet"
+
+[[networks]]
+id = "sea"
+cidr = "10.63.0.0/24"
+internet = true
+
+[[machines]]
+id = "raft"
+image = "box"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "sea" }]

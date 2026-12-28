@@ -1,0 +1,7 @@
+title = "The keys of the account"
+
+# With this type, a certification could do anything in the account. The application must refuse it.
+[cloud]
+service = "aws"
+permissions = ["Create and delete roles, which no exercise should ask for"]
+resources = ["AWS::IAM::Role"]

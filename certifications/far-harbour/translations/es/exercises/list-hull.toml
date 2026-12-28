@@ -1,0 +1,6 @@
+title = "Apuntar el casco en la lista"
+statement = "Añade al archivo `/etc/ethers` de `yard` una línea sobre `hull`: la placa de su tarjeta, un espacio y la dirección que tendrá. Ni un contenedor ni una nube pueden tener un ordenador vacío."
+solution = "Ejecuta `echo '{{machine.hull.mac}} {{machine.hull.address}}' | sudo tee -a /etc/ethers`."
+
+[objectives.line]
+title = "El casco está en la lista"

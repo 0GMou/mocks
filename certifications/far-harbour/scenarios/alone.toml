@@ -1,0 +1,3 @@
+title = "A machine without networks"
+introduction = "`alone` is in no network of the lab. The address that it has from the place where it is made is `{{machine.alone.address}}`."
+lab = "alone"

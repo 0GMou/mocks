@@ -1,0 +1,29 @@
+block = "pier"
+title = "Open the ledger"
+scenario = "pier"
+order = 2
+minutes = 5
+requires = ["enlist-foreman"]
+statement = """
+In `crane`, create the folder `/srv/ledger`, of `{{var.foreman}}` and of the group `crew`. Both can read and write in it and nobody else can enter, and what is made inside belongs to the group `crew`: its mode is `2770`.
+
+`/srv/today` has to be a link to that folder.
+"""
+solution = """
+    install -d -o {{var.foreman}} -g crew -m 2770 /srv/ledger
+    ln -s /srv/ledger /srv/today
+"""
+
+[[solve]]
+machine = "crane"
+run = "install -d -o {{var.foreman}} -g crew -m 2770 /srv/ledger && ln -s /srv/ledger /srv/today"
+
+[[objectives]]
+id = "folder"
+title = "The folder is right"
+checks = [{ kind = "file", machine = "crane", path = "/srv/ledger", type = "directory", owner = "{{var.foreman}}", group = "crew", mode = "2770" }]
+
+[[objectives]]
+id = "link"
+title = "The link leads to it"
+checks = [{ kind = "file", machine = "crane", path = "/srv/today", type = "link", target = "/srv/ledger" }]

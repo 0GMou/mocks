@@ -1,0 +1,48 @@
+standard = "1.0"
+id = "far-harbour"
+version = "1.0.0"
+language = "en"
+title = "The far harbour of Selkie"
+description = "Containers in their own networks, machines in the clouds, and what each place says when it cannot have something."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+authors = ["Harbour of Selkie"]
+report = "https://github.com/0GMou/mocks/issues"
+
+[[blocks]]
+id = "pier"
+title = "The pier"
+description = "Four containers and two networks."
+
+[[blocks]]
+id = "boats"
+title = "Boats of another kind"
+description = "Containers that are not like those of the pier."
+
+[[blocks]]
+id = "rooms"
+title = "A room for each thing"
+description = "What a whole computer has and a container does not."
+
+[[blocks]]
+id = "islands"
+title = "The islands"
+description = "Machines that can also be made in a cloud."
+
+[[blocks]]
+id = "charts"
+title = "Unusual charts"
+description = "Networks and machines that not every place admits."
+
+[[learner-data]]
+id = "pass"
+title = "Pass of the harbour"
+instructions = "It opens the gate. It is invented: any with this form works, `FAR-0000`."
+pattern = "FAR-[0-9]{4}"
+
+[[learner-data]]
+id = "crew-size"
+title = "People on watch"
+instructions = "How many people are on watch today, from 1 to 99."
+pattern = "[1-9][0-9]?"
+secret = false

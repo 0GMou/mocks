@@ -1,0 +1,8 @@
+title = "Only in a cloud"
+
+[[machines]]
+id = "abroad"
+image = "only-cloud"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4

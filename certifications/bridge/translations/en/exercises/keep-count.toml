@@ -1,0 +1,26 @@
+title = "A count that is not lost"
+statement = """
+{{var.count}} boxes have arrived at the shelf `{{var.shelf}}`:
+
+- create in the network `suelo` of your account the part `{{var.shelf}}`, with the range `{{var.shelf-range}}`;
+- make `/srv/count`, in `shelves`, a file that says `{{var.count}}`. Now it is a link to a place that is emptied each time the machine starts.
+
+The machine is restarted before checking.
+"""
+hints = ["`ls -l /srv/count` says where it leads. What you write there goes to the other place."]
+solution = """
+In a terminal with the key of the lab and the program `aws`, with the identifier of `/etc/ground-network` in place of `RED`:
+
+    aws ec2 create-subnet --vpc-id RED --cidr-block {{var.shelf-range}} --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value={{var.shelf}}}]'
+
+In `shelves`:
+
+    sudo rm /srv/count
+    echo {{var.count}} | sudo tee /srv/count
+"""
+
+[objectives.shelf]
+title = "The shelf is in the account"
+
+[objectives.count]
+title = "The count is still there after a restart"

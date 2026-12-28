@@ -1,0 +1,8 @@
+[part]
+kind = "choice"
+values = ["mesas", "archivo", "taller"]
+
+[part-range]
+kind = "network"
+pool = "10.60.128.0/17"
+prefix = 26

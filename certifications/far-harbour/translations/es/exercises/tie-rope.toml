@@ -1,0 +1,15 @@
+title = "Atar la cuerda"
+statement = "Da la dirección `10.66.0.1/24` a la tarjeta de `tug`, y `10.66.0.2/24` a la de `barge`, para que lleguen la una a la otra. Un cable como este solo lo pueden tener los ordenadores completos y tuyos."
+hints = ["`ip address` dice qué tarjeta no tiene dirección."]
+solution = """
+Con el nombre de esa tarjeta en lugar de `CARD`, y la otra dirección en `barge`:
+
+    sudo ip link set CARD up
+    sudo ip address add 10.66.0.1/24 dev CARD
+"""
+
+[objectives.tug]
+title = "tug llega a barge"
+
+[objectives.barge]
+title = "barge llega a tug"

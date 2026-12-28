@@ -1,0 +1,3 @@
+title = "Machines inside a machine"
+introduction = "`shell` has to be able to turn on other machines inside it."
+lab = "nested"

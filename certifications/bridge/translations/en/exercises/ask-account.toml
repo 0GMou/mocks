@@ -1,0 +1,19 @@
+title = "Ask the account from the office"
+statement = """
+The network `remota` has a new part, `sotano`. Find out its identifier, which begins with `subnet-`, by asking your account from `desk`, and write it alone in `/srv/sotano`.
+
+The key of the account is not in `desk`. Take it there yourself: in the account of the lab, press "Copy for Linux" and paste it in the terminal of `desk`. It lasts for an hour and only works for networks and their parts. Do not paste it anywhere else.
+"""
+hints = [
+  "What you have pasted leaves the key in `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`, and the region in `AWS_DEFAULT_REGION`. Only that terminal knows it.",
+  "`curl` can sign what it asks the account for: look for `--aws-sigv4` in its help.",
+  "A container does not bring `curl`. There it is installed first, with `apt-get`.",
+]
+solution = """
+With the key already pasted in the terminal of `desk`:
+
+    curl -s "https://ec2.$AWS_DEFAULT_REGION.amazonaws.com/?Action=DescribeSubnets&Filter.1.Name=tag%3AName&Filter.1.Value.1=sotano&Version=2016-11-15" --aws-sigv4 "aws:amz:$AWS_DEFAULT_REGION:ec2" --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" -H "x-amz-security-token: $AWS_SESSION_TOKEN" | grep -o 'subnet-[0-9a-f]*' | head -n 1 | sudo tee /srv/sotano
+"""
+
+[objectives.cellar]
+title = "The identifier is that of the part"

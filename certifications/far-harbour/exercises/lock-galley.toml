@@ -1,0 +1,19 @@
+block = "pier"
+title = "A password for the cook"
+scenario = "pier"
+order = 11
+minutes = 3
+statement = "In `crane`, create the user `cook` with the password `{{var.seal}}-cook`."
+solution = """
+    useradd -m cook
+    echo 'cook:{{var.seal}}-cook' | chpasswd
+"""
+
+[[solve]]
+machine = "crane"
+run = "useradd -m cook && echo 'cook:{{var.seal}}-cook' | chpasswd"
+
+[[objectives]]
+id = "password"
+title = "The cook enters with that password"
+checks = [{ kind = "user", machine = "crane", name = "cook", password = "{{var.seal}}-cook" }]

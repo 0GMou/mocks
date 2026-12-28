@@ -1,0 +1,3 @@
+title = "A container with internet"
+introduction = "`raft` goes out to the internet, but it cannot reach the network of your house."
+lab = "outside"

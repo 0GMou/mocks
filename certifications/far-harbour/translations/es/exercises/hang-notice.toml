@@ -1,0 +1,6 @@
+title = "Colgar un aviso"
+statement = "Escribe `Harbour of {{var.harbour}}` en el archivo `/srv/notice` de `office`. Basta con un contenedor."
+solution = "Ejecuta `echo 'Harbour of {{var.harbour}}' | sudo tee /srv/notice`."
+
+[objectives.notice]
+title = "El aviso es correcto"
