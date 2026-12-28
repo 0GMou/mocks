@@ -380,6 +380,15 @@
       "translations": {
         "en": {
           "description": "An office that is at once in a machine and in the account of the learner in the cloud.",
+          "images": {},
+          "labs": {
+            "office": {
+              "title": "The office and the account"
+            },
+            "store": {
+              "title": "The store and the account"
+            }
+          },
           "title": "The bridge of Arcilla"
         }
       },
@@ -628,6 +637,15 @@
       "translations": {
         "en": {
           "description": "A machine that does not start or that nobody can enter, and only its console to repair it.",
+          "images": {},
+          "labs": {
+            "pair": {
+              "title": "Two servers and a desk"
+            },
+            "server": {
+              "title": "One server"
+            }
+          },
           "title": "The start of Lumen"
         }
       },
@@ -983,6 +1001,15 @@
       "translations": {
         "es": {
           "description": "Dos laboratorios con dos máquinas cada uno, que se guardan preparadas: uno tiene discos, internet y servicios que se necesitan entre sí, y el otro es tan pequeño que le basta con un contenedor.",
+          "images": {},
+          "labs": {
+            "fleet": {
+              "title": "Los dos barcos"
+            },
+            "launch": {
+              "title": "La lancha"
+            }
+          },
           "title": "El convoy"
         }
       },
@@ -1148,13 +1175,13 @@
         },
         {
           "path": "exercises/share-cable-simulator.toml",
-          "sha256": "74a11e9a9aa997b42c56b20c2578fb201c8418a4bd7110d8d0456eafeae1bcfd",
-          "size": 1298
+          "sha256": "ab422b82631331c1cb45f1090b2eaf997e5a20fef3d3bfa974da1221eca18853",
+          "size": 1381
         },
         {
           "path": "exercises/share-cable.toml",
-          "sha256": "970d414f3991e1e25bf4f28939ef84a3bbd449224af34952b9f03ca61f77b84a",
-          "size": 2252
+          "sha256": "f9b71878dbfe996b207bbbc2b72ee3e12430b72120732bf76d76ad50cb8c5f31",
+          "size": 1757
         },
         {
           "path": "exercises/take-out.toml",
@@ -1383,13 +1410,13 @@
         },
         {
           "path": "labs/table-simulator.toml",
-          "sha256": "7172c49ec7797e4380cb2a04d10e9a84d923b78f6a32c2a57401a79dfc046cd4",
-          "size": 764
+          "sha256": "568755884f902e610023345fe2081e78545d43adcb2c9b2f5b4f73ea001d2df6",
+          "size": 665
         },
         {
           "path": "labs/table.toml",
-          "sha256": "e0ad0899830a4f1d995c24963a15614f593198e11303b54ff38a7956937f8291",
-          "size": 732
+          "sha256": "d4ff1aaa24d2182c24224ef27f9efaec2d5336b5625e87d922a50c9b5deec46e",
+          "size": 542
         },
         {
           "path": "labs/two-languages.toml",
@@ -1508,13 +1535,13 @@
         },
         {
           "path": "scenarios/table-simulator.toml",
-          "sha256": "27ab4ed045a7e0e9ea24df0bd0e0a517d43faaced5c6398cdc84ec60e35e0c15",
-          "size": 154
+          "sha256": "e106058c559e00ecd950301875f82f8e3b1e7b2b0a732d4433d9eb0d916c768d",
+          "size": 222
         },
         {
           "path": "scenarios/table.toml",
-          "sha256": "ba2cec0421ddcac0d72e36a25090de330aff6b7c6145d7048e16924393168cb4",
-          "size": 237
+          "sha256": "cda8723dc2593833169fa23769101d67a9fa3378dc7f671638476ab5c595e3f1",
+          "size": 219
         },
         {
           "path": "scenarios/two-languages.toml",
@@ -2191,13 +2218,13 @@
         },
         {
           "cpus": 1,
-          "disk-gib": 12,
+          "disk-gib": 8,
           "id": "table",
           "internet": false,
-          "machines": 3,
+          "machines": 2,
           "memory-mib": {
-            "ideal": 1536,
-            "minimum": 1536
+            "ideal": 1024,
+            "minimum": 1024
           },
           "nested-virtualization": false,
           "providers": [
@@ -2208,23 +2235,23 @@
             "kvm",
             "proxmox"
           ],
-          "title": "A shared cable"
+          "title": "A loose cable"
         },
         {
           "cpus": 1,
-          "disk-gib": 3,
+          "disk-gib": 2,
           "id": "table-simulator",
           "internet": false,
-          "machines": 3,
+          "machines": 2,
           "memory-mib": {
-            "ideal": 1536,
-            "minimum": 1536
+            "ideal": 1024,
+            "minimum": 1024
           },
           "nested-virtualization": false,
           "providers": [
             "simulator:cml"
           ],
-          "title": "A shared cable in the simulator"
+          "title": "A loose cable in the simulator"
         },
         {
           "cpus": 1,
@@ -3708,6 +3735,66 @@
       "translations": {
         "es": {
           "description": "Contenedores en sus propias redes, máquinas en las nubes y lo que dice cada sitio cuando no puede tener algo.",
+          "images": {},
+          "labs": {
+            "abroad": {
+              "title": "Solo en una nube"
+            },
+            "alone": {
+              "title": "Una máquina sin redes"
+            },
+            "borrowed": {
+              "title": "Direcciones prestadas"
+            },
+            "crossed": {
+              "title": "El otro procesador"
+            },
+            "crossing": {
+              "title": "La travesía"
+            },
+            "dark": {
+              "title": "La lámpara apagada"
+            },
+            "dry-dock": {
+              "title": "El dique seco"
+            },
+            "first-address": {
+              "title": "La primera dirección"
+            },
+            "foreign": {
+              "title": "Un contenedor para otro procesador"
+            },
+            "four-winds": {
+              "title": "Cuatro vientos"
+            },
+            "gate": {
+              "title": "La puerta"
+            },
+            "horizon": {
+              "title": "Dentro y fuera"
+            },
+            "nested": {
+              "title": "Máquinas dentro de una máquina"
+            },
+            "office": {
+              "title": "La oficina"
+            },
+            "outside": {
+              "title": "Un contenedor con internet"
+            },
+            "pier": {
+              "title": "El muelle"
+            },
+            "rope": {
+              "title": "Dos máquinas y una cuerda"
+            },
+            "skiff": {
+              "title": "El contenedor más pequeño"
+            },
+            "two-shores": {
+              "title": "Dos orillas"
+            }
+          },
           "title": "El puerto lejano de Selkie"
         }
       },
@@ -3997,6 +4084,12 @@
       "translations": {
         "es": {
           "description": "Dos máquinas que mantienen encendida una lámpara. Usa las partes del formato que las demás certificaciones no tienen.",
+          "images": {},
+          "labs": {
+            "tower": {
+              "title": "La torre"
+            }
+          },
           "title": "El faro de Cantil"
         }
       },
@@ -4116,6 +4209,8 @@
       "translations": {
         "en": {
           "description": "Only questions, of every kind and with everything odd that they can have. Nothing else is translated.",
+          "images": {},
+          "labs": {},
           "title": "Loose questions of the Academy of Puerto Viejo"
         }
       },
@@ -4156,8 +4251,8 @@
         },
         {
           "path": "exercises/clear-note.toml",
-          "sha256": "97fd6299aa1ac6f57eb6d7e507965e95979ca65d39230d0f6c786b21259fd0d1",
-          "size": 1185
+          "sha256": "519905fe89e8eac012994145ca4736e5d6c0d389b2478cb2405dc0da8d4f4f96",
+          "size": 1119
         },
         {
           "path": "exercises/close-router.toml",
@@ -4191,8 +4286,8 @@
         },
         {
           "path": "exercises/join-cable.toml",
-          "sha256": "ce7839837122c80b3d8da551b1b3f9def901932b2661e11eb30709b1fc4b177c",
-          "size": 1501
+          "sha256": "057480647bc8de25d780500b232b55dd5ea448f6aef336666f19f5cf8f03c0d3",
+          "size": 1680
         },
         {
           "path": "exercises/join-routers.toml",
@@ -4221,8 +4316,8 @@
         },
         {
           "path": "exercises/name-router.toml",
-          "sha256": "780b8f1368685bd9ef1fc0c404cde008ecc09199124e299d6b1047b82fe410ad",
-          "size": 885
+          "sha256": "218ffe0eb5e4836cd9407c80b0acf0546a260764e226c5a89c2b25ff789120fc",
+          "size": 654
         },
         {
           "path": "exercises/reach-router.toml",
@@ -5214,22 +5309,32 @@
       "translations": {
         "ar": {
           "description": "رسالة تمر بخمسة موانئ، وفي كل ميناء لغة أخرى.",
+          "images": {},
+          "labs": {},
           "title": "قارب البريد"
         },
         "ast": {
           "description": "Una carta que pasa por cinco puertos, y en cada ún fálase otra llingua.",
+          "images": {},
+          "labs": {},
           "title": "El barcu del corréu"
         },
         "es-419": {
           "description": "Una carta que pasa por cinco puertos, y en cada uno se habla otra lengua.",
+          "images": {},
+          "labs": {},
           "title": "El barco del correo"
         },
         "fr": {
           "description": "Uma carta que passa por cinco portos, e em cada um se fala outra língua.",
+          "images": {},
+          "labs": {},
           "title": "O barco do correio"
         },
         "zh-Hant-TW": {
           "description": "一封信經過五個港口，每個港口說的語言都不一樣。",
+          "images": {},
+          "labs": {},
           "title": "郵務船"
         }
       },
@@ -5993,6 +6098,49 @@
       "translations": {
         "en": {
           "description": "Windows next to Linux, without a domain, without a desktop, in another language and from other disks. The learner provides the disks and the installers.",
+          "images": {
+            "server": {
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+            },
+            "server-bios": {
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+            },
+            "server-core": {
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+            },
+            "server-disk": {
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+            },
+            "server-es": {
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+            }
+          },
+          "labs": {
+            "bios": {
+              "title": "A server with BIOS"
+            },
+            "core": {
+              "title": "A server without a desktop"
+            },
+            "installed": {
+              "title": "A server already installed"
+            },
+            "mixed": {
+              "title": "Windows and Linux"
+            },
+            "only-cloud": {
+              "title": "A server that is only in AWS"
+            },
+            "public-user": {
+              "title": "A server with a public user"
+            },
+            "spanish": {
+              "title": "A server in Spanish"
+            },
+            "workgroup": {
+              "title": "Two servers without a domain"
+            }
+          },
           "title": "The mixed office of Albor"
         }
       },
@@ -7696,6 +7844,40 @@
       "translations": {
         "en": {
           "description": "Systems that the learner provides, with a disk or with an installer, and which files each one admits.",
+          "images": {
+            "own-debian": {
+              "notice": "The term is invented: Debian does **not** expire."
+            },
+            "own-hat": {
+              "notice": "Only if you give the installer of Red Hat: a free account is needed to download it. The disk of AlmaLinux does not need it."
+            },
+            "rhel": {
+              "notice": "It needs a free account of Red Hat."
+            },
+            "rhel-plain": {
+              "notice": "It needs a free account of Red Hat."
+            }
+          },
+          "labs": {
+            "loose-installer": {
+              "title": "An installer without answers"
+            },
+            "own-debian": {
+              "title": "A disk that the learner brings"
+            },
+            "own-hat": {
+              "title": "A disk or an installer, whichever there is"
+            },
+            "own-router": {
+              "title": "A router that the learner can bring"
+            },
+            "rhel": {
+              "title": "An installer that the learner brings"
+            },
+            "rhel-plain": {
+              "title": "The same installer, with other answers"
+            }
+          },
           "title": "What each one brings"
         }
       },
@@ -7854,6 +8036,8 @@
       "translations": {
         "es": {
           "description": "Once exámenes cortos sin máquinas, cada uno con sus reglas de tiempo, puntos y orden.",
+          "images": {},
+          "labs": {},
           "title": "Exámenes de la escuela de prácticos"
         }
       },
@@ -7975,6 +8159,8 @@
       "translations": {
         "en": {
           "description": "Theory and questions about an invented island. It uses no labs.",
+          "images": {},
+          "labs": {},
           "title": "Cartography of Lumen"
         }
       },
@@ -10021,6 +10207,79 @@
       "translations": {
         "en": {
           "description": "What goes wrong on purpose, or cannot even start. The lessons say what has to be seen.",
+          "images": {
+            "becalmed-rhel": {
+              "notice": "A free account of Red Hat is needed."
+            },
+            "leaky-rhel": {
+              "notice": "A free account of Red Hat is needed."
+            },
+            "one-day-debian": {
+              "notice": "This limit is invented: Debian does not expire. It is to see what is said when a system has expired."
+            },
+            "windows": {
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+            }
+          },
+          "labs": {
+            "ballast": {
+              "title": "Two boats with an odd ballast"
+            },
+            "becalmed": {
+              "title": "A hull that is never finished"
+            },
+            "bottomless-barrel": {
+              "title": "A barrel without a bottom"
+            },
+            "bottomless-hold": {
+              "title": "A hold without a bottom"
+            },
+            "buoy": {
+              "title": "A buoy"
+            },
+            "convoy": {
+              "title": "A convoy of two ships"
+            },
+            "crate-forged": {
+              "title": "A crate with another seal"
+            },
+            "crate-heavy": {
+              "title": "A crate that weighs too much"
+            },
+            "dismasted": {
+              "title": "A boat without a mast"
+            },
+            "dock": {
+              "title": "A boat at the dock"
+            },
+            "engine-room": {
+              "title": "An engine room with Windows"
+            },
+            "four-terabytes": {
+              "title": "A whale of 4 TB"
+            },
+            "leaky": {
+              "title": "A hull with a leak"
+            },
+            "mooring": {
+              "title": "A borrowed mooring"
+            },
+            "open-sea": {
+              "title": "A raft that wants the whole sea"
+            },
+            "pantry": {
+              "title": "A pantry"
+            },
+            "radio-foreign": {
+              "title": "A radio in another language"
+            },
+            "radio-hurried": {
+              "title": "A radio in a hurry"
+            },
+            "thousand-oars": {
+              "title": "A ship with 1024 oars"
+            }
+          },
           "title": "Rough sea"
         }
       },
@@ -10761,6 +11020,12 @@
       "translations": {
         "en": {
           "description": "Linked exercises in a single machine, without theory or questions.",
+          "images": {},
+          "labs": {
+            "server": {
+              "title": "One server"
+            }
+          },
           "title": "The server of Lumen"
         }
       },
@@ -11020,6 +11285,8 @@
       "translations": {
         "es": {
           "description": "Tres máquinas, dos redes y un simulacro completo. Traducida solo en parte, a propósito.",
+          "images": {},
+          "labs": {},
           "title": "La red de Lumen"
         }
       },
