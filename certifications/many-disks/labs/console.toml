@@ -1,8 +1,13 @@
 title = "Un equipo con consola"
 
+[[networks]]
+id = "dock"
+cidr = "10.86.0.0/24"
+
 [[machines]]
 id = "box"
 image = "console"
 cpus = { minimum = 1, ideal = 1 }
 memory-mib = { minimum = 512, ideal = 512 }
 disk-gib = 1
+interfaces = [{ network = "dock" }]

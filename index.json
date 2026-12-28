@@ -4448,8 +4448,8 @@
         },
         {
           "path": "labs/console.toml",
-          "sha256": "20398d2d55b72435eb6e46670adcf66ae4ba7b1cb95802c84ddf672c32aeff84",
-          "size": 166
+          "sha256": "5a9493206e961d783b9dd52a5b59b5a7eb70d9eee82a5edbee02bec76c45d810",
+          "size": 250
         },
         {
           "path": "labs/fedora-vhd.toml",
