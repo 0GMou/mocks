@@ -1,0 +1,37 @@
+[rope]
+kind = "choice"
+values = ["driza", "escota", "amura"]
+
+# A `choice` is not read again, so whoever reads it sees the braces, although `rope` exists.
+[mark]
+kind = "choice"
+values = ["{{var.rope}}"]
+
+[place]
+kind = "choice"
+values = ["proa", "popa"]
+
+# In a regular expression, all these signs mean something.
+[version]
+kind = "choice"
+values = ["v1.2+rc(3)", "v1.2+rc[4]"]
+
+[hand]
+kind = "string"
+characters = "lowercase"
+length = 7
+
+[badge]
+kind = "string"
+characters = "digits"
+length = 6
+
+[load]
+kind = "integer"
+minimum = 4
+maximum = 9
+
+[siren-port]
+kind = "integer"
+minimum = 5200
+maximum = 5299

@@ -1,0 +1,22 @@
+block = "ropes"
+title = "Aguantar un minuto"
+scenario = "ropes"
+order = 12
+minutes = 4
+level = "easy"
+statement = """
+Haz que `/srv/ancla`, que dice `izada`, diga `echada`.
+
+La comprobación la mira, espera algo más de un minuto y la vuelve a mirar. No la cambies mientras tanto.
+"""
+
+[[prepare]]
+run = "echo izada > /srv/ancla"
+
+[[solve]]
+run = "echo echada > /srv/ancla"
+
+[[objectives]]
+id = "held"
+title = "El ancla está echada, y aguanta"
+checks = [{ kind = "script", script = "scripts/watch-anchor.sh", timeout-seconds = 120 }]

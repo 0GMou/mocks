@@ -1,0 +1,14 @@
+[shift]
+kind = "string"
+characters = "digits"
+length = 6
+
+[post-port]
+kind = "integer"
+minimum = 8100
+maximum = 8199
+
+# In a regular expression, all these signs mean something.
+[crate]
+kind = "choice"
+values = ["caja+tapa(2)", "caja[3].v1"]

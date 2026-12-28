@@ -1,0 +1,6 @@
+parameters = ["port"]
+
+[[checks]]
+kind = "port"
+port = "{{param.port}}"
+retry-seconds = 5

@@ -1,0 +1,5 @@
+# Only those of the exercise: what else can fail depends on the environment.
+[[checks]]
+kind = "command"
+run = "systemctl list-units --failed --plain --no-legend 'pregon@*' roldana.service"
+output-equals = ""

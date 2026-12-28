@@ -1,0 +1,9 @@
+[Unit]
+Description=Órdenes de la cubierta
+
+[Service]
+ExecStart=/usr/local/bin/pregon {{var.wire-port}} /srv/ordenes
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

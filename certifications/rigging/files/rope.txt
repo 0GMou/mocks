@@ -1,0 +1,2 @@
+Cabo: {{var.rope}}
+Mena: 24

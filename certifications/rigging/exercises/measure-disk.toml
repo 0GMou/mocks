@@ -1,0 +1,24 @@
+block = "ropes"
+title = "Medir el disco"
+scenario = "ropes"
+order = 19
+minutes = 3
+level = "easy"
+statement = """
+Este laboratorio pide un disco de 1 GiB, pero el del sistema con el que se hace es mayor, y no se puede encoger.
+
+Escribe en `/srv/disco` cuántos GiB mide de verdad el sistema de archivos de `/`: solo el número, como lo dice `df -BG --output=size /`.
+"""
+
+[[solve]]
+run = "df -BG --output=size / | tail -1 | tr -dc 0-9 > /srv/disco"
+
+[[objectives]]
+id = "size"
+title = "Es lo que mide el sistema de archivos"
+checks = [{ kind = "command", run = "test \"$(cat /srv/disco)\" = \"$(df -BG --output=size / | tail -1 | tr -dc 0-9)\"" }]
+
+[[objectives]]
+id = "larger"
+title = "Es más de lo que pide el laboratorio"
+checks = [{ kind = "command", run = "test \"$(cat /srv/disco)\" -gt 1" }]

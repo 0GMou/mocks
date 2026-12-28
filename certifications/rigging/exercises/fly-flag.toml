@@ -1,0 +1,28 @@
+block = "masts"
+title = "Izar la bandera en la cubierta"
+scenario = "hoist"
+order = 1
+minutes = 6
+statement = """
+Consigue que `mirar`, en `fore`, enseñe `Bandera {{var.signal}}`.
+
+Se comprueba con un `fore` como te lo dieron, así que lo que cambies en él no cuenta: tiene que decirlo `deck`. Para que siga diciéndolo aunque cierres la sesión:
+
+    setsid pregon {{var.wire-port}} /srv/bandera > /dev/null 2>&1 < /dev/null &
+"""
+clean = ["fore"]
+
+[[solve]]
+machine = "deck"
+run = "echo 'Bandera {{var.signal}}' > /srv/bandera; setsid /usr/local/bin/pregon {{var.wire-port}} /srv/bandera > /dev/null 2>&1 < /dev/null &"
+
+[[objectives]]
+id = "said"
+title = "deck dice algo en su puerto {{var.wire-port}}"
+checks = [{ kind = "port", machine = "deck", port = "{{var.wire-port}}", retry-seconds = 5 }]
+
+[[objectives]]
+id = "seen"
+title = "La bandera se ve desde un fore como te lo dieron"
+points = 2
+checks = [{ kind = "command", machine = "fore", run = "/usr/local/bin/mirar", output-equals = "Bandera {{var.signal}}", retry-seconds = 5 }]

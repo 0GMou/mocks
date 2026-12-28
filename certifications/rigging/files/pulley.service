@@ -1,0 +1,8 @@
+[Unit]
+Description=Roldana del pañol
+
+[Service]
+ExecStart=/usr/local/bin/roldana-vieja infinity
+
+[Install]
+WantedBy=multi-user.target

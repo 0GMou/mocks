@@ -1,0 +1,44 @@
+block = "ropes"
+title = "Dar de alta a un gaviero"
+scenario = "ropes"
+order = 13
+minutes = 8
+statement = """
+El grupo `cuadrilla` ya existe. Crea los otros dos grupos y la cuenta:
+
+| Qué | Valor |
+| --- | --- |
+| Grupo `almacen` | Con el número 3500 |
+| Grupo `maniobra` | Con el número que sea |
+| Cuenta | `{{var.hand}}`, con el número 1500 |
+| Grupo principal de la cuenta | `cuadrilla` |
+| Otros grupos de la cuenta | `almacen` y `maniobra` |
+| Último día de la cuenta | El 30 de junio de 2030 |
+"""
+hints = ["`useradd` tiene opciones para todo: `-u`, `-g`, `-G` y `-e`. A una cuenta que ya existe, `chage -E` le cambia el último día."]
+
+[[prepare]]
+run = "groupadd -f cuadrilla"
+
+[[solve]]
+run = "groupadd -g 3500 almacen && groupadd maniobra && useradd -u 1500 -g cuadrilla -G almacen,maniobra -e 2030-06-30 {{var.hand}}"
+
+[[objectives]]
+id = "groups"
+title = "Los dos grupos existen, y almacen tiene su número"
+checks = [
+  { use = "numbered", with = { name = "almacen", number = 3500 } },
+  { kind = "group", name = "maniobra" },
+]
+
+[[objectives]]
+id = "account"
+title = "La cuenta tiene su número y está en los tres grupos"
+points = 2
+checks = [{ kind = "user", name = "{{var.hand}}", uid = 1500, group = "cuadrilla", groups = ["almacen", "maniobra"] }]
+
+[[objectives]]
+id = "end"
+title = "La cuenta acaba el 30 de junio de 2030"
+advice = "`sudo chage -l {{var.hand}}` dice cuándo acaba la cuenta. No es lo mismo que cuándo acaba su contraseña."
+checks = [{ kind = "script", script = "scripts/leaves-in-june.sh" }]

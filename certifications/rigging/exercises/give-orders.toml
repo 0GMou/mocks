@@ -1,0 +1,37 @@
+block = "signals"
+title = "Dar órdenes a cualquier hora"
+scenario = "signals"
+order = 1
+minutes = 6
+reboot = true
+statement = """
+Consigue que `mirar`, en `fore`, enseñe `Orden {{var.signal}}`, también después de reiniciar las dos máquinas.
+
+Lo dice el servicio `ordenes` de `deck`, que lee `/srv/ordenes` y está apagado. Se comprueba con un `fore` como te lo dieron, así que lo que cambies en él no cuenta.
+"""
+clean = ["fore"]
+
+[[prepare]]
+machine = "deck"
+file = "files/orders.service"
+to = "/etc/systemd/system/ordenes.service"
+substitute = true
+
+[[prepare]]
+machine = "deck"
+run = "echo 'Todavía no hay órdenes' > /srv/ordenes && systemctl daemon-reload"
+
+[[solve]]
+machine = "deck"
+run = "echo 'Orden {{var.signal}}' > /srv/ordenes && systemctl enable --now ordenes"
+
+[[objectives]]
+id = "service"
+title = "El servicio está encendido después de reiniciar"
+checks = [{ kind = "service", machine = "deck", name = "ordenes", running = true, retry-seconds = 20 }]
+
+[[objectives]]
+id = "seen"
+title = "La orden se ve desde un fore como te lo dieron"
+points = 2
+checks = [{ kind = "command", machine = "fore", run = "/usr/local/bin/mirar", output-equals = "Orden {{var.signal}}", retry-seconds = 20 }]

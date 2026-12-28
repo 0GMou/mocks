@@ -1,0 +1,41 @@
+block = "ropes"
+title = "Escribir el inventario"
+scenario = "ropes"
+order = 16
+minutes = 8
+statement = """
+Escribe en tu carpeta el guion `inventario.sh`. Recibe el nombre de un cabo y cuántos hay, y lo deja apuntado en un archivo de `/srv/inventario` que se llama como el cabo: con `sh ~/inventario.sh {{var.rope}} {{var.load}}`, el archivo `{{var.rope}}.txt` dice `{{var.load}}`.
+
+Al comprobar, la carpeta se vacía y el guion se ejecuta dos veces, con dos cabos distintos. Lo hace como `grumete`, sin `sudo` y con veinte segundos como mucho, así que lo que escribas a mano en la carpeta no cuenta.
+"""
+hints = ["Dentro del guion, `$1` es lo primero que recibe y `$2`, lo segundo."]
+
+[[prepare]]
+run = "install -d -o grumete -g grumete /srv/inventario"
+
+[[solve]]
+as-learner = true
+run = "echo 'echo \"$2\" > \"/srv/inventario/$1.txt\"' > ~/inventario.sh"
+
+[[apply]]
+run = "rm -rf /srv/inventario && install -d -o grumete -g grumete /srv/inventario"
+
+[[apply]]
+as-learner = true
+timeout-seconds = 20
+run = "sh ~/inventario.sh {{var.rope}} {{var.load}}"
+
+[[apply]]
+as-learner = true
+timeout-seconds = 20
+run = "sh ~/inventario.sh braza 12"
+
+[[objectives]]
+id = "known"
+title = "Apunta el cabo del enunciado"
+checks = [{ kind = "file", path = "/srv/inventario/{{var.rope}}.txt", owner = "grumete", matches = "^{{var.load}}$" }]
+
+[[objectives]]
+id = "other"
+title = "Apunta también otro cabo"
+checks = [{ kind = "file", path = "/srv/inventario/braza.txt", owner = "grumete", matches = "^12$" }]

@@ -1,0 +1,30 @@
+standard = "1.0"
+id = "rigging"
+version = "1.0.0"
+language = "es"
+title = "La jarcia del Cierzo"
+description = "Las formas de preparar, aplicar y comprobar un ejercicio en una o varias máquinas Linux, también en contenedores."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+authors = ["Velero Cierzo"]
+report = "https://github.com/0GMou/mocks/issues"
+
+[[blocks]]
+id = "ropes"
+title = "Cabos"
+description = "Una máquina. Todo se puede hacer también en un contenedor."
+
+[[blocks]]
+id = "bells"
+title = "Campanas"
+description = "La misma máquina, con servicios y con registro de lo que se usa: hace falta un ordenador completo."
+
+[[blocks]]
+id = "masts"
+title = "Palos"
+description = "Dos máquinas. Todo se puede hacer también en contenedores."
+
+[[blocks]]
+id = "signals"
+title = "Señales"
+description = "Las mismas dos máquinas, con servicios y con registro de lo que se usa."

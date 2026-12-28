@@ -1,0 +1,5 @@
+parameters = ["source", "copy-path"]
+
+[[checks]]
+kind = "script"
+script = "scripts/same-copy.sh"

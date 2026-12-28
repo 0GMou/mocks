@@ -1,0 +1,13 @@
+title = "Guardia compartida"
+order = 1
+instructions = "Las tres tareas pasan en las mismas dos máquinas, sin internet. Dos se comprueban con un `fore` como te lo dieron, y la otra mira lo que has hecho en él."
+duration-minutes = 25
+pass = { score = 60, official = false }
+internet = "lab-offline"
+shared-machines = true
+feedback = "full"
+
+[[sections]]
+id = "watch"
+title = "La guardia"
+exercises = ["give-orders", "sort-ropes", "tie-knots"]

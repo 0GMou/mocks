@@ -1,0 +1,8 @@
+title = "La guardia de señales"
+introduction = """
+Trabajas en `deck`, que está en `{{machine.deck.address}}`, y en `fore`, que está en `{{machine.fore.address}}`. En las dos eres `grumete`, que puede administrarlas con `sudo`.
+
+En `fore`, `mirar` enseña lo que `deck` dice en su puerto {{var.wire-port}}.
+"""
+lab = "masts"
+variables = ["masts"]

@@ -1,0 +1,10 @@
+[Unit]
+Description=Cada cuánto late la guardia
+
+[Timer]
+OnActiveSec=30
+OnUnitActiveSec=10
+AccuracySec=1
+
+[Install]
+WantedBy=timers.target

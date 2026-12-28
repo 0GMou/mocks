@@ -1,0 +1,54 @@
+block = "signals"
+title = "Ordenar los cabos"
+scenario = "signals"
+order = 2
+minutes = 6
+statement = """
+En `deck`, `/srv/monton` tiene los cabos revueltos. Ordénalos por orden alfabético con `sort` y guárdalos en `/srv/cabos-en-orden`, también en `deck`.
+
+No uses `python3` en ninguna de las dos máquinas: el ejercicio se queda en cero.
+
+Al comprobar, la lista se lleva a un `fore` como te lo dieron.
+"""
+clean = ["fore"]
+
+[[tool-limits]]
+program = "python3"
+
+[[prepare]]
+machine = "deck"
+file = "files/pile.txt"
+to = "/srv/monton"
+
+[[solve]]
+machine = "deck"
+as-learner = true
+run = "sort /srv/monton | sudo tee /srv/cabos-en-orden"
+
+# It uses both programs in both machines, and none of it is of the learner.
+[[apply]]
+machine = "deck"
+run = "[ -s /srv/cabos-en-orden ] || { echo 'deck no tiene /srv/cabos-en-orden, o está vacío' >&2; exit 1; }; sort /srv/monton > /dev/null; python3 -c pass; setsid /usr/local/bin/pregon {{var.rig-port}} /srv/cabos-en-orden > /dev/null 2>&1 < /dev/null &"
+
+[[apply]]
+machine = "fore"
+script = "scripts/fetch.sh"
+
+[[apply]]
+machine = "fore"
+run = "python3 -c 'print(open(\"/tmp/pedido\").read(), end=\"\")' > /srv/cabos-en-orden"
+
+[[objectives]]
+id = "sorted"
+title = "La lista de deck está en orden"
+checks = [{ kind = "file", machine = "deck", path = "/srv/cabos-en-orden", matches = "^amura\\nbraza\\nescota\\nestay$" }]
+
+[[objectives]]
+id = "carried"
+title = "A fore llega la misma lista"
+checks = [{ kind = "file", machine = "fore", path = "/srv/cabos-en-orden", matches = "^amura\\nbraza\\nescota\\nestay$" }]
+
+[[objectives]]
+id = "way"
+title = "Se ha usado sort en deck"
+checks = [{ kind = "procedure", machine = "deck", used = [{ program = "sort" }] }]

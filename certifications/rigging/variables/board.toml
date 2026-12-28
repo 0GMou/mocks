@@ -1,0 +1,8 @@
+[room]
+kind = "choice"
+values = ["guardia", "faena"]
+
+[board-port]
+kind = "integer"
+minimum = 8300
+maximum = 8399

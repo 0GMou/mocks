@@ -1,0 +1,9 @@
+[wire-port]
+kind = "integer"
+minimum = 7000
+maximum = 7099
+
+[rig-port]
+kind = "integer"
+minimum = 7100
+maximum = 7199

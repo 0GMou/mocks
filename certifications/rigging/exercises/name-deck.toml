@@ -1,0 +1,22 @@
+block = "masts"
+title = "Ponerle nombre a la cubierta"
+scenario = "hoist"
+order = 4
+minutes = 4
+level = "easy"
+statement = "En `fore`, el nombre `{{var.host}}` tiene que llevar a `deck`, que está en `{{machine.deck.address}}`. Añade a `/etc/hosts` una línea con la dirección y el nombre, en ese orden y sin nada más."
+hints = ["`echo … | sudo tee -a /etc/hosts` añade al final. `getent hosts {{var.host}}` dice a dónde lleva el nombre."]
+
+[[solve]]
+machine = "fore"
+run = "echo '{{machine.deck.address}} {{var.host}}' >> /etc/hosts"
+
+[[objectives]]
+id = "line"
+title = "La línea tiene la dirección y el nombre"
+checks = [{ kind = "command", machine = "fore", run = "cat /etc/hosts", output-matches = "(?m)^{{machine.deck.address}}\\s+{{var.host}}$" }]
+
+[[objectives]]
+id = "leads"
+title = "El nombre lleva a deck"
+checks = [{ kind = "command", machine = "fore", run = "getent hosts {{var.host}}", output-contains = "{{machine.deck.address}}" }]

@@ -1,0 +1,11 @@
+parameters = ["place", "text"]
+
+[[checks]]
+kind = "file"
+path = "/srv/{{param.place}}/etiqueta"
+matches = "^{{param.text}}$"
+
+[[checks]]
+kind = "command"
+run = "grep -c '' '/srv/{{param.place}}/etiqueta'"
+output-equals = "1"

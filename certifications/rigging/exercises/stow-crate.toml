@@ -1,0 +1,44 @@
+block = "bells"
+title = "Guardar una caja"
+scenario = "bells"
+order = 3
+minutes = 8
+statement = """
+En `/srv/carga` está el archivo `{{var.crate}}`. En el orden que quieras:
+
+- calcula su suma con `sha256sum` y guárdala en `/srv/carga/suma`;
+- comprímelo con `gzip`, sin que desaparezca el original;
+- haz que su grupo sea `gavieros`, sin usar `chown` en ningún momento.
+"""
+hints = ["El nombre va entre comillas, porque sus signos significan algo para la terminal.", "`gzip` conserva el original con `-k`.", "El grupo también se cambia con `chgrp`."]
+
+[[prepare]]
+run = "groupadd -f gavieros && mkdir -p /srv/carga && echo 'Carga {{var.shift}}' > '/srv/carga/{{var.crate}}'"
+
+[[solve]]
+as-learner = true
+run = "cd /srv/carga && sudo gzip -k '{{var.crate}}' && sha256sum '{{var.crate}}' | sudo tee suma && sudo chgrp gavieros '{{var.crate}}'"
+
+[[objectives]]
+id = "stowed"
+title = "La suma y el archivo comprimido son los de la caja"
+checks = [
+  { kind = "command", run = "cd /srv/carga && sha256sum -c suma" },
+  { kind = "command", run = "gunzip -c '/srv/carga/{{var.crate}}.gz'", output-equals = "Carga {{var.shift}}" },
+]
+
+[[objectives]]
+id = "way"
+title = "Se han usado sha256sum y gzip con la caja"
+checks = [{ kind = "procedure", used = [{ program = "sha256sum", arguments = "{{var.crate}}" }, { program = "gzip", arguments = "{{var.crate}}" }] }]
+
+[[objectives]]
+id = "group"
+title = "La caja es del grupo gavieros"
+checks = [{ kind = "command", run = "stat -c %G '/srv/carga/{{var.crate}}'", output-equals = "gavieros" }]
+
+[[objectives]]
+id = "without"
+title = "No se ha usado chown"
+advice = "Lo que ya se ha usado no se puede deshacer: empieza el ejercicio de nuevo."
+checks = [{ kind = "procedure", not-used = [{ program = "chown" }] }]

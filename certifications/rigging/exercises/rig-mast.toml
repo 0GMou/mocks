@@ -1,0 +1,76 @@
+block = "masts"
+title = "Aparejar el trinquete"
+scenario = "hoist"
+order = 2
+minutes = 15
+level = "hard"
+statement = """
+Escribe en `deck` el guion `/srv/jarcia/aparejar.sh`. Cuando `fore` lo ejecute como administrador, tiene que:
+
+- borrar el grupo `vieja`;
+- crear la carpeta `/srv/cabos` y, dentro, un archivo vacío por cada cabo que haya en `/etc/cabos`, que se llame como el cabo.
+
+En `/etc/cabos` hay un cabo en cada línea. Al comprobar, la lista es otra, que no conoces, y `fore` está como te lo dieron: ni los nombres que ves ahora ni lo que hagas en él a mano cuentan. Después de ejecutarlo, `fore` se reinicia.
+"""
+hints = ["`while read -r cabo; do …; done < /etc/cabos` hace algo con cada línea.", "Para probarlo, `setsid pregon {{var.rig-port}} /srv/jarcia/aparejar.sh > /dev/null 2>&1 < /dev/null &` en `deck` y `bash -c 'cat < /dev/tcp/{{machine.deck.address}}/{{var.rig-port}}' | sudo sh -e` en `fore`."]
+clean = ["fore"]
+
+[[prepare]]
+machine = "fore"
+run = "groupadd vieja && printf 'driza\\nescota\\n' > /etc/cabos"
+
+[[prepare]]
+machine = "fore"
+file = "files/boot-mark.sh"
+to = "/usr/local/bin/arranque"
+mode = "0755"
+
+# It is not a clean machine, so this has to happen only once.
+[[prepare]]
+machine = "deck"
+run = "install -d -o grumete -g grumete /srv/jarcia && echo 'Una vez' >> /srv/jarcia-preparada"
+
+[[solve]]
+machine = "deck"
+as-learner = true
+run = "printf '%s\\n' 'groupdel vieja' 'mkdir -p /srv/cabos' 'while read -r cabo; do touch \"/srv/cabos/$cabo\"; done < /etc/cabos' > /srv/jarcia/aparejar.sh"
+
+[[apply]]
+machine = "deck"
+run = "[ -s /srv/jarcia/aparejar.sh ] || { echo 'deck no tiene /srv/jarcia/aparejar.sh, o está vacío' >&2; exit 1; }; setsid /usr/local/bin/pregon {{var.rig-port}} /srv/jarcia/aparejar.sh > /dev/null 2>&1 < /dev/null &"
+
+[[apply]]
+machine = "fore"
+file = "files/ropes.txt"
+to = "/etc/cabos"
+mode = "0644"
+
+[[apply]]
+machine = "fore"
+script = "scripts/fetch.sh"
+
+[[apply]]
+machine = "fore"
+run = "sh -e /tmp/pedido && /usr/local/bin/arranque > /srv/arranque-antes"
+restart = true
+
+[[objectives]]
+id = "group"
+title = "El grupo vieja ya no existe en fore"
+checks = [{ kind = "group", machine = "fore", name = "vieja", exists = false }]
+
+[[objectives]]
+id = "ropes"
+title = "Hay un archivo por cada cabo de la lista nueva"
+points = 2
+checks = [{ kind = "command", machine = "fore", run = "ls /srv/cabos", output-equals = "braza\ncandaliza\nobenque" }]
+
+[[objectives]]
+id = "restarted"
+title = "fore se ha reiniciado después de aparejarlo"
+checks = [{ kind = "command", machine = "fore", run = "/usr/local/bin/arranque | cmp -s - /srv/arranque-antes", exit-code = 1 }]
+
+[[objectives]]
+id = "once"
+title = "deck solo se ha preparado una vez"
+checks = [{ kind = "command", machine = "deck", run = "cat /srv/jarcia-preparada", output-equals = "Una vez" }]

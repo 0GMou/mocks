@@ -1,0 +1,31 @@
+block = "ropes"
+title = "Cerrar el cuaderno"
+scenario = "ropes"
+order = 17
+minutes = 5
+statement = """
+- Cualquiera puede leer `/srv/cuaderno.txt`. Haz que solo pueda leerlo y escribir en él su dueño, que es `root`. Escribe aquí con qué orden, sin el nombre del archivo ni `sudo`.
+- Deja una copia igual en `/srv/copias/cuaderno-{{var.badge}}.txt`.
+"""
+
+[[prepare]]
+file = "files/report.txt"
+to = "/srv/cuaderno.txt"
+mode = "0644"
+
+[[prepare]]
+run = "mkdir -p /srv/copias"
+
+[[solve]]
+run = "chmod 600 /srv/cuaderno.txt && cp /srv/cuaderno.txt /srv/copias/cuaderno-{{var.badge}}.txt"
+
+[[objectives]]
+id = "closed"
+title = "El cuaderno es solo de su dueño. Orden que lo consigue"
+accepted = ["chmod 600", "chmod 0600", "chmod go-rwx", "chmod go-r", "chmod go=", "chmod u=rw,go="]
+checks = [{ kind = "file", path = "/srv/cuaderno.txt", owner = "root", mode = "0600" }]
+
+[[objectives]]
+id = "copy"
+title = "La copia dice lo mismo que el cuaderno"
+checks = [{ use = "copy", with = { source = "/srv/cuaderno.txt", copy-path = "/srv/copias/cuaderno-{{var.badge}}.txt" } }]

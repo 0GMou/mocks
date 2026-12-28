@@ -1,0 +1,8 @@
+title = "La cubierta y el trinquete"
+introduction = """
+Trabajas en `deck` y en `fore` como `grumete`, que puede administrarlas con `sudo`.
+
+En `deck`, `pregon <puerto> <archivo>` dice lo que hay en un archivo a quien se conecte. En `fore`, `mirar` enseña lo que `deck` dice en [su puerto {{var.wire-port}}](http://{{machine.deck.address}}:{{var.wire-port}}/), al que solo se llega desde dentro del laboratorio.
+"""
+lab = "masts"
+variables = ["masts"]

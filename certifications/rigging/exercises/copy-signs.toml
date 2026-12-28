@@ -1,0 +1,49 @@
+block = "ropes"
+title = "Copiar los signos de cada cabo"
+scenario = "ropes"
+variables = ["signs"]
+order = 4
+minutes = 5
+statement = """
+Cada cabo lleva unos signos. En una frase se leen así: {{var.stars}}, {{var.lows}}, {{var.bar}}, {{var.tags}}, {{var.both}} y {{var.tick}}.
+
+En la tabla son los mismos:
+
+| Cabo | Signos |
+| --- | --- |
+| Driza | {{var.stars}} |
+| Escota | {{var.lows}} |
+| Amura | {{var.bar}} |
+| Braza | {{var.tags}} |
+| Estay | {{var.both}} |
+| Obenque | {{var.tick}} |
+
+Y como código también: `{{var.stars}}`, `{{var.lows}}`, `{{var.bar}}`, `{{var.tags}}`, `{{var.both}}` y `{{var.tick}}`.
+
+Escríbelos en `/srv/signos-cabos`, uno en cada línea y en el orden de la tabla:
+
+```text
+{{var.stars}}
+{{var.lows}}
+{{var.bar}}
+{{var.tags}}
+{{var.both}}
+{{var.tick}}
+```
+
+Si en algún sitio de este enunciado se leen de otra manera, el fallo es de la página: los buenos son los del último recuadro.
+"""
+hints = ["`sudo tee /srv/signos-cabos` guarda lo que pegues, hasta que pulses Ctrl+D en una línea vacía."]
+
+[[solve]]
+run = "printf '%s\\n' '{{var.stars}}' '{{var.lows}}' '{{var.bar}}' '{{var.tags}}' '{{var.both}}' '{{var.tick}}' > /srv/signos-cabos"
+
+[[objectives]]
+id = "first"
+title = "Driza, escota y amura llevan sus signos"
+checks = [{ kind = "command", run = "sed -n 1,3p /srv/signos-cabos", output-equals = "{{var.stars}}\n{{var.lows}}\n{{var.bar}}" }]
+
+[[objectives]]
+id = "last"
+title = "Braza, estay y obenque llevan los suyos"
+checks = [{ kind = "command", run = "sed -n '4,$p' /srv/signos-cabos", output-equals = "{{var.tags}}\n{{var.both}}\n{{var.tick}}" }]
