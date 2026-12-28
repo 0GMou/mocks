@@ -5,7 +5,9 @@ scenario = "domain"
 statement = """
 Create the organizational unit `Archive` in the domain and, inside, the user `{{var.user}}`, with any password and enabled.
 
-`desk` must be able to find it.
+`desk` must be able to find it. The application looks for it from there with the identity of the computer. You enter `desk` with a local account, which cannot ask the domain (`Access is denied`), so check it from `dc1`:
+
+    net user {{var.user}} /domain
 """
 solution = '''
 In `dc1`:

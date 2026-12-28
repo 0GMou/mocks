@@ -2461,8 +2461,8 @@
         },
         {
           "path": "exercises/create-account.toml",
-          "sha256": "bc99f418b977e9449da6bfcc2622eb57688518d695641136a9f78005d9b99677",
-          "size": 1226
+          "sha256": "df58defa797231fc5c8a1f0a1642daa3221e202e4749ed3638ff6dd8a9ba417a",
+          "size": 1449
         },
         {
           "path": "exercises/create-user.toml",
