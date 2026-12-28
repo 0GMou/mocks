@@ -1,3 +1,4 @@
+title = "Windows Server 2025, without a desktop"
 [sources.installer]
 instructions = "It is the same ISO as that of the server with a desktop. Only that one is admitted, in English."
 

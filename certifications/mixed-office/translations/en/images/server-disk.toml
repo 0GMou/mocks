@@ -1,3 +1,4 @@
+title = "Windows Server 2025, already installed"
 [sources.vhdx]
 instructions = "Download the 64-bit VHD edition in English. The `vhdx` disk of a Windows of yours prepared with `sysprep /generalize /oobe` is also good."
 

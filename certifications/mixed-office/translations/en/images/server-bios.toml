@@ -1,3 +1,4 @@
+title = "Windows Server 2022, with BIOS"
 [sources.vhd]
 instructions = "Download the 64-bit VHD edition in English and choose the `.vhd` file here."
 

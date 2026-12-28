@@ -1,2 +1,3 @@
+title = "OpenWrt, yours or downloaded"
 sources.own-disk.instructions = "The disk of any OpenWrt of 64 bits that starts with UEFI is good, such as `generic-ext4-combined-efi.img.gz`. Unpack it first: the `.img` is admitted, and **not** the `.img.gz`."
 sources.own-vhd.instructions = "It is also good in a `.vhd`, such as those that Hyper-V makes."

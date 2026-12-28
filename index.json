@@ -5657,28 +5657,28 @@
         },
         {
           "path": "translations/en/images/server-bios.toml",
-          "sha256": "ce97b1ce1517fefe142722e068eaf213dc794cb4cb69796119a60508f71b37f2",
-          "size": 220
+          "sha256": "8c65b4d2733cc9b1ae461fbab21e3c2394b1c03b9c789c44144585f778386bba",
+          "size": 261
         },
         {
           "path": "translations/en/images/server-core.toml",
-          "sha256": "72c2ac3e69f169c7d202d08aecb9ee7cef471ed6832ff5b11b4f25cbf9667a8f",
-          "size": 246
+          "sha256": "867e9d54a9c37959cb05e34da8642b3eeff8300fb0152071ebe5348071c92672",
+          "size": 295
         },
         {
           "path": "translations/en/images/server-disk.toml",
-          "sha256": "a1e54e98ab449ca827b996e86b87c56c3b9e51ab29dd449d0f5728a5b901309e",
-          "size": 427
+          "sha256": "9fb798200c8b4d61567f1a788fef4447a16702e213c1ef58f581439236849728",
+          "size": 476
         },
         {
           "path": "translations/en/images/server-es.toml",
-          "sha256": "965fe72122d1b491e9a226adfe8c66c1b1b6c93b35dae94fa2e937edc9deb474",
-          "size": 233
+          "sha256": "aa4197855ec3042b61d4b500942c6ab3548c6a23f66ca4295d66f3ab1885ab33",
+          "size": 274
         },
         {
           "path": "translations/en/images/server-public.toml",
-          "sha256": "b5ff540d40fdcc3e8418d1d1682aa1bacf9c6fc5ee699854cda13153c306f9da",
-          "size": 142
+          "sha256": "ab964ac261be9786e29fdaac66cf129a87ff126756b4f23d75f24334f2ebdb71",
+          "size": 179
         },
         {
           "path": "translations/en/images/server.toml",
@@ -6110,16 +6110,23 @@
               "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
             },
             "server-bios": {
-              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10.",
+              "title": "Windows Server 2022, with BIOS"
             },
             "server-core": {
-              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10.",
+              "title": "Windows Server 2025, without a desktop"
             },
             "server-disk": {
-              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10.",
+              "title": "Windows Server 2025, already installed"
             },
             "server-es": {
-              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."
+              "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10.",
+              "title": "Windows Server 2025 in Spanish"
+            },
+            "server-public": {
+              "title": "Windows with a public user"
             }
           },
           "labs": {
@@ -7476,28 +7483,28 @@
         },
         {
           "path": "translations/en/images/loose-installer.toml",
-          "sha256": "74ea315334b3e8e17b1dcc07db2d480eb2b9e6009c3bfe941bbf1b08680f62f6",
-          "size": 120
+          "sha256": "8a8716d2a70622cc6cd7228e79d8d3f5015b45aff965de8a47a490920c833c7d",
+          "size": 155
         },
         {
           "path": "translations/en/images/own-debian.toml",
-          "sha256": "18feb77b9acb1f999499c3b17605464a9b217c5bc0f7881b17398ecfc9c5f9e6",
-          "size": 220
+          "sha256": "7d275cb87f3916aa751aa991b19a6d390cc281da03282e8d60bf24d4a20ca7a4",
+          "size": 255
         },
         {
           "path": "translations/en/images/own-hat.toml",
-          "sha256": "54753faf0fa2bed41b58f947cb409d85bbfcfaa427c63d4f9b80343b030c8735",
-          "size": 451
+          "sha256": "12117df3c9d1908bbfbf87288ac6632b5359a5bdef5935a66054db7a7f9239ab",
+          "size": 488
         },
         {
           "path": "translations/en/images/own-router.toml",
-          "sha256": "c73211f99cb3e7cfc19066949702948e948462a55ff6fd39d2331947e4c9d5a1",
-          "size": 308
+          "sha256": "43823a40f3aaeb8e7903ed09d2bdb1b43f1587b3a7c0f54b04da44eeec30ad7d",
+          "size": 347
         },
         {
           "path": "translations/en/images/rhel-plain.toml",
-          "sha256": "bb3816b19c6ba3d02105e50a7c049a8614f88205498fb21a01606789672bc523",
-          "size": 244
+          "sha256": "bb6d43142e025dd195ce9d3357d76faf281182faa5616967fccf1f321346143c",
+          "size": 295
         },
         {
           "path": "translations/en/images/rhel.toml",
@@ -7852,17 +7859,26 @@
         "en": {
           "description": "Systems that the learner provides, with a disk or with an installer, and which files each one admits.",
           "images": {
+            "loose-installer": {
+              "title": "Debian 13, not installed"
+            },
             "own-debian": {
-              "notice": "The term is invented: Debian does **not** expire."
+              "notice": "The term is invented: Debian does **not** expire.",
+              "title": "Debian 13 of the learner"
             },
             "own-hat": {
-              "notice": "Only if you give the installer of Red Hat: a free account is needed to download it. The disk of AlmaLinux does not need it."
+              "notice": "Only if you give the installer of Red Hat: a free account is needed to download it. The disk of AlmaLinux does not need it.",
+              "title": "Red Hat 10.3 or compatible"
+            },
+            "own-router": {
+              "title": "OpenWrt, yours or downloaded"
             },
             "rhel": {
               "notice": "It needs a free account of Red Hat."
             },
             "rhel-plain": {
-              "notice": "It needs a free account of Red Hat."
+              "notice": "It needs a free account of Red Hat.",
+              "title": "Red Hat Enterprise Linux 10, without LVM"
             }
           },
           "labs": {
@@ -9328,18 +9344,18 @@
         },
         {
           "path": "translations/en/images/becalmed-rhel.toml",
-          "sha256": "9e33bda0cce9141d20b4b3e48e02660459b2de8809271e0f994f18b9bff1d088",
-          "size": 177
+          "sha256": "90b6babe52ecb1a2b22eb9fce1f1371971c4382151c4ae7a3322998f4a6ea221",
+          "size": 215
         },
         {
           "path": "translations/en/images/leaky-rhel.toml",
-          "sha256": "9e33bda0cce9141d20b4b3e48e02660459b2de8809271e0f994f18b9bff1d088",
-          "size": 177
+          "sha256": "82c17ee937bbf186a9477a423214e0450d3a070583e63cf4fba727135e7e410d",
+          "size": 219
         },
         {
           "path": "translations/en/images/one-day-debian.toml",
-          "sha256": "7af75b57b8fc7b3191decbdfdbe904a8de5fe2b53a23d7b7e9ca00aa8eabf3d9",
-          "size": 120
+          "sha256": "69ea162315a26da601fb88c5d7f65c36bb429703225f29eb948122883982c2eb",
+          "size": 153
         },
         {
           "path": "translations/en/images/windows.toml",
@@ -10216,13 +10232,16 @@
           "description": "What goes wrong on purpose, or cannot even start. The lessons say what has to be seen.",
           "images": {
             "becalmed-rhel": {
-              "notice": "A free account of Red Hat is needed."
+              "notice": "A free account of Red Hat is needed.",
+              "title": "RHEL 10.3 that does not end"
             },
             "leaky-rhel": {
-              "notice": "A free account of Red Hat is needed."
+              "notice": "A free account of Red Hat is needed.",
+              "title": "RHEL 10.3 that fails at the end"
             },
             "one-day-debian": {
-              "notice": "This limit is invented: Debian does not expire. It is to see what is said when a system has expired."
+              "notice": "This limit is invented: Debian does not expire. It is to see what is said when a system has expired.",
+              "title": "Debian 13, for one day"
             },
             "windows": {
               "notice": "The evaluation works for 180 days and must be activated over the internet in the first 10."

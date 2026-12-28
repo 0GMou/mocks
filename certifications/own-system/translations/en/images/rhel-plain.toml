@@ -1,2 +1,3 @@
+title = "Red Hat Enterprise Linux 10, without LVM"
 license.notice = "It needs a free account of Red Hat."
 sources.any-installer.instructions = "Sign in with your account and download a complete installer (DVD) of version 10. Any of them is good, because there is **no** list of admitted files."
