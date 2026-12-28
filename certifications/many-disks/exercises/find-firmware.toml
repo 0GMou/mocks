@@ -3,7 +3,7 @@ title = "Averiguar cómo arranca"
 scenario = "bios"
 order = 1
 minutes = 4
-statement = "Este Debian no arranca como los demás. Averigua si lo hace con `uefi` o con `bios`, y escribe en `/etc/arranque` esa palabra."
+statement = "Este Debian no arranca como los demás. Averigua si lo hace con `uefi` o con `bios`, y escribe esa palabra en `/etc/arranque` y también aquí, en tu respuesta."
 
 [[solve]]
 run = "if [ -d /sys/firmware/efi ]; then echo uefi; else echo bios; fi > /etc/arranque"

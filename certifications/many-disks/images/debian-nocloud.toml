@@ -2,8 +2,9 @@ title = "Debian 13 (sin cloud-init)"
 os = "linux"
 architecture = "x86-64"
 initialization = "none"
-# Nothing prepares its first start, so this is the only way in.
-credentials = { user = "root", password = "" }
+# Nothing prepares its first start, so this is the only way in. The start asks for the password of `root`,
+# and the application answers with this one.
+credentials = { user = "root", password = "marinero" }
 
 [[sources]]
 kind = "disk"

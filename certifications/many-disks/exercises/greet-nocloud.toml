@@ -4,7 +4,7 @@ scenario = "nocloud"
 order = 12
 minutes = 3
 level = "easy"
-statement = "Este Debian no tiene `cloud-init`, así que nadie prepara su primer arranque: se entra con el usuario que trae, `root`, sin contraseña. Quien entre tiene que leer `Hola sin nube`: escríbelo en `/etc/motd`."
+statement = "Este Debian no tiene `cloud-init`, así que nadie prepara su primer arranque: se entra por su consola, con `root` y la contraseña `marinero`. Quien entre tiene que leer `Hola sin nube`: escríbelo en `/etc/motd`."
 
 [[solve]]
 run = "echo 'Hola sin nube' > /etc/motd"

@@ -4273,8 +4273,8 @@
         },
         {
           "path": "exercises/find-firmware.toml",
-          "sha256": "382832f3ba0e80ba2fe89493e39ab912bb1954fd39b8cd93743d4a57e6d0cccf",
-          "size": 586
+          "sha256": "be1429a2ba1a57ebed22d3bb37d2966e2d0657e9d097a1a5288a425343b8b9bd",
+          "size": 620
         },
         {
           "path": "exercises/greet-centos.toml",
@@ -4283,8 +4283,8 @@
         },
         {
           "path": "exercises/greet-nocloud.toml",
-          "sha256": "0598128fa9bafac5994dda076d79302e63a89fde239798c3bb5c82fffa8062ce",
-          "size": 586
+          "sha256": "1c2fca91b70a4fc837fd5e5f14f2de43ecddf539d52aa55d819efdc46e79dd64",
+          "size": 592
         },
         {
           "path": "exercises/greet-vhd.toml",
@@ -4403,8 +4403,8 @@
         },
         {
           "path": "images/debian-nocloud.toml",
-          "sha256": "2030972a0dacbf1bc048c353621846c76e5a024db86fee33b0c6fb0a2b9e97f6",
-          "size": 590
+          "sha256": "052c369750ad84bc813200ad742294251685ea38b15d3b6ef4cfffd0b8775a14",
+          "size": 686
         },
         {
           "path": "images/debian-v4.toml",
