@@ -6,13 +6,13 @@ minutes = 8
 statement = """
 Prepara `r1` para que se entre en él por SSH:
 
-- el dominio es `faro.example`, y las claves RSA, de 2048 bits;
+- el dominio es `faro.example`, y las claves RSA, de 3072 bits;
 - entra el usuario `faro`, con la contraseña `{{var.password}}`;
 - las líneas `vty` de la 0 a la 4 preguntan a los usuarios del propio router y solo admiten SSH.
 
 Las claves no se escriben en la configuración. Si vuelves a un punto anterior, el usuario estará ahí y las claves no: hay que crearlas otra vez.
 """
-hints = ["`crypto key generate rsa modulus 2048` crea las claves, y necesita antes el nombre del router y el dominio."]
+hints = ["`crypto key generate rsa modulus 3072` crea las claves, y necesita antes el nombre del router y el dominio."]
 
 [[solve]]
 machine = "r1"
@@ -20,7 +20,7 @@ run = """
 configure terminal
 ip domain name faro.example
 username faro secret {{var.password}}
-crypto key generate rsa modulus 2048
+crypto key generate rsa modulus 3072
 line vty 0 4
 login local
 transport input ssh

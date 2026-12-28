@@ -28,4 +28,5 @@ accepted = ["{{var.area}}"]
 id = "neighbour"
 title = "r1 y r2 son vecinos"
 points = 2
-checks = [{ kind = "command", machine = "r1", run = "show ip ospf neighbor", output-matches = "(?i)full/", retry-seconds = 120 }]
+# `r1` still remembers for a while the neighbour that it had before `r2` went back.
+checks = [{ kind = "command", machine = "r2", run = "show ip ospf neighbor", output-matches = "(?i)full/", retry-seconds = 120 }]

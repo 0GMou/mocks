@@ -6033,7 +6033,7 @@
         },
         {
           "path": "exercises/enter-by-ssh.toml",
-          "sha256": "1431f05114b203de4cc4fec2d7ea8be976476a3bd33664110fa588aa8765b6f0",
+          "sha256": "f1e98e740a54321b5f0ab42afc2a9b83fb4873ebe5bb01ba129ec8d39a019fec",
           "size": 1606
         },
         {
@@ -6043,8 +6043,8 @@
         },
         {
           "path": "exercises/match-area.toml",
-          "sha256": "6ca27f6fdf80a7c5a4a7ecf5e0597bf08b6772049da4967c97889976241de2ab",
-          "size": 840
+          "sha256": "1e7c1abbafdccbfb1773e8bcebc5ec53697b75e6652dfd72563a47d1daccca27",
+          "size": 924
         },
         {
           "path": "exercises/name-campus.toml",
@@ -6098,13 +6098,13 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "22c6b3f1a9334943213bf3e3a37840f337ef8350a54b3ef4ee666571fa2acfc7",
-          "size": 859
+          "sha256": "44a807463a139fbd7e49cae994af4fd4873e0a54c28387ced0e495a518a267e0",
+          "size": 885
         },
         {
           "path": "images/switch.toml",
-          "sha256": "32ab2cbcd9cda17009f3dd8f7fc807c13f03c36688cba06929b9deaa48f97dbe",
-          "size": 865
+          "sha256": "d3d0c458e8f75feaf8eb2645f088bd7e7ea441e06d3bc369163eceaf70df21ea",
+          "size": 891
         },
         {
           "path": "labs/campus.toml",
