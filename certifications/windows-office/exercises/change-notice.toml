@@ -9,7 +9,7 @@ In `C:\Notices` there are two notices:
 - `notice.txt` says that the café is closed. Change that line to `Café: open`, and leave the rest as it is.
 - `old.txt` is of no use any more. Delete it.
 '''
-hints = ["Notepad keeps the accents of a file. `Set-Content` needs `-Encoding UTF8`."]
+hints = ["In PowerShell, `-replace` changes a part of each line of what `Get-Content` reads."]
 solution = '''
     $path = 'C:\Notices\notice.txt'
     (Get-Content $path) -replace 'closed', 'open' | Set-Content $path -Encoding UTF8
