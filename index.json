@@ -11060,8 +11060,8 @@
         },
         {
           "path": "exercises/change-notice.toml",
-          "sha256": "2f4412c00b71b80c9cd48994bdd577d2926be146e67b4ba2b1cce2607e0f32ef",
-          "size": 1642
+          "sha256": "c67c33e8d7586029b67806db33a4d0b6b766805078976bd513c6d997544d2aac",
+          "size": 1650
         },
         {
           "path": "exercises/close-remote-admin.toml",
@@ -11155,8 +11155,8 @@
         },
         {
           "path": "exercises/write-note.toml",
-          "sha256": "2e4223a6ac8ed23f020d8355bb8ee554539c6aa3634cbc919f758c20c5d711b1",
-          "size": 1309
+          "sha256": "4107a6a5170bee257ec32b11c4debd77fa753be03a19801c2d17fe9c89937903",
+          "size": 1291
         },
         {
           "path": "files/notice.txt",

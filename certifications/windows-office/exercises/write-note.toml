@@ -12,18 +12,18 @@ Create the folder `C:\{{var.folder}}`, with that same name, and inside a file `n
 The café opens at eight
 ```
 
-Write it as you like: with Notepad, with `>` or with `Set-Content`. This last one needs `-Encoding UTF8` to keep the accents.
+Write it as you like: with Notepad, with `>` or with `Set-Content`. Each one keeps the accents in its own way, and all of them are right.
 '''
 hints = ["A path with spaces goes between quotes."]
 solution = '''
     New-Item -ItemType Directory 'C:\{{var.folder}}'
-    Set-Content 'C:\{{var.folder}}\note.txt' '{{var.user}}', 'The café opens at eight' -Encoding UTF8
+    Set-Content 'C:\{{var.folder}}\note.txt' '{{var.user}}', 'The café opens at eight'
 '''
 
 [[solve]]
 run = '''
 New-Item -ItemType Directory 'C:\{{var.folder}}'
-Set-Content 'C:\{{var.folder}}\note.txt' '{{var.user}}', 'The café opens at eight' -Encoding UTF8
+Set-Content 'C:\{{var.folder}}\note.txt' '{{var.user}}', 'The café opens at eight'
 '''
 
 [[objectives]]
