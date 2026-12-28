@@ -541,11 +541,6 @@
           "size": 586
         },
         {
-          "path": "exercises/greet-tar.toml",
-          "sha256": "07ff35048023612358dc00600012331ef170c5f08a12f3b106652cb3dfb9967c",
-          "size": 490
-        },
-        {
           "path": "exercises/greet-vhd.toml",
           "sha256": "a3991e5281bb475486db9f27f5ebcbf25fe646bd5321de10d68ebc9b6f179584",
           "size": 490
@@ -576,11 +571,6 @@
           "size": 504
         },
         {
-          "path": "images/fedora-tar.toml",
-          "sha256": "ad1e1b6f3c6f00e83fba0caaa4f59f3cd5ebc584237152ac4a197abe5930e49c",
-          "size": 437
-        },
-        {
           "path": "images/fedora-vhd.toml",
           "sha256": "e4cef1c9492f678c91d9d53cdbe2704a3c2e06f1e3bbac20d08ea00e2710e92c",
           "size": 437
@@ -596,11 +586,6 @@
           "size": 169
         },
         {
-          "path": "labs/fedora-tar.toml",
-          "sha256": "36af4303beead6970c6dfd1dc03fff16823ccdf9819cda99f9c8348d740f80ec",
-          "size": 176
-        },
-        {
           "path": "labs/fedora-vhd.toml",
           "sha256": "650ec60109dd3278d0d30a3892ea607d45ae36bf02d1945dc3d7824612c6c9ac",
           "size": 174
@@ -614,11 +599,6 @@
           "path": "scenarios/bios.toml",
           "sha256": "7a055a268fa7f41b9a6bcd3571c2e02b18358cd1d1756ea8792efaa40b8c4042",
           "size": 44
-        },
-        {
-          "path": "scenarios/fedora-tar.toml",
-          "sha256": "510ef5c34687fa4fda08c7e7b7ff5050f0e3ef08f3ed07eeab84aea69544b6bc",
-          "size": 58
         },
         {
           "path": "scenarios/fedora-vhd.toml",
@@ -707,23 +687,6 @@
         {
           "architecture": "x86-64",
           "firmware": "uefi",
-          "id": "fedora-tar",
-          "sources": [
-            {
-              "kind": "disk",
-              "providers": [
-                "hyper-v",
-                "kvm",
-                "proxmox"
-              ],
-              "size-mib": 553
-            }
-          ],
-          "title": "Fedora 44 (para Google)"
-        },
-        {
-          "architecture": "x86-64",
-          "firmware": "uefi",
           "id": "fedora-vhd",
           "sources": [
             {
@@ -774,24 +737,6 @@
             "proxmox"
           ],
           "title": "Un ordenador antiguo"
-        },
-        {
-          "cpus": 1,
-          "disk-gib": 8,
-          "id": "fedora-tar",
-          "internet": false,
-          "machines": 1,
-          "memory-mib": {
-            "ideal": 1024,
-            "minimum": 1024
-          },
-          "nested-virtualization": false,
-          "providers": [
-            "hyper-v",
-            "kvm",
-            "proxmox"
-          ],
-          "title": "Fedora, en un tar con gzip"
         },
         {
           "cpus": 1,
