@@ -42,8 +42,8 @@ checks = [{ kind = "command", machine = "s2", run = "show etherchannel summary",
 id = "reach"
 title = "They work as one, and pc1 still reaches pc3 and pc4"
 checks = [
-  { kind = "command", machine = "s1", run = "show etherchannel summary", output-contains = "Po1(SU)", retry-seconds = 60 },
-  { kind = "command", machine = "s2", run = "show etherchannel summary", output-contains = "Po1(SU)", retry-seconds = 60 },
+  { kind = "command", machine = "s1", run = "show etherchannel summary", output-contains = "Po1(SU)" },
+  { kind = "command", machine = "s2", run = "show etherchannel summary", output-contains = "Po1(SU)" },
   { kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.104.0.3", output-contains = "1 packets received", retry-seconds = 60 },
   { kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.104.0.4", output-contains = "1 packets received", retry-seconds = 60 },
 ]

@@ -1207,8 +1207,8 @@
         },
         {
           "path": "exercises/tie-switches.toml",
-          "sha256": "ff9c4c8cb399e5717eb4ad314f8b39384dc0e42451bd9b20a32f1ab5f0a05a2c",
-          "size": 1967
+          "sha256": "0ec08d2a6df0cef996ded84d099d22b8f6f81c42aeedff099a3537b8eae80068",
+          "size": 1927
         },
         {
           "path": "exercises/turn-mill.toml",
