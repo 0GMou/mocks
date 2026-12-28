@@ -15,4 +15,4 @@ run = "printf '%s\\n' '#!/bin/sh' 'kill -TERM $$' > /usr/local/bin/soltar && chm
 [[objectives]]
 id = "signal"
 title = "Lo para la señal TERM, que es la 15"
-checks = [{ kind = "command", run = "exec /usr/local/bin/soltar", exit-code = -15 }]
+checks = [{ kind = "command", run = "exec /usr/local/bin/soltar", exit-code = 143 }]
