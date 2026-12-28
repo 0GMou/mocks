@@ -25,13 +25,13 @@
         },
         {
           "path": "exercises/light-rows.toml",
-          "sha256": "c9a1089664224ae299474d68033508151a8bc06e13701cd0f45e9b15a2a2e398",
-          "size": 2797
+          "sha256": "65b188cd62d431a2f80c1f016df3976ee71749204f1ff75ebb69a190273b5356",
+          "size": 2793
         },
         {
           "path": "exercises/place-second.toml",
-          "sha256": "cf6f8e39f5ef6aa3e5efeae87be205563a4e9d92ac428f136a01f6b75ed44d43",
-          "size": 1611
+          "sha256": "b6b87a09eaeeb1f6242be639f416aff60c70bfc64fe3dbf8e5d8239f0a76b4e4",
+          "size": 1609
         },
         {
           "path": "exercises/serve-network.toml",
@@ -1042,23 +1042,23 @@
         },
         {
           "path": "exercises/anchor-fleet.toml",
-          "sha256": "08ce5480471f7c917004f5cbb157cb42d8c67ccab08d845223642495ca2ecdd5",
-          "size": 2143
+          "sha256": "45c90512c7c0c1515dddd6f3a7ac3e973ec6bac2b2b8f33f57ad3320fc06e68d",
+          "size": 2133
         },
         {
           "path": "exercises/answer-upstairs.toml",
-          "sha256": "37f58946db2b3460d76c43e61c6e805a04f594486bb5fc9cbc5b037a1aaed982",
-          "size": 1253
+          "sha256": "273d1bbb10ad856af2916135670e03e3fd67eb949ce4599b3a413fa435e3d3e2",
+          "size": 1247
         },
         {
           "path": "exercises/ask-resolver.toml",
-          "sha256": "8d42a4c65e1246a50d22d385e89e6cb9cb807676428c495863ff854e6da0e5c6",
-          "size": 786
+          "sha256": "0377070bf0577abf24c175b56809e643dd0332b215fd04ed10c4a2c55ec4909c",
+          "size": 784
         },
         {
           "path": "exercises/bridge-in-six.toml",
-          "sha256": "af7ef06d5648df6876e092fdeb71ef0c612c15fb7285d4c8a79c2f12269a16ca",
-          "size": 1530
+          "sha256": "dfd0decfcf7e11424b21585f028dae109806292c37104365caed7709614d7e75",
+          "size": 1526
         },
         {
           "path": "exercises/closed-doors.toml",
@@ -1082,43 +1082,43 @@
         },
         {
           "path": "exercises/find-card.toml",
-          "sha256": "e626a3c32d852c527b8f6f7f48967ff608b45ceabba9aac990f4fc8faa760285",
-          "size": 1034
+          "sha256": "3a81a923b3b2b7a7bb1b78b1223bdc1cd61f3603485a043b4b77e4e1e4020e51",
+          "size": 1032
         },
         {
           "path": "exercises/find-sails.toml",
-          "sha256": "4ea1d95e292166c7e22f1b66c45ea068180b550f62ab5ecf48965d63a4c13284",
-          "size": 734
+          "sha256": "048dd1f8500601ae822da93b55e37ee59d0f0075e28e358ed52ac003c4c20e46",
+          "size": 732
         },
         {
           "path": "exercises/first-page.toml",
-          "sha256": "6d49e62e15d8490ccbad4b855284930e980a30063be8ea3203b2b3b482586c6a",
-          "size": 1351
+          "sha256": "7567e745f29b83aa903f05dda42494b45a19a9fc5a74de222f2f2c484ebc4d4c",
+          "size": 1349
         },
         {
           "path": "exercises/four-doors.toml",
-          "sha256": "a16c8255f9d71d20b252b9d65516c701e2c084146828b5756dd68b5e08db39ad",
-          "size": 1513
+          "sha256": "7be595d42fc16131a8d9b2a86a612d2b1302a05932062fbfdc0215d853a8d64e",
+          "size": 1511
         },
         {
           "path": "exercises/from-end-to-end.toml",
-          "sha256": "a4e6e7048b7569c9344282e09d09ebef43634f2fe240c079a9264c9c0c4bda18",
-          "size": 1029
+          "sha256": "64efb328e9604ccc6638217d7a595b603f084ea33ac85e2296568d22bac1173d",
+          "size": 1021
         },
         {
           "path": "exercises/hang-plates.toml",
-          "sha256": "1bf27b35ceff846a05d6698ac3717b864448fe3298fb996f3b45a0e377113480",
-          "size": 1246
+          "sha256": "a4543dea69a6c2976f37b5ed247fc17345be68b8ce04929117aedd806b202fa1",
+          "size": 1242
         },
         {
           "path": "exercises/inner-lamp.toml",
-          "sha256": "5101738d7bedd8148680a0a516d4757b64430b735bd570c58db6f00e0403cb6b",
-          "size": 1291
+          "sha256": "7354302b5c102ce10a71e50fe7d16543825efa49c76dfa008595b536066a22c4",
+          "size": 1289
         },
         {
           "path": "exercises/know-neighbour.toml",
-          "sha256": "467fc5e1b7084d29407cd531ea33c37b63c5cf0bed8912869978730e1368ab9b",
-          "size": 1287
+          "sha256": "6a6194a785732fb2556b30bbc8431c2e53669dfffea1193fd636d69dec56aa6e",
+          "size": 1285
         },
         {
           "path": "exercises/name-lone-router.toml",
@@ -1127,8 +1127,8 @@
         },
         {
           "path": "exercises/narrow-lanes.toml",
-          "sha256": "ec2b3092bb8aaf782de528be112332995667f7b1877529719a457096a9f45f9a",
-          "size": 2019
+          "sha256": "9bc364b05eb686a41ff59d43779bd579b760a01896408c732f861173ecc33c28",
+          "size": 2001
         },
         {
           "path": "exercises/open-pages.toml",
@@ -1137,103 +1137,103 @@
         },
         {
           "path": "exercises/open-road.toml",
-          "sha256": "16bfe95e27e4d2322f7ba7491b40db7f43c36727d45dc4a82d66f59da3cfefb4",
-          "size": 1533
+          "sha256": "a2b1a355ae893fd46fdcdec2b94db4d1e790e881bd02b18e8583fa5182aaea3e",
+          "size": 1529
         },
         {
           "path": "exercises/paint-fleet.toml",
-          "sha256": "e56f202a07186ec53475194b5c9fb602e1993a000d16e586dc1658a8c7bbd328",
-          "size": 1841
+          "sha256": "824af72e01cda08b57f52fb9c0c3c1f797d8f400ae8217857c29cff283953381",
+          "size": 1829
         },
         {
           "path": "exercises/plates-of-both.toml",
-          "sha256": "dfdb8fd5984057ac6da0eabda6891ecba864a45df60ec09bd532fa271ddfe733",
-          "size": 1201
+          "sha256": "4bf5b461437587e1399d9237e338aace8acc31d7f726f49b70aaf89ec75d74f9",
+          "size": 1195
         },
         {
           "path": "exercises/publish-in-six.toml",
-          "sha256": "320d546304166284fa2218bde35ef7f3ac0e67d57027136cb9a4ae1145dd7209",
-          "size": 1043
+          "sha256": "e73ccde0d7005cd1e6479e3e66aea430f60d7dcbc5da55baeb3c35bd217b4814",
+          "size": 1035
         },
         {
           "path": "exercises/quiet-kitchen.toml",
-          "sha256": "67ae304691ac897096adb6fe1f1111edda08b7ff026a2a7191c974b40d51dbb0",
-          "size": 884
+          "sha256": "1841a9885db5b7a88114b44d4edf0e0e8bc4607c9c7dba87a420ceb1b73efffa",
+          "size": 882
         },
         {
           "path": "exercises/read-ranges.toml",
-          "sha256": "d425847f1223ddbd02a6a2d1b27be5b91f709f6684face1a4df52402600feafa",
-          "size": 878
+          "sha256": "67563bf411779637debf1611583b7c1df067e345ad4a637d2a4f8ea4eabd1e24",
+          "size": 874
         },
         {
           "path": "exercises/read-six.toml",
-          "sha256": "9d1ad0b2310ff699aa43865d01f76f400d58ee24e6d7775d2817a4cc824cbad2",
-          "size": 1182
+          "sha256": "0cedecfc327009b60b1c652a62396884d5aa6ae35605c6d8cb1e93d586f139e7",
+          "size": 1174
         },
         {
           "path": "exercises/second-door.toml",
-          "sha256": "ddc431ad346f64d021984210d59c736674264d5b45b52f434be58b337f168b35",
-          "size": 1082
+          "sha256": "8a00a011b9f236048ad56af3182383fffa1303ec4acd0fa5a63528a5b629e67f",
+          "size": 1080
         },
         {
           "path": "exercises/send-bottle.toml",
-          "sha256": "e36bbf8331b8919058b928a985a6b573272ed7abaf51c06138d0dc6db1b529b6",
-          "size": 861
+          "sha256": "af8093d3c929c95cd2440475f53aae40af1c2ed6eee79a35f22d1f40557e541c",
+          "size": 859
         },
         {
           "path": "exercises/share-cable-simulator.toml",
-          "sha256": "ab422b82631331c1cb45f1090b2eaf997e5a20fef3d3bfa974da1221eca18853",
-          "size": 1381
+          "sha256": "6249422824be620352534825b023324319e4457231c8d4f021013c56be9d9b3c",
+          "size": 1373
         },
         {
           "path": "exercises/share-cable.toml",
-          "sha256": "f9b71878dbfe996b207bbbc2b72ee3e12430b72120732bf76d76ad50cb8c5f31",
-          "size": 1757
+          "sha256": "070d5ea6b840a35309ee1bc47c52d4761a112b5e10240ef652b3bac8cbc30f89",
+          "size": 1751
         },
         {
           "path": "exercises/take-out.toml",
-          "sha256": "327b4044402173dc5f0c494e4a4e67a275af729b92706d094f85e11a06e207f3",
-          "size": 2194
+          "sha256": "84c5fb801781465edc6e53591185907fb70c640da934cd5a5328a045c2db32f6",
+          "size": 2188
         },
         {
           "path": "exercises/tell-cables-apart.toml",
-          "sha256": "5a5613722c70bb3bdc93e4f2236725294ec11c147cf5d710f0abbca3b0c2e4ec",
-          "size": 1323
+          "sha256": "ee8675a61c9a8ab12d28fd423a920b2730d42dd8ffc22a37e627adf03aeec2b3",
+          "size": 1311
         },
         {
           "path": "exercises/tie-strands.toml",
-          "sha256": "5c60b05eae976cf90ded444951a166ec17c2b55179b3a4f0a57bc5fa473bfa33",
-          "size": 2217
+          "sha256": "df1cab49c6715a8ed277864fc95b37f852b80f238adecdcb416a86bb76b7f3f9",
+          "size": 2203
         },
         {
           "path": "exercises/tie-switches.toml",
-          "sha256": "490ad03b16359a10a043329a4503811d45dcf1e95b1241f59c800733fbc9d0bb",
-          "size": 1977
+          "sha256": "ff9c4c8cb399e5717eb4ad314f8b39384dc0e42451bd9b20a32f1ab5f0a05a2c",
+          "size": 1967
         },
         {
           "path": "exercises/turn-mill.toml",
-          "sha256": "ba21cd0ad4ff95284f2ec8a93f9ce7ca60f36027c2bcfd6231c5062fa82d5fe0",
-          "size": 1366
+          "sha256": "727778af8c0d4693a0f61a73909af9a8f1476d6cf2bdc44aea174709bf405946",
+          "size": 1364
         },
         {
           "path": "exercises/two-languages.toml",
-          "sha256": "2c7a04e596badbf3131995f107cf9f6b9cad16cbc917a0457afde79c8420c90b",
-          "size": 1286
+          "sha256": "16cd72a6cfdec24f6dc38c6c765685b96ecd6dbf640c2745ff5506584fc008f9",
+          "size": 1280
         },
         {
           "path": "exercises/two-skies.toml",
-          "sha256": "8d7bbc879418df7b379f71a913a41495327f076c2117fcbd26ba01d3ebf1ef38",
-          "size": 1510
+          "sha256": "6d83ad2b39ee7f1a4d070dc3cc3e7455a60506c45ddce01ee4df0a8f6f81f262",
+          "size": 1508
         },
         {
           "path": "exercises/wake-routers.toml",
-          "sha256": "e86c920214c2004f78950e365d5cf1e506e690bd92d13498b94e16629ee9a1ec",
-          "size": 1127
+          "sha256": "7775792c07151c2e0ae46fe143b04f72592ebe70987950b94fe056a178e3ef3e",
+          "size": 1121
         },
         {
           "path": "exercises/wide-fields.toml",
-          "sha256": "569af5f2a09963d8db9820f1fdcea1c48b7a62a75a37dc1c5f4778e78f549fa8",
-          "size": 1946
+          "sha256": "187da6a15258f1ef534d1073e74750d3a4f9725072ff1d94a81765013b5f36bb",
+          "size": 1924
         },
         {
           "path": "files/fetch.py",
@@ -4328,18 +4328,18 @@
         },
         {
           "path": "exercises/reach-router.toml",
-          "sha256": "34147e91f7bfab0a9f47e031e38f779efe4fd2ae6b66ba0a9f545efcc7af2907",
-          "size": 1329
+          "sha256": "9cb8a426f18f4e8e61b99f930dcdbbfdf98a91eae9c3841dcae912a4916c826e",
+          "size": 1327
         },
         {
           "path": "exercises/recover-fedora.toml",
-          "sha256": "d1015e237d1c41e73ded429dccbd76d5c3907d9e3fa498b8b679c28ab9924f8a",
-          "size": 1475
+          "sha256": "ecb94106f8921c10506e515236b1171c9fd3b74090c58e6ca256d5e3b408887d",
+          "size": 1473
         },
         {
           "path": "exercises/recover-old.toml",
-          "sha256": "d37008eb74f94c0fa442654f25210897dcc6a290c828eb9b8b044d30de8d8141",
-          "size": 1236
+          "sha256": "426eef42fdf0a0df3ecdac7e9ce9d92874d6d8210d3850e498ccbd01d0954fba",
+          "size": 1234
         },
         {
           "path": "exercises/second-disk.toml",
@@ -6183,12 +6183,12 @@
         },
         {
           "path": "exercises/cross-wall.toml",
-          "sha256": "9ed1db0ba9f8c191d34f4f2093a47be48e32c538611d93480ad0cf4453e70c35",
-          "size": 1229
+          "sha256": "8c426fb00b20fc881087debd6afe6e82e512b63407c934128d1234d2246b0e94",
+          "size": 1225
         },
         {
           "path": "exercises/enter-by-ssh.toml",
-          "sha256": "1431f05114b203de4cc4fec2d7ea8be976476a3bd33664110fa588aa8765b6f0",
+          "sha256": "f1e98e740a54321b5f0ab42afc2a9b83fb4873ebe5bb01ba129ec8d39a019fec",
           "size": 1606
         },
         {
@@ -6198,13 +6198,13 @@
         },
         {
           "path": "exercises/match-area.toml",
-          "sha256": "63a79a4793bb1646184ac60292078e31569a7f92c11c9d7c527bcbd6c889ecdd",
-          "size": 846
+          "sha256": "1e7c1abbafdccbfb1773e8bcebc5ec53697b75e6652dfd72563a47d1daccca27",
+          "size": 924
         },
         {
           "path": "exercises/name-campus.toml",
-          "sha256": "bdcf3904f4fe270c831a33f9467837f0e64b9bbe8e941c5fda60ecad081b747a",
-          "size": 1505
+          "sha256": "15fe6af75b71f6173edf96ce13d66337700f15a6d1687496ec8a5402f5f7ab8a",
+          "size": 1497
         },
         {
           "path": "exercises/protect-router.toml",
@@ -6218,8 +6218,8 @@
         },
         {
           "path": "exercises/repair-interface.toml",
-          "sha256": "5bacbba76211777d313f49a080a478ba5abe97a12dc0b9c6d5245d8a67a51a0c",
-          "size": 936
+          "sha256": "cdd01d64b0f01dd60b5a9830224205909ed8631ad0e9a7aa6b0807581dce05c0",
+          "size": 932
         },
         {
           "path": "exercises/retire-route.toml",
@@ -6238,8 +6238,8 @@
         },
         {
           "path": "exercises/share-exit.toml",
-          "sha256": "2b3e73293b99eab14b034ac234028890d4677a377a8d8d6579661f72eb9cb26c",
-          "size": 1204
+          "sha256": "7d03071ffbc6f5bed580e1d66fd19411d422addea68ab94e01bd8da81c2271f0",
+          "size": 1200
         },
         {
           "path": "images/computer.toml",
@@ -6253,13 +6253,13 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "22c6b3f1a9334943213bf3e3a37840f337ef8350a54b3ef4ee666571fa2acfc7",
-          "size": 859
+          "sha256": "04caf3c8c96a14eda96b791ee1ee48c9b43b6cdbf68b7ce7d8a15a5162b02f14",
+          "size": 929
         },
         {
           "path": "images/switch.toml",
-          "sha256": "32ab2cbcd9cda17009f3dd8f7fc807c13f03c36688cba06929b9deaa48f97dbe",
-          "size": 865
+          "sha256": "8ddc14b7b2b768efdad6c88e7f1367f3c62fd8538579c7f0269c3e23530ade48",
+          "size": 935
         },
         {
           "path": "labs/campus.toml",
@@ -6925,13 +6925,13 @@
         },
         {
           "path": "exercises/make-function.toml",
-          "sha256": "2755869c743fb80fd0e3dd65cd82785cca2008ed8621897d3f0ec647bb291949",
-          "size": 442
+          "sha256": "caf11ba0f41d75b17ff56b79cff63c92d88a00536586b1fd5732fb8bdcdf51fb",
+          "size": 440
         },
         {
           "path": "exercises/make-role.toml",
-          "sha256": "b3c4c6c2ceccbb39bc9c9761824a605e1b18af3f33843e45057ece714809c934",
-          "size": 423
+          "sha256": "3f9f20d371a4568ccfc0eeba1b4144fcc70920fa8df0f8ea56938b3dd6cc7a68",
+          "size": 421
         },
         {
           "path": "exercises/open-attic.toml",
@@ -6945,8 +6945,8 @@
         },
         {
           "path": "exercises/read-range.toml",
-          "sha256": "8cd08f2b7a637cd869cc2a5e30ae2102628ecb0a9a9b17f1c12075c4771f0660",
-          "size": 489
+          "sha256": "dc6da6dcfedf5aaebb7ad3ac38746a7742ac47681a2f3f235d27f1def9c78ddf",
+          "size": 485
         },
         {
           "path": "exercises/rename-gateway.toml",
@@ -8223,8 +8223,8 @@
         },
         {
           "path": "exercises/copy-seals.toml",
-          "sha256": "ad18866f2a57195155cfdc31abfe9c40acdefe667f931564591ef8214c7ca28e",
-          "size": 749
+          "sha256": "3b9e45e3c4ca0616ad37c25c1c8b20f7cebb8baa088c79ce116b066e34297096",
+          "size": 753
         },
         {
           "path": "exercises/copy-signs.toml",
@@ -8703,23 +8703,23 @@
         },
         {
           "path": "exercises/all-there-is.toml",
-          "sha256": "5b4a41417e436fa4ac396888325642e04dd5492323ecdb42266d43760d660042",
-          "size": 1116
+          "sha256": "dadc0cb6a6b7b26f4b7d8b2a1996017c4f9756a3fcd9477e94f21b6b1febf2a6",
+          "size": 1112
         },
         {
           "path": "exercises/becalmed-hull.toml",
-          "sha256": "aad14387bf848575b7395f42a8f85fcc7208002ad26ce1fa324b65e9352100b5",
-          "size": 579
+          "sha256": "9c50973db020d5e325066fcf53eced1af7229ccce282d005da3dde1fc8bf174b",
+          "size": 600
         },
         {
           "path": "exercises/bottomless-barrel.toml",
-          "sha256": "7fa0f10cdaee82ee07bf4f9c179c01a149da4ba3cdd1bde017f7e8107dcd5e97",
-          "size": 580
+          "sha256": "1c16bdb635597ae4d0ee3fbd8388f7864c16126a72a7bc3df069f7e167f873f7",
+          "size": 601
         },
         {
           "path": "exercises/bottomless-hold.toml",
-          "sha256": "9d786e2ad90bffad34b4d6f0e2f8ebf1ee294e25636afcb5f32880530cc762ee",
-          "size": 502
+          "sha256": "69e1ff779bc58f28a6b632d6172cee361b52bb8bfca523bea4cce5bd3724b93a",
+          "size": 523
         },
         {
           "path": "exercises/cast-off.toml",
@@ -8733,28 +8733,28 @@
         },
         {
           "path": "exercises/dead-calm.toml",
-          "sha256": "b4b1007879d9c349a19ae1c7490f524e6f91202509be0d6fd6b921479fff5307",
-          "size": 602
+          "sha256": "94a47ad8535ef9e0c26f6cd7e8628b67324872b2bde0b11f9815707daeadcaf3",
+          "size": 623
         },
         {
           "path": "exercises/dismasted.toml",
-          "sha256": "00ff536dd7be5282a9a9b2f8012fb547330fcd0d142001929971ff0cf3081c1c",
-          "size": 520
+          "sha256": "86180e955344878a6e50d4744f9f29e4e5126dc6589161042ab6ac2798776228",
+          "size": 541
         },
         {
           "path": "exercises/foreign-radio.toml",
-          "sha256": "6797326864b66c0fe281c8f83b4f81df85a4e4a565a75906f8e8d27b78c8e855",
-          "size": 609
+          "sha256": "63617a894d491c41a34715e18b5118506acc42abcce46a685b945a26dff31152",
+          "size": 630
         },
         {
           "path": "exercises/forged-seal.toml",
-          "sha256": "0fb9e12e1471a572d625f8014bc5e224ba93fb4cb93edfa695218c482c9fadfa",
-          "size": 579
+          "sha256": "1b76e7510ffb341c8d0f28ccc2954dc13cf1182a76f5e886dee00398359d538c",
+          "size": 600
         },
         {
           "path": "exercises/four-terabytes.toml",
-          "sha256": "b99d4b8cc7fc1158f39a03a04f0c65732415eb96d34d5a4d9459f58ff0b44648",
-          "size": 486
+          "sha256": "ad7aba309d082428590cea78991108f9471dd6c8b0703b7c8f3a6ed6f6c514a3",
+          "size": 507
         },
         {
           "path": "exercises/hang-cargo.toml",
@@ -8763,28 +8763,28 @@
         },
         {
           "path": "exercises/heavy-crate.toml",
-          "sha256": "6c0cf145043471c4d9a2daf7b1949121b08d921fc50d41e4eb3982834220dca5",
-          "size": 597
+          "sha256": "7490bfa64145af67c83c8fc7ee030770e7de5e146e2a5a9f5aca34b1eda26ca6",
+          "size": 618
         },
         {
           "path": "exercises/hurried-radio.toml",
-          "sha256": "40c937c3833483a48ff5b79d4b7c75cf912f85fd5829a3c78352353b24ecab3e",
-          "size": 490
+          "sha256": "db3bdaabfe57c19493c353ef003ad6fc7f40d302a391076b63e8a98a45d9b44c",
+          "size": 511
         },
         {
           "path": "exercises/leaky-hull.toml",
-          "sha256": "b958dde17c7e9a92048fd15b341b653b6045c9ed2d6352abce2247173799170d",
-          "size": 573
+          "sha256": "a023d12267f51a3d1102225497a4b8bd08cb5888cfe017dbf2d4c222725665d4",
+          "size": 594
         },
         {
           "path": "exercises/long-order.toml",
-          "sha256": "076124b4ceb228381ea03fd1f1195d9ebade0a9361b08f55b4dc2bad449e2431",
-          "size": 576
+          "sha256": "73e232144db2d0c68ff9e4cd123836b1f357e8c6408125f3e167a2a76d6468d2",
+          "size": 597
         },
         {
           "path": "exercises/lost-convoy.toml",
-          "sha256": "d8875767c112b297242a6a222252602924f08ad043d93e79a888f09cd5c5a898",
-          "size": 762
+          "sha256": "d005f1919c20d18f181d392f55b965dd90e2693f7697cd0cc0d79ec159b855a7",
+          "size": 783
         },
         {
           "path": "exercises/name-buoy.toml",
@@ -8793,18 +8793,18 @@
         },
         {
           "path": "exercises/no-wind.toml",
-          "sha256": "933ed45f3ce52ba2a9e0796af8b640267986d92f5f3000a22bfa596e8ce07ea7",
-          "size": 588
+          "sha256": "dcc96423e60e91f1d56ceb94f165bd407ecc48b19067cfaf467c68e6e5b4c606",
+          "size": 609
         },
         {
           "path": "exercises/odd-ballast.toml",
-          "sha256": "b68635c927e59cb4e3c3c9940708dc5c0c611eb402a0537f994f99eda06dbcd4",
-          "size": 1061
+          "sha256": "058979bd9ea9dad6fd3ab53509af10a2df0301780c9f35167d7166e214bd41c3",
+          "size": 1057
         },
         {
           "path": "exercises/one-day-bread.toml",
-          "sha256": "a8ca32f6ac84a2ff854cb5daaa02347d5435a9e8d657a2d9318219342bba9cda",
-          "size": 983
+          "sha256": "d8628eebe912a400ee94ccbe94848746c5e9ebe29229402cd74a1e7ee176208b",
+          "size": 981
         },
         {
           "path": "exercises/raise-crane.toml",
@@ -8818,13 +8818,13 @@
         },
         {
           "path": "exercises/slow-convoy.toml",
-          "sha256": "d84f675cb20c40733c6609823cd65817b19731aedc58c1a108647a20b1210e55",
-          "size": 1059
+          "sha256": "f5ef50d53cbd1184536ca66e355d5bfe10bdb53f7fa390d52ef85426d7c7ebd2",
+          "size": 1061
         },
         {
           "path": "exercises/slow-engine.toml",
-          "sha256": "c923824bdeb3f7096510eb19b945cb2740f9787b536684a7b618ff47e7dd586f",
-          "size": 643
+          "sha256": "e0c1afc5eab8e4f32f4240f19e0b7c034a65556b92cde8dd495b7add01d5b322",
+          "size": 664
         },
         {
           "path": "exercises/start-engine.toml",
@@ -8833,18 +8833,18 @@
         },
         {
           "path": "exercises/stopped-engine.toml",
-          "sha256": "8cf2a8c7c65adff705a8e83a5e54b47df0486cd7929f86797140215014c3c94b",
-          "size": 685
+          "sha256": "2e9dd4f038ad9bfc437714d7112b902b58c73153208256000aac30540fcdb96b",
+          "size": 706
         },
         {
           "path": "exercises/thousand-oars.toml",
-          "sha256": "457efe05b25bb79d113214f631b4aff83fc5ebc30ada36ddf905151e8bb3c351",
-          "size": 496
+          "sha256": "9ad8898c9bdcca84621d75b7e3d149d664cfc9e6d3384a2ce262629b9d7b6632",
+          "size": 517
         },
         {
           "path": "exercises/wrong-order.toml",
-          "sha256": "65fc4bad633a672b4ff1c189d747877937b76adeb1598444b59d6fba4947a1e0",
-          "size": 585
+          "sha256": "5b706f3688339df21fac408fe0afb2477e5a1d008671915dbcb5947919d9f98c",
+          "size": 606
         },
         {
           "path": "files/becalmed.ks",
@@ -9183,23 +9183,23 @@
         },
         {
           "path": "translations/en/exercises/all-there-is.toml",
-          "sha256": "28e812c91227df47e6ce66ab8876dd1f723bf2e24a68d9a2fd6a5f65eafb47b1",
-          "size": 790
+          "sha256": "4e6acd31234d33c39876d1ba88b828936e6eabb1a72db98267ceeb23378bc21e",
+          "size": 786
         },
         {
           "path": "translations/en/exercises/becalmed-hull.toml",
-          "sha256": "f74c8b19ae87fddfe7a9a100ce52e5c715b944a363dfc9ebc7131cd225f599cd",
-          "size": 496
+          "sha256": "069f918737c98ea8e86c40c32d578b1d98d846d7c48ca465e670b7465a8fde0d",
+          "size": 497
         },
         {
           "path": "translations/en/exercises/bottomless-barrel.toml",
-          "sha256": "68abcce2d2970400289a9ed8b1741992c8e5f6bd28070f6539beb4497c319dbe",
-          "size": 505
+          "sha256": "05257a40820a1b08a2449f91999846ee03ade0dc972f9a4a845ee2080a6b031b",
+          "size": 506
         },
         {
           "path": "translations/en/exercises/bottomless-hold.toml",
-          "sha256": "709c0a0944e550aace883a8118c4f7eb9fe767a9a35e858ff5a1e320598706b3",
-          "size": 436
+          "sha256": "1b4bdf34d4f8dd5b9b1fa3dce0243bf61456236a009a442d240248ff3e4c3480",
+          "size": 437
         },
         {
           "path": "translations/en/exercises/cast-off.toml",
@@ -9213,28 +9213,28 @@
         },
         {
           "path": "translations/en/exercises/dead-calm.toml",
-          "sha256": "9347ef25c806108591bb93e171f41a385b3d2552ab3e4f233a54b6294c2445f2",
-          "size": 443
+          "sha256": "1c3281ea25d4947f663348cfd4f9b09ef25905e6f66dd7711a01ced94267c0e4",
+          "size": 444
         },
         {
           "path": "translations/en/exercises/dismasted.toml",
-          "sha256": "50699d2c0e6f42fa9e1e7278162fee0cc85f8ee30344fdc604ac52c974381e12",
-          "size": 455
+          "sha256": "0d9cd644bce1de8ad73f58367fdbf7105f4c45cab0c11b9e3268bd68375dcb4f",
+          "size": 456
         },
         {
           "path": "translations/en/exercises/foreign-radio.toml",
-          "sha256": "345b285836be71b4de6562cc7545a673f20095b325f475a1e073a221118b1b9b",
-          "size": 557
+          "sha256": "d0ef9c32200725ae982a9e52565f53b0d9448d98c45dcdce86150aec43d82fe8",
+          "size": 558
         },
         {
           "path": "translations/en/exercises/forged-seal.toml",
-          "sha256": "7a28a93c9084114a963313cb5f2bcbadccb45b3697d3989d0efe05f4e60c9707",
-          "size": 523
+          "sha256": "6fcd2c2891bda2ab3598b615e2fe1c302495a2400636732e7fc32dc0154b8c66",
+          "size": 524
         },
         {
           "path": "translations/en/exercises/four-terabytes.toml",
-          "sha256": "98907c91bc7273141381442b8ac34c676c918efa8d2f81b9d498eb7c2d18a32e",
-          "size": 422
+          "sha256": "e0ee06e006d06612269225fdf67f696004601de60c6615fe93d61355013d7b47",
+          "size": 423
         },
         {
           "path": "translations/en/exercises/hang-cargo.toml",
@@ -9243,28 +9243,28 @@
         },
         {
           "path": "translations/en/exercises/heavy-crate.toml",
-          "sha256": "3816078d757822475a64571a8a6342e79e4d40ab98526084413a8dfa469b2f95",
-          "size": 510
+          "sha256": "e15dca9d18ba628777a9dbb570ae1df7c9b07983b60c77285ffd69f3f1985156",
+          "size": 511
         },
         {
           "path": "translations/en/exercises/hurried-radio.toml",
-          "sha256": "730665a4c2fed57b0ebb647ab100ea0687e5cdcf36ba09d265e2e8ed08711417",
-          "size": 412
+          "sha256": "759ae0d988e53b891f35b92a4a6c17273742239c290322e0678318392b42c788",
+          "size": 413
         },
         {
           "path": "translations/en/exercises/leaky-hull.toml",
-          "sha256": "89d6ba96687ec82c96bb89dd924fa08096b109e7cfe2d76cd09405dd20a3992e",
-          "size": 528
+          "sha256": "79097fbbd6db5fdc0db0a0b6cdfdc87bf950442614ceb335a4b148f303cb15f3",
+          "size": 529
         },
         {
           "path": "translations/en/exercises/long-order.toml",
-          "sha256": "6329151bff7d4088838d65611fe54b7ca5774f62435a20041ae00f0793207fba",
-          "size": 435
+          "sha256": "270434e3cdbaee8c3be09030a7190978ce01facc1e5a12f8f56460b0e89e2763",
+          "size": 436
         },
         {
           "path": "translations/en/exercises/lost-convoy.toml",
-          "sha256": "6178b2fe8d808d2eec5af7f80bfe739cc8b00438c69871f2326b14e79714ef85",
-          "size": 712
+          "sha256": "b55a65a9b19e5beefad3ec31174aca04b0fea3ef85ebd1a1cba1a29be8a22f9d",
+          "size": 713
         },
         {
           "path": "translations/en/exercises/name-buoy.toml",
@@ -9273,18 +9273,18 @@
         },
         {
           "path": "translations/en/exercises/no-wind.toml",
-          "sha256": "a709fdf764f8cf18fff6318d4f1b5ff8f77e56834439023cd485820c318494af",
-          "size": 434
+          "sha256": "7a67ca38b52fa5a52b6ff5cfb1dbdf531b6f10dc57d7feb326ad7c1af3082dbb",
+          "size": 435
         },
         {
           "path": "translations/en/exercises/odd-ballast.toml",
-          "sha256": "ead55f8f34d04d2c66e6c34bb04998c754028dbfee3ea5ec7f953ebfc6c82ed2",
-          "size": 638
+          "sha256": "fc2126316ce864572e92e0c5d45cda8c4ffe59f10083271e07d401ce9c568d3b",
+          "size": 634
         },
         {
           "path": "translations/en/exercises/one-day-bread.toml",
-          "sha256": "7062be70a90b4abf46d32c19cf5fe2e5d07a33091345868d56afc2b70c0ee035",
-          "size": 694
+          "sha256": "f111a5ebbaecbc5e91b62185b1e5748901f865981fb02af3c8f04e79e0cd6e75",
+          "size": 692
         },
         {
           "path": "translations/en/exercises/raise-crane.toml",
@@ -9298,13 +9298,13 @@
         },
         {
           "path": "translations/en/exercises/slow-convoy.toml",
-          "sha256": "404b003b7c999541084d4f2a376a678736a07ae9aeef7434ddf3f272336bde40",
-          "size": 687
+          "sha256": "e2c4a099979feafdd1fd106871c0d70ee45ac879eaf38df89b6dbddc2c2c9b11",
+          "size": 679
         },
         {
           "path": "translations/en/exercises/slow-engine.toml",
-          "sha256": "456b808c4db434f2197d08e02275ae774780d8f92f007a2295fc122724b66066",
-          "size": 453
+          "sha256": "8fd96541f2601ef01c635e0ccb2b092f93fc46754aa67393f8beb4fab5ff005a",
+          "size": 454
         },
         {
           "path": "translations/en/exercises/start-engine.toml",
@@ -9313,18 +9313,18 @@
         },
         {
           "path": "translations/en/exercises/stopped-engine.toml",
-          "sha256": "b09e5cbce947490f402bb245716aaf3a169361e6d1f705df24d83752c4a76e47",
-          "size": 460
+          "sha256": "1001fa24d3a1fa0788c213e3956bc1e244af1e935659e8ba7471c2c660e4c74a",
+          "size": 461
         },
         {
           "path": "translations/en/exercises/thousand-oars.toml",
-          "sha256": "64eea1708aa0b8803f3ccd61e2c6b20a217f3486c5b869ee4538a4cc9c2d3f69",
-          "size": 430
+          "sha256": "36349c11dccc6a7fa7702d7d69d1e977d486df8aadd3a6d605c2efa6140ee6e7",
+          "size": 431
         },
         {
           "path": "translations/en/exercises/wrong-order.toml",
-          "sha256": "11621b7c0bb08a67e01643f06d560aa6a71d755b62289919659aff2a6653c580",
-          "size": 422
+          "sha256": "1fcbb48fe49df35a4ce09c56f7b29e55718624083b971bd8caa41ed1ea2bb083",
+          "size": 423
         },
         {
           "path": "translations/en/images/becalmed-rhel.toml",

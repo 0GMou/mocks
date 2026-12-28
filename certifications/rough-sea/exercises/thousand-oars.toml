@@ -5,7 +5,7 @@ order = 2
 minutes = 1
 level = "easy"
 statement = """
-Si lees esto, la aplicación ha empezado un laboratorio que no cabe en tu equipo, y el fallo es suyo.
+Si el laboratorio llega a empezar, la aplicación ha empezado un laboratorio que no cabe en tu equipo, y el fallo es suyo.
 
 Lo correcto es que no empiece, que diga que faltan procesadores, cuántos hacen falta (1024) y cuántos hay, y que no deje nada hecho.
 """

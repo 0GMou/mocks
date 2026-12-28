@@ -1,6 +1,6 @@
 title = "Does not start: the router does not greet as expected"
 statement = """
-If you are reading this, the application has given as good a machine that it has not understood, and it is its fault.
+If the lab gets to start, the application has given as good a machine that it has not understood, and it is its fault.
 
 The router starts, but the certification says that it greets with `marinero>`, and that is not true. The right thing is that the application waits one minute for it, that it says that `radio` does not answer and what it has written in its console, and that it leaves nothing made.
 """

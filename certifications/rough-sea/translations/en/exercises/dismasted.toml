@@ -1,6 +1,6 @@
 title = "Does not start: it breaks when the lab is prepared"
 statement = """
-If you are reading this, the application has given as good a lab that could not be prepared, and it is its fault.
+If the lab gets to start, the application has given as good a lab that could not be prepared, and it is its fault.
 
 The right thing is that it says that a step has failed in `dinghy`, with the code 7 and the text `Se ha roto el palo mayor` (the main mast has broken), and that it deletes the machines.
 """

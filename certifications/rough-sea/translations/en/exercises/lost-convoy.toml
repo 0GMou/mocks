@@ -1,6 +1,6 @@
 title = "Does not start: the convoy gets lost and tells the harbour"
 statement = """
-If you are reading this, the application has given as good a lab that could not be prepared, and it is its fault.
+If the lab gets to start, the application has given as good a lab that could not be prepared, and it is its fault.
 
 The convoy signs up in the harbour and then gets lost. The right thing is that the application says that a step has failed in `escort`, with the text `El escolta ha perdido el rumbo` (the escort has lost its course), and that before deleting the machines it gives back what they had signed up. Its activity says `El convoy no llegó a zarpar, y se ha devuelto su registro`: the convoy did not sail, and its record has been given back.
 """

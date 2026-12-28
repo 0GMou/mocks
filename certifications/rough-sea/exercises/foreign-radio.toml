@@ -5,7 +5,7 @@ order = 2
 minutes = 5
 level = "easy"
 statement = """
-Si lees esto, la aplicación ha dado por buena una máquina que no ha entendido, y el fallo es suyo.
+Si el laboratorio llega a empezar, la aplicación ha dado por buena una máquina que no ha entendido, y el fallo es suyo.
 
 El router arranca, pero la certificación dice que saluda con `marinero>`, y no es verdad. Lo correcto es que la aplicación lo espere un minuto, que diga que `radio` no responde y qué ha escrito en su consola, y que no deje nada hecho.
 """

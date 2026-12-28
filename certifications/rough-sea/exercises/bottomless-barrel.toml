@@ -5,7 +5,7 @@ order = 4
 minutes = 1
 level = "easy"
 statement = """
-Si lees esto, la aplicación ha empezado un laboratorio que no cabe en tu equipo, y el fallo es suyo.
+Si el laboratorio llega a empezar, la aplicación ha empezado un laboratorio que no cabe en tu equipo, y el fallo es suyo.
 
 El disco de su sistema es pequeño, y el que se le añade, de 64 TB. Lo correcto es que no empiece, que diga que falta espacio en el disco, cuánto hace falta y cuánto hay, y que no deje nada hecho.
 """

@@ -5,7 +5,7 @@ order = 11
 minutes = 2
 level = "easy"
 statement = """
-Si lees esto, la aplicación ha dado por buena una preparación que falló, y el fallo es suyo.
+Si el laboratorio llega a empezar, la aplicación ha dado por buena una preparación que falló, y el fallo es suyo.
 
 Lo correcto es que diga que ha fallado un paso en `steamer`, con el código 3 y el texto `El motor se ha parado`, que no deje corregir y que la máquina quede como estaba.
 """

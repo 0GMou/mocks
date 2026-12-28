@@ -1,6 +1,6 @@
 title = "Does not start: the installation fails at the end"
 statement = """
-If you are reading this, the application has used a system that was not installed well, and it is its fault.
+If the lab gets to start, the application has used a system that was not installed well, and it is its fault.
 
 The right thing is that it installs the system, that the installation fails when it already looked done, that it says so and that it throws the disk away. It may try a second time by itself. Its record says `Hay una vía de agua`, which means that there is a leak.
 """

@@ -5,7 +5,7 @@ order = 12
 minutes = 2
 level = "easy"
 statement = """
-Si lees esto, la aplicación ha esperado a una preparación más de lo que dice su certificación, y el fallo es suyo.
+Si el laboratorio llega a empezar, la aplicación ha esperado a una preparación más de lo que dice su certificación, y el fallo es suyo.
 
 Lo correcto es que la corte a los 15 segundos, que diga que un paso se ha quedado sin tiempo en `steamer`, que no deje corregir y que la máquina quede como estaba.
 """

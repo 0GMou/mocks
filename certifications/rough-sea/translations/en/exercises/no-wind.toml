@@ -1,6 +1,6 @@
 title = "Fails: there is no wind"
 statement = """
-If you are reading this, the application has given as good a preparation that failed, and it is its fault.
+If the lab gets to start, the application has given as good a preparation that failed, and it is its fault.
 
 The right thing is that it says that a step has failed in `cutter`, with the code 3 and the text `No hay viento` (there is no wind), that it does not let you grade and that the machine is as it was.
 """

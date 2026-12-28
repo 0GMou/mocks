@@ -1,6 +1,6 @@
 title = "Does not start: the router takes more than one second"
 statement = """
-If you are reading this, the application has waited for `radio` longer than its certification says, which is one second.
+If the lab gets to start, the application has waited for `radio` longer than its certification says, which is one second.
 
 The right thing is that it does not give the lab as good, that it says that `radio` does not answer and that it leaves nothing made.
 """

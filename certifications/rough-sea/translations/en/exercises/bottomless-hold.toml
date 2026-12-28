@@ -1,6 +1,6 @@
 title = "Does not start: it needs a disk of 64 TB"
 statement = """
-If you are reading this, the application has started a lab that does not fit in your computer, and it is its fault.
+If the lab gets to start, the application has started a lab that does not fit in your computer, and it is its fault.
 
 The right thing is that it does not start, that it says that there is no space in the disk, how much is needed (64 TB) and how much there is, and that it leaves nothing made.
 """

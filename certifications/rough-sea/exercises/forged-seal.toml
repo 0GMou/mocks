@@ -5,7 +5,7 @@ order = 1
 minutes = 2
 level = "easy"
 statement = """
-Si lees esto, la aplicación ha usado un archivo que no es el que anuncia la certificación, y el fallo es suyo.
+Si el laboratorio llega a empezar, la aplicación ha usado un archivo que no es el que anuncia la certificación, y el fallo es suyo.
 
 Lo correcto es que descargue la imagen, vea que su sello es otro, lo diga y la tire. En las imágenes que guarda no puede haber ninguna «OpenWrt con otro sello», y al empezar otra vez pasa lo mismo.
 """

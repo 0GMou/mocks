@@ -1,6 +1,6 @@
 title = "Starts slowly: cancel it halfway"
 statement = """
-This lab takes one more minute to be prepared. If you are reading this, you have let it end, and then it has to be deleted without any warning.
+This lab takes one more minute to be prepared. If it gets to start, you have let it end, and then it has to be deleted without any warning.
 
 Write `norte` in `/etc/rumbo` of both ships and grade.
 

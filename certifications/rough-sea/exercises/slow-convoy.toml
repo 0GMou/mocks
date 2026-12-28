@@ -5,7 +5,7 @@ order = 3
 minutes = 8
 level = "easy"
 statement = """
-Este laboratorio tarda un minuto más en prepararse. Si lees esto, lo has dejado terminar, y así se tiene que borrar sin avisos.
+Este laboratorio tarda un minuto más en prepararse. Si llega a empezar, lo has dejado terminar, y así se tiene que borrar sin avisos.
 
 Escribe `norte` en `/etc/rumbo` de los dos barcos y corrige.
 
