@@ -1,0 +1,9 @@
+title = "La noche de temporal"
+introduction = "Hay temporal, y cada poco alguien apunta en el diario cómo está el mar. El de esta noche es `/srv/diario.txt`, y el de ayer, `/srv/diario-ayer.txt`."
+lab = "server"
+variables = ["shift", "storm"]
+# The block `accounts` is left out on purpose: its exercise can only be opened from its own page.
+draw = { files = 2 }
+
+[[prepare]]
+script = "scripts/write-diaries.sh"

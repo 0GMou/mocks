@@ -1,0 +1,24 @@
+block = "files"
+title = "Entregar las llaves"
+scenario = "weekend"
+minutes = 4
+requires = ["veteran"]
+covers = ["owners", "users"]
+statement = "Deja en la carpeta personal de `{{var.guest}}` el archivo `llaves`, que solo dice `{{var.code}}`. Es de `{{var.guest}}`, y nadie más puede leerlo."
+
+[[solve]]
+run = "echo {{var.code}} > /home/{{var.guest}}/llaves && chown {{var.guest}} /home/{{var.guest}}/llaves && chmod 600 /home/{{var.guest}}/llaves"
+
+[[objectives]]
+id = "keys"
+title = "El archivo dice el código"
+checks = [{ kind = "file", path = "/home/{{var.guest}}/llaves", type = "file", matches = "^{{var.code}}$" }]
+
+[[objectives]]
+id = "owner"
+title = "Es de {{var.guest}}, y solo {{var.guest}} puede leerlo"
+checks = [
+  { kind = "file", path = "/home/{{var.guest}}/llaves", type = "file", owner = "{{var.guest}}" },
+  # Only the last two digits are of the others.
+  { kind = "command", run = "stat -c %03a /home/{{var.guest}}/llaves | tail -c 3", output-equals = "00" },
+]

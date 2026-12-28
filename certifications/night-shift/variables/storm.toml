@@ -1,0 +1,9 @@
+[storms]
+kind = "integer"
+minimum = 20
+maximum = 60
+
+[calms]
+kind = "integer"
+minimum = 10
+maximum = 40

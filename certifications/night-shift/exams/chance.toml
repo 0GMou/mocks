@@ -1,0 +1,13 @@
+title = "A suertes"
+instructions = "Tres cosas entre preguntas y tareas. Las dos preguntas sobre la cuenta de `olga` van siempre juntas y cuentan como una."
+duration-minutes = 20
+pass = { score = 60, official = false }
+feedback = "full"
+
+[[sections]]
+id = "all"
+title = "Todo mezclado"
+questions = ["signals", "wreck"]
+# Two of these at most can go together, so the questions take the place of the others.
+exercises = ["bring-guest", "bring-both", "keep-guest", "dismiss-guest"]
+count = 3

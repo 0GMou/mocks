@@ -1,0 +1,3 @@
+title = "Mock exam of the whole server"
+instructions = "Five tasks in 45 minutes, always in the same order. They are of three labs, and only one of them is on at a time. You can stop the clock."
+sections.tasks.title = "Tasks"

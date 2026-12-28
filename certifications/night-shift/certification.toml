@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "night-shift"
-version = "1.0.1"
+version = "1.1.0"
 language = "es"
 title = "El turno de noche"
 description = "Prácticas, simulacros y tests que se sortean de una batería de ejercicios unidos por estados."
@@ -14,3 +14,27 @@ title = "Cuentas"
 [[blocks]]
 id = "files"
 title = "Archivos"
+
+[[syllabus]]
+id = "users"
+number = "1.1"
+block = "accounts"
+title = "Crear, cambiar y borrar cuentas"
+
+[[syllabus]]
+id = "permission"
+number = "1.2"
+block = "accounts"
+title = "Dar y quitar permisos con grupos y archivos"
+
+[[syllabus]]
+id = "owners"
+number = "2.1"
+block = "files"
+title = "Decidir de quién es un archivo y quién entra en una carpeta"
+
+[[syllabus]]
+id = "texts"
+number = "2.2"
+block = "files"
+title = "Escribir archivos y programas pequeños"

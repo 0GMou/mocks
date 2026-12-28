@@ -1,0 +1,20 @@
+block = "accounts"
+title = "Sacar a alguien de un grupo"
+scenario = "storm"
+minutes = 3
+covers = ["permission"]
+statement = "`{{var.user}}` no debe seguir en el grupo `sudo`, pero conserva su cuenta."
+
+[[prepare]]
+run = "id {{var.user}} || useradd -m {{var.user}}; gpasswd -a {{var.user}} sudo"
+
+[[solve]]
+run = "gpasswd -d {{var.user}} sudo"
+
+[[objectives]]
+id = "account"
+title = "{{var.user}} conserva su cuenta, y no está en el grupo sudo"
+checks = [
+  { kind = "user", name = "{{var.user}}" },
+  { kind = "command", run = "id -nG {{var.user}} | grep -ow sudo || true", output-equals = "" },
+]

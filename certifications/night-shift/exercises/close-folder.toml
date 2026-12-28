@@ -3,6 +3,7 @@ title = "Cerrar el archivo del faro"
 scenario = "shift"
 minutes = 3
 level = "easy"
+covers = ["owners"]
 statement = "Crea la carpeta `/srv/archivo-{{var.code}}`, en la que solo puede entrar `root`."
 
 [[solve]]

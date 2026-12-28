@@ -1,0 +1,8 @@
+[server-key]
+kind = "choice"
+values = ["roca-31", "boya-77", "proa-20"]
+
+[backup-key]
+kind = "choice"
+values = ["roca-31", "boya-77", "proa-20"]
+distinct-from = ["server-key"]

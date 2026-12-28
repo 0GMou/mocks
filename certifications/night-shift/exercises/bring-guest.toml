@@ -1,0 +1,23 @@
+block = "accounts"
+title = "Crear una cuenta que caduca"
+scenario = "weekend"
+minutes = 4
+gives = ["guest"]
+covers = ["users"]
+statement = "Crea el usuario `{{var.guest}}`, con carpeta personal. Su cuenta caduca el 31 de diciembre de 2031."
+
+[[solve]]
+run = "useradd -m -e 2031-12-31 {{var.guest}}"
+
+[[objectives]]
+id = "guest"
+title = "Existe el usuario {{var.guest}}, con su carpeta"
+checks = [
+  { kind = "user", name = "{{var.guest}}" },
+  { kind = "file", path = "/home/{{var.guest}}", type = "directory", owner = "{{var.guest}}" },
+]
+
+[[objectives]]
+id = "end"
+title = "Su cuenta caduca el día pedido"
+checks = [{ kind = "command", run = "chage -i -l {{var.guest}} | grep '^Account expires'", output-contains = "2031-12-31" }]

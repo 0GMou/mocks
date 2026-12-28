@@ -1,6 +1,7 @@
 block = "accounts"
 title = "Programas de las cuentas"
 count = 2
+covers = ["users"]
 
 [[questions]]
 id = "create"

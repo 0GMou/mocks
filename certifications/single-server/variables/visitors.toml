@@ -1,0 +1,26 @@
+[guest]
+kind = "choice"
+values = ["olga", "saul", "bruno"]
+
+[visit-number]
+kind = "integer"
+minimum = 5100
+maximum = 5999
+
+[room]
+kind = "choice"
+values = ["muelle", "grua", "faro"]
+
+# The program that has to be used, and the one that does the same.
+[tool]
+kind = "choice"
+values = ["gpasswd", "usermod"]
+
+[other-tool]
+kind = "lookup"
+from = "tool"
+values = { gpasswd = "usermod", usermod = "gpasswd" }
+
+[editor]
+kind = "choice"
+values = ["nano", "vigr"]

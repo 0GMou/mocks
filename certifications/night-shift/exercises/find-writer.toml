@@ -1,0 +1,37 @@
+block = "files"
+title = "Buscar a quien más escribe"
+scenario = "storm"
+minutes = 15
+level = "hard"
+covers = ["texts"]
+statement = """
+Escribe el programa `/usr/local/bin/guardia`. Recibe la ruta de un diario, y solo escribe el nombre que está en más líneas:
+
+    guardia /srv/diario.txt
+"""
+hints = [
+  "`awk '{ print $3 }'` deja solo la tercera palabra de cada línea.",
+  "`uniq -c` cuenta las líneas iguales, pero solo si están seguidas.",
+  "`sort -rn` pone primero el número más alto.",
+]
+solution = """
+Escribe esto en `/usr/local/bin/guardia`, y después ejecuta `sudo chmod +x /usr/local/bin/guardia`:
+
+    #!/bin/sh
+    awk '{ print $3 }' "$1" | sort | uniq -c | sort -rn | awk 'NR == 1 { print $2 }'
+"""
+
+[[solve]]
+file = "files/guardia.sh"
+to = "/usr/local/bin/guardia"
+mode = "755"
+
+[[objectives]]
+id = "tonight"
+title = "Dice quién escribe más esta noche"
+checks = [{ kind = "command", run = "/usr/local/bin/guardia /srv/diario.txt", output-equals = "{{var.user}}" }]
+
+[[objectives]]
+id = "yesterday"
+title = "Dice quién escribió más ayer"
+checks = [{ kind = "command", run = "/usr/local/bin/guardia /srv/diario-ayer.txt", output-equals = "olga" }]

@@ -5,6 +5,7 @@ minutes = 6
 level = "hard"
 requires = ["administrator", "guest"]
 undoes = ["administrator", "guest"]
+covers = ["permission", "users"]
 statement = "`{{var.user}}` ya no debe poder administrar el servidor, de ninguna manera. Borra también a `{{var.guest}}`, con su carpeta personal."
 
 [[solve]]

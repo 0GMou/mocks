@@ -1,0 +1,17 @@
+title = "Give the visitor a place with a given program"
+statement = """
+Put `{{var.guest}}` in the group `{{var.room}}`, besides its own:
+
+- use `{{var.tool}}`;
+- do not use `{{var.other-tool}}`;
+- do not open `{{var.editor}}`, or the whole exercise gives 0.
+"""
+hints = ["Read `man {{var.tool}}`. In `usermod`, the option `-a` keeps the groups that it already has."]
+solution = """
+There are two ways, and here it has to be the one of `{{var.tool}}`:
+
+- `sudo gpasswd -a {{var.guest}} {{var.room}}`
+- `sudo usermod -aG {{var.room}} {{var.guest}}`
+"""
+objectives.member.title = "{{var.guest}} belongs to the group {{var.room}}"
+objectives.tool.title = "{{var.tool}} was used, and {{var.other-tool}} was not"

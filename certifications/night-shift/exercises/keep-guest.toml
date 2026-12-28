@@ -1,0 +1,30 @@
+block = "accounts"
+title = "Quedarse con la visita"
+scenario = "weekend"
+minutes = 4
+requires = ["guest"]
+undoes = ["guest"]
+gives = ["veteran"]
+covers = ["users", "permission"]
+statement = """
+`{{var.guest}}` ya no está de visita, porque se queda en el equipo:
+
+- su cuenta no debe caducar nunca;
+- pertenece al grupo `veteranos`, que todavía no existe, además del suyo.
+"""
+
+[[solve]]
+run = "groupadd veteranos && gpasswd -a {{var.guest}} veteranos"
+
+[[solve]]
+run = "chage -E -1 {{var.guest}}"
+
+[[objectives]]
+id = "end"
+title = "La cuenta de {{var.guest}} no caduca"
+checks = [{ kind = "command", run = "chage -l {{var.guest}} | grep '^Account expires'", output-contains = "never" }]
+
+[[objectives]]
+id = "member"
+title = "{{var.guest}} pertenece al grupo veteranos"
+checks = [{ kind = "user", name = "{{var.guest}}", groups = ["veteranos", "{{var.guest}}"] }]

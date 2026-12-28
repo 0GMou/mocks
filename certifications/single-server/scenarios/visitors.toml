@@ -1,0 +1,7 @@
+title = "Las visitas"
+introduction = "El servidor guarda las cuentas de quien viene de visita, que tienen números del 5000 al 5999. Quedan dos de ayer."
+lab = "server"
+variables = ["visitors"]
+
+[[prepare]]
+run = "groupadd {{var.room}} && useradd -m -u 5001 ayer-1 && useradd -m -u 5002 ayer-2"

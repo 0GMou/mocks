@@ -1,0 +1,11 @@
+title = "After a power cut"
+instructions = "Three tasks of two labs, and only one of them is on at a time. All the machines restart before they are checked, so what is lost with a restart does not count."
+duration-minutes = 40
+pass = { score = 60, official = false }
+feedback = "full"
+reboot = true
+
+[[sections]]
+id = "tasks"
+title = "Tasks"
+exercises = ["join-machines", "copy-notice", "name-server"]

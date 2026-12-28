@@ -1,0 +1,34 @@
+block = "start"
+title = "Entrar con la contraseña recuperada"
+scenario = "start"
+variables = ["keys"]
+minutes = 5
+order = 3
+requires = ["recover-root"]
+statement = """
+La contraseña de `root` de `server` vuelve a ser `{{var.key}}`.
+
+Hazte `root` con ella y crea el archivo `/root/recuperado`. Usa `su`, no `sudo`, y no cambies la contraseña.
+"""
+hints = ["`su -` pide la contraseña de `root` y abre una sesión suya."]
+solution = """
+1. Ejecuta `su -` y escribe `{{var.key}}`.
+2. Ejecuta `touch /root/recuperado`.
+"""
+
+[[solve]]
+run = "touch /root/recuperado"
+
+[[objectives]]
+id = "file"
+title = "El archivo es de root, y la contraseña de root sigue siendo la misma"
+points = 2
+checks = [
+  { kind = "file", path = "/root/recuperado", type = "file", owner = "root" },
+  { kind = "user", name = "root", password = "{{var.key}}" },
+]
+
+[[objectives]]
+id = "way"
+title = "Se usó su, y no sudo"
+checks = [{ kind = "procedure", used = [{ program = "su" }], not-used = [{ program = "sudo" }] }]

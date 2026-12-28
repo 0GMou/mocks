@@ -1,0 +1,23 @@
+block = "files"
+title = "Poner nombre al parte"
+scenario = "storm"
+minutes = 2
+level = "easy"
+covers = ["texts"]
+statement = "Cambia el nombre de `/srv/borrador.txt`: debe ser `/srv/parte-{{var.code}}.txt`, con el mismo texto."
+
+[[prepare]]
+run = "echo 'Parte de la noche {{var.code}}' > /srv/borrador.txt"
+
+[[solve]]
+run = "mv /srv/borrador.txt /srv/parte-{{var.code}}.txt"
+
+[[objectives]]
+id = "report"
+title = "El parte tiene su nombre y su texto"
+checks = [{ kind = "file", path = "/srv/parte-{{var.code}}.txt", type = "file", matches = "^Parte de la noche {{var.code}}$" }]
+
+[[objectives]]
+id = "draft"
+title = "El borrador ya no está"
+checks = [{ kind = "file", path = "/srv/borrador.txt", exists = false }]

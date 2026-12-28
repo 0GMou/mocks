@@ -3,6 +3,7 @@ title = "Crear a quien hace el turno, con su número"
 scenario = "shift"
 minutes = 3
 gives = ["user"]
+covers = ["users"]
 statement = "Crea el usuario `{{var.user}}`, con carpeta personal y el número {{var.number}}."
 
 [[solve]]

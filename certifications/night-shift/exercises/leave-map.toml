@@ -1,0 +1,23 @@
+block = "files"
+title = "Dejar un plano a la visita"
+scenario = "weekend"
+minutes = 3
+requires = ["user", "guest"]
+covers = ["owners"]
+statement = "Copia `/etc/os-release` en la carpeta personal de `{{var.guest}}`, con el nombre `plano`. La copia es de `{{var.user}}`."
+
+[[solve]]
+run = "install -o {{var.user}} -m 644 /etc/os-release /home/{{var.guest}}/plano"
+
+[[objectives]]
+id = "map"
+title = "El plano es una copia exacta"
+checks = [
+  { kind = "file", path = "/home/{{var.guest}}/plano", type = "file" },
+  { kind = "command", run = "cmp /etc/os-release /home/{{var.guest}}/plano 2>&1", output-equals = "" },
+]
+
+[[objectives]]
+id = "owner"
+title = "El plano es de {{var.user}}"
+checks = [{ kind = "file", path = "/home/{{var.guest}}/plano", owner = "{{var.user}}" }]

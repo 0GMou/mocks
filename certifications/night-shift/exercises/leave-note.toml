@@ -3,6 +3,7 @@ title = "Dejar una nota"
 scenario = "shift"
 minutes = 2
 level = "easy"
+covers = ["texts"]
 statement = "Escribe `turno {{var.code}}` en el archivo `/srv/nota`."
 
 [[solve]]

@@ -2,6 +2,7 @@ block = "links"
 title = "Join two machines"
 scenario = "cable"
 minutes = 5
+revision = 2
 statement = "Give the address `10.50.0.1/24` to the card of `left`, and `10.50.0.2/24` to that of `right`, so that they reach each other."
 hints = ["`ip address` says which card has no address."]
 
@@ -15,9 +16,12 @@ run = "card=$(ls /sys/class/net | grep -v '^lo$' | head -n 1); ip link set $card
 
 [[objectives]]
 id = "joined"
-title = "Each one reaches the other"
+title = "Each one has its address and reaches the other"
 points = 2
+# After a restart, a card can take a moment to have its address.
 checks = [
-  { kind = "command", machine = "left", run = "ping -c 1 -W 2 10.50.0.2" },
-  { kind = "command", machine = "right", run = "ping -c 1 -W 2 10.50.0.1" },
+  { kind = "command", machine = "left", run = "ip -4 -brief address", output-matches = "\\b10\\.50\\.0\\.1/24\\b", retry-seconds = 10 },
+  { kind = "command", machine = "right", run = "ip -4 -brief address", output-matches = "\\b10\\.50\\.0\\.2/24\\b", retry-seconds = 10 },
+  { kind = "command", machine = "left", run = "ping -c 1 -W 2 10.50.0.2", retry-seconds = 10 },
+  { kind = "command", machine = "right", run = "ping -c 1 -W 2 10.50.0.1", retry-seconds = 10 },
 ]

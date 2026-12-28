@@ -1,0 +1,22 @@
+block = "accounts"
+title = "Despedir a la visita"
+scenario = "weekend"
+minutes = 4
+requires = ["guest"]
+undoes = ["guest"]
+covers = ["users"]
+statement = "`{{var.guest}}` se va. Borra su cuenta y su carpeta personal."
+
+[[solve]]
+run = "userdel -r {{var.guest}}"
+
+[[objectives]]
+id = "account"
+title = "No existe el usuario {{var.guest}}"
+points = 1.25
+checks = [{ kind = "user", name = "{{var.guest}}", exists = false }]
+
+[[objectives]]
+id = "home"
+title = "No existe su carpeta"
+checks = [{ kind = "file", path = "/home/{{var.guest}}", exists = false }]

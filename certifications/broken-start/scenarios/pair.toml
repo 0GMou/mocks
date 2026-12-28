@@ -1,0 +1,4 @@
+title = "Los dos servidores"
+introduction = "En `desk` se entra como siempre. De `server` y de `backup` solo tienes la consola."
+lab = "pair"
+variables = ["pair"]

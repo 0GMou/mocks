@@ -1,0 +1,6 @@
+title = "Find out when a file was written"
+statement = "Nobody has signed in `/srv/visitas/cuaderno` for years. In which month was something last written in it? Answer with the name of the month."
+hints = ["`ls -l` says it with three letters. In `stat`, it is the line `Modify`."]
+solution = "`ls -l /srv/visitas/cuaderno` says `Apr 12  2019`: it was in April."
+# The answer is a word, so the right one is that of the language in which it is asked.
+objectives.month = { title = "Month in which it was last written", accepted = ["April"] }

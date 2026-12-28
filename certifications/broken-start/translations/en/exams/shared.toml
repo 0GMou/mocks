@@ -1,0 +1,7 @@
+title = "Mock exam in a single machine"
+instructions = """
+Two tasks in 25 minutes, both in the same machine.
+
+Until you hand it in you only have its console, also in the task that is not about the start. The password of `root` is in the other one.
+"""
+sections.tasks.title = "Tasks"

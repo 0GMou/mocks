@@ -5,6 +5,7 @@ minutes = 5
 level = "hard"
 requires = ["user"]
 gives = ["administrator"]
+covers = ["permission"]
 statement = "Haz que `{{var.user}}` pueda administrar el servidor, con el archivo `/etc/sudoers.d/{{var.user}}`."
 
 [[solve]]

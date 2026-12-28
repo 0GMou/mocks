@@ -19,4 +19,5 @@ run = "mkdir -p /srv/web && echo 'Notice {{var.code}}' > /srv/web/notice.txt"
 [[objectives]]
 id = "copied"
 title = "The copy has the code of the original"
+advice = "Only `web` reaches `storage`, so the copy has to be made from there. Look again at [the machines of Lumen](lessons/machines.md)."
 checks = [{ kind = "file", machine = "web", path = "/srv/web/notice.txt", matches = "^Notice {{var.code}}$" }]

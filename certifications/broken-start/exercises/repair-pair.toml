@@ -1,0 +1,62 @@
+block = "start"
+title = "Reparar dos máquinas a la vez"
+scenario = "pair"
+minutes = 25
+level = "hard"
+order = 5
+console = ["server", "backup"]
+statement = """
+Alguien quitó un disco de `server` y otro de `backup`, y ninguna de las dos termina de arrancar.
+
+Haz que las dos arranquen con normalidad. Cada una tiene su propia contraseña de `root`, y están apuntadas en `desk`, en `/srv/claves.txt`.
+"""
+hints = [
+  "Entra primero en `desk` y lee la nota con `cat`.",
+  "Lo que se monta al arrancar está en `/etc/fstab`.",
+]
+solution = """
+1. En `desk`, ejecuta `cat /srv/claves.txt`.
+2. Apaga y enciende `server`, abre su consola y espera a que pida la contraseña de `root`.
+3. Borra de `/etc/fstab` la línea de `/srv/archive` y ejecuta `systemctl reboot`.
+4. Haz lo mismo en `backup`, con su contraseña.
+"""
+
+[[prepare]]
+machine = "desk"
+run = "printf 'server: {{var.server-key}}\\nbackup: {{var.backup-key}}\\n' > /srv/claves.txt"
+
+[[prepare]]
+machine = "server"
+run = "echo 'root:{{var.server-key}}' | chpasswd"
+
+[[prepare]]
+machine = "server"
+script = "scripts/lose-disk.sh"
+
+[[prepare]]
+machine = "backup"
+run = "echo 'root:{{var.backup-key}}' | chpasswd"
+
+[[prepare]]
+machine = "backup"
+script = "scripts/lose-disk.sh"
+
+[[solve]]
+machine = "server"
+run = "sed -i '/archive/d' /etc/fstab"
+
+[[solve]]
+machine = "backup"
+run = "sed -i '/archive/d' /etc/fstab"
+
+[[objectives]]
+id = "server"
+title = "server arranca y no espera ningún disco que no existe"
+points = 2
+checks = [{ kind = "command", machine = "server", run = "findmnt --verify --tab-file /etc/fstab", exit-code = 0 }]
+
+[[objectives]]
+id = "backup"
+title = "backup arranca y no espera ningún disco que no existe"
+points = 2
+checks = [{ kind = "command", machine = "backup", run = "findmnt --verify --tab-file /etc/fstab", exit-code = 0 }]

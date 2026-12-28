@@ -4,6 +4,7 @@ scenario = "shift"
 minutes = 3
 level = "easy"
 gives = ["guest"]
+covers = ["users"]
 statement = "Crea el usuario `{{var.guest}}`, con carpeta personal."
 
 [[solve]]

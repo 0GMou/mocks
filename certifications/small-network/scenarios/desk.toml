@@ -1,0 +1,14 @@
+title = "The desk of the visitors"
+introduction = "`client` is where the visitors are, and it keeps its notices in `/srv/notices`. It asks `web` for its orders: `web` publishes in `http://{{machine.web.address}}:{{var.web-port}}` whatever is in its folder `/srv/orders`."
+lab = "network"
+variables = ["notice"]
+
+[[prepare]]
+machine = "web"
+file = "files/orders.service"
+to = "/etc/systemd/system/orders.service"
+substitute = true
+
+[[prepare]]
+machine = "web"
+run = "install -d -o student /srv/orders && systemctl enable --now orders.service"

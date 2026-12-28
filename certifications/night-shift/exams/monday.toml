@@ -1,0 +1,17 @@
+title = "El lunes"
+instructions = "Una parte que se sortea y otra que siempre es la misma."
+duration-minutes = 30
+pass = { score = 60, official = false }
+feedback = "full"
+
+[[sections]]
+id = "drawn"
+title = "Lo que toque"
+questions = ["signals"]
+exercises = ["bring-user", "bring-guest", "bring-both"]
+draw = { accounts = 1 }
+
+[[sections]]
+id = "always"
+title = "Lo de siempre"
+exercises = ["dismiss-guest", "hand-keys"]

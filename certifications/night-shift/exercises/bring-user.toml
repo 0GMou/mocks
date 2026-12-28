@@ -1,0 +1,19 @@
+block = "accounts"
+title = "Crear a quien se queda el fin de semana"
+scenario = "weekend"
+minutes = 4
+level = "easy"
+gives = ["user"]
+covers = ["users"]
+statement = "Crea el usuario `{{var.user}}`, con carpeta personal."
+
+[[solve]]
+run = "useradd -m {{var.user}}"
+
+[[objectives]]
+id = "user"
+title = "Existe el usuario {{var.user}}, con su carpeta"
+checks = [
+  { kind = "user", name = "{{var.user}}" },
+  { kind = "file", path = "/home/{{var.user}}", type = "directory", owner = "{{var.user}}" },
+]

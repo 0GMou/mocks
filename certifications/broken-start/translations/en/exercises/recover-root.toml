@@ -16,4 +16,4 @@ solution = """
 4. In a system with SELinux, run `touch /.autorelabel` too.
 5. Run `sync` and turn the machine off and on again.
 """
-objectives.password.title = "The password of `root` is the one that was asked for"
+objectives.password.title = "The password of root is the one that was asked for"

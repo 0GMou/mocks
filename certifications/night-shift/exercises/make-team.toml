@@ -1,0 +1,16 @@
+block = "accounts"
+title = "Crear el grupo de la guardia"
+scenario = "weekend"
+minutes = 2
+level = "easy"
+gives = ["team"]
+covers = ["permission"]
+statement = "Crea el grupo `guardia`, con el número {{var.number}}."
+
+[[solve]]
+run = "groupadd -g {{var.number}} guardia"
+
+[[objectives]]
+id = "team"
+title = "El grupo guardia tiene su número"
+checks = [{ kind = "group", name = "guardia", gid = "{{var.number}}" }]

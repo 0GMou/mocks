@@ -1,0 +1,17 @@
+block = "start"
+title = "Dejar un aviso a quien entre"
+scenario = "start"
+variables = ["notice"]
+minutes = 3
+order = 4
+statement = "Escribe `{{var.key}}` en `/etc/motd` de `server`, que es lo que lee quien entra. Puedes conservar lo que ya dice."
+hints = ["`tee -a` añade una línea al final de un archivo."]
+solution = "Ejecuta `echo {{var.key}} | sudo tee -a /etc/motd`. Si ya eres `root`, sobra `sudo`."
+
+[[solve]]
+run = "echo {{var.key}} >> /etc/motd"
+
+[[objectives]]
+id = "notice"
+title = "El aviso está en /etc/motd"
+checks = [{ kind = "file", path = "/etc/motd", contains = "{{var.key}}" }]

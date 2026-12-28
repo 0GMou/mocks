@@ -1,0 +1,4 @@
+# Its name is also in `keys`, and each exercise has the one of its own group.
+[key]
+kind = "choice"
+values = ["puerto-cerrado", "muelle-libre", "bruma-densa"]

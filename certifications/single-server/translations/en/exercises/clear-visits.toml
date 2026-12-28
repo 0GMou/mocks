@@ -1,0 +1,15 @@
+title = "Say goodbye to all the visitors"
+statement = "Delete all the accounts that have a number from 5000 to 5999, with their home folders."
+hints = [
+  "`getent passwd` shows all the accounts. The number is the third thing in each line.",
+  "`userdel` has an option to delete the folder too.",
+]
+solution = """
+Look for their names:
+
+    getent passwd | awk -F: '$3 >= 5000 && $3 <= 5999 { print $1 }'
+
+Then run `sudo userdel -r` with each one.
+"""
+objectives.accounts.title = "No account of a visitor is left"
+objectives.homes.title = "Their folders are not left either"
