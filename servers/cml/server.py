@@ -70,6 +70,37 @@ class Console:
             listener.put(content)
 
 
+# The one of Alpine does not say the same as the one of the system that runs this.
+PING = r"""#!/usr/bin/env python3
+import os, re, signal, subprocess, sys
+
+# How its library says what goes wrong.
+WORDS = {"Network is unreachable": "Network unreachable", "No route to host": "Host is unreachable"}
+# What interrupts it is for the other one, which still says how it went.
+signal.signal(signal.SIGINT, lambda *_: None)
+command = ["PROGRAM", "-n", *sys.argv[1:]]
+output = {"stdout": subprocess.PIPE, "stderr": subprocess.STDOUT, "text": True}
+done = subprocess.Popen(command, env={**os.environ, "LC_ALL": "C"}, **output)
+is_over = False
+for line in done.stdout:
+    # It keeps silent about what does not arrive.
+    if re.match(r"From .* icmp_seq=", line) or (is_over and not line.strip()):
+        continue
+    is_over = is_over or "packets transmitted" in line
+    line = re.sub(r"^(PING .*\)) (\d+)\(\d+\) bytes of data\.", r"\1: \2 data bytes", line)
+    line = re.sub(r"icmp_seq=(\d+)", lambda found: f"seq={int(found[1]) - 1}", line)
+    line = re.sub(r"(\d+) received,(?: \+\d+ \w+,)*( \S+% packet loss).*", r"\1 packets received,\2", line)
+    line = re.sub(r"^rtt min/avg/max/mdev = ([\d.]+/[\d.]+/[\d.]+)/[\d.]+", r"round-trip min/avg/max = \1", line)
+    refused = re.match(r"\S*ping: connect: (.*)", line)
+    if refused:
+        address = sys.argv[-1]
+        reason = WORDS.get(refused[1], refused[1])
+        line = f"PING {address} ({address}): 56 data bytes\nping: sendto: {reason}\n"
+    print(line, end="", flush=True)
+sys.exit(min(done.wait(), 1))
+"""
+
+
 class Shell(Console):
     """The one of a computer: it asks who enters, and then it is a shell."""
 
@@ -77,8 +108,10 @@ class Shell(Console):
         super().__init__()
         tools = node.folder / "bin"
         tools.mkdir(exist_ok=True)
-        (tools / "sudo").write_text('#!/bin/sh\nexec "$@"\n')
-        (tools / "sudo").chmod(0o755)
+        programs = {"sudo": '#!/bin/sh\nexec "$@"\n', "ping": PING.replace("PROGRAM", shutil.which("ping"))}
+        for name, program in programs.items():
+            (tools / name).write_text(program)
+            (tools / name).chmod(0o755)
         start = node.folder / "start.sh"
         start.write_text(
             f". {node.folder}/configuration > /dev/null 2>&1\n"
