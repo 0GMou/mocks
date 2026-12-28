@@ -1,0 +1,25 @@
+block = "files"
+title = "Shorten the way"
+order = 4
+scenario = "server"
+minutes = 5
+statement = '''
+Nobody remembers where the notices are. Make `C:\Today` lead to the folder `C:\Notices`: it has to be a link, and not a copy.
+'''
+hints = ["`New-Item` can make a link: look at its parameters `-ItemType` and `-Target`."]
+solution = '''
+    New-Item -ItemType SymbolicLink C:\Today -Target C:\Notices
+
+With `-ItemType Junction` it is another kind of link, which is also good here.
+'''
+
+[[prepare]]
+run = 'New-Item -ItemType Directory C:\Notices -Force'
+
+[[solve]]
+run = 'New-Item -ItemType SymbolicLink C:\Today -Target C:\Notices'
+
+[[objectives]]
+id = "link"
+title = "C:\\Today leads to the notices"
+checks = [{ kind = "file", path = 'C:\Today', type = "link", target = 'C:\Notices' }]

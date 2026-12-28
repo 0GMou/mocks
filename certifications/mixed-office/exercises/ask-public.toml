@@ -1,0 +1,18 @@
+block = "nowhere"
+title = "Un Windows que nadie prepara"
+order = 2
+scenario = "public-user"
+minutes = 5
+statement = '''
+Este ejercicio todavía no se puede hacer: su disco ya trae un usuario, y la aplicación no sabe entrar en un Windows que no ha preparado ella. Tiene que decirlo aquí, antes de pedirte el disco.
+
+El día que se pueda, solo habrá que crear la carpeta `C:\Cerca`.
+'''
+
+[[solve]]
+run = 'New-Item -ItemType Directory C:\Cerca'
+
+[[objectives]]
+id = "folder"
+title = "La carpeta existe"
+checks = [{ kind = "file", path = 'C:\Cerca', type = "directory" }]

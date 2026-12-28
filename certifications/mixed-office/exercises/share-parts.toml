@@ -1,0 +1,46 @@
+block = "workgroup"
+title = "Compartir sin dominio"
+order = 2
+scenario = "workgroup"
+minutes = 10
+statement = '''
+Comparte la carpeta `C:\Partes` de `archive` con el nombre `Partes`, para que cualquiera que tenga usuario pueda leerla.
+
+Desde el escritorio de `desk` tiene que funcionar sin pedir ninguna contraseña:
+
+    Get-Content \\archive\Partes\parte.txt
+
+Quien entra en `desk` por la terminal lo hace sin contraseña, así que Windows no tiene ninguna que darle a `archive`. Para probarlo desde ahí, escríbela antes con `net use \\archive\Partes /user:archive\student *`.
+'''
+hints = [
+  "`New-SmbShare` comparte una carpeta, y `-ReadAccess Everyone` deja que todos la lean.",
+  "Si `desk` no llega, mira si el cortafuegos de `archive` deja pasar el puerto 445.",
+]
+solution = '''
+En `desk`, entra en `archive` y comparte la carpeta:
+
+    Enter-PSSession archive -Credential archive\student
+    New-SmbShare -Name Partes -Path C:\Partes -ReadAccess Everyone
+    New-NetFirewallRule -DisplayName 'Partes' -Direction Inbound -Protocol TCP -LocalPort 445 -Action Allow
+    Exit-PSSession
+'''
+
+[[solve]]
+machine = "archive"
+run = '''
+New-SmbShare -Name Partes -Path C:\Partes -ReadAccess Everyone
+New-NetFirewallRule -DisplayName 'Partes' -Direction Inbound -Protocol TCP -LocalPort 445 -Action Allow
+'''
+
+[[objectives]]
+id = "shared"
+title = "archive comparte la carpeta y desk llega a él"
+checks = [
+  { kind = "command", machine = "archive", run = "(Get-SmbShare Partes).Path", output-equals = 'C:\Partes' },
+  { kind = "port", machine = "archive", port = 445, from = "desk", retry-seconds = 10 },
+]
+
+[[objectives]]
+id = "read"
+title = "Tu usuario de desk lee el parte"
+checks = [{ kind = "command", machine = "desk", as-learner = true, run = 'Get-Content \\archive\Partes\parte.txt', output-contains = "{{var.notice}}" }]

@@ -1,0 +1,43 @@
+block = "systems"
+title = "Trabajar sin escritorio"
+order = 1
+scenario = "core"
+minutes = 5
+statement = '''
+`core` tiene la misma ISO que los demás servidores, pero otra edición: no tiene escritorio.
+
+1. Averigua qué sistema es: `(Get-ComputerInfo OsName).OsName`.
+2. Averigua de qué tipo es su instalación: `(Get-ComputerInfo WindowsInstallationType).WindowsInstallationType`.
+3. Crea el grupo local `Visitantes`.
+'''
+solution = '''
+    (Get-ComputerInfo OsName).OsName
+    (Get-ComputerInfo WindowsInstallationType).WindowsInstallationType
+    New-LocalGroup Visitantes
+
+La certificación pide primero Windows Server 2022. Esta ISO no lo tiene, así que se ha instalado la segunda edición de la lista.
+'''
+
+[[solve]]
+run = "New-LocalGroup Visitantes"
+
+[[objectives]]
+id = "system"
+title = "Nombre del sistema"
+accepted = [
+  "Microsoft Windows Server 2025 Standard Evaluation",
+  "Windows Server 2025 Standard Evaluation",
+  "Microsoft Windows Server 2025 Standard",
+  "Windows Server 2025 Standard",
+]
+
+[[objectives]]
+id = "type"
+title = "Tipo de instalación"
+accepted = ["Server Core"]
+checks = [{ kind = "file", path = 'C:\Windows\explorer.exe', exists = false }]
+
+[[objectives]]
+id = "group"
+title = "El grupo Visitantes existe"
+checks = [{ kind = "group", name = "Visitantes" }]

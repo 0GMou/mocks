@@ -1,0 +1,30 @@
+block = "workgroup"
+title = "Conocer las tarjetas"
+order = 1
+scenario = "workgroup"
+minutes = 5
+statement = '''
+`desk` tiene tres tarjetas de red, y cada una se llama como la red en la que está. `Get-NetIPAddress -AddressFamily IPv4` enseña sus direcciones.
+
+Escribe lo que se pide de cada una.
+'''
+solution = '''
+    Get-NetIPAddress -AddressFamily IPv4 | Format-Table InterfaceAlias, IPAddress, PrefixLength
+
+`cable` solo une las dos máquinas y nadie le ha dado una dirección. Windows se pone entonces una que empieza por `169.254`, que no sirve para casi nada.
+'''
+
+[[objectives]]
+id = "office"
+title = "Dirección de desk en la red office"
+accepted = ["{{machine.desk.address}}"]
+
+[[objectives]]
+id = "store"
+title = "Nombre de la tarjeta que está en la red {{var.store-network}}"
+accepted = ["store"]
+
+[[objectives]]
+id = "cable"
+title = "Nombre de la tarjeta a la que nadie ha dado una dirección"
+accepted = ["cable"]

@@ -1,0 +1,58 @@
+block = "together"
+title = "Leer en Windows lo que publica Linux"
+order = 2
+scenario = "mixed"
+minutes = 10
+statement = '''
+`web` publica lo que hay en `/srv/board` con el servicio `board`, que está parado.
+
+1. En `web`, enciende el servicio y haz que arranque con el sistema.
+2. En `server`, guarda en `C:\Partes\parte.txt` lo que dice `http://{{machine.web.address}}:8000/parte.txt`.
+'''
+hints = [
+  "`sudo systemctl` maneja los servicios de `web`.",
+  "`Invoke-WebRequest` guarda una página en un archivo con `-OutFile`. La carpeta tiene que existir.",
+]
+solution = '''
+En `web`:
+
+    sudo systemctl enable --now board
+
+En `server`:
+
+    New-Item -ItemType Directory C:\Partes
+    Invoke-WebRequest http://{{machine.web.address}}:8000/parte.txt -OutFile C:\Partes\parte.txt -UseBasicParsing
+'''
+
+[[prepare]]
+machine = "web"
+file = "files/board.service"
+to = "/etc/systemd/system/board.service"
+
+[[prepare]]
+machine = "web"
+run = "mkdir -p /srv/board && echo '{{var.notice}}' > /srv/board/parte.txt && systemctl daemon-reload"
+
+[[solve]]
+machine = "web"
+run = "systemctl enable --now board && sleep 2"
+
+[[solve]]
+machine = "server"
+run = '''
+New-Item -ItemType Directory C:\Partes -Force
+Invoke-WebRequest http://{{machine.web.address}}:8000/parte.txt -OutFile C:\Partes\parte.txt -UseBasicParsing
+'''
+
+[[objectives]]
+id = "service"
+title = "El servicio de web está encendido y arranca con el sistema"
+checks = [
+  { kind = "service", machine = "web", name = "board", running = true, enabled = true },
+  { kind = "port", machine = "web", port = 8000, from = "server", retry-seconds = 10 },
+]
+
+[[objectives]]
+id = "saved"
+title = "server tiene el parte, con sus acentos"
+checks = [{ kind = "file", machine = "server", path = 'C:\Partes\parte.txt', type = "file", contains = "{{var.notice}}" }]

@@ -1,0 +1,19 @@
+title = "Prepare a desk without touching it"
+statement = '''
+Write in `archive` the script `C:\Partes\puesto.ps1`. When `desk` runs it as administrator, it has to:
+
+- make the local group `Lectores`;
+- write `{{var.user}}` in `C:\Cartel.txt`.
+
+It is checked in a `desk` as you found it, so what you do there by hand does not count.
+'''
+hints = ['To try it, run this in `desk`: `powershell -ExecutionPolicy Bypass -File \\archive\Partes\puesto.ps1`.']
+solution = '''
+Inside `archive`:
+
+    Set-Content C:\Partes\puesto.ps1 'New-LocalGroup Lectores', 'Set-Content C:\Cartel.txt {{var.user}}'
+'''
+
+[objectives]
+group.title = "The group Lectores exists"
+sign.title = "The sign has the name"

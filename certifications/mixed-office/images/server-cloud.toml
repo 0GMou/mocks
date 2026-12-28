@@ -1,0 +1,9 @@
+title = "Windows Server 2025 de AWS"
+os = "windows"
+architecture = "x86-64"
+initialization = "windows-unattend"
+
+[[sources]]
+kind = "cloud"
+service = "aws"
+reference = "801119661308/Windows_Server-2025-English-Core-Base-2025.02.13"

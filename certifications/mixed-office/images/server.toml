@@ -1,0 +1,19 @@
+title = "Windows Server 2025"
+os = "windows"
+architecture = "x86-64"
+initialization = "windows-unattend"
+
+[[sources]]
+id = "installer"
+kind = "learner"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+format = "iso"
+instructions = "Rellena el formulario, descarga la ISO de 64 bits en inglés y elige aquí el archivo."
+installation = { editions = ["Windows Server 2025 Standard (Desktop Experience)"], disk-gib = 64 }
+
+[license]
+name = "Windows Server 2025"
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+notice = "La evaluación funciona 180 días y hay que activarla por internet en los 10 primeros."
+online-activation = true

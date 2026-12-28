@@ -1,0 +1,23 @@
+block = "systems"
+title = "Saber cómo arranca"
+order = 5
+scenario = "bios"
+minutes = 5
+statement = '''
+Los equipos antiguos arrancan con BIOS, y los nuevos con UEFI. Averigua cómo lo ha hecho este:
+
+1. Escribe lo que dice `$env:firmware_type`.
+2. Escribe cómo están hechas las particiones de su disco: `(Get-Disk 0).PartitionStyle`.
+'''
+solution = "Con BIOS, Windows dice `Legacy` y el disco usa `MBR`. Con UEFI diría `UEFI` y `GPT`."
+
+[[objectives]]
+id = "firmware"
+title = "Cómo ha arrancado"
+accepted = ["Legacy"]
+checks = [{ kind = "command", run = "(Get-ComputerInfo BiosFirmwareType).BiosFirmwareType", output-equals = "Bios", timeout-seconds = 120 }]
+
+[[objectives]]
+id = "partitions"
+title = "Tipo de particiones del disco"
+accepted = ["MBR"]

@@ -1,0 +1,28 @@
+standard = "1.0"
+id = "mixed-office"
+version = "1.0.0"
+language = "es"
+title = "La oficina mixta de Albor"
+description = "Windows junto a Linux, sin dominio, sin escritorio, en otro idioma y desde otros discos. Los discos y los instaladores los pone el alumno."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+report = "https://github.com/0GMou/mocks/issues"
+
+[[blocks]]
+id = "together"
+title = "Windows con Linux"
+
+[[blocks]]
+id = "workgroup"
+title = "Sin dominio"
+description = "Dos servidores que se reconocen porque comparten usuario y contraseña."
+
+[[blocks]]
+id = "systems"
+title = "Otros Windows"
+description = "Sin escritorio, en español, desde un disco ya instalado y con BIOS."
+
+[[blocks]]
+id = "nowhere"
+title = "Lo que aquí no se puede"
+description = "Dos sistemas que la aplicación no sabe preparar. Aquí se ve qué dice al abrir su ejercicio."

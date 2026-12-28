@@ -1,0 +1,38 @@
+block = "domain"
+title = "Close the remote administration"
+order = 2
+scenario = "domain"
+grading = "all-or-nothing"
+minutes = 10
+statement = '''
+`desk` reaches the port 5985 of `dc1`, from which it can be managed. With the firewall of `dc1`, make that impossible.
+
+The service that listens in that port goes on working for `dc1` itself, and `desk` still needs its DNS.
+'''
+hints = ["`Test-NetConnection dc1.vela.test -Port 5985` tries it from `desk`.", "A rule that blocks wins over one that allows."]
+solution = '''
+In `dc1`:
+
+    New-NetFirewallRule -DisplayName 'No remote administration' -Direction Inbound -Protocol TCP -LocalPort 5985 -Action Block
+'''
+
+[[solve]]
+machine = "dc1"
+run = "New-NetFirewallRule -DisplayName 'No remote administration' -Direction Inbound -Protocol TCP -LocalPort 5985 -Action Block"
+
+[[objectives]]
+id = "closed"
+title = "The desk does not reach the port, and the service goes on"
+checks = [
+  { kind = "port", machine = "dc1", port = 5985, from = "desk", open = false, retry-seconds = 30 },
+  { kind = "port", machine = "dc1", port = 5985, retry-seconds = 240 },
+]
+
+[[objectives]]
+id = "names"
+title = "The desk still reaches the DNS"
+checks = [
+  { kind = "port", machine = "dc1", port = 53, from = "desk", retry-seconds = 120 },
+  { kind = "port", machine = "dc1", port = 53, protocol = "udp", retry-seconds = 120 },
+  { kind = "command", machine = "desk", run = "(Resolve-DnsName dc1.vela.test -Type A -DnsOnly).IPAddress", output-contains = "{{machine.dc1.address}}", retry-seconds = 120 },
+]

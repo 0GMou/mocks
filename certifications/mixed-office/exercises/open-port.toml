@@ -1,0 +1,52 @@
+block = "together"
+title = "Leer en Linux lo que publica Windows"
+order = 1
+scenario = "mixed"
+minutes = 10
+statement = '''
+`server` publica un aviso en su puerto 8080, pero solo se ve desde el propio `server`.
+
+1. Abre el puerto 8080 en el cortafuegos de `server`.
+2. En `web`, guarda en tu carpeta, con el nombre `aviso.txt`, lo que dice `http://{{machine.server.address}}:8080/aviso.txt`.
+'''
+hints = [
+  "En PowerShell, `New-NetFirewallRule` crea una regla.",
+  '''
+Si en `web` no hay `curl`, `python3` también sabe pedir una página:
+
+    python3 -c 'import urllib.request as r; print(r.urlopen("http://{{machine.server.address}}:8080/aviso.txt").read().decode())'
+''',
+]
+solution = '''
+En `server`:
+
+    New-NetFirewallRule -DisplayName 'Aviso' -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+
+En `web`:
+
+    python3 -c 'import urllib.request as r; print(r.urlopen("http://{{machine.server.address}}:8080/aviso.txt").read().decode())' > ~/aviso.txt
+'''
+
+[[prepare]]
+machine = "server"
+script = "scripts/publish-notice.ps1"
+timeout-seconds = 900
+
+[[solve]]
+machine = "server"
+run = "New-NetFirewallRule -DisplayName 'Aviso' -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow"
+
+[[solve]]
+machine = "web"
+as-learner = true
+run = '''python3 -c 'import urllib.request as r; print(r.urlopen("http://{{machine.server.address}}:8080/aviso.txt").read().decode())' > /home/student/aviso.txt'''
+
+[[objectives]]
+id = "open"
+title = "web llega al puerto 8080 de server"
+checks = [{ kind = "port", machine = "server", port = 8080, from = "web" }]
+
+[[objectives]]
+id = "copied"
+title = "web tiene el aviso"
+checks = [{ kind = "file", machine = "web", path = "/home/student/aviso.txt", type = "file", contains = "{{var.notice}}" }]

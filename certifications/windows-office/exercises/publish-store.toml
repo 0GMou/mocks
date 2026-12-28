@@ -1,0 +1,35 @@
+block = "store"
+title = "Publish a page"
+order = 2
+scenario = "store"
+minutes = 15
+statement = '''
+Install the web server of Windows (IIS) in `store`, and leave in `C:\inetpub\wwwroot\index.html` a page with the badge that `C:\Store\badge.txt` has.
+
+When you finish, open the page of `store` from the application: it has to show your badge.
+'''
+hints = ["The feature is called `Web-Server`. It does not need internet."]
+solution = '''
+    Install-WindowsFeature Web-Server
+    Copy-Item C:\Store\badge.txt C:\inetpub\wwwroot\index.html
+'''
+
+[[solve]]
+run = '''
+Install-WindowsFeature Web-Server
+Copy-Item C:\Store\badge.txt C:\inetpub\wwwroot\index.html
+'''
+timeout-seconds = 900
+
+[[objectives]]
+id = "service"
+title = "The web server is on, and starts with the system"
+checks = [
+  { kind = "service", name = "W3SVC", running = true, enabled = true, retry-seconds = 30 },
+  { kind = "port", port = 80, retry-seconds = 30 },
+]
+
+[[objectives]]
+id = "page"
+title = "The page has the badge"
+checks = [{ kind = "command", run = '(Invoke-WebRequest http://127.0.0.1 -UseBasicParsing).Content.Contains((Get-Content C:\Store\badge.txt).Trim())', output-equals = "True", retry-seconds = 30 }]

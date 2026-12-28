@@ -1,0 +1,26 @@
+title = "Give addresses to a cable"
+statement = '''
+A cable joins `archive` and `desk`, and nobody has given addresses to their adapters, which are called `cable`. Give them these:
+
+| Machine | Address |
+| --- | --- |
+| `archive` | `10.50.0.1/24` |
+| `desk` | `10.50.0.2/24` |
+'''
+hints = ["`New-NetIPAddress` needs the adapter (`-InterfaceAlias`), the address and `-PrefixLength`."]
+solution = '''
+In `desk`:
+
+    New-NetIPAddress -InterfaceAlias cable -IPAddress 10.50.0.2 -PrefixLength 24
+
+Inside `archive`:
+
+    New-NetIPAddress -InterfaceAlias cable -IPAddress 10.50.0.1 -PrefixLength 24
+
+To try it from `desk`: `Test-NetConnection 10.50.0.1 -Port 5985`.
+'''
+
+[objectives]
+archive.title = "archive has its address in the cable"
+desk.title = "desk has its own"
+joined.title = "desk reaches archive through the cable"

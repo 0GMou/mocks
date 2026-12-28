@@ -1,0 +1,4 @@
+# With spaces and accents, as the ones that people make.
+[folder]
+kind = "choice"
+values = ["Año nuevo", "Señal del mar"]

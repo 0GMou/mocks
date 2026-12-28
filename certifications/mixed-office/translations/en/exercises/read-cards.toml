@@ -1,0 +1,18 @@
+title = "Know the adapters"
+statement = '''
+`desk` has three network adapters, and each one is called as the network in which it is. `Get-NetIPAddress -AddressFamily IPv4` shows their addresses.
+
+Write what is asked about each one.
+'''
+solution = '''
+    Get-NetIPAddress -AddressFamily IPv4 | Format-Table InterfaceAlias, IPAddress, PrefixLength
+
+`cable` only joins the two machines, and nobody has given it an address. Windows then gives itself one that begins with `169.254`, which is of almost no use.
+'''
+
+[objectives]
+office.title = "Address of desk in the network office"
+store.title = "Name of the adapter that is in the network {{var.store-network}}"
+store.accepted = ["store"]
+cable.title = "Name of the adapter to which nobody has given an address"
+cable.accepted = ["cable"]

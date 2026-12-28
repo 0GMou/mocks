@@ -1,0 +1,2 @@
+[sources.vhdx]
+instructions = "This disk does not exist. The application has to say that it cannot prepare this system before asking for it."

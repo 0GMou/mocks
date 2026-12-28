@@ -1,0 +1,5 @@
+[sources.vhd]
+instructions = "Download the 64-bit VHD edition in English and choose the `.vhd` file here."
+
+[license]
+notice = "The evaluation works for 180 days and must be activated over the internet in the first 10."

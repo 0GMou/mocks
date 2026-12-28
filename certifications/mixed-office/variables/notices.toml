@@ -1,0 +1,3 @@
+[notice]
+kind = "choice"
+values = ["El barco sale mañana", "La reunión es a las ocho", "Falta café en el almacén"]

@@ -1,0 +1,4 @@
+title = "The counter"
+introduction = "Whoever attends the public enters `counter` as `clerk`, who does not manage the computer."
+lab = "counter"
+variables = ["people"]

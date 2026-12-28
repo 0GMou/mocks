@@ -1,0 +1,5 @@
+[sources.installer]
+instructions = "It is the same ISO as that of the server with a desktop. Only that one is admitted, in English."
+
+[license]
+notice = "The evaluation works for 180 days and must be activated over the internet in the first 10."

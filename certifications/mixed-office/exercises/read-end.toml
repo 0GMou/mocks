@@ -1,0 +1,22 @@
+block = "systems"
+title = "Saber cuándo acaba la evaluación"
+order = 2
+scenario = "core"
+minutes = 5
+statement = '''
+Escribe en `C:\Fin.txt` el día en que acaba la evaluación de este Windows, como `2027-01-31`. Este comando lo dice:
+
+    cscript //nologo C:\Windows\System32\slmgr.vbs /xpr
+
+La aplicación también enseña cuándo acaba este laboratorio. Tiene que ser el mismo día.
+'''
+hints = ["`slmgr` escribe el mes antes que el día, como en Estados Unidos."]
+solution = "`Set-Content C:\\Fin.txt 2027-01-31`, con el día que haya dicho `slmgr`."
+
+[[solve]]
+script = "scripts/write-end.ps1"
+
+[[objectives]]
+id = "end"
+title = "Es el día que dice Windows"
+checks = [{ kind = "script", script = "scripts/end-date.ps1" }]

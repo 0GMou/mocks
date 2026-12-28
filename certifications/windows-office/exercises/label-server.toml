@@ -1,0 +1,26 @@
+block = "files"
+title = "Label a server"
+order = 1
+scenario = "server"
+minutes = 5
+statement = '''
+Write the label of this server in `C:\Label.txt`, with three lines:
+
+1. the name of who looks after it, `{{var.user}}`;
+2. the address of its adapter `office`;
+3. the hardware address of that same adapter.
+'''
+hints = ["`Get-NetIPAddress -InterfaceAlias office` and `Get-NetAdapter office` say the last two."]
+solution = '''
+    $address = (Get-NetIPAddress -InterfaceAlias office -AddressFamily IPv4).IPAddress
+    $hardware = (Get-NetAdapter office).MacAddress
+    Set-Content C:\Label.txt '{{var.user}}', $address, $hardware
+'''
+
+[[solve]]
+script = "scripts/write-label.ps1"
+
+[[objectives]]
+id = "label"
+title = "The three lines are right"
+checks = [{ kind = "script", script = "scripts/label.ps1" }]

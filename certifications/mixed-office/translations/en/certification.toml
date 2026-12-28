@@ -1,0 +1,11 @@
+title = "The mixed office of Albor"
+description = "Windows next to Linux, without a domain, without a desktop, in another language and from other disks. The learner provides the disks and the installers."
+
+[blocks]
+together.title = "Windows with Linux"
+workgroup.title = "Without a domain"
+workgroup.description = "Two servers that recognize each other because they share user and password."
+systems.title = "Other Windows"
+systems.description = "Without a desktop, in Spanish, from a disk already installed and with BIOS."
+nowhere.title = "What cannot be done here"
+nowhere.description = "Two systems that the application does not know how to prepare. Here you see what it says when their exercise is opened."

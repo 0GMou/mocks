@@ -1,0 +1,53 @@
+block = "files"
+title = "Change a notice"
+order = 3
+scenario = "server"
+minutes = 5
+statement = '''
+In `C:\Notices` there are two notices:
+
+- `notice.txt` says that the café is closed. Change that line to `Café: open`, and leave the rest as it is.
+- `old.txt` is of no use any more. Delete it.
+'''
+hints = ["Notepad keeps the accents of a file. `Set-Content` needs `-Encoding UTF8`."]
+solution = '''
+    $path = 'C:\Notices\notice.txt'
+    (Get-Content $path) -replace 'closed', 'open' | Set-Content $path -Encoding UTF8
+    Remove-Item C:\Notices\old.txt
+'''
+
+# It begins with the mark of UTF-8. Without it, Windows PowerShell would show its accents wrong.
+[[prepare]]
+file = "files/notice.txt"
+to = 'C:\Notices\notice.txt'
+substitute = true
+
+[[prepare]]
+file = "files/old.txt"
+to = 'C:\Notices\old.txt'
+
+[[solve]]
+run = '''
+$path = 'C:\Notices\notice.txt'
+(Get-Content $path) -replace 'closed', 'open' | Set-Content $path -Encoding UTF8
+Remove-Item C:\Notices\old.txt
+'''
+
+[[objectives]]
+id = "changed"
+title = "The notice says that it is open"
+checks = [{ kind = "file", path = 'C:\Notices\notice.txt', matches = "(?m): open$" }]
+
+[[objectives]]
+id = "rest"
+title = "It is open, and the rest is as it was"
+checks = [
+  { kind = "file", path = 'C:\Notices\notice.txt', contains = "Café: open" },
+  { kind = "file", path = 'C:\Notices\notice.txt', matches = "(?m)^Keeper: {{var.user}}$" },
+  { kind = "file", path = 'C:\Notices\notice.txt', matches = "(?m)^Server: {{machine.server.address}}$" },
+]
+
+[[objectives]]
+id = "old"
+title = "The old notice is not there"
+checks = [{ kind = "file", path = 'C:\Notices\old.txt', exists = false }]

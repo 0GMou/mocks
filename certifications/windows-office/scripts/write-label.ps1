@@ -1,0 +1,1 @@
+Set-Content C:\Label.txt $env:VAR_USER, $env:MACHINE_SERVER_ADDRESS, $env:MACHINE_SERVER_MAC

@@ -1,0 +1,10 @@
+title = "Mock exam of the domain"
+order = 2
+duration-minutes = 45
+pass = { score = 70, official = false }
+reboot = true
+
+[[sections]]
+id = "tasks"
+title = "Tasks"
+exercises = ["create-account", "close-remote"]

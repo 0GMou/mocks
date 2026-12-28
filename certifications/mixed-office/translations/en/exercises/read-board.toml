@@ -1,0 +1,25 @@
+title = "Read in Windows what Linux publishes"
+statement = '''
+`web` publishes what there is in `/srv/board` with the service `board`, which is stopped.
+
+1. In `web`, turn the service on and make it start with the system.
+2. In `server`, keep in `C:\Partes\parte.txt` what `http://{{machine.web.address}}:8000/parte.txt` says.
+'''
+hints = [
+  "`sudo systemctl` manages the services of `web`.",
+  "`Invoke-WebRequest` keeps a page in a file with `-OutFile`. The folder has to exist.",
+]
+solution = '''
+In `web`:
+
+    sudo systemctl enable --now board
+
+In `server`:
+
+    New-Item -ItemType Directory C:\Partes
+    Invoke-WebRequest http://{{machine.web.address}}:8000/parte.txt -OutFile C:\Partes\parte.txt -UseBasicParsing
+'''
+
+[objectives]
+service.title = "The service of web is on and starts with the system"
+saved.title = "server has the report, with its accents"

@@ -1,0 +1,13 @@
+title = "Un servidor que solo está en AWS"
+
+[[networks]]
+id = "office"
+cidr = "10.46.0.0/24"
+
+[[machines]]
+id = "far"
+image = "server-cloud"
+cpus = { minimum = 2, ideal = 2 }
+memory-mib = { minimum = 2048, ideal = 4096 }
+disk-gib = 32
+interfaces = [{ network = "office" }]

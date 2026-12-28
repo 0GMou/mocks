@@ -1,0 +1,10 @@
+parameters = ["folder", "account", "right"]
+
+[[checks]]
+kind = "file"
+path = "{{param.folder}}"
+type = "directory"
+
+[[checks]]
+kind = "script"
+script = "scripts/folder-right.ps1"

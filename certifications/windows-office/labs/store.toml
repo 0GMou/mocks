@@ -1,0 +1,28 @@
+title = "The storeroom"
+learner-data = ["badge"]
+# It does no harm: the machines with Windows are prepared in each lab.
+keep-prepared = true
+
+[[networks]]
+id = "office"
+cidr = "192.168.75.0/24"
+
+[[machines]]
+id = "store"
+image = "server"
+cpus = { minimum = 2, ideal = 4 }
+memory-mib = { minimum = 4096, ideal = 6144 }
+# Larger than the disk in which the system is installed.
+disk-gib = 80
+extra-disks = [{ size-gib = 1 }]
+learner-user = "keeper"
+nested-virtualization = true
+interfaces = [{ network = "office", address = "192.168.75.10" }]
+pages = [{ id = "store", title = "The storeroom", port = 80 }]
+
+[[prepare]]
+script = "scripts/open-store.ps1"
+
+# Who is on the desktop sees it before the machine is deleted.
+[[release]]
+run = 'msg * "The storeroom gives back the badge $env:LEARNER_BADGE"; Start-Sleep 10'

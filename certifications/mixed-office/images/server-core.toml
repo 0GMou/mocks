@@ -1,0 +1,32 @@
+title = "Windows Server 2025, sin escritorio"
+os = "windows"
+architecture = "x86-64"
+initialization = "windows-unattend"
+
+[[sources]]
+id = "installer"
+kind = "learner"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+format = "iso"
+instructions = "Es la misma ISO que la del servidor con escritorio. Solo se admite esa, en inglés."
+# La ISO que se admite no tiene la primera edición, así que se instala la segunda.
+installation = { editions = ["Windows Server 2022 Standard", "Windows Server 2025 Standard"], disk-gib = 40 }
+
+[[sources.admitted]]
+name = "26100.32230.260111-0550.lt_release_svc_refresh_SERVER_EVAL_x64FRE_en-us.iso"
+checksum = "sha256:7b052573ba7894c9924e3e87ba732ccd354d18cb75a883efa9b900ea125bfd51"
+
+# La aplicación todavía no prepara máquinas con Windows en una nube, así que no la usa.
+[[sources]]
+kind = "cloud"
+service = "aws"
+reference = "801119661308/Windows_Server-2025-English-Core-Base-2025.02.13"
+
+[license]
+name = "Windows Server 2025"
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+notice = "La evaluación funciona 180 días y hay que activarla por internet en los 10 primeros."
+# Windows dice por sí mismo cuándo acaba. Este número no cuenta, y es distinto para que se note.
+expires-days = 30
+online-activation = true

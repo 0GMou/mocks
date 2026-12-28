@@ -1,0 +1,42 @@
+block = "files"
+title = "Leave a note"
+order = 2
+scenario = "server"
+variables = ["folders"]
+minutes = 5
+statement = '''
+Create the folder `C:\{{var.folder}}`, with that same name, and inside a file `note.txt` with these two lines:
+
+```
+{{var.user}}
+The café opens at eight
+```
+
+Write it as you like: with Notepad, with `>` or with `Set-Content`. This last one needs `-Encoding UTF8` to keep the accents.
+'''
+hints = ["A path with spaces goes between quotes."]
+solution = '''
+    New-Item -ItemType Directory 'C:\{{var.folder}}'
+    Set-Content 'C:\{{var.folder}}\note.txt' '{{var.user}}', 'The café opens at eight' -Encoding UTF8
+'''
+
+[[solve]]
+run = '''
+New-Item -ItemType Directory 'C:\{{var.folder}}'
+Set-Content 'C:\{{var.folder}}\note.txt' '{{var.user}}', 'The café opens at eight' -Encoding UTF8
+'''
+
+[[objectives]]
+id = "folder"
+title = "The folder has the right name"
+checks = [{ kind = "file", path = 'C:\{{var.folder}}', type = "directory" }]
+
+[[objectives]]
+id = "name"
+title = "The first line is the name"
+checks = [{ kind = "file", path = 'C:\{{var.folder}}\note.txt', type = "file", matches = "(?m)^{{var.user}}$" }]
+
+[[objectives]]
+id = "text"
+title = "The second line has its accent"
+checks = [{ kind = "file", path = 'C:\{{var.folder}}\note.txt', contains = "The café opens at eight" }]

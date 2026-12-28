@@ -1,0 +1,28 @@
+title = "Read in Linux what Windows publishes"
+statement = '''
+`server` publishes a notice in its port 8080, but it is only seen from `server` itself.
+
+1. Open the port 8080 in the firewall of `server`.
+2. In `web`, keep in your folder, with the name `aviso.txt`, what `http://{{machine.server.address}}:8080/aviso.txt` says.
+'''
+hints = [
+  "In PowerShell, `New-NetFirewallRule` makes a rule.",
+  '''
+If `web` does not have `curl`, `python3` can also ask for a page:
+
+    python3 -c 'import urllib.request as r; print(r.urlopen("http://{{machine.server.address}}:8080/aviso.txt").read().decode())'
+''',
+]
+solution = '''
+In `server`:
+
+    New-NetFirewallRule -DisplayName 'Aviso' -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+
+In `web`:
+
+    python3 -c 'import urllib.request as r; print(r.urlopen("http://{{machine.server.address}}:8080/aviso.txt").read().decode())' > ~/aviso.txt
+'''
+
+[objectives]
+open.title = "web reaches the port 8080 of server"
+copied.title = "web has the notice"

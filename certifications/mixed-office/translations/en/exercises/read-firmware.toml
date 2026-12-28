@@ -1,0 +1,14 @@
+title = "Know how it starts"
+statement = '''
+Old computers start with BIOS, and new ones with UEFI. Find out how this one has done it:
+
+1. Write what `$env:firmware_type` says.
+2. Write how the partitions of its disk are made: `(Get-Disk 0).PartitionStyle`.
+'''
+solution = "With BIOS, Windows says `Legacy` and the disk uses `MBR`. With UEFI it would say `UEFI` and `GPT`."
+
+[objectives]
+firmware.title = "How it has started"
+firmware.accepted = ["Legacy"]
+partitions.title = "Kind of partitions of the disk"
+partitions.accepted = ["MBR"]

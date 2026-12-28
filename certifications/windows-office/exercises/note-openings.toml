@@ -1,0 +1,41 @@
+block = "services"
+title = "Note each start"
+order = 4
+scenario = "server"
+reboot = true
+minutes = 10
+statement = '''
+Make a scheduled task called `Openings` that, each time that the server starts and without anybody entering, adds a line with the date and the time to `C:\Openings.txt`.
+
+The server is restarted before looking.
+'''
+hints = [
+  "Three cmdlets are enough: `New-ScheduledTaskAction`, `New-ScheduledTaskTrigger` and `Register-ScheduledTask`.",
+  "With `-User SYSTEM` it needs nobody inside.",
+]
+solution = '''
+    $action = New-ScheduledTaskAction -Execute powershell -Argument '-NoProfile -Command "Get-Date -Format s >> C:\Openings.txt"'
+    $trigger = New-ScheduledTaskTrigger -AtStartup
+    Register-ScheduledTask Openings -Action $action -Trigger $trigger -User SYSTEM
+'''
+
+[[solve]]
+run = '''
+$action = New-ScheduledTaskAction -Execute powershell -Argument '-NoProfile -Command "Get-Date -Format s >> C:\Openings.txt"'
+$trigger = New-ScheduledTaskTrigger -AtStartup
+Register-ScheduledTask Openings -Action $action -Trigger $trigger -User SYSTEM
+'''
+
+# The task takes a while to run after the start.
+[[objectives]]
+id = "note"
+title = "The last start is in the file"
+checks = [
+  { kind = "file", path = 'C:\Openings.txt', type = "file", matches = "[0-9]{2}:[0-9]{2}", retry-seconds = 120 },
+  { kind = "command", run = '(Get-Item C:\Openings.txt).LastWriteTime -gt (Get-CimInstance Win32_OperatingSystem).LastBootUpTime', output-equals = "True", retry-seconds = 120 },
+]
+
+[[objectives]]
+id = "task"
+title = "It is done by the task Openings"
+checks = [{ kind = "command", run = '(Get-ScheduledTask Openings).Triggers.CimClass.CimClassName', output-contains = "MSFT_TaskBootTrigger" }]

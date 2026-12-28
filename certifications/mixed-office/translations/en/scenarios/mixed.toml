@@ -1,0 +1,2 @@
+title = "Windows and Linux"
+introduction = "`server` has Windows, and its address is `{{machine.server.address}}`. `web` has Linux, and its own is `{{machine.web.address}}`."
