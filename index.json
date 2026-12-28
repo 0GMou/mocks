@@ -557,13 +557,13 @@
         },
         {
           "path": "images/chr-old.toml",
-          "sha256": "c016f88af5210def2e8f3a258e447d2fc9d958f9325df5cc0bf07b1e4d9fef94",
-          "size": 1104
+          "sha256": "ee6280c29abad7ae5d75260b919ef57a448915781eb2c7df9cf7c2942bba15d0",
+          "size": 1004
         },
         {
           "path": "images/chr.toml",
-          "sha256": "ff785ac718eec5c9b0d0baee79f995250bc0128c10670f19c13d028f3f7400f1",
-          "size": 1107
+          "sha256": "7b4fab68a1d795ae52e492b134ca3d956ec51b6d816622b276e88652eb969f14",
+          "size": 1007
         },
         {
           "path": "images/debian-bios.toml",
@@ -1407,7 +1407,7 @@
         },
         {
           "path": "variables/storage.toml",
-          "sha256": "2bd17715eaf2e6459cc0ce8c3951c07fd72a5ae13936f88cf7a2ca824c658ebf",
+          "sha256": "19011ae7b5bd843a099f9d142230cf56c9f893a5227f3f1ff0ab88041bec4973",
           "size": 85
         }
       ],

@@ -4,4 +4,4 @@ length = 6
 
 [size]
 kind = "choice"
-values = [256, 384, 512]
+values = [320, 384, 512]
