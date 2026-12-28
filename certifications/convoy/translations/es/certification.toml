@@ -1,0 +1,21 @@
+title = "El convoy"
+description = "Dos laboratorios con dos máquinas cada uno, que se guardan preparadas: uno tiene discos, internet y servicios que se necesitan entre sí, y el otro es tan pequeño que le basta con un contenedor."
+
+[blocks.signals]
+title = "Lo que se dicen los barcos"
+
+[blocks.voyage]
+title = "El viaje"
+description = "`lead` va delante y `escort` lo sigue."
+
+[blocks.launch]
+title = "La lancha"
+description = "Un barco pequeño, con una radio en la que no puedes entrar."
+
+[learner-data.motto]
+title = "Lema de tu barco"
+instructions = """
+Las palabras que quieras pintar en tu barco. Solo se usan en las máquinas de la lancha.
+
+Para poner a prueba la aplicación, escribe uno difícil, con dos espacios seguidos: `It's  $HOME "ñ" %PATH%`.
+"""

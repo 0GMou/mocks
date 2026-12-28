@@ -1,0 +1,8 @@
+title = "The voyage"
+introduction = """
+`lead` is at `{{machine.lead.address}}` and `escort` at `{{machine.escort.address}}`, and both can reach the internet. `escort` asks `lead` for the course every five seconds.
+
+The convoy is the `{{var.convoy-code}}`, and today it goes `{{var.heading}}`. The machines are kept prepared, so the code is the same in every lab that you make, and the heading is not. `/etc/prepared`, in `lead`, says when they were prepared.
+"""
+lab = "fleet"
+variables = ["voyage"]

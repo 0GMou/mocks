@@ -1,0 +1,10 @@
+[Unit]
+Description=Course of the convoy {{var.convoy-code}}
+
+[Service]
+ExecStart=/usr/local/bin/course {{var.course-port}}
+StandardOutput=append:/var/log/convoy.log
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

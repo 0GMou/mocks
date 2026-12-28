@@ -1,5 +1,13 @@
 title = "Dos muelles y una grúa"
-introduction = "`crane` está en `{{machine.crane.address}}`, `dock1` en `{{machine.dock1.address}}` y `dock2` en `{{machine.dock2.address}}`. Los muelles piden lo que necesitan a `http://{{machine.crane.address}}:8000`, donde `crane` publica su carpeta `/srv/ordenes`."
+introduction = """
+`crane` está en `{{machine.crane.address}}`, `dock1` en `{{machine.dock1.address}}` y `dock2` en `{{machine.dock2.address}}`. Mira [cómo se llega](#cómo-se-llega) antes de empezar, y [qué se carga](lessons/cargo.md) si no lo has leído.
+
+## Cómo se llega
+
+Los muelles piden lo que necesitan a `http://{{machine.crane.address}}:8000`, donde `crane` publica su carpeta `/srv/ordenes`. De noche se ve por sus luces:
+
+![Las tres luces de un barco](assets/lamps/lights.png)
+"""
 lab = "piers"
 variables = ["crew"]
 

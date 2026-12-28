@@ -1,0 +1,3 @@
+[heading]
+kind = "choice"
+values = ["north", "east", "west", "north-east", "north-west"]

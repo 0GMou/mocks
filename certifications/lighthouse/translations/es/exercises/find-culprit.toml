@@ -1,12 +1,12 @@
 title = "Averiguar quién apagó la lámpara"
 statement = """
-Anoche alguien apagó la lámpara sin permiso. `beacon` guarda todo lo que se hace con ella en `/var/log/lamp.log`, y los permisos están en `/etc/lamp-permissions`.
+Ayer alguien apagó la lámpara sin permiso. `beacon` guarda todo lo que se hace con ella en `/var/log/lamp.log`, y los permisos están en `/etc/lamp-permissions`.
 
-Averigua quién fue y enciende la lámpara: `/etc/lamp` tiene que decir `on`.
+Averigua quién fue, cuándo y dónde, y enciende la lámpara: `/etc/lamp` tiene que decir `on`. En Cantil es de día hasta las 20:00.
 """
 hints = ["Busca `off` en el registro.", "`grep off /var/log/lamp.log` deja solo unas pocas líneas."]
 solution = """
-`grep off /var/log/lamp.log` enseña a todos los que la apagaron. Solo uno no está en `/etc/lamp-permissions`. Después:
+`grep off /var/log/lamp.log` enseña a todos los que la apagaron, y a qué hora. Solo uno no está en `/etc/lamp-permissions`. `ip -4 address` dice qué dirección tiene `beacon`. Después:
 
     echo on | sudo tee /etc/lamp
 """
@@ -14,6 +14,14 @@ solution = """
 [objectives.culprit]
 title = "Nombre de quien la apagó sin permiso"
 advice = "Lo dicen los dos archivos juntos: quién la apagó y quién podía hacerlo."
+
+[objectives.when]
+title = "¿Fue de día o de noche? Escribe una palabra"
+accepted = ["noche", "de noche"]
+
+[objectives.where]
+title = "Dirección de la máquina cuya lámpara se apagó"
+advice = "Es la de `beacon`, y no la de `control`, que es {{machine.control.address}}."
 
 [objectives.lamp]
 title = "La lámpara está encendida"

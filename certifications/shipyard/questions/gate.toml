@@ -1,0 +1,17 @@
+block = "gate"
+title = "Permisos"
+order = 1
+
+[[questions]]
+id = "mode"
+kind = "text"
+text = "¿Con qué tres números deja `chmod` un archivo que solo puede leer y escribir su dueño?"
+accepted = ["600", "0600"]
+explanation = "El 6 es leer y escribir, y los dos ceros son del grupo y de los demás."
+
+[[questions]]
+id = "who"
+kind = "single"
+text = "¿Qué orden dice con qué usuario trabajas?"
+answer = "whoami"
+options = [{ id = "whoami", text = "`whoami`" }, { id = "hostname", text = "`hostname`" }, { id = "uptime", text = "`uptime`" }]

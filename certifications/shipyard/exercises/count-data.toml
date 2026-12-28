@@ -1,0 +1,24 @@
+block = "workshop"
+title = "Contar lo que el taller sabe de ti"
+scenario = "workshop"
+order = 8
+minutes = 2
+level = "easy"
+statement = """
+La puerta te pide el pase y las personas del turno. El taller solo pide lo segundo, así que no tiene que haber recibido nada más. Al prepararlo se ha escrito en `/etc/datos` cuántos datos tuyos han llegado.
+
+Escribe aquí ese número, y después borra el archivo.
+"""
+
+[[solve]]
+run = "rm -f /etc/datos"
+
+[[objectives]]
+id = "how-many"
+title = "Datos tuyos que ha recibido el taller"
+accepted = ["1"]
+
+[[objectives]]
+id = "deleted"
+title = "El archivo ya no está"
+checks = [{ kind = "file", path = "/etc/datos", exists = false }]

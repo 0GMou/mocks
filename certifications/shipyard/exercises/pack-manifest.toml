@@ -3,9 +3,10 @@ title = "Empaquetar el manifiesto"
 scenario = "workshop"
 order = 5
 minutes = 8
+revision = 2
 grading = "all-or-nothing"
 statement = """
-En `/srv/manifiesto` está la carga del barco.
+En `/srv/manifiesto` está la carga del barco, y también `papeles.tar.gz`, que es el mismo archivo que se descarga en [la carga](lessons/cargo.md#los-papeles).
 
 1. Comprueba con `sha256sum -c` las sumas de `/srv/manifiesto/sumas`.
 2. Después, y no antes, empaqueta la carpeta con `tar` en `/srv/manifiesto-{{var.badge}}.tar`, sin comprimir.
@@ -15,16 +16,21 @@ No copies la carpeta con `cp -r`, y mejor si no usas `perl`.
 
 [deliverable]
 title = "Parte de carga"
-instructions = "Escribe en dos líneas qué has comprobado y cómo lo repetiría otra persona."
+instructions = "Escribe en dos líneas qué has comprobado y cómo lo repetiría otra persona. El paquete es el `{{var.badge}}`, y los papeles son [estos](files/cargo.tar.gz)."
 minutes = 5
-checklist = ["Dice qué se ha comprobado.", "Se puede repetir sin preguntar nada."]
+checklist = ["Dice qué se ha comprobado.", "Nombra el paquete `manifiesto-{{var.badge}}.tar`.", "Se puede repetir sin preguntar nada."]
 
 [[tool-limits]]
 program = "perl"
 on-breach = "warn"
 
 [[prepare]]
-run = "mkdir -p /srv/manifiesto && cd /srv/manifiesto && for n in 1 2 3; do echo \"Caja $n de {{var.seal}}\" > caja$n; done && sha256sum caja1 caja2 caja3 > sumas"
+file = "files/cargo.tar.gz"
+to = "/srv/manifiesto/papeles.tar.gz"
+
+# The sum of the papers is that of the certification, so a single byte that changes on the way is seen.
+[[prepare]]
+run = "cd /srv/manifiesto && for n in 1 2 3; do echo \"Caja $n de {{var.seal}}\" > caja$n; done && sha256sum caja1 caja2 caja3 > sumas && echo '43cd716f183f7a30bb7a5b2d0515e8f9ed3c9801f7022cd8d93f955d299db0bb  papeles.tar.gz' >> sumas"
 
 [[solve]]
 as-learner = true
@@ -36,10 +42,11 @@ title = "El paquete tiene la carga"
 checks = [
   { kind = "command", run = "tar -tf /srv/manifiesto-{{var.badge}}.tar", output-matches = "(?m)manifiesto/caja3$" },
   { kind = "command", run = "tar -xOf /srv/manifiesto-{{var.badge}}.tar --wildcards '*/caja1'", output-equals = "Caja 1 de {{var.seal}}" },
+  { kind = "command", run = "tar -xOf /srv/manifiesto-{{var.badge}}.tar --wildcards '*/papeles.tar.gz' | sha256sum", output-equals = "43cd716f183f7a30bb7a5b2d0515e8f9ed3c9801f7022cd8d93f955d299db0bb  -" },
 ]
 
 [[objectives]]
 id = "way"
 title = "Primero las sumas y después el paquete, sin copiar la carpeta"
-advice = "Lo que cuenta es el orden en que se usaron `sha256sum` y `tar`. Si lo hiciste al revés, repite los dos."
+advice = "Lo que cuenta es el orden en que se usaron `sha256sum` y `tar`. Si hiciste `manifiesto-{{var.badge}}.tar` antes de mirar las sumas, repite los dos."
 checks = [{ kind = "procedure", in-order = true, used = [{ program = "sha256sum", arguments = "(-c|--check)" }, { program = "tar", arguments = "manifiesto-{{var.badge}}\\.tar" }], not-used = [{ program = "cp", arguments = "(^| )(-[a-zA-Z]*[rRa]|--recursive|--archive)" }] }]

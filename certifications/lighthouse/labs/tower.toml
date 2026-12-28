@@ -12,7 +12,8 @@ cpus = { minimum = 1, ideal = 1 }
 memory-mib = { minimum = 512, ideal = 1024 }
 disk-gib = 4
 interfaces = [{ network = "tower", address = "10.40.0.10" }]
-pages = [{ id = "panel", title = "The panel", port = "{{var.panel-port}}" }]
+pages = [{ id = "panel", title = "The panel", port = "{{var.panel-port}}", x-screen = "small" }]
+x-rack = { row = 2, neighbours = ["beacon", "pump"] }
 
 [[machines]]
 id = "beacon"

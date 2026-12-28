@@ -1,0 +1,23 @@
+title = "Juntar dos discos y dejar en paz el tercero"
+statement = """
+`lead` tiene su disco principal y tres más, de 1, 2 y 3 GiB, en ese orden. El de 1 GiB tiene las provisiones del convoy, en `/srv/stores`, y nadie puede tocarlo. Los otros dos están vacíos.
+
+1. Míralos con `lsblk`, y escribe aquí el tamaño del disco principal.
+2. Junta los dos vacíos en un grupo de volúmenes llamado `hold`.
+3. Haz en él un volumen lógico llamado `cargo`, con todo el sitio, y dale el formato `ext4`.
+4. Móntalo en `/srv/cargo`, también después de reiniciar.
+
+`lead` se reinicia antes de comprobarlo.
+"""
+hints = [
+  "`sudo vgcreate hold /dev/sdX /dev/sdY` junta dos discos. Coge sus nombres de `lsblk`, porque pueden cambiar.",
+  "`sudo lvcreate -l 100%FREE -n cargo hold` usa todo el sitio, y deja el volumen en `/dev/hold/cargo`.",
+  "Lo que se monta en cada arranque está en `/etc/fstab`. La línea de `/srv/stores` sirve de ejemplo.",
+]
+
+[objectives.size]
+title = "Tamaño del disco principal, en GiB"
+accepted = ["8", "8G", "8 G", "8 GiB", "8GiB", "8 gigas"]
+
+[objectives.cargo]
+title = "Los dos discos son uno solo, y está en su sitio después de reiniciar"

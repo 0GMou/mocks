@@ -1,0 +1,29 @@
+title = "La ronda, sin volver atrás"
+order = 4
+instructions = "Tres partes, y solo se avanza: lo que dejas atrás se queda como esté. La primera vale 1, la segunda 2,5 y la tercera 1,5. Una pregunta mal contestada quita la mitad de lo que vale."
+duration-minutes = 40
+pass = { score = 60, official = false }
+navigation = "forward-only"
+penalty = 0.5
+feedback = "full"
+
+[[sections]]
+id = "papers"
+title = "Los papeles"
+questions = ["cargo"]
+quotas = { cargo = 3 }
+weight = 1
+
+[[sections]]
+id = "workshop"
+title = "El taller"
+exercises = ["link-notice", "dismiss-crew"]
+weight = 2.5
+break-minutes = 1
+
+[[sections]]
+id = "gate"
+title = "La puerta"
+questions = ["gate"]
+exercises = ["read-sign", "sign-report"]
+weight = 1.5

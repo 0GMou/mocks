@@ -1,4 +1,8 @@
 title = "El banco de trabajo"
-introduction = "Trabajas en `bench` como `operario`, que puede administrarla con `sudo`."
+introduction = "Trabajas en `bench` como `operario`, que puede administrarla con `sudo`. Tiene internet, menos durante un examen: pruébalo con `curl -sI https://deb.debian.org`."
 lab = "workshop"
 variables = ["crew", "harbour"]
+
+# How many data of the learner arrive here, which are only those that the lab asks for.
+[[prepare]]
+run = "env | grep -c '^LEARNER_' > /etc/datos || true"

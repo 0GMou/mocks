@@ -1,0 +1,14 @@
+# Those of the lab are kept with its machines, so they are the same in all the labs that begin from them.
+[convoy-code]
+kind = "string"
+characters = "hexadecimal"
+length = 6
+
+[sea]
+kind = "choice"
+values = ["83", "84"]
+
+[course-port]
+kind = "integer"
+minimum = 8200
+maximum = 8299

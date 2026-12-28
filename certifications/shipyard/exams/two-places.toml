@@ -1,0 +1,18 @@
+title = "Un turno en dos sitios"
+order = 5
+instructions = "Lo del taller pasa en una máquina y lo de la puerta en otra. `nano` solo se puede usar en una de las dos: si lo usas en ambas, el examen entero se queda en cero, también las preguntas."
+duration-minutes = 30
+pass = { score = 60, official = false }
+shared-machines = true
+feedback = "full"
+
+[[tool-limits]]
+program = "nano"
+max-machines = 1
+
+[[sections]]
+id = "shift"
+title = "El turno"
+questions = ["gate"]
+exercises = ["enlist-worker", "dismiss-crew", "read-sign", "sign-report"]
+shuffle = false

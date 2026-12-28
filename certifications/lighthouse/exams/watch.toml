@@ -27,3 +27,9 @@ id = "signatures"
 kind = "document"
 title = "Table of signatures"
 document = "reference/signatures.md"
+
+[deliverable]
+title = "Report of the watch"
+instructions = "Write what happened in your watch, for whoever goes up next."
+minutes = 15
+checklist = ["It says what was done in `control`.", "It says what `beacon` does by itself.", "It fits in five lines."]

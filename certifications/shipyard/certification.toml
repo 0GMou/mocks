@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "shipyard"
-version = "1.0.2"
+version = "1.1.0"
 language = "es"
 title = "El astillero de Brisa"
 description = "Lo que no prueba ninguna otra: datos del alumno, registro de lo que se hace, cuentas al detalle y cada variante de las preguntas."
@@ -21,6 +21,7 @@ title = "Taller"
 [[blocks]]
 id = "gate"
 title = "Puerta"
+description = "Aquí se leen carteles. Si no conoces las banderas, haz antes [su examen](exams/flags-test.toml)."
 
 [[blocks]]
 id = "piers"

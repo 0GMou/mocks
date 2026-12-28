@@ -1,0 +1,24 @@
+title = "Cambiar el rumbo"
+statement = """
+`lead` da su archivo `/srv/course/course.txt` a los barcos que preguntan. En `escort`, el servicio `follow` lo pide y lo deja en `/run/follow/course`.
+
+- En `lead`, la segunda línea tiene que decir `heading {{var.heading}}`. La primera no cambia.
+- Mira en `escort` que ha llegado el rumbo nuevo.
+- `/etc/follow.conf`, en `escort`, dice a quién pregunta. Escribe aquí esa dirección, sin el puerto.
+"""
+hints = ["`nano /srv/course/course.txt` abre el archivo en `lead`. No necesitas `sudo`, porque es tuyo."]
+solution = """
+En `lead`:
+
+    sed -i '2s/.*/heading {{var.heading}}/' /srv/course/course.txt
+
+Unos segundos después, en `escort`:
+
+    cat /run/follow/course /etc/follow.conf
+"""
+
+[objectives.arrives]
+title = "escort tiene el rumbo nuevo"
+
+[objectives.address]
+title = "Dirección a la que pregunta escort"

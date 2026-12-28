@@ -1,0 +1,36 @@
+block = "workshop"
+title = "Callar la sirena y dejar la campana"
+scenario = "workshop"
+order = 9
+minutes = 5
+statement = """
+La sirena del taller suena cada diez segundos: `/var/log/sirena.log` apunta cada toque. Quien la hace sonar es `sirena.timer`, un temporizador de systemd. Suena así:
+
+![La sirena del taller](assets/horn.mp3)
+
+- Apágalo ahora, y que tampoco arranque con el sistema.
+- Enciende `campana.socket` y que arranque con el sistema. Escucha en el puerto {{var.bell-port}}, y contesta `talan` a quien llama.
+"""
+hints = [
+  "`systemctl` hace lo mismo con un temporizador o con un `socket` que con un servicio, si escribes su nombre entero.",
+  "`stop` apaga ahora y `disable` lo quita del arranque. `disable --now` hace las dos cosas.",
+]
+
+[[prepare]]
+script = "scripts/taller/horn.sh"
+
+[[solve]]
+run = "systemctl disable --now sirena.timer && systemctl enable --now campana.socket"
+
+[[objectives]]
+id = "horn"
+title = "La sirena no suena, ni sonará"
+checks = [{ kind = "service", name = "sirena.timer", running = false, enabled = false }]
+
+[[objectives]]
+id = "bell"
+title = "La campana contesta, y contestará tras reiniciar"
+checks = [
+  { kind = "service", name = "campana.socket", running = true, enabled = true, retry-seconds = 10 },
+  { kind = "command", run = "bash -c 'cat < /dev/tcp/127.0.0.1/{{var.bell-port}}'", output-equals = "talan" },
+]

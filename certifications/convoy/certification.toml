@@ -1,0 +1,34 @@
+standard = "1.0"
+id = "convoy"
+version = "1.0.0"
+language = "en"
+title = "The convoy"
+description = "Two labs with two machines each that are kept prepared: one has disks, internet and services that need each other, and the other one is so small that a container is enough."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+authors = ["The ships of the convoy"]
+report = "https://github.com/0GMou/mocks/issues"
+
+[[blocks]]
+id = "signals"
+title = "What the ships say"
+
+[[blocks]]
+id = "voyage"
+title = "The voyage"
+description = "`lead` goes first and `escort` follows it."
+
+[[blocks]]
+id = "launch"
+title = "The launch"
+description = "A little boat with a radio that you cannot enter."
+
+[[learner-data]]
+id = "motto"
+title = "Motto of your ship"
+instructions = """
+Any words that you want to paint on your ship. They are only used in the machines of the launch.
+
+To put the application to the test, write a difficult one, with two spaces together: `It's  $HOME "ñ" %PATH%`.
+"""
+secret = false

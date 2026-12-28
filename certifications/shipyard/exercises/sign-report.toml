@@ -1,0 +1,36 @@
+block = "gate"
+title = "Firmar el parte"
+scenario = "gate"
+order = 3
+minutes = 4
+statement = """
+En `/etc/parte` hay tres líneas: la de la puerta, la del turno y la de la ronda, en ese orden. Cada una se ha escrito debajo de la anterior.
+
+- Haz `/home/guardia/parte.txt` con esas tres líneas y una cuarta, que dice `firma guardia`.
+- Haz `/home/guardia/relevo.txt` solo con el número de personas del turno, que es el de la línea de la ronda.
+"""
+hints = ["`cat /etc/parte > ~/parte.txt` copia las tres líneas, y `>>` añade otra debajo."]
+
+[[prepare]]
+run = "grep -q '^turno ' /etc/parte && sed -i '/^ronda /d' /etc/parte && echo \"ronda $LEARNER_CREW_SIZE\" >> /etc/parte"
+
+[[solve]]
+as-learner = true
+run = "{ cat /etc/parte; echo firma guardia; } > ~/parte.txt; echo \"$LEARNER_CREW_SIZE\" > ~/relevo.txt"
+
+[[objectives]]
+id = "signed"
+title = "El parte tiene las tres líneas y tu firma"
+points = 2
+checks = [
+  { kind = "file", path = "/home/guardia/parte.txt", owner = "guardia", matches = "^puerta {{var.gate-code}}\nturno {{var.badge}}\nronda [1-9][0-9]?\nfirma guardia$" },
+]
+
+# A step receives what the learner provides, and a check does not: there it is empty.
+[[objectives]]
+id = "relief"
+title = "El relevo sabe cuántos son"
+checks = [
+  { kind = "command", run = "cmp /etc/turno /home/guardia/relevo.txt" },
+  { kind = "command", run = "echo \"[$LEARNER_PASS]\"", output-equals = "[]" },
+]

@@ -4,14 +4,22 @@ Publica la carpeta `/srv/panel` de `control` en el puerto {{var.panel-port}}, co
 
 Cuando funcione, abre el panel desde la lista de máquinas.
 """
-hints = ["`python3 -m http.server` publica una carpeta.", "`setup.service` es un ejemplo que ya está en `control`."]
+# The original has two. A list is translated whole, so in Spanish there is only this one.
+hints = ["`python3 -m http.server` publica una carpeta, y `setup.service`, que ya está en `control`, es un ejemplo."]
 solution = """
 Copia `/etc/systemd/system/setup.service` como `panel.service`, cambia su puerto y su carpeta, y ejecuta `sudo systemctl enable --now panel`.
 """
+x-translator = "Tercer farero"
+
+[deliverable]
+title = "Nota para el próximo farero"
+instructions = "Escribe cómo se vuelve a encender el panel si se para, y **dónde** se ve. Está en el puerto {{var.panel-port}}."
+checklist = ["Dice cómo encenderlo.", "Dice en qué puerto está: {{var.panel-port}}.", "No dice ninguna contraseña."]
 
 [objectives.service]
 title = "El servicio arranca con el sistema"
 advice = "Encender un servicio ahora y dejarlo para el próximo arranque son dos cosas. `systemctl enable --now` hace las dos."
+x-translator = { name = "Tercer farero", reviewed = [1903, 1931] }
 
 [objectives.answers]
 title = "El panel responde en su puerto"

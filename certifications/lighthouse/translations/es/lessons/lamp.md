@@ -1,6 +1,6 @@
 # Cómo habla una lámpara
 
-Cada lámpara tiene una **firma**: cuánto tarda en girar y cuánto tiempo se queda a oscuras. Quien la ve desde el mar sabe dónde está.
+Cada lámpara tiene una **firma**: cuánto tarda en girar y cuánto tiempo se queda a oscuras. Quien la ve desde el mar sabe dónde está. Si ya lo sabes, ve a [quién da las órdenes](#quién-da-las-órdenes).
 
 ![La lámpara de Cantil girando de noche](assets/lamp.webm "assets/lamp.vtt")
 

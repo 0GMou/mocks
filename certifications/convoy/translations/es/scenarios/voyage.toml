@@ -1,0 +1,6 @@
+title = "El viaje"
+introduction = """
+`lead` está en `{{machine.lead.address}}` y `escort` en `{{machine.escort.address}}`, y los dos llegan a internet. `escort` pregunta el rumbo a `lead` cada cinco segundos.
+
+El convoy es el `{{var.convoy-code}}`, y hoy va hacia `{{var.heading}}`. Las máquinas se guardan preparadas, así que el código es el mismo en todos los laboratorios que hagas, y el rumbo no. `/etc/prepared`, en `lead`, dice cuándo se prepararon.
+"""

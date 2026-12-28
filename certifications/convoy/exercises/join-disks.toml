@@ -1,0 +1,53 @@
+block = "voyage"
+title = "Join two disks and leave the third alone"
+scenario = "voyage"
+order = 2
+minutes = 12
+level = "hard"
+reboot = true
+statement = """
+`lead` has its main disk and three more, of 1, 2 and 3 GiB, in that order. The one of 1 GiB has the stores of the convoy, in `/srv/stores`, and nobody may touch it. The other two are empty.
+
+1. Look at them with `lsblk`, and write here the size of the main disk.
+2. Join the two empty ones in a volume group called `hold`.
+3. Make in it a logical volume called `cargo`, with all the room, and give it the format `ext4`.
+4. Mount it in `/srv/cargo`, also after a restart.
+
+`lead` is restarted before it is checked.
+"""
+hints = [
+  "`sudo vgcreate hold /dev/sdX /dev/sdY` joins two disks. Take their names from `lsblk`, because they can change.",
+  "`sudo lvcreate -l 100%FREE -n cargo hold` takes all the room, and leaves the volume in `/dev/hold/cargo`.",
+  "What is mounted in each start is in `/etc/fstab`. The line of `/srv/stores` is an example.",
+]
+
+[[solve]]
+machine = "lead"
+run = """
+set -e
+disks=$(lsblk -dnbpo NAME,SIZE | awk '$2 == 2147483648 || $2 == 3221225472 { print $1 }')
+vgcreate hold $disks
+lvcreate -y -l 100%FREE -n cargo hold
+mkfs.ext4 -q /dev/hold/cargo
+mkdir -p /srv/cargo
+echo '/dev/hold/cargo /srv/cargo ext4 defaults 0 2' >> /etc/fstab
+systemctl daemon-reload
+mount /srv/cargo
+"""
+
+# The disk of the image is smaller. If it did not grow, there would be less than 3 GiB.
+[[objectives]]
+id = "size"
+title = "Size of the main disk, in GiB"
+accepted = ["8", "8G", "8 G", "8 GiB", "8GiB"]
+checks = [{ kind = "command", machine = "lead", run = "test \"$(df -BM --output=size / | tail -1 | tr -dc 0-9)\" -ge 7000" }]
+
+[[objectives]]
+id = "cargo"
+title = "The two disks are only one, in its place after a restart"
+points = 2
+checks = [
+  { kind = "command", machine = "lead", run = "findmnt -no SOURCE,FSTYPE /srv/cargo | tr -s ' '", output-equals = "/dev/mapper/hold-cargo ext4" },
+  { kind = "command", machine = "lead", run = "test \"$(df -BM --output=size /srv/cargo | tail -1 | tr -dc 0-9)\" -ge 4500" },
+  { kind = "command", machine = "lead", run = "findmnt -no LABEL /srv/stores && cat /srv/stores/list.txt", output-equals = "stores\nstores of the convoy {{var.convoy-code}}" },
+]

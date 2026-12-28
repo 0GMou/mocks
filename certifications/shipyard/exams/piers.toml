@@ -1,0 +1,27 @@
+title = "Los muelles, en dos partes"
+order = 3
+instructions = """
+- En la primera parte puedes ir de un ejercicio al otro. Cuando acaba, ya no se vuelve.
+- Las tres máquinas son las mismas en las dos partes y se corrigen al final, así que en la segunda no deshagas lo de la primera.
+- No se puede volver al principio ni una vez.
+"""
+duration-minutes = 30
+pass = { score = 60, official = false }
+navigation = "by-section"
+shared-machines = true
+max-restores = 0
+feedback = "full"
+
+[[sections]]
+id = "crane"
+title = "Los relojes y la grúa"
+exercises = ["set-clocks", "shut-door"]
+duration-minutes = 10
+break-minutes = 1
+
+# Its time is longer than what is left of the exam, which is the one that counts.
+[[sections]]
+id = "docks"
+title = "Los muelles"
+exercises = ["moor-ships"]
+duration-minutes = 60
