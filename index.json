@@ -1567,18 +1567,18 @@
         },
         {
           "path": "scripts/card.sh",
-          "sha256": "58a15fde56ae50c2bbf13aa13124c370e24e607e2cf85ea79801cc04d90edd9b",
-          "size": 467
+          "sha256": "a798f60c8e214e8cb6ae2a44eae011bb9d743974b2847b2c1f91e849200188d0",
+          "size": 548
         },
         {
           "path": "scripts/doors.sh",
-          "sha256": "aea9f519c8df4ee9f57762fc2e923382aad7185daa573d6f44af8ab47cc0f8a9",
-          "size": 845
+          "sha256": "fb32d901b4c93519d57c034c3e153ee737c42206dd312c0c1946a87480a53b0a",
+          "size": 858
         },
         {
           "path": "scripts/first-card.sh",
-          "sha256": "2a8910d84cb5899aceb0f862be1001e3019abda8458beffababe1d6c160a8312",
-          "size": 670
+          "sha256": "130db1814c79294cfdeb89bc14c6c227a6c2838a85afd76cc29fb419ec1eda6d",
+          "size": 740
         },
         {
           "path": "scripts/obey.sh",
@@ -1592,8 +1592,8 @@
         },
         {
           "path": "scripts/plate.sh",
-          "sha256": "6e8dc0104aab2f82da55683dfb691f3b46a8f55a84e18885a3f6ac7505f18e42",
-          "size": 402
+          "sha256": "6542d792229da2886d994a68d49443e81294a6b70ce43c7841d98137baa14dbf",
+          "size": 485
         },
         {
           "path": "scripts/two-strands.sh",
