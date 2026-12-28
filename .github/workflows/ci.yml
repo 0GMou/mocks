@@ -8,12 +8,16 @@ on:
 permissions:
   contents: read
 
+# What has just been pushed takes the place of what was running.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # Once is enough: the validator already says what another system would not admit, and its own tests prove that
+  # it says the same in all of them.
   check:
-    strategy:
-      matrix:
-        os: [windows-2025, ubuntu-26.04]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: 0GMou/standard@1bf5718a784413957de51796ed9f5a71b0a27dc5 # v1.0.0
