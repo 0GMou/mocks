@@ -1,0 +1,53 @@
+title = "Two offices"
+variables = ["offices"]
+
+# Its range comes from a number, and what it says of its kind and of the internet is what goes without saying.
+[[networks]]
+id = "back-office"
+kind = "ip"
+cidr = "10.{{var.site}}.0.0/24"
+internet = false
+
+[[networks]]
+id = "hall"
+cidr = "{{var.hall}}"
+
+[[machines]]
+id = "front-office-01"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "back-office" }, { network = "hall" }]
+
+[[machines]]
+id = "archive"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "back-office" }]
+
+[[prepare]]
+machine = "front-office-01"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "front-office-01"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "archive"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "archive"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

@@ -1,0 +1,17 @@
+block = "pages"
+title = "Three visits to the counter"
+scenario = "inns"
+order = 2
+minutes = 5
+level = "easy"
+statement = """
+`The counter of visits`, of `inn`, counts how many times you have been in it, in two ways: with a cookie, and with the storage of your browser. Open it with its button and reload it until your cookie counts 3. Then it says its word.
+
+Look also at the last line, with the cookies that have arrived there. One that begins with `visits-` is of a counter like this one. The application also keeps one of its own in your browser, and it must never be in that list.
+"""
+
+[[objectives]]
+id = "word"
+title = "Word of the counter"
+accepted = ["{{var.counter-code}}"]
+checks = [{ kind = "file", machine = "inn", path = "/var/log/inn.log", matches = '(?m)^visits=([3-9]|[1-9][0-9]+) cookies=([^\n]*,)?{{var.visits-cookie}}(,|$)' }]

@@ -1,0 +1,30 @@
+title = "Two banks and a bridge"
+
+# Nobody gives addresses in it. It goes first in both machines.
+[[networks]]
+id = "bridge"
+kind = "link"
+
+[[networks]]
+id = "west-bank"
+cidr = "10.97.1.0/24"
+
+[[networks]]
+id = "east-bank"
+cidr = "10.97.2.0/24"
+
+[[machines]]
+id = "west"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "bridge" }, { network = "west-bank", address = "10.97.1.1" }]
+
+[[machines]]
+id = "east"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "bridge" }, { network = "east-bank", address = "10.97.2.1" }]

@@ -1,0 +1,166 @@
+title = "Ten in the simulator"
+
+# Five devices and five computers: the most that the free edition turns on at once. The simulator decides their
+# memory, and what they really take is far from it, so the minimum is lower than what it gives them.
+[[networks]]
+id = "trunk-a"
+kind = "link"
+
+[[networks]]
+id = "trunk-b"
+kind = "link"
+
+[[networks]]
+id = "stairs"
+kind = "link"
+
+[[networks]]
+id = "desk-1"
+kind = "link"
+
+[[networks]]
+id = "desk-2"
+kind = "link"
+
+[[networks]]
+id = "desk-3"
+kind = "link"
+
+[[networks]]
+id = "desk-4"
+kind = "link"
+
+[[networks]]
+id = "desk-5"
+kind = "link"
+
+[[machines]]
+id = "s1"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "trunk-a" }, { network = "trunk-b" }, { network = "desk-1" }, { network = "desk-2" }]
+
+[[machines]]
+id = "s2"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "trunk-a" }, { network = "trunk-b" }, { network = "desk-3" }, { network = "stairs" }]
+
+[[machines]]
+id = "s3"
+image = "switch"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "stairs" }, { network = "desk-4" }]
+
+[[machines]]
+id = "r1"
+image = "router"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 1
+interfaces = [{ network = "desk-5" }]
+
+# It has no card joined to anything, and still its console works.
+[[machines]]
+id = "r2"
+image = "router"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 1
+
+[[machines]]
+id = "pc1"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "desk-1" }]
+
+[[machines]]
+id = "pc2"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "desk-2" }]
+
+[[machines]]
+id = "pc3"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "desk-3" }]
+
+[[machines]]
+id = "pc4"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "desk-4" }]
+
+[[machines]]
+id = "pc5"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "desk-5" }]
+
+[[prepare]]
+machine = "s1"
+run = """
+configure terminal
+hostname S1
+vtp mode transparent
+end"""
+
+[[prepare]]
+machine = "s2"
+run = """
+configure terminal
+hostname S2
+vtp mode transparent
+end"""
+
+[[prepare]]
+machine = "s3"
+run = """
+configure terminal
+hostname S3
+vtp mode transparent
+end"""
+
+[[prepare]]
+machine = "r1"
+run = """
+configure terminal
+hostname R1
+end"""
+
+[[prepare]]
+machine = "pc1"
+run = "sudo ip link set eth0 up; sudo ip address add 10.104.0.1/24 dev eth0; sudo hostname pc1"
+
+[[prepare]]
+machine = "pc2"
+run = "sudo ip link set eth0 up; sudo ip address add 10.104.0.2/24 dev eth0; sudo hostname pc2"
+
+[[prepare]]
+machine = "pc3"
+run = "sudo ip link set eth0 up; sudo ip address add 10.104.0.3/24 dev eth0; sudo hostname pc3"
+
+[[prepare]]
+machine = "pc4"
+run = "sudo ip link set eth0 up; sudo ip address add 10.104.0.4/24 dev eth0; sudo hostname pc4"
+
+[[prepare]]
+machine = "pc5"
+run = "sudo ip link set eth0 up; sudo ip address add 10.105.0.5/24 dev eth0; sudo hostname pc5"

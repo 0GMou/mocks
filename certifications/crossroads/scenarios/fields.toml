@@ -1,0 +1,16 @@
+title = "The two fields"
+introduction = """
+`far` and `near` are in the same two networks, `plain` and `meadow`, which are wider than usual.
+
+In every machine, `sudo serve 8000 /srv/board` publishes the folder `/srv/board` in the port 8000 of all its IPv4 addresses, and `sudo serve 8000 /srv/board <address>` only in that one. `::` means every address, of IPv4 and of IPv6. `sudo serve stop 8000` stops it. `fetch http://<address>:8000/` writes what a page says.
+"""
+lab = "fields"
+variables = ["codes"]
+
+[[prepare]]
+machine = "far"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"
+
+[[prepare]]
+machine = "near"
+run = "mkdir -p /srv/board && echo '{{var.second-code}}' > /srv/board/index.html"

@@ -1,0 +1,13 @@
+[Unit]
+Description=The north goes out through this machine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/sysctl -w net.ipv4.ip_forward=1
+ExecStart=/usr/sbin/iptables -t nat -A POSTROUTING -s {{var.north}} ! -d {{var.north}} -j MASQUERADE
+
+[Install]
+WantedBy=multi-user.target

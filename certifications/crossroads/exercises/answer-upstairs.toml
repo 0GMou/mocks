@@ -1,0 +1,32 @@
+block = "systems"
+title = "Answer from upstairs"
+scenario = "mixed-six"
+order = 3
+minutes = 5
+statement = """
+`stairs` cannot see if `attic` is there, because Windows does not answer to `ping` from outside. Make its firewall let the ping of IPv6 in, without turning it off.
+
+Write below the address that `attic` has in its adapter `upstairs`, without what goes after `%` or `/`. Leave out the one that begins with `fe80`.
+"""
+hints = [
+  "`Get-NetIPAddress -InterfaceAlias upstairs` shows its addresses.",
+  "As administrator: `New-NetFirewallRule -DisplayName 'Ping by IPv6' -Protocol ICMPv6 -IcmpType 128 -Action Allow`.",
+]
+
+[[solve]]
+machine = "attic"
+run = "New-NetFirewallRule -DisplayName 'Ping by IPv6' -Protocol ICMPv6 -IcmpType 128 -Action Allow | Out-Null"
+
+[[objectives]]
+id = "address"
+title = "Address of `attic`"
+accepted = ["{{machine.attic.address}}"]
+
+[[objectives]]
+id = "answer"
+title = "`attic` answers to `stairs`, with its firewall on"
+points = 2
+checks = [
+  { kind = "command", machine = "stairs", run = "ping -6 -c 1 -W 2 {{machine.attic.address}}", retry-seconds = 10 },
+  { kind = "command", machine = "attic", run = "@(Get-NetFirewallProfile | Where-Object { \"$($_.Enabled)\" -ne 'True' }).Count", output-equals = "0" },
+]

@@ -1,0 +1,12 @@
+title = "Two languages"
+introduction = """
+`both` and `guest` are in two networks: `four`, of IPv4, and `six`, of IPv6.
+
+In every machine, `sudo serve 8000 /srv/board` publishes the folder `/srv/board` in the port 8000 of all its IPv4 addresses, and `sudo serve 8000 /srv/board <address>` only in that one. `::` means every address, of IPv4 and of IPv6. `sudo serve stop 8000` stops it. `fetch http://<address>:8000/` writes what a page says.
+"""
+lab = "two-languages"
+variables = ["codes"]
+
+[[prepare]]
+machine = "both"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"

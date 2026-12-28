@@ -1,0 +1,54 @@
+title = "Two inns with pages"
+variables = ["inns"]
+
+[[networks]]
+id = "street"
+cidr = "10.107.0.0/24"
+
+[[machines]]
+id = "inn"
+image = "web"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "street", address = "10.107.0.10" }]
+pages = [
+  { id = "site", title = "The board", port = 8000, path = "/board/today?view=all&order=1" },
+  { id = "panel", title = "The safe", port = "{{var.safe-port}}", scheme = "https" },
+  { id = "kitchen", title = "The kitchen", port = 8100 },
+  { id = "yard", title = "The yard", port = 8200 },
+  { id = "counter", title = "The counter of visits", port = 8300 },
+]
+
+[[machines]]
+id = "stable"
+image = "web"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "street" }]
+pages = [{ id = "site", title = "The stable", port = 8000 }]
+
+[[prepare]]
+machine = "inn"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "inn"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "stable"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "stable"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

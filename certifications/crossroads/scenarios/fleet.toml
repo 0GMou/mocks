@@ -1,0 +1,10 @@
+title = "The fleet"
+introduction = """
+Six machines, from `boat1` to `boat6`, are in the same network.
+"""
+lab = "fleet"
+variables = ["codes"]
+
+[[prepare]]
+machine = "boat1"
+run = "mkdir -p /srv/orders && serve 8000 /srv/orders"

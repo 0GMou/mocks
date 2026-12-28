@@ -1,0 +1,17 @@
+title = "The two lanes"
+introduction = """
+`one`, `two` and `three` are in the network `tight`. `two` and `three` are also in `pair`. In the port 7000 of each machine there is a bell that says its name: `fetch http://<address>:7000/`.
+"""
+lab = "lanes"
+
+[[prepare]]
+machine = "one"
+run = "mkdir -p /srv/bell && echo 'one' > /srv/bell/index.html && serve 7000 /srv/bell"
+
+[[prepare]]
+machine = "two"
+run = "mkdir -p /srv/bell && echo 'two' > /srv/bell/index.html && serve 7000 /srv/bell"
+
+[[prepare]]
+machine = "three"
+run = "mkdir -p /srv/bell && echo 'three' > /srv/bell/index.html && serve 7000 /srv/bell"

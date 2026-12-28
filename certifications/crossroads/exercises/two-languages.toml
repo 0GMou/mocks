@@ -1,0 +1,37 @@
+block = "six"
+title = "Answer in two languages"
+scenario = "two-languages"
+order = 4
+minutes = 5
+statement = """
+Publish the folder `/srv/board` of `both` in the port 8000, so that `guest` reads it in two ways:
+
+- by IPv4, in `http://{{machine.both.address}}:8000/`;
+- by IPv6, in `http://[fd00:91::20]:8000/`.
+
+Write below the address of `guest` in its first card, which is that of the network `four`.
+"""
+hints = ["`::` means every address, of IPv6 and also of IPv4."]
+
+[[solve]]
+machine = "both"
+run = "serve 8000 /srv/board ::"
+
+[[objectives]]
+id = "four"
+title = "`guest` reads it by IPv4"
+checks = [
+  { kind = "port", machine = "both", port = 8000, from = "guest", retry-seconds = 5 },
+  { kind = "command", machine = "guest", run = "fetch http://{{machine.both.address}}:8000/", output-contains = "{{var.code}}" },
+]
+
+[[objectives]]
+id = "six"
+title = "`guest` reads it by IPv6"
+checks = [{ kind = "command", machine = "guest", run = "fetch 'http://[fd00:91::20]:8000/'", output-contains = "{{var.code}}", retry-seconds = 5 }]
+
+[[objectives]]
+id = "guest"
+title = "Address of `guest` in its first card"
+accepted = ["{{machine.guest.address}}"]
+checks = [{ kind = "command", machine = "guest", run = "ip -o -4 address show", output-contains = " {{machine.guest.address}}/24 " }]

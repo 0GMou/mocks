@@ -1,0 +1,49 @@
+title = "A house with two languages"
+
+[[networks]]
+id = "four"
+cidr = "10.91.0.0/24"
+
+[[networks]]
+id = "six"
+cidr = "fd00:91::/64"
+
+[[machines]]
+id = "both"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "four" }, { network = "six", address = "fd00:91::20" }]
+
+[[machines]]
+id = "guest"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "four" }, { network = "six" }]
+
+[[prepare]]
+machine = "both"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "both"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "guest"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "guest"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

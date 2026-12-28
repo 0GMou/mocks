@@ -1,0 +1,40 @@
+block = "cables"
+title = "The bridge in IPv6"
+scenario = "valley"
+order = 2
+minutes = 5
+statement = """
+The same bridge also needs addresses of IPv6. Its range is `{{var.bridge}}`. Give to the first card of each machine, with the length of that range:
+
+- `{{var.west-end}}` in `west`;
+- `{{var.east-end}}` in `east`.
+
+They do not take the place of the addresses of IPv4 that the cards may have.
+"""
+hints = ["`sudo ip address add <address>/64 dev <card>`, and before that the card has to be on: `sudo ip link set <card> up`."]
+
+[[solve]]
+machine = "west"
+run = "card=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2; exit }'); ip link set $card up; ip address add {{var.west-end}}/64 dev $card"
+
+[[solve]]
+machine = "east"
+run = "card=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2; exit }'); ip link set $card up; ip address add {{var.east-end}}/64 dev $card"
+
+[[objectives]]
+id = "west"
+title = "`west` has its address"
+checks = [{ kind = "command", machine = "west", run = "ip -6 address show", output-contains = " {{var.west-end}}/64 " }]
+
+[[objectives]]
+id = "east"
+title = "`east` has its own"
+checks = [{ kind = "command", machine = "east", run = "ip -6 address show", output-contains = " {{var.east-end}}/64 " }]
+
+[[objectives]]
+id = "reach"
+title = "Each one reaches the other"
+checks = [
+  { kind = "command", machine = "west", run = "ping -6 -c 1 -W 2 {{var.east-end}}", retry-seconds = 10 },
+  { kind = "command", machine = "east", run = "ping -6 -c 1 -W 2 {{var.west-end}}", retry-seconds = 10 },
+]

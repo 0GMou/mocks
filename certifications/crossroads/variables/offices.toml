@@ -1,0 +1,8 @@
+[site]
+kind = "integer"
+minimum = 60
+maximum = 69
+
+[hall]
+kind = "choice"
+values = ["192.168.120.0/24", "192.168.140.0/24"]

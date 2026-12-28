@@ -1,0 +1,46 @@
+block = "outside"
+title = "Join the north and the south"
+scenario = "crossing"
+order = 6
+minutes = 10
+statement = """
+`north-inn` has to reach `south-inn`, and the other way round, through `router`. For that:
+
+- `router` has to pass on what is not for it, which Linux does not do until it is told;
+- each inn has to know that the network of the other one is behind `router`.
+
+It is enough that it works now: nothing is restarted before checking it.
+"""
+hints = [
+  "In `router`: `sudo sysctl -w net.ipv4.ip_forward=1`.",
+  "In `north-inn`: `sudo ip route add {{var.south}} via {{var.north-door}}`. In `south-inn` it is the same with the north and its own door.",
+]
+
+[[solve]]
+machine = "router"
+run = "sysctl -w net.ipv4.ip_forward=1"
+
+[[solve]]
+machine = "north-inn"
+run = "ip route replace {{var.south}} via {{var.north-door}}"
+
+[[solve]]
+machine = "south-inn"
+run = "ip route replace {{var.north}} via {{var.south-door}}"
+
+[[objectives]]
+id = "reach"
+title = "Each inn reaches the other one"
+points = 2
+checks = [
+  { kind = "command", machine = "north-inn", run = "ping -c 1 -W 2 {{var.south-inn}}", retry-seconds = 5 },
+  { kind = "command", machine = "south-inn", run = "ping -c 1 -W 2 {{var.north-inn}}", retry-seconds = 5 },
+]
+
+[[objectives]]
+id = "board"
+title = "`north-inn` reads the page of `south-inn`"
+checks = [
+  { kind = "port", machine = "south-inn", port = 8000, from = "north-inn" },
+  { kind = "command", machine = "north-inn", run = "fetch http://{{var.south-inn}}:8000/", output-contains = "{{var.code}}" },
+]

@@ -1,0 +1,21 @@
+title = "A Windows and a Debian in IPv6"
+
+[[networks]]
+id = "upstairs"
+cidr = "fd00:106::/64"
+
+[[machines]]
+id = "attic"
+image = "windows-server"
+cpus = { minimum = 2, ideal = 4 }
+memory-mib = { minimum = 2048, ideal = 4096 }
+disk-gib = 64
+interfaces = [{ network = "upstairs" }]
+
+[[machines]]
+id = "stairs"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "upstairs" }]

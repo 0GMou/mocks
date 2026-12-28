@@ -1,0 +1,33 @@
+block = "systems"
+title = "A page of Windows for Debian"
+scenario = "mixed"
+order = 1
+minutes = 15
+statement = """
+Install the web server of Windows, IIS, in `front-office-01`, and leave in the file `C:\\inetpub\\wwwroot\\index.html` a page that says `{{var.code}}`.
+
+`cart` has to read it in `http://{{machine.front-office-01.address}}/`, and you, with the button of the machine.
+"""
+hints = ["As administrator: `Install-WindowsFeature Web-Server`. It does not need internet.", "`Set-Content C:\\inetpub\\wwwroot\\index.html '<h1>{{var.code}}</h1>'`"]
+
+[[solve]]
+machine = "front-office-01"
+run = "$ErrorActionPreference = 'Stop'; Install-WindowsFeature Web-Server | Out-Null; Set-Content C:\\inetpub\\wwwroot\\index.html '<h1>{{var.code}}</h1>'"
+timeout-seconds = 900
+
+[[objectives]]
+id = "server"
+title = "The web server is on, and starts with the system"
+checks = [
+  { kind = "service", machine = "front-office-01", name = "W3SVC", running = true, enabled = true },
+  { kind = "port", machine = "front-office-01", port = 80 },
+]
+
+[[objectives]]
+id = "read"
+title = "`cart` reads the page"
+points = 2
+checks = [
+  { kind = "port", machine = "front-office-01", port = 80, from = "cart", retry-seconds = 10 },
+  { kind = "command", machine = "cart", run = "curl -s http://{{machine.front-office-01.address}}/", output-contains = "{{var.code}}" },
+]

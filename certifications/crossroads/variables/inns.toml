@@ -1,0 +1,4 @@
+[safe-port]
+kind = "integer"
+minimum = 8400
+maximum = 8499

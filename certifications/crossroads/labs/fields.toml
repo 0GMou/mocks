@@ -1,0 +1,50 @@
+title = "Two wide fields"
+variables = ["fields"]
+
+[[networks]]
+id = "plain"
+cidr = "10.90.0.0/16"
+
+[[networks]]
+id = "meadow"
+cidr = "{{var.meadow}}"
+
+[[machines]]
+id = "far"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "plain", address = "10.90.200.7" }, { network = "meadow", address = "{{var.far-gate}}" }]
+
+[[machines]]
+id = "near"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "plain" }, { network = "meadow", address = "{{var.near-gate}}" }]
+
+[[prepare]]
+machine = "far"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "far"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "near"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "near"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

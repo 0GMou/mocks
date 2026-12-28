@@ -1,0 +1,9 @@
+[Unit]
+Description=Pages of the inn
+
+[Service]
+ExecStart=/usr/bin/env python3 /usr/local/bin/inn /etc/inn.toml
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

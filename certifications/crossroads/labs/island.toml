@@ -1,0 +1,50 @@
+title = "An island"
+
+[[networks]]
+id = "bay"
+cidr = "10.101.0.0/24"
+
+# Nobody is in it.
+[[networks]]
+id = "spare"
+cidr = "10.102.0.0/24"
+
+[[machines]]
+id = "port"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "bay" }]
+
+# It has no network, and still it can be entered and checked.
+[[machines]]
+id = "island"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+
+[[prepare]]
+machine = "port"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "port"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "island"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "island"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

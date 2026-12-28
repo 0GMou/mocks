@@ -1,0 +1,52 @@
+block = "ranges"
+title = "Who lives in a narrow lane"
+scenario = "lanes"
+order = 5
+minutes = 10
+statement = """
+The network `tight` is `192.168.60.8/29`, with room for six machines, and it has three. The network `pair` is `192.168.61.4/30`, with room for two, and it has two.
+
+- Write below the address of each machine in `tight`.
+- Write in the file `/srv/neighbour` of `two` the address that `three` has in `pair`.
+"""
+hints = ["`two` can find it without entering `three`: in a `/30` there are only two addresses, and one of them is its own."]
+
+[[solve]]
+machine = "two"
+run = "own=$(ip -o -4 address show | awk '{ print $4 }' | grep '^192.168.61.'); [ \"$own\" = 192.168.61.5/30 ] && echo 192.168.61.6 > /srv/neighbour || echo 192.168.61.5 > /srv/neighbour"
+
+[[objectives]]
+id = "one"
+title = "Address of `one` in `tight`"
+accepted = ["{{machine.one.address}}"]
+checks = [
+  { kind = "command", machine = "one", run = "ip -o -4 address show", output-contains = " {{machine.one.address}}/29 " },
+  { kind = "port", machine = "one", port = 7000, from = "two" },
+]
+
+[[objectives]]
+id = "two"
+title = "Address of `two` in `tight`"
+accepted = ["{{machine.two.address}}"]
+checks = [
+  { kind = "command", machine = "two", run = "ip -o -4 address show", output-contains = " {{machine.two.address}}/29 " },
+  { kind = "port", machine = "two", port = 7000, from = "three" },
+]
+
+[[objectives]]
+id = "three"
+title = "Address of `three` in `tight`"
+accepted = ["{{machine.three.address}}"]
+checks = [
+  { kind = "command", machine = "three", run = "ip -o -4 address show", output-contains = " {{machine.three.address}}/29 " },
+  { kind = "port", machine = "three", port = 7000, from = "one" },
+]
+
+[[objectives]]
+id = "neighbour"
+title = "`two` knows the address of `three` in `pair`"
+points = 2
+checks = [
+  { kind = "file", machine = "two", path = "/srv/neighbour", matches = '^192\.168\.61\.[56]\s*$' },
+  { kind = "command", machine = "two", run = "fetch \"http://$(cat /srv/neighbour):7000/\"", output-equals = "three" },
+]

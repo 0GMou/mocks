@@ -1,0 +1,26 @@
+block = "outside"
+title = "Try every door"
+scenario = "offices"
+order = 1
+minutes = 5
+level = "easy"
+statement = """
+No network of this lab has internet. Try these four doors from `front-office-01`, each one with `fetch`, and write what the only one that opens says.
+
+- `http://1.1.1.1/`
+- `http://9.9.9.9/`
+- `http://8.8.8.8/`
+- `http://{{machine.archive.address}}:8000/`
+"""
+
+[[objectives]]
+id = "open"
+title = "What the page that opens says"
+accepted = ["{{var.code}}"]
+checks = [
+  { kind = "command", machine = "front-office-01", run = "fetch http://{{machine.archive.address}}:8000/", output-contains = "{{var.code}}" },
+  { kind = "command", machine = "front-office-01", run = "fetch http://1.1.1.1/", exit-code = 1 },
+  { kind = "command", machine = "front-office-01", run = "fetch http://9.9.9.9/", exit-code = 1 },
+  { kind = "command", machine = "archive", run = "fetch http://1.1.1.1/", exit-code = 1 },
+]
+advice = "If one of the first three has opened, the lab has a way out that it should not have."

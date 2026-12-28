@@ -1,0 +1,13 @@
+title = "Between two cables"
+introduction = """
+`middle` has two cards and a cable in each one. The first one goes to `left`, which is `10.98.1.2/24`, and the second one to `right`, which is `10.98.2.2/24`.
+"""
+lab = "between"
+
+[[prepare]]
+machine = "left"
+run = "card=$(ls /sys/class/net | grep -v '^lo$' | head -n 1); ip link set $card up; ip address add 10.98.1.2/24 dev $card"
+
+[[prepare]]
+machine = "right"
+run = "card=$(ls /sys/class/net | grep -v '^lo$' | head -n 1); ip link set $card up; ip address add 10.98.2.2/24 dev $card"

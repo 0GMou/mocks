@@ -1,0 +1,5 @@
+title = "Two systems in IPv6"
+introduction = """
+`attic` has Windows, and `stairs` has Debian. Both are in the network `upstairs`, which is only of IPv6.
+"""
+lab = "mixed-six"

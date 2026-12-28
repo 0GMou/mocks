@@ -1,0 +1,21 @@
+title = "The crossing"
+introduction = """
+`router` is in four networks: `outside`, which has internet, `north`, `south` and `east`. `north-inn` is only in `north`, and `south-inn` only in `south`. Neither of the two inns knows any way out of its network.
+
+| Machine | Network | Address |
+| --- | --- | --- |
+| `north-inn` | `north`, {{var.north}} | `{{var.north-inn}}` |
+| `router` | `north`, {{var.north}} | `{{var.north-door}}` |
+| `router` | `south`, {{var.south}} | `{{var.south-door}}` |
+| `south-inn` | `south`, {{var.south}} | `{{var.south-inn}}` |
+"""
+lab = "crossing"
+variables = ["codes"]
+
+[[prepare]]
+machine = "south-inn"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"
+
+[[prepare]]
+machine = "south-inn"
+run = "serve 8000 /srv/board"

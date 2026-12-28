@@ -1,0 +1,21 @@
+block = "outside"
+title = "Ask an imitated provider"
+scenario = "provider"
+order = 2
+minutes = 5
+level = "easy"
+statement = """
+Enter `visitor` and read the page of `http://8.8.8.8:8053/`. Write below what it says.
+
+Your own computer still reaches the real `8.8.8.8`: this one is only for the machines of this lab.
+"""
+
+[[objectives]]
+id = "said"
+title = "What `8.8.8.8` says in this lab"
+accepted = ["{{var.code}}"]
+checks = [
+  { kind = "command", machine = "resolver", run = "ip -o -4 address show", output-contains = " 8.8.8.8/24 " },
+  { kind = "command", machine = "visitor", run = "ip -o -4 address show", output-contains = " {{machine.visitor.address}}/24 " },
+  { kind = "command", machine = "visitor", run = "fetch http://8.8.8.8:8053/", output-contains = "{{var.code}}" },
+]

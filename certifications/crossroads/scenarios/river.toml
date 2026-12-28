@@ -1,0 +1,14 @@
+title = "The river"
+introduction = """
+`ferry` and `quay` are in the network `river`, which has internet. `fetch http://<address>/` writes what a page says.
+"""
+lab = "river"
+variables = ["codes"]
+
+[[prepare]]
+machine = "quay"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"
+
+[[prepare]]
+machine = "quay"
+run = "serve 8000 /srv/board"

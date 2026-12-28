@@ -1,0 +1,35 @@
+block = "ranges"
+title = "Know a neighbour by its name"
+scenario = "offices"
+order = 4
+minutes = 5
+statement = """
+`archive` does not know which address `front-office-01` has. It is in its file `/srv/neighbours.txt`, next to its hardware address.
+
+- Add to `/etc/hosts` of `archive` what is missing for the name `front-office-01` to lead to that address.
+- Write below the hardware address that the file says.
+"""
+hints = ["The last line of the file already has the form of those of `/etc/hosts`.", "`grep front-office-01 /srv/neighbours.txt | sudo tee -a /etc/hosts` copies it."]
+
+[[prepare]]
+machine = "archive"
+file = "files/neighbours.txt"
+to = "/srv/neighbours.txt"
+substitute = true
+
+[[solve]]
+machine = "archive"
+run = "grep front-office-01 /srv/neighbours.txt >> /etc/hosts"
+
+[[objectives]]
+id = "name"
+title = "The name leads to its address"
+checks = [
+  { kind = "file", machine = "archive", path = "/etc/hosts", matches = '(?m)^\s*{{machine.front-office-01.address}}\s+([^#\n]+\s)?front-office-01(\s|$)' },
+  { kind = "command", machine = "archive", run = "getent hosts front-office-01", output-contains = "{{machine.front-office-01.address}}" },
+]
+
+[[objectives]]
+id = "hardware"
+title = "Hardware address of `front-office-01`"
+accepted = ["{{machine.front-office-01.mac}}"]

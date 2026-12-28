@@ -1,0 +1,33 @@
+block = "cables"
+title = "Tell two cables apart"
+scenario = "between"
+order = 3
+minutes = 5
+statement = """
+Give an address to each card of `middle`, so that it reaches the machine at the other end of its cable:
+
+- `10.98.1.1/24` to the first card, which goes to `left`;
+- `10.98.2.1/24` to the second one, which goes to `right`.
+
+Then write in the file `/srv/first` of `middle` the name of the first card.
+"""
+hints = ["The cards are in the order of `ip link`, without counting `lo`.", "A card without address is usually off: `sudo ip link set <card> up`."]
+
+[[solve]]
+machine = "middle"
+run = "set -- $(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2 }'); ip link set $1 up; ip link set $2 up; ip address add 10.98.1.1/24 dev $1; ip address add 10.98.2.1/24 dev $2; echo $1 > /srv/first"
+
+[[objectives]]
+id = "left"
+title = "`middle` reaches `left`"
+checks = [{ kind = "command", machine = "middle", run = "ping -c 1 -W 2 10.98.1.2", retry-seconds = 5 }]
+
+[[objectives]]
+id = "right"
+title = "`middle` reaches `right`"
+checks = [{ kind = "command", machine = "middle", run = "ping -c 1 -W 2 10.98.2.2", retry-seconds = 5 }]
+
+[[objectives]]
+id = "first"
+title = "`/srv/first` has the name of the first card, which goes to `left`"
+checks = [{ kind = "script", machine = "middle", script = "scripts/first-card.sh" }]

@@ -1,0 +1,12 @@
+[Unit]
+Description=What is not in this network goes through the router
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/ip route replace default via {{var.north-door}}
+
+[Install]
+WantedBy=multi-user.target

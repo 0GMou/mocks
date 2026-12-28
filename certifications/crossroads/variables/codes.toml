@@ -1,0 +1,19 @@
+# What a learner copies from one place to another.
+[code]
+kind = "string"
+length = 8
+distinct-from = ["second-code", "third-code", "fourth-code"]
+
+[second-code]
+kind = "string"
+length = 8
+distinct-from = ["third-code", "fourth-code"]
+
+[third-code]
+kind = "string"
+length = 8
+distinct-from = ["fourth-code"]
+
+[fourth-code]
+kind = "string"
+length = 8

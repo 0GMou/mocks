@@ -1,0 +1,62 @@
+block = "crowd"
+title = "One order for the whole fleet"
+scenario = "fleet"
+order = 3
+minutes = 10
+level = "hard"
+statement = """
+Write in `boat1` the script `/srv/orders/anchor.sh`. When another boat runs it as administrator, it has to leave in it the file `/srv/anchor` with one line: the name of that boat, a space and `{{var.second-code}}`. In `boat4` it is `boat4 {{var.second-code}}`.
+
+`boat1` already publishes the folder `/srv/orders` in its port 8000. To check it, the other five are left as they were at the beginning, and each one asks for the order and runs it. So what you do in them by hand does not count.
+"""
+hints = ["To try it, in another boat: `fetch http://{{machine.boat1.address}}:8000/anchor.sh | sudo sh`."]
+clean = ["boat2", "boat3", "boat4", "boat5", "boat6"]
+
+[[solve]]
+machine = "boat1"
+run = "echo 'echo \"$(hostname) {{var.second-code}}\" > /srv/anchor' > /srv/orders/anchor.sh"
+
+[[apply]]
+machine = "boat2"
+script = "scripts/obey.sh"
+
+[[apply]]
+machine = "boat3"
+script = "scripts/obey.sh"
+
+[[apply]]
+machine = "boat4"
+script = "scripts/obey.sh"
+
+[[apply]]
+machine = "boat5"
+script = "scripts/obey.sh"
+
+[[apply]]
+machine = "boat6"
+script = "scripts/obey.sh"
+
+[[objectives]]
+id = "boat2"
+title = "`boat2` has dropped its anchor"
+checks = [{ kind = "command", machine = "boat2", run = "cat /srv/anchor", output-equals = "boat2 {{var.second-code}}" }]
+
+[[objectives]]
+id = "boat3"
+title = "`boat3` has dropped its anchor"
+checks = [{ kind = "command", machine = "boat3", run = "cat /srv/anchor", output-equals = "boat3 {{var.second-code}}" }]
+
+[[objectives]]
+id = "boat4"
+title = "`boat4` has dropped its anchor"
+checks = [{ kind = "command", machine = "boat4", run = "cat /srv/anchor", output-equals = "boat4 {{var.second-code}}" }]
+
+[[objectives]]
+id = "boat5"
+title = "`boat5` has dropped its anchor"
+checks = [{ kind = "command", machine = "boat5", run = "cat /srv/anchor", output-equals = "boat5 {{var.second-code}}" }]
+
+[[objectives]]
+id = "boat6"
+title = "`boat6` has dropped its anchor"
+checks = [{ kind = "command", machine = "boat6", run = "cat /srv/anchor", output-equals = "boat6 {{var.second-code}}" }]

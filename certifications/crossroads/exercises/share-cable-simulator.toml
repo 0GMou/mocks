@@ -1,0 +1,39 @@
+block = "cables"
+title = "Three on the same cable, in the simulator"
+scenario = "table-simulator"
+order = 5
+minutes = 5
+statement = """
+Turn on the card `eth0` of the three computers and give it an address, so that each one reaches the other two:
+
+- `10.99.0.1/24` in `pc1`;
+- `10.99.0.2/24` in `pc2`;
+- `10.99.0.3/24` in `pc3`.
+"""
+hints = ["`sudo ip link set eth0 up`, and then `sudo ip address add 10.99.0.1/24 dev eth0`."]
+
+[[solve]]
+machine = "pc1"
+run = "sudo ip link set eth0 up; sudo ip address add 10.99.0.1/24 dev eth0"
+
+[[solve]]
+machine = "pc2"
+run = "sudo ip link set eth0 up; sudo ip address add 10.99.0.2/24 dev eth0"
+
+[[solve]]
+machine = "pc3"
+run = "sudo ip link set eth0 up; sudo ip address add 10.99.0.3/24 dev eth0"
+
+[[objectives]]
+id = "pair"
+title = "`pc1` reaches `pc2`"
+checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.99.0.2", output-contains = "1 packets received", retry-seconds = 10 }]
+
+[[objectives]]
+id = "third"
+title = "`pc3` reaches the other two"
+points = 2
+checks = [
+  { kind = "command", machine = "pc3", run = "ping -c 1 -W 2 10.99.0.1", output-contains = "1 packets received", retry-seconds = 10 },
+  { kind = "command", machine = "pc3", run = "ping -c 1 -W 2 10.99.0.2", output-contains = "1 packets received", retry-seconds = 10 },
+]

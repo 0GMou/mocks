@@ -1,0 +1,33 @@
+title = "One machine between two cables"
+
+[[networks]]
+id = "left-cable"
+kind = "link"
+
+[[networks]]
+id = "right-cable"
+kind = "link"
+
+[[machines]]
+id = "middle"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "left-cable" }, { network = "right-cable" }]
+
+[[machines]]
+id = "left"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "left-cable" }]
+
+[[machines]]
+id = "right"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "right-cable" }]

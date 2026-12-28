@@ -1,0 +1,24 @@
+block = "pages"
+title = "Close the kitchen to the street"
+scenario = "inns"
+order = 3
+minutes = 5
+statement = """
+`The kitchen`, of `inn`, answers to the whole network in the port 8100, and it is only for whoever is inside. Publish the folder `/srv/kitchen` in the same port, but only in `127.0.0.1`.
+
+Then `stable` does not reach it, and its button still opens it, because the application asks for it inside the machine.
+"""
+
+[[solve]]
+machine = "inn"
+run = "serve 8100 /srv/kitchen 127.0.0.1"
+
+[[objectives]]
+id = "closed"
+title = "`stable` does not reach the kitchen, which is still on"
+points = 2
+checks = [
+  { kind = "port", machine = "inn", port = 8100, from = "stable", open = false },
+  { kind = "port", machine = "inn", port = 8100, retry-seconds = 5 },
+  { kind = "command", machine = "inn", run = "fetch http://127.0.0.1:8100/", output-contains = "The soup is ready" },
+]

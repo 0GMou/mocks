@@ -1,0 +1,41 @@
+standard = "1.0"
+id = "crossroads"
+version = "1.0.0"
+language = "en"
+title = "The crossroads of Ambra"
+description = "Networks of every kind: small, wide, in IPv6, joined by cables or with a way out, and the pages that the machines serve."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+authors = ["Crossroads of Ambra"]
+report = "https://github.com/0GMou/mocks/issues"
+
+[[blocks]]
+id = "ranges"
+title = "Ranges and names"
+description = "Which address each machine has, and in which network."
+
+[[blocks]]
+id = "six"
+title = "IPv6"
+
+[[blocks]]
+id = "outside"
+title = "The way out"
+description = "What reaches the internet, and what must not."
+
+[[blocks]]
+id = "cables"
+title = "Cables"
+description = "Networks where nobody gives the addresses."
+
+[[blocks]]
+id = "crowd"
+title = "Alone and in a crowd"
+
+[[blocks]]
+id = "pages"
+title = "Pages of the machines"
+
+[[blocks]]
+id = "systems"
+title = "Other systems"

@@ -1,0 +1,29 @@
+block = "six"
+title = "Read addresses of IPv6"
+scenario = "coast"
+order = 1
+minutes = 5
+level = "easy"
+statement = """
+`boat` is in two networks of IPv6. In `sea`, whose range is `fd00:44::/64`, and in `bay`, whose range changes each time.
+
+Look at it with `ip -6 address`, and write what is asked below in the same way in which it is written there, without the length. Leave out the addresses that begin with `fe80`: every card has one, and it is only for its own cable.
+"""
+
+[[objectives]]
+id = "bay"
+title = "Address of `boat` in `bay`"
+accepted = ["{{machine.boat.address}}"]
+checks = [
+  { kind = "command", machine = "boat", run = "ip -6 -o address show", output-contains = " {{machine.boat.address}}/64 " },
+  { kind = "command", machine = "boat", run = "ip -6 -o address show", output-matches = ' fd00:44::[0-9a-f:]+/64 ' },
+]
+
+[[objectives]]
+id = "lamp"
+title = "Address of `lighthouse` in `bay`"
+accepted = ["{{var.lamp}}"]
+checks = [
+  { kind = "command", machine = "lighthouse", run = "ip -6 -o address show", output-contains = " {{var.lamp}}/64 " },
+  { kind = "command", machine = "lighthouse", run = "ip -6 -o address show", output-contains = " fd00:44::10/64 " },
+]

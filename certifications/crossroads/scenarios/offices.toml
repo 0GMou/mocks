@@ -1,0 +1,16 @@
+title = "The two offices"
+introduction = """
+`front-office-01` is in two networks, `back-office` and `hall`. `archive` is only in `back-office`.
+
+In every machine, `sudo serve 8000 /srv/board` publishes the folder `/srv/board` in the port 8000 of all its IPv4 addresses, and `sudo serve 8000 /srv/board <address>` only in that one. `::` means every address, of IPv4 and of IPv6. `sudo serve stop 8000` stops it. `fetch http://<address>:8000/` writes what a page says.
+"""
+lab = "offices"
+variables = ["codes"]
+
+[[prepare]]
+machine = "archive"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"
+
+[[prepare]]
+machine = "archive"
+run = "serve 8000 /srv/board"

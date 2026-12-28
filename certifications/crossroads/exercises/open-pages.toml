@@ -1,0 +1,39 @@
+block = "pages"
+title = "Open every page"
+scenario = "inns"
+order = 1
+minutes = 10
+level = "easy"
+statement = """
+Each page says a word. Open these three with their buttons, without closing any, and write the word of each one:
+
+- `The board`, of `inn`. It only shows it if the address arrives whole, `/board/today?view=all&order=1`.
+- `The safe`, of `inn`, which goes by HTTPS. The browser warns that it does not know its certificate, because the machine has made it itself.
+- `The stable`, of `stable`, which uses the same port as the board.
+
+`The yard`, of `inn`, does not open with its button. It only listens in the address of the network, `{{machine.inn.address}}`, and not in `127.0.0.1`. Read it from `stable`: `fetch http://{{machine.inn.address}}:8200/`.
+"""
+
+[[objectives]]
+id = "board"
+title = "Word of the board"
+accepted = ["{{var.code}}"]
+
+[[objectives]]
+id = "safe"
+title = "Word of the safe"
+accepted = ["{{var.second-code}}"]
+
+[[objectives]]
+id = "stable"
+title = "Word of the stable"
+accepted = ["{{var.third-code}}"]
+
+[[objectives]]
+id = "yard"
+title = "Word of the yard"
+accepted = ["{{var.fourth-code}}"]
+checks = [
+  { kind = "command", machine = "stable", run = "fetch http://{{machine.inn.address}}:8200/", output-contains = "{{var.fourth-code}}" },
+  { kind = "command", machine = "inn", run = "fetch http://127.0.0.1:8200/", exit-code = 1 },
+]

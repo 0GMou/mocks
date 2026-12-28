@@ -1,0 +1,24 @@
+block = "crowd"
+title = "A message for the island"
+scenario = "island"
+order = 1
+minutes = 5
+level = "easy"
+statement = """
+The page `http://{{machine.port.address}}:8000/`, which `port` publishes, has a message for `island`. No network goes there, so nothing can be sent to it.
+
+Read it in `port`, carry it yourself, and leave it in the file `/srv/message` of `island`.
+"""
+hints = ["You enter `island` as any other machine. Its network has nothing to do with it."]
+
+[[objectives]]
+id = "message"
+title = "The message is in `island`, and it has not arrived by the network"
+checks = [
+  { kind = "file", machine = "island", path = "/srv/message", contains = "{{var.code}}" },
+  { kind = "command", machine = "island", run = "fetch http://{{machine.port.address}}:8000/", exit-code = 1 },
+]
+
+[[solve]]
+machine = "island"
+run = "echo {{var.code}} > /srv/message"

@@ -1,0 +1,34 @@
+title = "A shared cable"
+
+# Neither has two ends: one joins three machines, and the other has only one.
+[[networks]]
+id = "table"
+kind = "link"
+
+[[networks]]
+id = "loose"
+kind = "link"
+
+[[machines]]
+id = "salt"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "table" }]
+
+[[machines]]
+id = "pepper"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "table" }]
+
+[[machines]]
+id = "mustard"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "table" }, { network = "loose" }]

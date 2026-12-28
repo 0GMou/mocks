@@ -1,0 +1,47 @@
+title = "The old bridge"
+
+# The standard advises against this range in a network with internet. It is here to see what happens.
+[[networks]]
+id = "river"
+cidr = "172.17.0.0/24"
+internet = true
+
+[[machines]]
+id = "ferry"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "river", address = "172.17.0.10" }]
+
+[[machines]]
+id = "quay"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "river" }]
+
+[[prepare]]
+machine = "ferry"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "ferry"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "quay"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "quay"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
