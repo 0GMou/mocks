@@ -464,13 +464,13 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "5f12b1ea29d7e8a08d92eb01a66705b80caa3d185d3d6d037eb7a44c817fcaf2",
-          "size": 827
+          "sha256": "c652061831a18fd183c457fa687346d7f8e6cd3aedd767dc0ac415568e63dcd5",
+          "size": 838
         },
         {
           "path": "images/switch.toml",
-          "sha256": "27c640de3798cfe3840dbf86efe9c2c4bc14737b1ca9708fd0687faf1e3fd283",
-          "size": 833
+          "sha256": "87075e19999bcd400ed66b4ba628cdfb21173ee4dce5b4f9213e5cd1a201e02b",
+          "size": 844
         },
         {
           "path": "labs/floor.toml",
