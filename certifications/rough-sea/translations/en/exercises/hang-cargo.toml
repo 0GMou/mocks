@@ -1,0 +1,8 @@
+title = "Hanging the cargo with the crane already up"
+statement = """
+The crane is up: you did it or, if you skipped that exercise, the application did.
+
+Hang the cargo: write `colgada` in `/srv/carga`. The crane must still be up.
+"""
+solution = "`echo colgada | sudo tee /srv/carga`"
+objectives.hung.title = "The cargo hangs from the crane"

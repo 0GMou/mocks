@@ -1,0 +1,8 @@
+title = "Un barco en el muelle"
+
+[[machines]]
+id = "cutter"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 8

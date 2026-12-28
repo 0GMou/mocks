@@ -1,0 +1,8 @@
+title = "Una ballena de 4 TB"
+
+[[machines]]
+id = "whale"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 4194304, ideal = 4194304 }
+disk-gib = 8

@@ -1,0 +1,9 @@
+title = "Una balsa que quiere el mar entero"
+introduction = "`raft` pide de 1 a 256 procesadores, y de 512 MiB a 1 TB de memoria. Dentro, la orden `bodega` dice cuánta memoria tiene, en MiB."
+lab = "open-sea"
+
+[[prepare]]
+machine = "raft"
+file = "files/bodega"
+to = "/usr/local/bin/bodega"
+mode = "0755"

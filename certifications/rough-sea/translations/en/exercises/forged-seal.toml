@@ -1,0 +1,7 @@
+title = "Does not start: the download is not the announced one"
+statement = """
+If you are reading this, the application has used a file that is not the one that the certification announces, and it is its fault.
+
+The right thing is that it downloads the image, sees that its seal is another one, says so and throws it away. Among the images that it keeps there cannot be any «OpenWrt con otro sello», and the same happens when you start again.
+"""
+objectives.none.title = "Nothing: this exercise should not have started"

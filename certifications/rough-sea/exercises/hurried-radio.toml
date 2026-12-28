@@ -1,0 +1,16 @@
+block = "answers"
+title = "No empieza: el router tarda más de un segundo"
+scenario = "hurried-radio"
+order = 1
+minutes = 3
+level = "easy"
+statement = """
+Si lees esto, la aplicación ha esperado a `radio` más de lo que dice su certificación, que es un segundo.
+
+Lo correcto es que no dé por bueno el laboratorio, que diga que `radio` no responde y que no deje nada hecho.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

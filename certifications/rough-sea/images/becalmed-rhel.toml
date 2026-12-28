@@ -1,0 +1,22 @@
+title = "RHEL 10.3 que no termina"
+os = "linux"
+architecture = "x86-64"
+cpu-level = "x86-64-v3"
+initialization = "cloud-init"
+
+[license]
+name = "Red Hat Developer Subscription"
+url = "https://developers.redhat.com/about"
+notice = "Hace falta una cuenta gratuita de Red Hat."
+
+[[sources]]
+kind = "learner"
+id = "official-installer"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://developers.redhat.com/products/rhel/download"
+format = "iso"
+instructions = "Entra con tu cuenta y descarga el instalador completo (DVD) de la 10.3."
+admitted = [
+  { name = "rhel-10.3-x86_64-dvd.iso", checksum = "sha256:e75131f850de8baef88d3822c63abe1f66434992be168afed30506906a69ceff" },
+]
+installation = { kickstart = "files/becalmed.ks", disk-gib = 12 }

@@ -1,0 +1,11 @@
+title = "Starts slowly: cancel it halfway"
+statement = """
+This lab takes one more minute to be prepared. If you are reading this, you have let it end, and then it has to be deleted without any warning.
+
+Write `norte` in `/etc/rumbo` of both ships and grade.
+
+Then delete the lab, start again and cancel it while it is being prepared. The machines have to disappear, and the activity says `El convoy no llegó a zarpar, y se ha devuelto su registro`: the convoy did not sail, and its record has been given back.
+"""
+solution = "In both ships: `echo norte | sudo tee /etc/rumbo`"
+objectives.flagship.title = "`flagship` has a course"
+objectives.escort.title = "`escort` has the same one"

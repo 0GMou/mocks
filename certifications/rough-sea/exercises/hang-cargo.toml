@@ -1,0 +1,24 @@
+block = "manoeuvres"
+title = "Colgar la carga con la grúa ya levantada"
+scenario = "crane"
+order = 10
+minutes = 3
+level = "easy"
+requires = ["raise-crane"]
+statement = """
+La grúa está levantada: lo has hecho tú o, si te has saltado ese ejercicio, la aplicación.
+
+Cuelga la carga: escribe `colgada` en `/srv/carga`. La grúa tiene que seguir arriba.
+"""
+solution = "`echo colgada | sudo tee /srv/carga`"
+
+[[solve]]
+run = "echo colgada > /srv/carga"
+
+[[objectives]]
+id = "hung"
+title = "La carga cuelga de la grúa"
+checks = [
+  { kind = "file", path = "/srv/carga", matches = '^colgada\s*$' },
+  { kind = "file", path = "/srv/grua", matches = '^arriba\s*$' },
+]

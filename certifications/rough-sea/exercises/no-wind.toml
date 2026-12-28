@@ -1,0 +1,22 @@
+block = "manoeuvres"
+title = "Falla: no hay viento"
+scenario = "dock"
+order = 1
+minutes = 2
+level = "easy"
+statement = """
+Si lees esto, la aplicación ha dado por buena una preparación que falló, y el fallo es suyo.
+
+Lo correcto es que diga que ha fallado un paso en `cutter`, con el código 3 y el texto `No hay viento`, que no deje corregir y que la máquina quede como estaba.
+"""
+
+[[prepare]]
+run = "touch /srv/vela"
+
+[[prepare]]
+run = "echo 'No hay viento' >&2; exit 3"
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

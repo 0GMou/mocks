@@ -1,0 +1,16 @@
+block = "supplies"
+title = "No empieza: la instalación falla al final"
+scenario = "leaky-hull"
+order = 3
+minutes = 30
+level = "easy"
+statement = """
+Si lees esto, la aplicación ha usado un sistema que no se instaló bien, y el fallo es suyo.
+
+Lo correcto es que instale el sistema, que la instalación falle cuando ya parecía hecha, que lo diga y que tire el disco. Puede probar una segunda vez por su cuenta. En su registro se lee `Hay una vía de agua`.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

@@ -1,0 +1,12 @@
+title = "Starts: naming the buoy"
+statement = """
+Before this one, open the two exercises that fail in `buoy`, «The buoy does not understand the order» and «The buoy takes too long». The first one manages to create `/root/niebla` before it fails, and the application has to undo it.
+
+See that this file is not there, and use `uci` to make `sirena` the name of the router. It has to be saved.
+"""
+solution = """
+    ls /root
+    uci set system.@system[0].hostname=sirena
+    uci commit system
+"""
+objectives.name.title = "It has the name that was asked for, it is saved and nothing is left of what failed"

@@ -1,0 +1,19 @@
+title = "Un amarre prestado"
+
+[[machines]]
+id = "ferry"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 8
+
+[[prepare]]
+run = "mkdir -p /etc/amarre"
+
+[[prepare]]
+file = "files/hundir"
+to = "/usr/local/sbin/hundir"
+mode = "0755"
+
+[[release]]
+run = "[ -e /etc/amarre/devuelto ] || { echo 'Nadie ha devuelto el amarre' >&2; exit 4; }"

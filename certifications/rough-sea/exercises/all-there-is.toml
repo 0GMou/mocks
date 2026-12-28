@@ -1,0 +1,34 @@
+block = "load"
+title = "Empieza: quiere más de lo que hay"
+scenario = "open-sea"
+order = 5
+minutes = 5
+level = "easy"
+statement = """
+Ningún equipo tiene lo que `raft` querría, así que recibe lo que hay, y eso no es un error. En una nube recibe solo lo que necesita, porque se paga.
+
+Escribe un número en cada archivo:
+
+- en `/etc/remos`, los procesadores que tiene;
+- en `/etc/lastre`, su memoria, como la dice `bodega`.
+
+Compáralos con los de tu equipo. Si abres o cierras otro laboratorio, su memoria puede cambiar: escríbela justo antes de corregir.
+"""
+hints = ["La orden `nproc` dice cuántos procesadores hay."]
+solution = """
+    nproc | sudo tee /etc/remos
+    bodega | sudo tee /etc/lastre
+"""
+
+[[solve]]
+run = "nproc > /etc/remos; /usr/local/bin/bodega > /etc/lastre"
+
+[[objectives]]
+id = "processors"
+title = "`/etc/remos` dice cuántos procesadores tiene"
+checks = [{ kind = "command", run = '[ "$(cat /etc/remos)" = "$(nproc)" ]' }]
+
+[[objectives]]
+id = "memory"
+title = "`/etc/lastre` dice cuánta memoria tiene"
+checks = [{ use = "memory", with = { machine = "raft", path = "/etc/lastre" } }]

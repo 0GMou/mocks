@@ -1,0 +1,8 @@
+title = "Una boya"
+
+[[machines]]
+id = "buoy"
+image = "openwrt"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 256 }
+disk-gib = 1

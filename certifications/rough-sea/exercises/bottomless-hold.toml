@@ -1,0 +1,16 @@
+block = "load"
+title = "No empieza: necesita un disco de 64 TB"
+scenario = "bottomless-hold"
+order = 3
+minutes = 1
+level = "easy"
+statement = """
+Si lees esto, la aplicación ha empezado un laboratorio que no cabe en tu equipo, y el fallo es suyo.
+
+Lo correcto es que no empiece, que diga que falta espacio en el disco, cuánto hace falta (64 TB) y cuánto hay, y que no deje nada hecho.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

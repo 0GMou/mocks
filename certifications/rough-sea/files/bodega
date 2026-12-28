@@ -1,0 +1,8 @@
+#!/bin/sh
+# Says how much memory this machine has, in MiB. In a container that is its limit, because the rest of what
+# it sees is of the whole computer.
+limit=$(cat /sys/fs/cgroup/memory.max 2> /dev/null)
+case $limit in
+  "" | max) awk '/^MemTotal:/ { print int($2 / 1024) }' /proc/meminfo ;;
+  *) echo $((limit / 1048576)) ;;
+esac

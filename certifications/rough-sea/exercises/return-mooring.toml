@@ -1,0 +1,24 @@
+block = "return"
+title = "Devolver el amarre antes de irse"
+scenario = "mooring"
+order = 1
+minutes = 10
+level = "easy"
+statement = """
+`ferry` tiene un amarre prestado. Antes de borrar las máquinas, la aplicación mira si lo has devuelto.
+
+Crea el archivo `/etc/amarre/devuelto` y corrige. Después, borra el laboratorio de estas tres formas, y empieza el ejercicio otra vez entre una y otra:
+
+1. Con el archivo creado: el laboratorio desaparece sin avisos.
+2. Sin crearlo: también desaparece, y la aplicación avisa de que algo no se ha podido devolver. En su actividad se lee `Nadie ha devuelto el amarre`.
+3. Con la máquina rota: ejecuta `sudo hundir`, que la para para siempre, y borra el laboratorio. Tarda unos dos minutos más, porque la aplicación la espera, y termina con el mismo aviso. En un contenedor `hundir` no funciona.
+"""
+solution = "`sudo touch /etc/amarre/devuelto`"
+
+[[solve]]
+run = "touch /etc/amarre/devuelto"
+
+[[objectives]]
+id = "returned"
+title = "El amarre está devuelto"
+checks = [{ kind = "file", path = "/etc/amarre/devuelto" }]

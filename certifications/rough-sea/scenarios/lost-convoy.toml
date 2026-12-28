@@ -1,0 +1,6 @@
+title = "Un convoy que se pierde"
+lab = "convoy"
+
+[[prepare]]
+machine = "escort"
+run = "echo 'El escolta ha perdido el rumbo' >&2; exit 7"

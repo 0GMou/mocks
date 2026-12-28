@@ -1,0 +1,26 @@
+block = "manoeuvres"
+title = "Empieza: arrancar el motor de Windows"
+scenario = "engine-room"
+order = 13
+minutes = 5
+level = "easy"
+statement = '''
+Antes de este, abre los dos ejercicios que fallan en `steamer`, «El motor de Windows se para» y «El motor de Windows tarda demasiado». El primero alcanza a crear `C:\humo.txt` antes de fallar, y la aplicación lo tiene que deshacer.
+
+Mira que ese archivo no está, y escribe `en marcha` en `C:\motor.txt`.
+'''
+solution = '''
+    Get-ChildItem C:\
+    Set-Content C:\motor.txt 'en marcha'
+'''
+
+[[solve]]
+run = '''Set-Content C:\motor.txt 'en marcha' '''
+
+[[objectives]]
+id = "running"
+title = "El motor está en marcha, y no queda nada de lo que falló"
+checks = [
+  { kind = "file", path = 'C:\motor.txt', matches = '^en marcha\s*$' },
+  { kind = "file", path = 'C:\humo.txt', exists = false },
+]

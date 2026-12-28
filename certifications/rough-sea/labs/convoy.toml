@@ -1,0 +1,24 @@
+title = "Un convoy de dos barcos"
+
+[[machines]]
+id = "flagship"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 8
+
+[[machines]]
+id = "escort"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 8
+
+# The harbour is imaginary, and so is what it writes down: it is only a file.
+[[prepare]]
+machine = "flagship"
+run = "echo convoy > /etc/registro"
+
+[[release]]
+machine = "flagship"
+script = "scripts/leave-harbour.sh"

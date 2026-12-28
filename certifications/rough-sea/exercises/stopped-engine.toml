@@ -1,0 +1,22 @@
+block = "manoeuvres"
+title = "Falla: el motor de Windows se para"
+scenario = "engine-room"
+order = 11
+minutes = 2
+level = "easy"
+statement = """
+Si lees esto, la aplicación ha dado por buena una preparación que falló, y el fallo es suyo.
+
+Lo correcto es que diga que ha fallado un paso en `steamer`, con el código 3 y el texto `El motor se ha parado`, que no deje corregir y que la máquina quede como estaba.
+"""
+
+[[prepare]]
+run = 'New-Item C:\humo.txt'
+
+[[prepare]]
+run = "[Console]::Error.WriteLine('El motor se ha parado'); exit 3"
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ kind = "command", run = "exit 0", exit-code = 1 }]

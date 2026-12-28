@@ -1,0 +1,8 @@
+title = "Un casco que no se termina"
+
+[[machines]]
+id = "hull"
+image = "becalmed-rhel"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1536, ideal = 2048 }
+disk-gib = 16

@@ -1,0 +1,16 @@
+title = "Dos barcos con un lastre raro"
+
+# None of these amounts is even.
+[[machines]]
+id = "sloop"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 513, ideal = 1001 }
+disk-gib = 8
+
+[[machines]]
+id = "ketch"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 777, ideal = 777 }
+disk-gib = 8

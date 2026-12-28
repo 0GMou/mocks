@@ -1,0 +1,11 @@
+title = "Starts: running the engine of Windows"
+statement = '''
+Before this one, open the two exercises that fail in `steamer`, «The engine of Windows stops» and «The engine of Windows takes too long». The first one manages to create `C:\humo.txt` before it fails, and the application has to undo it.
+
+See that this file is not there, and write `en marcha` in `C:\motor.txt`.
+'''
+solution = '''
+    Get-ChildItem C:\
+    Set-Content C:\motor.txt 'en marcha'
+'''
+objectives.running.title = "The engine is running, and nothing is left of what failed"

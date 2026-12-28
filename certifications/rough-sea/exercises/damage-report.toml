@@ -1,0 +1,33 @@
+block = "manoeuvres"
+title = "Decidir qué se avería"
+scenario = "crane"
+order = 8
+minutes = 5
+level = "easy"
+statement = """
+En este muelle decides tú lo que falla. Crea en `/srv/averias` los archivos que quieras, vacíos:
+
+| Archivo | Lo que tiene que pasar después |
+| --- | --- |
+| `grua` | «Levantar la grúa» no empieza, y dice `La grúa está rota` |
+| `niebla` | «Levantar la grúa» no empieza, porque tarda demasiado |
+| `cabo` | «Colgar la carga» no empieza si no has levantado tú la grúa, y dice `El cabo se ha partido` |
+
+Sin ninguno, los dos ejercicios funcionan.
+
+Escribe `revisado` en `/etc/parte` y corrige antes de abrir otro ejercicio: lo que se deja a medias se deshace. Para reparar algo, borra su archivo y abre otra vez el ejercicio que falló.
+"""
+solution = """
+Para que falle la grúa:
+
+    sudo touch /srv/averias/grua
+    echo revisado | sudo tee /etc/parte
+"""
+
+[[solve]]
+run = "echo revisado > /etc/parte"
+
+[[objectives]]
+id = "report"
+title = "El parte dice que está revisado"
+checks = [{ kind = "file", path = "/etc/parte", matches = '^revisado\s*$' }]

@@ -1,0 +1,32 @@
+title = "Un convoy que tarda en salir"
+introduction = "El convoy son `flagship` y `escort`."
+lab = "convoy"
+
+# It is one minute in pieces, because a preparation is only cancelled between two steps.
+[[prepare]]
+machine = "escort"
+run = "sleep 10"
+
+[[prepare]]
+machine = "escort"
+run = "sleep 10"
+
+[[prepare]]
+machine = "escort"
+run = "sleep 10"
+
+[[prepare]]
+machine = "escort"
+run = "sleep 10"
+
+[[prepare]]
+machine = "escort"
+run = "sleep 10"
+
+[[prepare]]
+machine = "escort"
+run = "sleep 10"
+
+[[prepare]]
+machine = "flagship"
+run = "touch /etc/zarpado"

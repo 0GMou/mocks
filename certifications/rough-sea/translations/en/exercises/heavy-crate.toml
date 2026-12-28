@@ -1,0 +1,7 @@
+title = "Does not start: the download weighs more than announced"
+statement = """
+If you are reading this, the application has used a file that weighs twelve times what the certification announces, and it is its fault.
+
+The right thing is that it cuts the download before it ends, says so and throws it away. Among the images that it keeps there cannot be any «OpenWrt que pesa de más», and the same happens when you start again.
+"""
+objectives.none.title = "Nothing: this exercise should not have started"

@@ -1,0 +1,4 @@
+title = "Raising the crane, if nothing prevents it"
+statement = "Everything is in order, and that is why you can read this. Raise the crane: write `arriba` in `/srv/grua`."
+solution = "`echo arriba | sudo tee /srv/grua`"
+objectives.up.title = "The crane is up"

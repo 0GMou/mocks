@@ -1,0 +1,2 @@
+title = "A raft that wants the whole sea"
+introduction = "`raft` asks for 1 to 256 processors, and for 512 MiB to 1 TB of memory. Inside, the command `bodega` says how much memory it has, in MiB."

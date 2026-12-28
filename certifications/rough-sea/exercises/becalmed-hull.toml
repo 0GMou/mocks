@@ -1,0 +1,16 @@
+block = "supplies"
+title = "No empieza: la instalación no termina nunca"
+scenario = "becalmed-hull"
+order = 4
+minutes = 60
+level = "easy"
+statement = """
+Si lees esto, la aplicación ha usado un sistema que no se instaló entero, y el fallo es suyo.
+
+Lo correcto es que se canse de esperar, lo diga y tire el disco. Tarda una hora, más o menos, y se puede cancelar en cualquier momento: tampoco entonces queda nada, y la siguiente vez empieza desde el principio.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

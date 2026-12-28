@@ -1,0 +1,8 @@
+title = "Un barco de 1024 remos"
+
+[[machines]]
+id = "galley"
+image = "debian"
+cpus = { minimum = 1024, ideal = 1024 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 8

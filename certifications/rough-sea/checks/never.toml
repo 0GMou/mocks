@@ -1,0 +1,5 @@
+# For what cannot start: if it does, nobody passes it. It is never true, neither in a Linux nor in a router.
+[[checks]]
+kind = "command"
+run = "true"
+exit-code = 1

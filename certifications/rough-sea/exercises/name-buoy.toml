@@ -1,0 +1,31 @@
+block = "manoeuvres"
+title = "Empieza: dar nombre a la boya"
+scenario = "buoy"
+order = 7
+minutes = 5
+level = "easy"
+statement = """
+Antes de este, abre los dos ejercicios que fallan en `buoy`, «La boya no entiende la orden» y «La boya tarda demasiado». El primero alcanza a crear `/root/niebla` antes de fallar, y la aplicación lo tiene que deshacer.
+
+Mira que ese archivo no está, y haz con `uci` que el router se llame `sirena`. Tiene que quedar guardado.
+"""
+solution = """
+    ls /root
+    uci set system.@system[0].hostname=sirena
+    uci commit system
+"""
+
+[[solve]]
+run = """
+uci set system.@system[0].hostname=sirena
+uci commit system
+"""
+
+[[objectives]]
+id = "name"
+title = "Se llama como se pide, está guardado y no queda nada de lo que falló"
+checks = [
+  { kind = "command", run = "uci get system.@system[0].hostname", output-matches = '(?m)^sirena\r?$' },
+  { kind = "command", run = '[ -n "$(uci changes system)" ] || echo guardado', output-matches = '(?m)^guardado\r?$' },
+  { kind = "command", run = "[ -e /root/niebla ] || echo limpio", output-matches = '(?m)^limpio\r?$' },
+]
