@@ -11,12 +11,9 @@ Las obras han terminado, y `gate` todavía las anuncia. En su configuración `sy
 - quita la opción `notes`;
 - escribe `{{var.name}}` en la opción `description`.
 
-Hazlo con `uci`. Usar `vi` deja el ejercicio a cero. Lo que no guardas en el disco (`uci commit` y `sync`) se pierde al apagarlo.
+Se hace con `uci`. Lo que no guardas en el disco (`uci commit` y `sync`) se pierde al apagarlo.
 """
 hints = ["`uci show system` enseña lo que hay, y `uci delete` quita una opción."]
-
-[[tool-limits]]
-program = "vi"
 
 [[prepare]]
 run = """

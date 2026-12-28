@@ -9,9 +9,13 @@ Usa el cable que une `wrt` y `desk`:
 - `10.83.0.1/30` en `wrt`, en su interfaz `wan`, que es la de `eth1`;
 - `10.83.0.2/30` en `desk`, en la tarjeta que no tiene dirección.
 
-`desk` tiene que alcanzar a `wrt`. No hace falta que siga así después de reiniciar.
+`desk` tiene que alcanzar a `wrt`. No hace falta que siga así después de reiniciar. En `desk` hazlo con `ip`: usar `networkctl` deja el ejercicio a cero.
 """
 hints = ["En `desk`, `ip -br address` dice qué tarjeta no tiene dirección. Hay que encenderla con `ip link set … up`."]
+
+# Nobody records what is written in `wrt`, so it is only for `desk`.
+[[tool-limits]]
+program = "networkctl"
 
 [[solve]]
 machine = "wrt"

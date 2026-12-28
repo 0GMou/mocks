@@ -1,10 +1,10 @@
-title = "A shared cable"
+title = "A loose cable"
 
-# Neither has two ends: one joins three machines, and the other has only one.
 [[networks]]
 id = "table"
 kind = "link"
 
+# Only one machine has it, so there is nothing at its other end.
 [[networks]]
 id = "loose"
 kind = "link"
@@ -19,14 +19,6 @@ interfaces = [{ network = "table" }]
 
 [[machines]]
 id = "pepper"
-image = "anywhere"
-cpus = { minimum = 1, ideal = 1 }
-memory-mib = { minimum = 512, ideal = 512 }
-disk-gib = 4
-interfaces = [{ network = "table" }]
-
-[[machines]]
-id = "mustard"
 image = "anywhere"
 cpus = { minimum = 1, ideal = 1 }
 memory-mib = { minimum = 512, ideal = 512 }
