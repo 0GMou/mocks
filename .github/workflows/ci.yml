@@ -20,4 +20,4 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: 0GMou/standard@1bf5718a784413957de51796ed9f5a71b0a27dc5 # v1.0.0
+      - uses: 0GMou/standard@6fdb36e2fff08fcf31e1053a1588727476754e6c # v1.0.0
