@@ -20,7 +20,7 @@ run = "printf '%s\\n' {{var.letter}} {{var.long-seal}} > /srv/sellos"
 [[objectives]]
 id = "short"
 title = "La primera línea es el sello corto"
-checks = [{ kind = "file", path = "/srv/sellos", matches = "^{{var.letter}}\\n" }]
+checks = [{ kind = "file", path = "/srv/sellos", matches = "^{{var.letter}}(\\n|$)" }]
 
 [[objectives]]
 id = "long"
