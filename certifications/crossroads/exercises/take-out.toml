@@ -11,7 +11,7 @@ statement = """
 - `north-inn` sends to `router` everything that is not for its own network;
 - `router` passes it on, and hides it behind its own address, because nobody outside knows how to answer to `{{var.north-inn}}`.
 
-The machines are restarted before checking it, so it has to be there when they start. Try it with `fetch http://1.1.1.1/`: names do not work in `north-inn`, and they do not have to.
+The machines are restarted before checking it, so it has to be there when they start. Try it with `ping -c 1 1.1.1.1`: names do not work in `north-inn`, and they do not have to.
 """
 hints = [
   "To try it by hand: in `router`, `sudo sysctl -w net.ipv4.ip_forward=1` and `sudo iptables -t nat -A POSTROUTING -s {{var.north}} ! -d {{var.north}} -j MASQUERADE`. In `north-inn`, `sudo ip route replace default via {{var.north-door}}`.",

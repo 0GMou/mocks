@@ -1062,8 +1062,8 @@
         },
         {
           "path": "exercises/closed-doors.toml",
-          "sha256": "082fd6e4039d01c8059c5a321f6ef62ae868ce378a866ae2cd26b732ed38df9d",
-          "size": 1014
+          "sha256": "a2735c8ac2e166c33208173ca97c02aebf81bc8a0d5d430290bb2921662df957",
+          "size": 1032
         },
         {
           "path": "exercises/count-visits.toml",
@@ -1192,8 +1192,8 @@
         },
         {
           "path": "exercises/take-out.toml",
-          "sha256": "84c5fb801781465edc6e53591185907fb70c640da934cd5a5328a045c2db32f6",
-          "size": 2188
+          "sha256": "6829a02a1313b86fc514a62f6f67962e4e659e8736f11156ea687f7b035ed2e0",
+          "size": 2184
         },
         {
           "path": "exercises/tell-cables-apart.toml",

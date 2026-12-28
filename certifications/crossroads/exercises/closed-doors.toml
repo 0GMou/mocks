@@ -19,8 +19,8 @@ title = "What the page that opens says"
 accepted = ["{{var.code}}"]
 checks = [
   { kind = "command", machine = "front-office-01", run = "fetch http://{{machine.archive.address}}:8000/", output-contains = "{{var.code}}" },
-  { kind = "command", machine = "front-office-01", run = "fetch http://1.1.1.1/", exit-code = 1 },
-  { kind = "command", machine = "front-office-01", run = "fetch http://9.9.9.9/", exit-code = 1 },
-  { kind = "command", machine = "archive", run = "fetch http://1.1.1.1/", exit-code = 1 },
+  { kind = "command", machine = "front-office-01", run = "! timeout 5 bash -c '</dev/tcp/1.1.1.1/80'" },
+  { kind = "command", machine = "front-office-01", run = "! timeout 5 bash -c '</dev/tcp/9.9.9.9/80'" },
+  { kind = "command", machine = "archive", run = "! timeout 5 bash -c '</dev/tcp/1.1.1.1/80'" },
 ]
 advice = "If one of the first three has opened, the lab has a way out that it should not have."
