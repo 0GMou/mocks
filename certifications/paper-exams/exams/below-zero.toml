@@ -1,0 +1,12 @@
+# Its order is the opposite of its name, as in all the exams of this folder.
+title = "Below zero"
+order = 11
+instructions = "The best score is 0, and three right answers of four are just enough."
+duration-minutes = 10
+pass = { score = -5, minimum = -20, maximum = 0, official = false }
+feedback = "blocks"
+
+[[sections]]
+id = "cargo"
+title = "Cargo"
+questions = ["cargo"]

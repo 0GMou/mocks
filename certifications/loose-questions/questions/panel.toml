@@ -1,0 +1,12 @@
+block = "values"
+title = "La dirección del panel"
+order = 3
+introduction = "El servicio **{{var.service}}** está en `{{var.host}}`, en el puerto {{var.port}}. La red es `{{var.net}}`, y la clave, `{{var.token}}`."
+variables = ["panel"]
+
+[[questions]]
+id = "link"
+kind = "text"
+text = "La dirección del panel se escribe `http://DIRECCIÓN:PUERTO/CLAVE/`. Escríbela con los datos de hoy."
+accepted = ["{{var.link}}"]
+explanation = "En el cuaderno queda así: `{{var.brief}}`."

@@ -1,0 +1,6 @@
+title = "El barco del correo"
+description = "Una carta que pasa por cinco puertos, y en cada uno se habla otra lengua."
+
+[blocks.board]
+title = "A bordo"
+description = "Lo que lleva el barco y cuánto cuesta."

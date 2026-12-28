@@ -1,0 +1,13 @@
+standard = "1.0"
+id = "many-tongues"
+version = "1.0.0"
+language = "pt-BR"
+title = "O barco do correio"
+description = "Uma carta que passa por cinco portos, e em cada um se fala outra língua."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "board"
+title = "A bordo"
+description = "O que o barco leva e quanto custa."

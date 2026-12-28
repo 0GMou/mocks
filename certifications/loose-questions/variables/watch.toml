@@ -1,0 +1,43 @@
+# Texts and numbers together.
+[berth]
+kind = "choice"
+values = ["norte", 7]
+
+[berth-sign]
+kind = "lookup"
+from = "berth"
+values = { norte = "N", 7 = "siete" }
+
+[cold]
+kind = "integer"
+minimum = -9
+maximum = -1
+
+# The largest that there can be. All of them have 16 digits.
+[serial]
+kind = "integer"
+minimum = 9007199254740000
+maximum = 9007199254740991
+
+[tide]
+kind = "choice"
+values = ["-2.5", "0.75", "1.2"]
+
+[badge]
+kind = "string"
+characters = "digits"
+length = 4
+
+# It always begins with zeros, which cannot be lost.
+[code]
+kind = "text"
+value = "00{{var.badge}}"
+
+[day-guard]
+kind = "choice"
+values = ["Berta", "Gorka"]
+
+[night-guard]
+kind = "choice"
+values = ["Berta", "Gorka"]
+distinct-from = ["day-guard"]

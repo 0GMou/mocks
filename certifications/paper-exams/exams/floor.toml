@@ -1,0 +1,19 @@
+title = "The part that cannot fail"
+order = 9
+instructions = "The lights are only a fifth of the score, but with less than 60 % in them the exam is not passed."
+duration-minutes = 10
+pass = { score = 50, official = false }
+feedback = "result"
+
+[[sections]]
+id = "cargo"
+title = "Cargo"
+questions = ["cargo"]
+weight = 80
+
+[[sections]]
+id = "lamps"
+title = "Lights"
+questions = ["lamps"]
+weight = 20
+minimum = 60

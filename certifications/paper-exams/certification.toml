@@ -1,0 +1,17 @@
+standard = "1.0"
+id = "paper-exams"
+version = "1.0.0"
+language = "en"
+title = "Exams of the pilots' school"
+description = "Eleven short exams without machines, each one with its own rules about time, points and order."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "harbour"
+title = "In the harbour"
+description = "Flags, cargo and lights."
+
+[[blocks]]
+id = "storm"
+title = "Out at sea"

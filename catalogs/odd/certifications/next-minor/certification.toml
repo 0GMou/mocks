@@ -1,0 +1,13 @@
+standard = "1.1"
+id = "next-minor"
+version = "1.0.0"
+language = "en"
+title = "Written for 1.1"
+description = "It needs a newer application, although only its second number is higher."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+mood = "calm"
+
+[[blocks]]
+id = "shelf"
+title = "The shelf"

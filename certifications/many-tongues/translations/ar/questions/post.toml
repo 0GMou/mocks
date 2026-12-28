@@ -1,0 +1,16 @@
+title = "بريد اليوم"
+
+[questions.parcels]
+text = "أين توضع الطرود؟"
+explanation = "الأثقل يوضع في الأسفل."
+options.below.text = "في الأسفل"
+options.sail.text = "على الشراع"
+options.mast.text = "على الصاري"
+
+[questions.colour]
+text = "ما لون طابع الرسالة إلى **Pedra**؟"
+accepted = ["أحمر", "احمر"]
+
+[questions.price]
+text = "كم ثمن طابع أزرق وطابع أحمر معا؟"
+unit = "قطع"

@@ -1,0 +1,11 @@
+title = "One minute"
+order = 8
+instructions = "It only passes with everything right."
+duration-minutes = 1
+pass = { score = 100, official = false }
+feedback = "full"
+
+[[sections]]
+id = "lamps"
+title = "Lights"
+questions = ["lamps"]

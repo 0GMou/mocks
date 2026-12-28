@@ -1,0 +1,47 @@
+block = "kinds"
+title = "Completar"
+order = 5
+covers = ["answer"]
+variables = ["masts"]
+
+[[questions]]
+id = "inline"
+kind = "gaps"
+text = """
+Cada caja pesa {{var.boats}} kg, y se levanta con `grua --peso {{gap.weight}} --despacio`. Después se apunta en qué **costado** del barco queda:
+
+| Caja | Costado | Atada |
+| --- | --- | --- |
+| Pan | {{gap.side}} | Sí |
+"""
+explanation = "Los dos costados son babor y estribor. {{var.first}} es una bandera."
+gaps = [
+  { id = "weight", accepted = ["{{var.boats}}"] },
+  { id = "side", accepted = ["babor", "estribor"], decoys = ["popa", "{{var.first}}"] },
+]
+
+[[questions]]
+id = "unit"
+kind = "gaps"
+text = """
+Este servicio ejecuta el programa `contar` y arranca con el equipo, como todos los que no necesitan ventanas. Lo que va entre `{{ }}` lo rellena otro programa.
+
+```ini
+[Unit]
+Description={{ plantilla }}
+
+[Service]
+ExecStart=/usr/bin/{{gap.program}} --barcos {{var.boats}} \\
+    --en-voz-baja
+Restart=on-failure
+
+[Install]
+WantedBy={{gap.target}}
+```
+"""
+grading = "partial"
+points = 2
+gaps = [
+  { id = "program", accepted = ["contar"] },
+  { id = "target", accepted = ["multi-user.target"] },
+]

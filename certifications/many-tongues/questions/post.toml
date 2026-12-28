@@ -1,0 +1,27 @@
+block = "board"
+title = "O correio de hoje"
+
+[[questions]]
+id = "parcels"
+kind = "single"
+text = "Onde vão os pacotes?"
+answer = "below"
+explanation = "O que pesa mais vai embaixo."
+options = [
+  { id = "below", text = "Embaixo" },
+  { id = "sail", text = "Na vela" },
+  { id = "mast", text = "No mastro" },
+]
+
+[[questions]]
+id = "colour"
+kind = "text"
+text = "De que cor é o selo de uma carta para **Pedra**?"
+accepted = ["vermelho"]
+
+[[questions]]
+id = "price"
+kind = "number"
+text = "Quanto custam juntos um selo azul e um vermelho?"
+value = 7
+unit = "moedas"

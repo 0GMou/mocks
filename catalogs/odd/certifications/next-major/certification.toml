@@ -1,0 +1,13 @@
+standard = "2.0"
+id = "next-major"
+version = "1.0.0"
+language = "en"
+title = "Written for 2.0"
+description = "It needs a newer application."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+mood = "calm"
+
+[[blocks]]
+id = "shelf"
+title = "The shelf"

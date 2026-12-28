@@ -1,0 +1,16 @@
+title = "El correo de hoy"
+
+[questions.parcels]
+text = "¿Dónde van los paquetes?"
+explanation = "Lo que más pesa va abajo."
+options.below.text = "Abajo"
+options.sail.text = "En la vela"
+options.mast.text = "En el mástil"
+
+[questions.colour]
+text = "¿De qué color es la estampilla de una carta para **Pedra**?"
+accepted = ["roja", "rojo"]
+
+[questions.price]
+text = "¿Cuánto cuestan juntas una estampilla azul y una roja?"
+unit = "monedas"

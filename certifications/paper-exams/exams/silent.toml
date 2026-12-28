@@ -1,0 +1,12 @@
+title = "Without internet"
+order = 2
+instructions = "There are no machines here. What can be cut is the internet of your computer, if you accept."
+duration-minutes = 10
+pass = { score = 50, official = false }
+internet = "computer-offline"
+feedback = "full"
+
+[[sections]]
+id = "lamps"
+title = "Lights"
+questions = ["lamps"]

@@ -1,0 +1,44 @@
+block = "values"
+title = "El cuaderno del farero"
+order = 2
+introduction = "En el cuaderno pone que el barco número **{{var.serial}}** está en el puesto **{{var.berth}}**, y que hoy ondea {{var.first}}."
+variables = ["watch", "masts"]
+
+[[questions]]
+id = "sign"
+kind = "text"
+text = "El cartel del puesto norte dice `N`, y el del puesto 7, `siete`. ¿Qué dice el del puesto {{var.berth}}?"
+accepted = ["{{var.berth-sign}}"]
+
+[[questions]]
+id = "serial"
+kind = "text"
+text = "Copia el número del barco."
+accepted = ["{{var.serial}}"]
+
+[[questions]]
+id = "lock"
+kind = "text"
+text = "El candado se abre con `{{var.code}}`. Escribe todas sus cifras."
+accepted = ["{{var.code}}"]
+explanation = "Empieza por ceros, y los ceros también se marcan."
+
+[[questions]]
+id = "guards"
+kind = "single"
+text = "De día vigila {{var.day-guard}}, y de noche, {{var.night-guard}}. ¿A quién se llama a las tres de la mañana?"
+answer = "night"
+explanation = "De noche está **{{var.night-guard}}**."
+options = [
+  { id = "day", text = "A {{var.day-guard}}", explanation = "{{var.day-guard}} está durmiendo." },
+  { id = "night", text = "A {{var.night-guard}}" },
+  { id = "nobody", text = "A nadie" },
+]
+
+[[questions]]
+id = "anchors"
+kind = "number"
+text = "En el puesto {{var.berth}} hay {{var.boats}} barcos, con dos anclas cada uno. ¿Cuántas anclas hay?"
+value = "{{var.anchors}}"
+unit = "anclas en el puesto {{var.berth}}"
+explanation = "{{var.boats}} por 2 son {{var.anchors}}."

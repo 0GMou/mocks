@@ -1,0 +1,32 @@
+# The number of each sheet tells its place in this file.
+block = "harbour"
+title = "Cargo"
+order = 2
+
+[[questions]]
+id = "heavy"
+kind = "single"
+text = "Sheet 1. Where does the heaviest box go?"
+answer = "bottom"
+options = [{ id = "bottom", text = "At the bottom" }, { id = "top", text = "On top" }]
+
+[[questions]]
+id = "bread"
+kind = "single"
+text = "Sheet 2. Where does the bread go?"
+answer = "top"
+options = [{ id = "bottom", text = "Under the anvil" }, { id = "top", text = "On top" }]
+
+[[questions]]
+id = "loose"
+kind = "single"
+text = "Sheet 3. What is done with a loose box?"
+answer = "tie"
+options = [{ id = "tie", text = "It is tied" }, { id = "leave", text = "It is left alone" }]
+
+[[questions]]
+id = "count"
+kind = "single"
+text = "Sheet 4. When are the boxes counted?"
+answer = "before"
+options = [{ id = "before", text = "Before leaving" }, { id = "never", text = "Never" }]

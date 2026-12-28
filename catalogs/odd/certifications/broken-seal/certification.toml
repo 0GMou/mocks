@@ -1,0 +1,12 @@
+standard = "1.0"
+id = "broken-seal"
+version = "1.0.1"
+language = "en"
+title = "The broken seal"
+description = "Its lesson is not the one that the index says."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "shelf"
+title = "The shelf"

@@ -1,0 +1,14 @@
+# The set of flags has a question with a penalty of its own and another one that does not count.
+title = "From -10 to 10"
+order = 3
+instructions = "A wrong answer takes away a **whole** question."
+duration-minutes = 20
+pass = { score = 2.5, minimum = -10, maximum = 10, official = false }
+penalty = 1
+feedback = "full"
+
+[[sections]]
+id = "all"
+title = "Flags and cargo"
+questions = ["signals", "cargo"]
+shuffle = false

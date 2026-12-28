@@ -1,0 +1,95 @@
+block = "harbour"
+title = "One of each kind"
+order = 4
+
+[[questions]]
+id = "papers"
+kind = "multiple"
+text = "Which papers does the cargo need?"
+grading = "partial"
+points = 2
+answers = ["manifest", "bill"]
+explanation = "The list of what is on board and its receipt."
+options = [
+  { id = "manifest", text = "The manifest", explanation = "It is the list of what is on board." },
+  { id = "bill", text = "The bill of lading", explanation = "It is the receipt." },
+  { id = "menu", text = "The menu", explanation = "That one is for the kitchen." },
+]
+
+[[questions]]
+id = "steps"
+kind = "order"
+text = "Sort what is done to raise a flag."
+grading = "partial"
+points = 2
+explanation = "Nobody can hook a flag that is already up."
+options = [
+  { id = "choose", text = "Choose it" },
+  { id = "hook", text = "Hook it to the rope" },
+  { id = "raise", text = "Pull until it is up" },
+  { id = "tie", text = "Tie the rope" },
+]
+
+[[questions]]
+id = "parts"
+kind = "match"
+text = "Join each part of a boat with its place."
+explanation = "Looking ahead, port is always the left side."
+pairs = [
+  { id = "bow", left = "Bow", right = "At the front" },
+  { id = "stern", left = "Stern", right = "At the back" },
+  { id = "port", left = "Port", right = "On the left" },
+]
+
+[[questions]]
+id = "closing"
+kind = "text"
+text = "Read [the notice](files/notice.txt). At what time does the harbour close today?"
+accepted = ["19:40"]
+explanation = "It is also in [the table of the whole week](files/table.txt)."
+
+[[questions]]
+id = "empty"
+kind = "number"
+text = "Every boat has left. How many are there in the harbour?"
+value = 0
+explanation = "None. A `0` is an answer, and leaving it empty is not."
+
+[[questions]]
+id = "command"
+kind = "gaps"
+text = "To list what is inside a folder, also what is hidden, write `{{gap.program}} {{gap.option}}`."
+case-sensitive = true
+explanation = "The names that begin with a dot are hidden."
+gaps = [
+  { id = "program", accepted = ["ls"] },
+  { id = "option", accepted = ["-a", "-A"], decoys = ["-l", "-h"] },
+]
+
+[[questions]]
+id = "sides"
+kind = "hotspot"
+text = "Mark the **two** lights of the sides. Each one counts."
+image = "assets/lights.svg"
+grading = "partial"
+points = 2
+explanation = "The white one is that of the mast."
+answers = ["left", "right"]
+areas = [
+  { id = "left", title = "The light at the left", x = 13, y = 45, width = 14, height = 20 },
+  { id = "right", title = "The light at the right", x = 73, y = 45, width = 14, height = 20 },
+  { id = "top", title = "The light at the top", x = 43, y = 6, width = 14, height = 20 },
+]
+
+[[questions]]
+id = "colours"
+kind = "hotspot"
+text = "Mark the **two** lights that have a colour. One alone is worth nothing."
+image = "assets/lights.svg"
+explanation = "The red one and the green one."
+answers = ["left", "right"]
+areas = [
+  { id = "left", title = "The light at the left", x = 13, y = 45, width = 14, height = 20 },
+  { id = "right", title = "The light at the right", x = 73, y = 45, width = 14, height = 20 },
+  { id = "top", title = "The light at the top", x = 43, y = 6, width = 14, height = 20 },
+]

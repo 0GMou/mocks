@@ -1,0 +1,37 @@
+[net]
+kind = "network"
+pool = "10.0.0.0/8"
+prefix = 24
+
+[host]
+kind = "address"
+network = "net"
+minimum = 10
+maximum = 200
+
+[service]
+kind = "choice"
+values = ["faro", "grua"]
+
+[port]
+kind = "lookup"
+from = "service"
+values = { faro = 5140, grua = 6140 }
+
+[token]
+kind = "string"
+characters = "hexadecimal"
+length = 6
+
+# Each one uses another text, which is written after it.
+[brief]
+kind = "text"
+value = "{{var.service}} en {{var.net}}: {{var.link}}"
+
+[link]
+kind = "text"
+value = "http://{{var.place}}/"
+
+[place]
+kind = "text"
+value = "{{var.host}}:{{var.port}}/{{var.token}}"

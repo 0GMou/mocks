@@ -1,0 +1,12 @@
+title = "A whole week"
+order = 1
+instructions = "There is no hurry. You can close the application, turn the computer off and come back tomorrow."
+duration-minutes = 10080
+pass = { score = 50, official = false }
+pausable = true
+feedback = "full"
+
+[[sections]]
+id = "cargo"
+title = "Cargo"
+questions = ["cargo"]

@@ -1,0 +1,14 @@
+title = "A desk"
+
+[[networks]]
+id = "street"
+cidr = "10.77.0.0/24"
+internet = true
+
+[[machines]]
+id = "desk"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "street", address = "10.77.0.10" }]

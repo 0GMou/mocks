@@ -1,0 +1,6 @@
+title = "郵務船"
+description = "一封信經過五個港口，每個港口說的語言都不一樣。"
+
+[blocks.board]
+title = "船上"
+description = "船上載了什麼，要花多少錢。"

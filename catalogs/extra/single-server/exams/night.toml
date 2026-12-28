@@ -1,0 +1,16 @@
+title = "La parte que no puede fallar"
+instructions = "La ronda tiene que estar entera, aunque la nota llegue sin ella."
+duration-minutes = 15
+pass = { score = 10, official = false }
+feedback = "full"
+
+[[sections]]
+id = "accounts"
+title = "Cuentas"
+exercises = ["create-group"]
+
+[[sections]]
+id = "round"
+title = "Ronda"
+exercises = ["night-round"]
+minimum = 100

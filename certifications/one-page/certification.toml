@@ -1,0 +1,12 @@
+standard = "1.0"
+id = "one-page"
+version = "1.0.0"
+language = "en"
+title = "The note on the door"
+description = "The smallest certification that there can be: a card and one lesson."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "office"
+title = "The harbour office"
