@@ -1,0 +1,4 @@
+[panel-port]
+kind = "integer"
+minimum = 8440
+maximum = 8449

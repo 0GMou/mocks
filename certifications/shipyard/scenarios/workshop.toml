@@ -1,0 +1,4 @@
+title = "El banco de trabajo"
+introduction = "Trabajas en `bench` como `operario`, que puede administrarla con `sudo`."
+lab = "workshop"
+variables = ["crew", "harbour"]

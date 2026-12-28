@@ -1,0 +1,16 @@
+title = "El taller"
+variables = ["panel"]
+
+[[networks]]
+id = "yard"
+cidr = "10.76.0.0/24"
+
+[[machines]]
+id = "bench"
+image = "debian"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+learner-user = "operario"
+interfaces = [{ network = "yard", address = "10.76.0.10" }]
+pages = [{ id = "panel", title = "El panel", port = "{{var.panel-port}}", scheme = "https", path = "/estado/" }]

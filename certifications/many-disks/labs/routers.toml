@@ -1,0 +1,33 @@
+title = "Tres routers y dos cables"
+
+[[networks]]
+id = "first"
+kind = "link"
+
+[[networks]]
+id = "second"
+kind = "link"
+
+[[machines]]
+id = "wrt"
+image = "openwrt"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 256 }
+disk-gib = 1
+interfaces = [{ network = "first" }]
+
+[[machines]]
+id = "chr"
+image = "chr"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 256 }
+disk-gib = 1
+interfaces = [{ network = "first" }, { network = "second" }]
+
+[[machines]]
+id = "old"
+image = "chr-old"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 256, ideal = 256 }
+disk-gib = 1
+interfaces = [{ network = "second" }]

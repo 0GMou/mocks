@@ -1,0 +1,17 @@
+[flag]
+kind = "choice"
+values = ["Alfa", "Bravo", "Oscar"]
+
+[flag-code]
+kind = "lookup"
+from = "flag"
+values = { Alfa = "A", Bravo = "B", Oscar = "O" }
+
+[boats]
+kind = "choice"
+values = [3, 4, 5]
+
+[anchors]
+kind = "lookup"
+from = "boats"
+values = { 3 = 6, 4 = 8, 5 = 10 }

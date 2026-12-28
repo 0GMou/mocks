@@ -1,0 +1,12 @@
+standard = "1.0"
+id = "own-system"
+version = "1.0.0"
+language = "es"
+title = "Lo que trae cada cual"
+description = "Sistemas que aporta el alumno, y de los que solo se admiten unos archivos concretos: un disco y un instalador."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "storage"
+title = "Discos"

@@ -1,0 +1,7 @@
+[volume]
+kind = "string"
+length = 6
+
+[size]
+kind = "choice"
+values = [320, 384, 512]

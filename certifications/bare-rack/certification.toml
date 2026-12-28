@@ -1,0 +1,12 @@
+standard = "1.0"
+id = "bare-rack"
+version = "1.0.0"
+language = "es"
+title = "El armario vacío"
+description = "Un servidor que instala por la red un ordenador en el que no hay nada."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "network"
+title = "Arrancar por la red"

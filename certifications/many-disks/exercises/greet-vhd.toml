@@ -1,0 +1,18 @@
+block = "systems"
+title = "Saludar desde el Fedora del vhd"
+scenario = "fedora-vhd"
+order = 2
+minutes = 3
+level = "easy"
+statement = "Quien entre tiene que leer `Hola desde Fedora`: escríbelo en `/etc/motd`."
+
+[[solve]]
+run = "echo 'Hola desde Fedora' > /etc/motd"
+
+[[objectives]]
+id = "greeting"
+title = "Saluda"
+checks = [
+  { kind = "file", path = "/etc/motd", contains = "Hola desde Fedora" },
+  { kind = "command", run = ". /etc/os-release && echo $ID", output-equals = "fedora" },
+]

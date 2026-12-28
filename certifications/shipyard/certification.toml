@@ -1,0 +1,46 @@
+standard = "1.0"
+id = "shipyard"
+version = "1.0.2"
+language = "es"
+title = "El astillero de Brisa"
+description = "Lo que no prueba ninguna otra: datos del alumno, registro de lo que se hace, cuentas al detalle y cada variante de las preguntas."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+authors = ["Astillero de Brisa"]
+report = "https://github.com/0GMou/mocks/issues"
+
+[[blocks]]
+id = "signals"
+title = "Señales"
+description = "Lo que dicen las *banderas* y las luces."
+
+[[blocks]]
+id = "workshop"
+title = "Taller"
+
+[[blocks]]
+id = "gate"
+title = "Puerta"
+
+[[blocks]]
+id = "piers"
+title = "Muelles"
+
+[[learner-data]]
+id = "pass"
+title = "Pase del astillero"
+instructions = "Abre la puerta. Es inventado: sirve cualquiera con esta forma, `BRISA-0000`."
+pattern = "BRISA-[0-9]{4}"
+url = "https://example.com/pase"
+
+[[learner-data]]
+id = "crew-size"
+title = "Personas del turno"
+instructions = "Cuántas personas hay hoy en el turno, de 1 a 99."
+pattern = "[1-9][0-9]?"
+secret = false
+
+[[sources]]
+title = "Código internacional de señales"
+url = "https://www.imo.org/en/OurWork/Safety/Pages/IntCodeSignals.aspx"
+checked = "2026-12-27"

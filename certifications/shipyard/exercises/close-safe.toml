@@ -1,0 +1,29 @@
+block = "workshop"
+title = "Cerrar la caja fuerte"
+scenario = "workshop"
+order = 6
+minutes = 4
+scored = false
+statement = """
+- `/srv/caja/sello` solo lo puede leer `root`: ni `operario` ni nadie más, si no es con `sudo`.
+- Escribe en `/home/operario/sello.txt` lo que dice, y solo eso. El archivo es de `operario`.
+"""
+
+[[prepare]]
+run = "mkdir -p /srv/caja && echo {{var.seal}} > /srv/caja/sello && chmod 755 /srv/caja && chmod 644 /srv/caja/sello"
+
+[[solve]]
+run = "chmod 600 /srv/caja/sello && install -o operario -g operario /srv/caja/sello /home/operario/sello.txt"
+
+[[objectives]]
+id = "closed"
+title = "Operario no puede leer el sello"
+checks = [
+  { kind = "command", as-learner = true, run = "cat /srv/caja/sello", exit-code = 1 },
+  { kind = "command", run = "cat /srv/caja/sello", output-matches = "^{{var.seal}}$" },
+]
+
+[[objectives]]
+id = "copy"
+title = "La copia dice lo mismo"
+checks = [{ kind = "script", as-learner = true, script = "scripts/same-seal.sh" }]

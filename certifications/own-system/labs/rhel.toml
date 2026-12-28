@@ -1,0 +1,9 @@
+title = "Un instalador que trae el alumno"
+
+[[machines]]
+id = "hat"
+image = "rhel"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1536, ideal = 2048 }
+disk-gib = 16
+extra-disks = [{ size-gib = 1 }]

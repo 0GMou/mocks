@@ -1,0 +1,14 @@
+[dock-address]
+kind = "choice"
+values = ["10.77.0.11", "10.77.0.21"]
+
+[open-port]
+kind = "integer"
+minimum = 7000
+maximum = 7999
+
+[closed-port]
+kind = "integer"
+minimum = 7000
+maximum = 7999
+distinct-from = ["open-port"]

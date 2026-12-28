@@ -1,0 +1,48 @@
+block = "workshop"
+title = "Escuchar en otro puerto"
+scenario = "workshop"
+order = 4
+minutes = 8
+level = "hard"
+reboot = true
+statement = """
+El servicio `aviso-{{var.service}}` escucha en el puerto TCP {{var.old-port}}, y tiene que hacerlo en el **UDP {{var.service-port}}**. Lo que se escribe detrás de `escucha`, en su unidad de systemd, es el protocolo (`tcp` o `udp`) y el puerto.
+
+Tiene que seguir así después de reiniciar, y nada puede escuchar en el puerto viejo.
+"""
+hints = ["`systemctl cat aviso-{{var.service}}` dice dónde está la unidad."]
+solution = """
+```bash
+sudo sed -i 's/tcp {{var.old-port}}/udp {{var.service-port}}/' /etc/systemd/system/aviso-{{var.service}}.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now aviso-{{var.service}}
+```
+"""
+
+[[prepare]]
+file = "files/listen.py"
+to = "/usr/local/bin/escucha"
+mode = "755"
+
+# It leaves the service on without enabling it, so the restart that comes next turns it off.
+[[prepare]]
+script = "scripts/old-service.sh"
+restart = true
+timeout-seconds = 120
+
+[[solve]]
+run = "sed -i 's/tcp {{var.old-port}}/udp {{var.service-port}}/' /etc/systemd/system/aviso-{{var.service}}.service && systemctl daemon-reload && systemctl enable --now aviso-{{var.service}}"
+
+[[objectives]]
+id = "new"
+title = "Escucha en el puerto nuevo"
+points = 2
+checks = [{ kind = "port", protocol = "udp", port = "{{var.service-port}}", retry-seconds = 20 }]
+
+[[objectives]]
+id = "old"
+title = "Nada escucha en el puerto viejo y el servicio está en marcha"
+checks = [
+  { kind = "port", port = "{{var.old-port}}", open = false },
+  { kind = "service", name = "aviso-{{var.service}}", running = true, enabled = true, retry-seconds = 20 },
+]

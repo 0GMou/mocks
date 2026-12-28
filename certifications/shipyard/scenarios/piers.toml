@@ -1,0 +1,13 @@
+title = "Dos muelles y una grúa"
+introduction = "`crane` está en `{{machine.crane.address}}`, `dock1` en `{{machine.dock1.address}}` y `dock2` en `{{machine.dock2.address}}`. Los muelles piden lo que necesitan a `http://{{machine.crane.address}}:8000`, donde `crane` publica su carpeta `/srv/ordenes`."
+lab = "piers"
+variables = ["crew"]
+
+[[prepare]]
+machine = "crane"
+file = "files/orders.service"
+to = "/etc/systemd/system/orders.service"
+
+[[prepare]]
+machine = "crane"
+run = "install -d -o student /srv/ordenes && systemctl enable --now orders"

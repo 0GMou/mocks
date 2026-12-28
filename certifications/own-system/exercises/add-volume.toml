@@ -1,0 +1,26 @@
+block = "storage"
+title = "Añadir un volumen lógico"
+scenario = "rhel"
+order = 2
+minutes = 15
+reboot = true
+statement = """
+Hay un disco vacío de 1 GiB. Con él:
+
+- crea el grupo de volúmenes `carga`;
+- crea en él el volumen `{{var.volume}}`, de {{var.size}} MiB, con XFS;
+- móntalo en `/srv/{{var.volume}}`, también después de reiniciar.
+"""
+
+[[solve]]
+run = "disk=$(lsblk -dnpo NAME,TYPE | awk '$2 == \"disk\" { print $1 }' | while read d; do [ -z \"$(lsblk -nro NAME $d | sed 1d)\" ] && ! pvs $d > /dev/null 2>&1 && echo $d; done | head -1) && vgcreate carga $disk && lvcreate -y -L {{var.size}}M -n {{var.volume}} carga && mkfs.xfs /dev/carga/{{var.volume}} && mkdir -p /srv/{{var.volume}} && echo '/dev/carga/{{var.volume}} /srv/{{var.volume}} xfs defaults 0 0' >> /etc/fstab && systemctl daemon-reload && mount -a"
+
+[[objectives]]
+id = "volume"
+title = "El volumen tiene su tamaño"
+checks = [{ kind = "command", run = "lvs --noheadings --nosuffix --units m -o lv_size carga/{{var.volume}}", output-equals = "{{var.size}}.00" }]
+
+[[objectives]]
+id = "mount"
+title = "Está montado después de reiniciar"
+checks = [{ kind = "command", run = "findmnt -no FSTYPE /srv/{{var.volume}}", output-equals = "xfs" }]

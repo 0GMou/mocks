@@ -1,6 +1,104 @@
 {
   "certifications": [
     {
+      "description": "Un servidor que instala por la red un ordenador en el que no hay nada.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "9f278de6376763be33e3361350a4b76b2b026d23f3d45351a1554378cfce3137",
+          "size": 457
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "9ebc44b16275ede0b3a485d49ca854ba051e87acf04244b35040a76c2278a5a4",
+          "size": 292
+        },
+        {
+          "path": "exercises/install-blank.toml",
+          "sha256": "edac358d3b8d7b603ba38bd128d81eae8bc0cce34db19fcda45d0ff9ebe596bd",
+          "size": 1575
+        },
+        {
+          "path": "exercises/serve-network.toml",
+          "sha256": "9c9562282e085e8381813c501bdcfa80e9e6d7a354949d79fba823b78551960b",
+          "size": 1557
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "9b9980efdbf65d50fcea1d6a57af3291f2278213fb0024ac83e65aac0cd5be2b",
+          "size": 473
+        },
+        {
+          "path": "labs/rack.toml",
+          "sha256": "66925920d71baabf8cc8865afc917f27375ce4f5d4ef0b4d8f7f32a044c2ea1b",
+          "size": 475
+        },
+        {
+          "path": "scenarios/rack.toml",
+          "sha256": "b0c1f2cae13073f96dfc38d95a8dd43c7b6b4faf94317bd4de52a8dc919f89d7",
+          "size": 385
+        },
+        {
+          "path": "scripts/serve-network.sh",
+          "sha256": "3c0a0b7797ebb3848f9ed8323f56b5c26577282f375b0cd76f6d68477cbc1143",
+          "size": 1062
+        }
+      ],
+      "folder": "certifications/bare-rack",
+      "id": "bare-rack",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "firmware": "uefi",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            }
+          ],
+          "title": "Debian 13"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 16,
+          "id": "rack",
+          "internet": true,
+          "machines": 2,
+          "memory-mib": {
+            "ideal": 2048,
+            "minimum": 1536
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "El armario"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "hints",
+        "lab-map",
+        "practice"
+      ],
+      "standard": "1.0",
+      "title": "El armario vacío",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
       "description": "Una máquina que no arranca o a la que nadie puede entrar, y solo su consola para arreglarla.",
       "files": [
         {
@@ -417,6 +515,277 @@
           "title": "El faro de Cantil"
         }
       },
+      "version": "1.0.0"
+    },
+    {
+      "description": "Sistemas que se reparten con otros formatos y empaquetados, que arrancan con BIOS o que solo tienen consola.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "84c7508d49e55ab81e627b7d0bc56835c5f811e93ef74c4fc2ff66571c679beb",
+          "size": 385
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "e80614834ed7978d1609a517faed3d7067a1b882cdd37fff97c8bb5acf753961",
+          "size": 371
+        },
+        {
+          "path": "exercises/change-password.toml",
+          "sha256": "1265ec13cfcc1509b2974895682d14af6a4ccbc008528e0f4bd0db788d732bef",
+          "size": 590
+        },
+        {
+          "path": "exercises/find-firmware.toml",
+          "sha256": "382832f3ba0e80ba2fe89493e39ab912bb1954fd39b8cd93743d4a57e6d0cccf",
+          "size": 586
+        },
+        {
+          "path": "exercises/greet-vhd.toml",
+          "sha256": "a3991e5281bb475486db9f27f5ebcbf25fe646bd5321de10d68ebc9b6f179584",
+          "size": 490
+        },
+        {
+          "path": "exercises/join-routers.toml",
+          "sha256": "80caf36907d3f2c45148c11cdb739743b0dab46827ceea64c00d2d6ccb9233fa",
+          "size": 1236
+        },
+        {
+          "path": "exercises/name-router.toml",
+          "sha256": "780b8f1368685bd9ef1fc0c404cde008ecc09199124e299d6b1047b82fe410ad",
+          "size": 885
+        },
+        {
+          "path": "images/chr-old.toml",
+          "sha256": "ee6280c29abad7ae5d75260b919ef57a448915781eb2c7df9cf7c2942bba15d0",
+          "size": 1004
+        },
+        {
+          "path": "images/chr.toml",
+          "sha256": "7b4fab68a1d795ae52e492b134ca3d956ec51b6d816622b276e88652eb969f14",
+          "size": 1007
+        },
+        {
+          "path": "images/debian-bios.toml",
+          "sha256": "101faca2d7c1c337c877eb7006db5f26fd9fdc3d5e006a55f8db873e0846f301",
+          "size": 504
+        },
+        {
+          "path": "images/fedora-vhd.toml",
+          "sha256": "e4cef1c9492f678c91d9d53cdbe2704a3c2e06f1e3bbac20d08ea00e2710e92c",
+          "size": 437
+        },
+        {
+          "path": "images/openwrt.toml",
+          "sha256": "a6b5ecb7580cf9a01f64bd2209a9d64aa5743582b6db3e72c4db44e4b59f076c",
+          "size": 744
+        },
+        {
+          "path": "labs/bios.toml",
+          "sha256": "f37d77e24b637f6ccfefb290ceb1d1886a3abbbf4e1fd171cbc871accfcc17e9",
+          "size": 169
+        },
+        {
+          "path": "labs/fedora-vhd.toml",
+          "sha256": "650ec60109dd3278d0d30a3892ea607d45ae36bf02d1945dc3d7824612c6c9ac",
+          "size": 174
+        },
+        {
+          "path": "labs/routers.toml",
+          "sha256": "79a7da9b0312b6845c40f55acc5ad4e927993a5712855ee77224626f6e5680e8",
+          "size": 653
+        },
+        {
+          "path": "scenarios/bios.toml",
+          "sha256": "7a055a268fa7f41b9a6bcd3571c2e02b18358cd1d1756ea8792efaa40b8c4042",
+          "size": 44
+        },
+        {
+          "path": "scenarios/fedora-vhd.toml",
+          "sha256": "2e25be7b52c0626842679a0d8c41f00c5ab6cf52182f0e98455c3d00002f7ab9",
+          "size": 56
+        },
+        {
+          "path": "scenarios/routers.toml",
+          "sha256": "a3fc5085da16d0b55efccdf00db088e5f1a40dfd6c111d4bff7507c771dc96e4",
+          "size": 322
+        },
+        {
+          "path": "variables/link.toml",
+          "sha256": "f5559552caed61b86b5806dd767ed4de82048e95e9855a456a86841fc2ac6442",
+          "size": 230
+        }
+      ],
+      "folder": "certifications/many-disks",
+      "id": "many-disks",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "firmware": "bios",
+          "id": "chr",
+          "license": {
+            "name": "CHR Free",
+            "notice": "La licencia libre no caduca, y deja pasar 1 Mbit/s por cada tarjeta.",
+            "online-activation": false,
+            "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+          },
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 46
+            }
+          ],
+          "title": "MikroTik CHR 7.24 (vhdx)"
+        },
+        {
+          "architecture": "x86-64",
+          "firmware": "bios",
+          "id": "chr-old",
+          "license": {
+            "name": "CHR Free",
+            "notice": "La licencia libre no caduca, y deja pasar 1 Mbit/s por cada tarjeta.",
+            "online-activation": false,
+            "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+          },
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 46
+            }
+          ],
+          "title": "MikroTik CHR 7.24 (vhd)"
+        },
+        {
+          "architecture": "x86-64",
+          "cpu-level": "x86-64-v2",
+          "firmware": "bios",
+          "id": "debian-bios",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 327
+            }
+          ],
+          "title": "Debian 13 con BIOS"
+        },
+        {
+          "architecture": "x86-64",
+          "firmware": "uefi",
+          "id": "fedora-vhd",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 618
+            }
+          ],
+          "title": "Fedora 44 (para Azure)"
+        },
+        {
+          "architecture": "x86-64",
+          "firmware": "uefi",
+          "id": "openwrt",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 14
+            }
+          ],
+          "title": "OpenWrt 25.12"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 4,
+          "id": "bios",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 512,
+            "minimum": 512
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Un ordenador antiguo"
+        },
+        {
+          "cpus": 1,
+          "disk-gib": 8,
+          "id": "fedora-vhd",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 1024,
+            "minimum": 1024
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Fedora, en un vhd con xz"
+        },
+        {
+          "cpus": 1,
+          "disk-gib": 3,
+          "id": "routers",
+          "internet": false,
+          "machines": 3,
+          "memory-mib": {
+            "ideal": 768,
+            "minimum": 768
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Tres routers y dos cables"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "lab-map",
+        "license-notices",
+        "practice",
+        "procedure-log"
+      ],
+      "standard": "1.0",
+      "title": "Cada disco de una forma",
+      "translations": {},
       "version": "1.0.0"
     },
     {
@@ -979,6 +1348,170 @@
       "version": "1.1.1"
     },
     {
+      "description": "Sistemas que aporta el alumno, y de los que solo se admiten unos archivos concretos: un disco y un instalador.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "4eac82db8b3cd0256550627573ce0730b6d9a40ff07e614b3dcc5078043e6384",
+          "size": 289
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "956941c2acafa33923af189f04bdd8d2a523ebd0a5814d820e32f1c218c7fefe",
+          "size": 324
+        },
+        {
+          "path": "exercises/add-volume.toml",
+          "sha256": "92ff6db7561bc785a6718f2ca66f43d1d1ffd5ce1b8327413ab18a366daf0675",
+          "size": 1221
+        },
+        {
+          "path": "exercises/sign-disk.toml",
+          "sha256": "469b1125c007e1ac545764836481802759578da2dc5ed6986682b3f4e4a37ce1",
+          "size": 418
+        },
+        {
+          "path": "files/system.ks",
+          "sha256": "140301534c32d5c22961cc9174e503bf966ad9e97f3b56279d8de9f6126c2149",
+          "size": 245
+        },
+        {
+          "path": "images/own-debian.toml",
+          "sha256": "747b80967eefc89aff97f1a0af35402977afe611fe184a026b46b43561e9705f",
+          "size": 747
+        },
+        {
+          "path": "images/rhel.toml",
+          "sha256": "b47bfcc2932e264c4e699c13fa6b02f1f47ca85e0c5819e50878f7e8b6e165af",
+          "size": 749
+        },
+        {
+          "path": "labs/own-debian.toml",
+          "sha256": "a6fd8d13bced137746b687efff692eaac7b4de29c46dc93abca951479abecb2a",
+          "size": 176
+        },
+        {
+          "path": "labs/rhel.toml",
+          "sha256": "2985aff770be97c6efbd9dedc9e38a2804c897651d77bc634a71f0e2c96fbb96",
+          "size": 210
+        },
+        {
+          "path": "scenarios/own-debian.toml",
+          "sha256": "c38dde07d3654169639dc52204e6f20b137443e50ffaef34bcbe86364b5e03a4",
+          "size": 49
+        },
+        {
+          "path": "scenarios/rhel.toml",
+          "sha256": "d2dfa94b1973cc7747ad740dbc5eb960d46fc1253e683792c3546d4eafb5a8ea",
+          "size": 72
+        },
+        {
+          "path": "variables/storage.toml",
+          "sha256": "19011ae7b5bd843a099f9d142230cf56c9f893a5227f3f1ff0ab88041bec4973",
+          "size": 85
+        }
+      ],
+      "folder": "certifications/own-system",
+      "id": "own-system",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "firmware": "uefi",
+          "id": "own-debian",
+          "license": {
+            "expires-days": 30,
+            "name": "Debian Free Software Guidelines",
+            "notice": "El plazo es inventado: Debian **no** caduca.",
+            "online-activation": false,
+            "url": "https://www.debian.org/social_contract"
+          },
+          "sources": [
+            {
+              "kind": "learner",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ]
+            }
+          ],
+          "title": "Debian 13 del alumno"
+        },
+        {
+          "architecture": "x86-64",
+          "cpu-level": "x86-64-v3",
+          "firmware": "uefi",
+          "id": "rhel",
+          "license": {
+            "name": "Red Hat Developer Subscription",
+            "notice": "Hace falta una cuenta gratuita de Red Hat.",
+            "online-activation": false,
+            "url": "https://developers.redhat.com/about"
+          },
+          "sources": [
+            {
+              "kind": "learner",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ]
+            }
+          ],
+          "title": "Red Hat Enterprise Linux 10.3"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 4,
+          "id": "own-debian",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 512,
+            "minimum": 512
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Un disco que trae el alumno"
+        },
+        {
+          "cpus": 1,
+          "disk-gib": 17,
+          "id": "rhel",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 2048,
+            "minimum": 1536
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Un instalador que trae el alumno"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "license-notices",
+        "practice"
+      ],
+      "standard": "1.0",
+      "title": "Lo que trae cada cual",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
       "description": "Teoría y preguntas sobre una isla inventada. No usa laboratorios.",
       "files": [
         {
@@ -1098,6 +1631,388 @@
         }
       },
       "version": "1.0.0"
+    },
+    {
+      "description": "Lo que no prueba ninguna otra: datos del alumno, registro de lo que se hace, cuentas al detalle y cada variante de las preguntas.",
+      "files": [
+        {
+          "path": "assets/beacon.gif",
+          "sha256": "6a4ccb62e8446accbbbb9d7c539e6ee2ddd6f1f586f2a4d6880fb7d1376a387b",
+          "size": 8755
+        },
+        {
+          "path": "assets/beacon.mp4",
+          "sha256": "58e1ee6a0a087f36f7db40950667001d9a1f7ed05b83948cb219bfe6ca735f8b",
+          "size": 11536
+        },
+        {
+          "path": "assets/beacon.vtt",
+          "sha256": "b370d8183ea1ac133b432401210fefaf8c263aa304c1f8c10ef0ef87d3d5058c",
+          "size": 109
+        },
+        {
+          "path": "assets/bravo.jpg",
+          "sha256": "db1011652348b4d8a7f2c93d6578df8cef82549bd821a5f23ea164da6b558262",
+          "size": 2507
+        },
+        {
+          "path": "assets/card.svg",
+          "sha256": "05f968a10fceef8ba35bdc95ed0e7dfaaf1eda55cb699f1d91e5437fbbb438e1",
+          "size": 413
+        },
+        {
+          "path": "assets/horn.m4a",
+          "sha256": "224860be2a1f78fc5fb25b10631555e7e5c3da98eebc1aa0431e90c4eec8ceae",
+          "size": 24916
+        },
+        {
+          "path": "assets/horn.mp3",
+          "sha256": "f8b74c115a16a85505441478b71aacf1eb9e974e351145a9887241548ad5a79e",
+          "size": 17646
+        },
+        {
+          "path": "assets/horn.ogg",
+          "sha256": "6fd365ceb501686fac49db116de1a8640adfa85e7fbb38a0ce04d7591436367f",
+          "size": 8047
+        },
+        {
+          "path": "assets/lights.png",
+          "sha256": "324230f764e5483d84953195ae95546495a0e6d5ea65c21defd7bf7879fa5141",
+          "size": 10410
+        },
+        {
+          "path": "assets/november.webp",
+          "sha256": "4abb27d3ad138b3cf8c6e3a2217b435aab05daaddfce53b1fcfacdf0b7adfff6",
+          "size": 882
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "5d305209921b3b36143395622eb62ad34fe21c538f2083a73fc8b5328690ee3f",
+          "size": 1146
+        },
+        {
+          "path": "checks/zone.toml",
+          "sha256": "be77e7d17ca19c57ad8c11dba1e5266310b66e3ca7cbbee70ccbad72990518df",
+          "size": 173
+        },
+        {
+          "path": "exams/flags-test.toml",
+          "sha256": "daf4a3dda85c240116328385f8d075f434889ff41ac25bd1aed8bb7aca8c6fdc",
+          "size": 1302
+        },
+        {
+          "path": "exams/workshop-shift.toml",
+          "sha256": "6836fa6d4354fd47c82b7a82c86b3d6147708ec0c76e3f75717e6f8c256cf054",
+          "size": 636
+        },
+        {
+          "path": "exercises/close-safe.toml",
+          "sha256": "cecca207ccf1bee67c9f9ea2671e8cef00ab4cb40185ab206d40551e456e7cb6",
+          "size": 977
+        },
+        {
+          "path": "exercises/dismiss-crew.toml",
+          "sha256": "2d2bbf6f96cc9e287a08e5034b6844bb2c6da579f85182fa7ae42e3554e51008",
+          "size": 727
+        },
+        {
+          "path": "exercises/enlist-worker.toml",
+          "sha256": "e97345f2a76a2845b34cc29c49df4ba4b2c587e28d409a8b1ec87522ab473b2a",
+          "size": 1434
+        },
+        {
+          "path": "exercises/find-processor.toml",
+          "sha256": "b63c2256dff37b0bbbefaaeac58f6c0b0f4c1caf68a352c5999fb6fec4770a11",
+          "size": 623
+        },
+        {
+          "path": "exercises/link-notice.toml",
+          "sha256": "1199e6d70fed228b5fada1732475ad3763fc2fce4e03eaf25adb36322fc93dbb",
+          "size": 1547
+        },
+        {
+          "path": "exercises/listen-udp.toml",
+          "sha256": "b6dab65268f99d621093f652019d80e01ec5412fe3e21c4ac4f647b47dcc495f",
+          "size": 1696
+        },
+        {
+          "path": "exercises/moor-ships.toml",
+          "sha256": "622fdc8bc41a679eb4be8d69aeb3c41868480ad5144ed850c17373cf872c71cb",
+          "size": 1432
+        },
+        {
+          "path": "exercises/pack-manifest.toml",
+          "sha256": "13cb16778162786307e17dc945685f3b425c580105dc9a2971be0dc5dc7caa7f",
+          "size": 1873
+        },
+        {
+          "path": "exercises/publish-panel.toml",
+          "sha256": "e7446643948fc4acdd9d67c99e5d94def1fbfc153f1a474d15bd77258f219e89",
+          "size": 1503
+        },
+        {
+          "path": "exercises/read-sign.toml",
+          "sha256": "6dadd795efb7cb1ed90cadc6b60765fe97cb91138ac9e6677ecf98d8c6b8f5f4",
+          "size": 868
+        },
+        {
+          "path": "exercises/set-clocks.toml",
+          "sha256": "6716868093fffc95bf8f35779a674a676bdd7c29c7e5f403eb8d06679218306b",
+          "size": 910
+        },
+        {
+          "path": "exercises/shut-door.toml",
+          "sha256": "9e70842908580c6191b12b10c0f3ac465989ee60156dcb93561fd9e3149c6a42",
+          "size": 1519
+        },
+        {
+          "path": "files/door.service",
+          "sha256": "e1589eb95381d3401ab4372534ca6b801130e9c810eec616391fba1223f22bc9",
+          "size": 213
+        },
+        {
+          "path": "files/listen.py",
+          "sha256": "bb6e4ec6c097080ad4b753dce9553b0c08c1b4fd79ee4092a3babc68c17572ae",
+          "size": 480
+        },
+        {
+          "path": "files/notice.txt",
+          "sha256": "99d9537ac3231ac57057b34bfbf071d884a0bf56d10430a7fed9fac22919f97c",
+          "size": 114
+        },
+        {
+          "path": "files/orders.service",
+          "sha256": "fbc1e97de5fb50b687e9ce9f2fa5f2b0f74f510252c5a40ef17c53937ab7c76e",
+          "size": 181
+        },
+        {
+          "path": "files/panel.py",
+          "sha256": "01138d9ddd76f5b0b0b41e873f8038621182117286b64a22dcb41ad50c34a60b",
+          "size": 541
+        },
+        {
+          "path": "files/panel.service",
+          "sha256": "aba14fa13609e9c23ebd44a8adc7a4ed6f484cd3fe85701cc602b9ea9639d911",
+          "size": 135
+        },
+        {
+          "path": "files/template.txt",
+          "sha256": "09149b02a2fe52ac3f486d9ea5a06f345b877ccaa1ced63de2c5751ba1310959",
+          "size": 25
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "9b9980efdbf65d50fcea1d6a57af3291f2278213fb0024ac83e65aac0cd5be2b",
+          "size": 473
+        },
+        {
+          "path": "labs/gate.toml",
+          "sha256": "2ca3e963370a25fd788b0fda8bede37fb565f6776d2ed9932dcf52897123c202",
+          "size": 661
+        },
+        {
+          "path": "labs/piers.toml",
+          "sha256": "d0f2d9f3577464bf6438b8b94134133a853c8bfe1bd5915eedfc1b571bec71bb",
+          "size": 667
+        },
+        {
+          "path": "labs/workshop.toml",
+          "sha256": "6f6abfc20c8c6ce3dce15cd49a9bb3b3b602837d0a78c487e1c6ce4ffb18c6e0",
+          "size": 425
+        },
+        {
+          "path": "lessons/cargo.md",
+          "sha256": "612e676c2bf568cede7c156c2809cf3e43cfb598f09bf1197714ef666d6e63ce",
+          "size": 281
+        },
+        {
+          "path": "lessons/cargo.toml",
+          "sha256": "cff68155632bb9e22817a727b5de4677a85263db1ec376f9ac1e43ada7a69824",
+          "size": 59
+        },
+        {
+          "path": "lessons/flags.md",
+          "sha256": "599d41da8448fa34fb64efaff8657b729bec9592fec9164fbd23334dc12ce6dd",
+          "size": 1305
+        },
+        {
+          "path": "lessons/flags.toml",
+          "sha256": "7e6945c9ccf7e86a9eeed117b2e235528ad6b32c75bd422c6acf7e38a9068a9d",
+          "size": 63
+        },
+        {
+          "path": "questions/cargo.toml",
+          "sha256": "571cb32ae9b92465c5d28740e50802ba610cabeb7730423c204fe6f07653efba",
+          "size": 811
+        },
+        {
+          "path": "questions/flags.toml",
+          "sha256": "17127bdafaf0c14a00f914fa9a234fdfe4fa35db064a073fc38948fa8e681089",
+          "size": 3472
+        },
+        {
+          "path": "reference/signals.md",
+          "sha256": "5996e52a310b05c661bbb01583623a26e0e1bb9359afe96920e6b3e179b831e0",
+          "size": 162
+        },
+        {
+          "path": "scenarios/gate.toml",
+          "sha256": "51da69ed5b8c0a43f853f5fcb753addfda177a7f7a1a8e3b2a9411701e22e29d",
+          "size": 312
+        },
+        {
+          "path": "scenarios/piers.toml",
+          "sha256": "4cb52ba112bbc9ec1027e3a79a0c98c7d18aeaef3d5cc25effab46ee1cb5eff3",
+          "size": 550
+        },
+        {
+          "path": "scenarios/workshop.toml",
+          "sha256": "6d00f5652ec3b79386d3afe620b6ef9609835499bdf567de83cdf3c58adcb54c",
+          "size": 169
+        },
+        {
+          "path": "scripts/moor.sh",
+          "sha256": "06004d8ba7a6da7dc89991eef0852d8aa05bd77c3fb56e4155179c8839e19396",
+          "size": 226
+        },
+        {
+          "path": "scripts/old-service.sh",
+          "sha256": "92f8c70fbf2ec4b55d2e65523859d4722de8ff5eafdb5498ad5008083381f7ac",
+          "size": 395
+        },
+        {
+          "path": "scripts/open-gate.sh",
+          "sha256": "d49abc77280e3059cfedeb154691901c8471735b76d578de66c75d3d9b8b40ca",
+          "size": 359
+        },
+        {
+          "path": "scripts/same-seal.sh",
+          "sha256": "ef5dacd4eadb508e77a35d452cfcfaacaf81d50a66fc31e7f7df526628e54b51",
+          "size": 285
+        },
+        {
+          "path": "variables/crew.toml",
+          "sha256": "c5db150d3a197daa75e0055268db2a4bb318c3894b06a7b941063ac6c0c9b763",
+          "size": 405
+        },
+        {
+          "path": "variables/harbour.toml",
+          "sha256": "c9295c92d6c8cdbf0ddc95fb5e642e857f7bbb08fbe2bb7a70676846ce142de6",
+          "size": 403
+        },
+        {
+          "path": "variables/panel.toml",
+          "sha256": "6f29fd5cea63bca207efa253ee1a4a336710748001547c96b0adbfeef83698bf",
+          "size": 60
+        },
+        {
+          "path": "variables/piers.toml",
+          "sha256": "05e729a76f9cb2d09aee399effb9f11905569e79b625017ade6c8f8849184d67",
+          "size": 221
+        },
+        {
+          "path": "variables/signals.toml",
+          "sha256": "11c19d4dd5693f74242c407da0ca3019b8c6178f10c743ee871b99fcda8d3a02",
+          "size": 272
+        }
+      ],
+      "folder": "certifications/shipyard",
+      "id": "shipyard",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "firmware": "uefi",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            }
+          ],
+          "title": "Debian 13"
+        }
+      ],
+      "labs": [
+        {
+          "cpus": 1,
+          "disk-gib": 4,
+          "id": "gate",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 1024,
+            "minimum": 512
+          },
+          "nested-virtualization": true,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "La puerta"
+        },
+        {
+          "cpus": 1,
+          "disk-gib": 12,
+          "id": "piers",
+          "internet": false,
+          "machines": 3,
+          "memory-mib": {
+            "ideal": 1536,
+            "minimum": 1536
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "Los muelles"
+        },
+        {
+          "cpus": 1,
+          "disk-gib": 4,
+          "id": "workshop",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 1024,
+            "minimum": 512
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "El taller"
+        }
+      ],
+      "language": "es",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "deliverable",
+        "exam",
+        "floating-timer",
+        "hints",
+        "internet-cut",
+        "lab-map",
+        "practice",
+        "procedure-log",
+        "reference-material",
+        "tests",
+        "theory"
+      ],
+      "standard": "1.0",
+      "title": "El astillero de Brisa",
+      "translations": {},
+      "version": "1.0.2"
     },
     {
       "description": "Ejercicios encadenados en una sola máquina, sin teoría ni preguntas.",

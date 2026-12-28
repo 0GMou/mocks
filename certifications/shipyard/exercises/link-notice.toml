@@ -1,0 +1,46 @@
+block = "workshop"
+title = "Enlazar el aviso de hoy"
+scenario = "workshop"
+order = 1
+minutes = 5
+level = "easy"
+revision = 2
+statement = """
+En `/srv/avisos` está el aviso `{{var.label}}.txt`.
+
+- Haz que `/srv/avisos/hoy` sea un enlace simbólico a `/srv/avisos/{{var.label}}.txt`, con la ruta completa.
+- El aviso sigue siendo un archivo, de `{{var.worker}}` y con los permisos `640`.
+- Crea la carpeta `/srv/avisos/viejos`.
+"""
+solution = "`sudo ln -s /srv/avisos/{{var.label}}.txt /srv/avisos/hoy` y `sudo mkdir /srv/avisos/viejos`."
+
+[[prepare]]
+run = "id {{var.worker}} || useradd -m {{var.worker}}; mkdir -p /srv/avisos"
+
+[[prepare]]
+file = "files/notice.txt"
+to = "/srv/avisos/{{var.label}}.txt"
+substitute = true
+mode = "640"
+owner = "{{var.worker}}"
+
+[[solve]]
+run = "ln -sfn /srv/avisos/{{var.label}}.txt /srv/avisos/hoy; mkdir -p /srv/avisos/viejos"
+
+[[objectives]]
+id = "link"
+title = "El enlace lleva al aviso"
+checks = [{ kind = "file", path = "/srv/avisos/hoy", type = "link", target = "/srv/avisos/{{var.label}}.txt" }]
+
+[[objectives]]
+id = "notice"
+title = "El aviso conserva su dueño, sus permisos y su texto"
+checks = [
+  { kind = "file", path = "/srv/avisos/{{var.label}}.txt", type = "file", mode = "640", owner = "{{var.worker}}", contains = "{{var.mark}}" },
+  { kind = "file", path = "/srv/avisos/{{var.label}}.txt", matches = "^Servicio: {{var.service}}\\n" },
+]
+
+[[objectives]]
+id = "folder"
+title = "La carpeta de los avisos viejos existe"
+checks = [{ kind = "file", path = "/srv/avisos/viejos", type = "directory" }]

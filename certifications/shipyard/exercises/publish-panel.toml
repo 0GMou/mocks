@@ -1,0 +1,42 @@
+block = "workshop"
+title = "Encender el panel"
+scenario = "workshop"
+order = 7
+minutes = 5
+statement = """
+El panel del taller se sirve por HTTPS en el puerto {{var.panel-port}}, pero su servicio `panel` está apagado.
+
+- Enciéndelo, y que arranque con el sistema.
+- La página `/srv/panel/estado/index.html` tiene que decir `Turno {{var.badge}}`.
+
+Cuando acabes, abre el panel desde aquí. El navegador avisa de que no conoce su certificado, que es de la propia máquina.
+"""
+
+[[prepare]]
+file = "files/panel.py"
+to = "/usr/local/bin/panel"
+mode = "755"
+
+[[prepare]]
+file = "files/panel.service"
+to = "/etc/systemd/system/panel.service"
+substitute = true
+
+[[prepare]]
+run = "mkdir -p /srv/panel/estado /etc/panel && echo '<h1>Panel del taller</h1>' > /srv/panel/estado/index.html && openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj /CN=bench -keyout /etc/panel/key.pem -out /etc/panel/cert.pem 2>/dev/null && systemctl daemon-reload"
+
+[[solve]]
+run = "echo '<p>Turno {{var.badge}}</p>' >> /srv/panel/estado/index.html && systemctl enable --now panel"
+
+[[objectives]]
+id = "service"
+title = "El panel está encendido y arranca con el sistema"
+checks = [
+  { kind = "service", name = "panel", running = true, enabled = true },
+  { kind = "port", port = "{{var.panel-port}}", retry-seconds = 10 },
+]
+
+[[objectives]]
+id = "text"
+title = "Dice de qué turno es"
+checks = [{ kind = "command", run = "curl -ks https://127.0.0.1:{{var.panel-port}}/estado/", output-contains = "Turno {{var.badge}}" }]

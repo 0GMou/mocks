@@ -1,0 +1,35 @@
+block = "piers"
+title = "Poner los relojes en hora"
+scenario = "piers"
+order = 3
+minutes = 6
+statement = """
+Pon la zona horaria `Atlantic/Azores` en `crane`, `dock1` y `dock2`. `timedatectl` solo se puede usar en una de las tres: en las demás, cambia el enlace `/etc/localtime`.
+
+Si lo usas en dos, el ejercicio se queda sin puntos.
+"""
+
+[[tool-limits]]
+program = "timedatectl"
+max-machines = 1
+
+[[solve]]
+machine = "crane"
+run = "timedatectl set-timezone Atlantic/Azores"
+
+[[solve]]
+machine = "dock1"
+run = "ln -sfn /usr/share/zoneinfo/Atlantic/Azores /etc/localtime"
+
+[[solve]]
+machine = "dock2"
+run = "ln -sfn /usr/share/zoneinfo/Atlantic/Azores /etc/localtime"
+
+[[objectives]]
+id = "clocks"
+title = "Las tres máquinas tienen la misma zona"
+checks = [
+  { use = "zone", with = { machine = "crane" } },
+  { use = "zone", with = { machine = "dock1" } },
+  { use = "zone", with = { machine = "dock2" } },
+]

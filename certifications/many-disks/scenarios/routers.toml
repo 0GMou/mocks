@@ -1,0 +1,8 @@
+title = "Una red de routers"
+introduction = """
+`wrt` es un OpenWrt, y `chr` y `old` son MikroTik. Un cable une `wrt` (`eth0`) con `chr` (`ether1`), y otro une `chr` (`ether2`) con `old` (`ether1`).
+
+En los MikroTik se entra con `admin`. Si piden una contraseña, es `Brisa-2026`.
+"""
+lab = "routers"
+variables = ["link"]

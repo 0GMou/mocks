@@ -17,6 +17,10 @@ Material for the automatic tests of the [application](https://github.com/0GMou/p
 | `network-devices` | Routers, a switch and two computers in Cisco Modeling Labs, with an exam of two labs. Spanish |
 | `lighthouse` | What the others do not have: a syllabus, videos, notices, downloads and translated files, the new kinds of question, an exam by parts with its own times and a rest, an exercise that is checked in a clean machine, another one that is answered with what is found out and the page of a machine. English, with a full Spanish translation |
 | `night-shift` | Practices, mock exams and tests that are drawn from a battery of exercises linked by states. Spanish |
+| `shipyard` | What the others do not have in a Linux machine: data of the learner, record of what is done, accounts in detail, UDP ports, machines kept prepared, two clean machines at once, every variant of the questions and every type of image, video and sound. Spanish |
+| `bare-rack` | An empty computer that is installed by the network from another one. Spanish |
+| `many-disks` | Systems with other formats and packagings, one that starts with BIOS and three routers that only have a console. Spanish |
+| `own-system` | A disk and an installer that the learner provides, of which only some exact files are admitted. Spanish |
 
 ## What stands in for clouds and servers
 

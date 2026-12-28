@@ -1,0 +1,26 @@
+title = "La puerta"
+learner-data = ["pass", "crew-size"]
+keep-prepared = true
+
+[[networks]]
+id = "gate"
+cidr = "10.78.0.0/24"
+
+[[machines]]
+id = "booth"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+learner-user = "guardia"
+learner-admin = false
+nested-virtualization = true
+interfaces = [{ network = "gate" }]
+
+[[prepare]]
+script = "scripts/open-gate.sh"
+timeout-seconds = 180
+
+# What is outside is given back. Who is inside sees it in this file until the machine is deleted.
+[[release]]
+run = "echo \"Devuelto el pase, que acaba en ${LEARNER_PASS#BRISA-}\" >> /var/log/puerta.log; sync; sleep 3"

@@ -1,0 +1,55 @@
+title = "Examen de banderas"
+order = 1
+instructions = "Solo se avanza. El reloj está en la página y se puede parar. Aquí **ninguna** respuesta mala quita puntos."
+duration-minutes = 20
+pass = { score = 700, minimum = 100, maximum = 1000, official = true }
+navigation = "forward-only"
+timer = "page"
+pausable = true
+penalty = 0
+feedback = "result"
+
+[deliverable]
+title = "Parte de señales"
+instructions = "Escribe qué banderas izarías hoy, y **por qué**."
+minutes = 10
+checklist = ["Nombra una bandera por lo menos.", "Dice por qué."]
+
+[[sources]]
+title = "Código internacional de señales"
+url = "https://www.imo.org/en/OurWork/Safety/Pages/IntCodeSignals.aspx"
+checked = "2026-12-27"
+
+[[sections]]
+id = "flags"
+title = "Banderas"
+questions = ["flags"]
+quotas = { flags = 8 }
+count = 6
+weight = 40
+
+[[sections]]
+id = "cargo"
+title = "Carga"
+questions = ["cargo"]
+shuffle = false
+weight = 60
+break-minutes = 1
+allowed-material = ["code"]
+
+[[allowed-material]]
+id = "code"
+kind = "website"
+title = "Código internacional de señales"
+url = "https://www.imo.org/en/OurWork/Safety/Pages/IntCodeSignals.aspx"
+
+[[allowed-material]]
+id = "notes"
+kind = "own-notes"
+title = "Tus notas"
+
+[[allowed-material]]
+id = "table"
+kind = "document"
+title = "Tabla de señales"
+document = "reference/signals.md"

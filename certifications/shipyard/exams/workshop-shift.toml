@@ -1,0 +1,23 @@
+title = "Un turno en el taller"
+order = 2
+instructions = "Todo pasa en la misma máquina, sin internet, y se reinicia antes de corregir. Solo puedes volver una vez al principio. Si usas `perl`, el examen se queda en cero."
+duration-minutes = 45
+pass = { score = 60, official = false }
+internet = "lab-offline"
+max-restores = 1
+reboot = true
+shared-machines = true
+feedback = "full"
+
+[[tool-limits]]
+program = "perl"
+
+[[sections]]
+id = "shift"
+title = "El turno"
+exercises = ["link-notice", "enlist-worker", "listen-udp", "pack-manifest", "close-safe"]
+
+[[allowed-material]]
+id = "help"
+kind = "system"
+title = "La ayuda de la máquina"

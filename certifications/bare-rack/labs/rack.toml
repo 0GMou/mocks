@@ -1,0 +1,22 @@
+title = "El armario"
+
+[[networks]]
+id = "rack"
+cidr = "10.79.0.0/24"
+internet = true
+
+[[machines]]
+id = "server"
+image = "debian"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 8
+interfaces = [{ network = "rack", address = "10.79.0.10" }]
+
+[[machines]]
+id = "blank"
+empty = true
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1024, ideal = 1024 }
+disk-gib = 8
+interfaces = [{ network = "rack", address = "10.79.0.20" }]

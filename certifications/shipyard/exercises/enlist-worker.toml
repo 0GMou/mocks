@@ -1,0 +1,39 @@
+block = "workshop"
+title = "Dar de alta a quien ayuda"
+scenario = "workshop"
+order = 2
+minutes = 6
+statement = """
+Da de alta a `{{var.helper}}`:
+
+| Qué | Valor |
+| --- | --- |
+| Número de usuario | `{{var.uid}}` |
+| Grupo principal | `cuadrilla`, con el número `{{var.gid}}` |
+| Carpeta personal | `/srv/casas/{{var.helper}}` |
+| Intérprete | `/bin/bash` |
+| Contraseña | `Brisa-{{var.badge}}` |
+"""
+hints = ["`useradd` crea la carpeta personal con `-m`, pero no las que hay por encima.", "`chpasswd` lee `usuario:contraseña`."]
+
+[[solve]]
+run = "mkdir -p /srv/casas && groupadd -g {{var.gid}} cuadrilla && useradd -m -u {{var.uid}} -g cuadrilla -d /srv/casas/{{var.helper}} -s /bin/bash {{var.helper}} && echo '{{var.helper}}:Brisa-{{var.badge}}' | chpasswd"
+
+[[objectives]]
+id = "group"
+title = "El grupo tiene su número"
+checks = [{ kind = "group", name = "cuadrilla", gid = "{{var.gid}}" }]
+
+[[objectives]]
+id = "user"
+title = "La cuenta tiene su número, su grupo, su carpeta y su intérprete"
+points = 2
+checks = [
+  { kind = "user", name = "{{var.helper}}", uid = "{{var.uid}}", group = "cuadrilla", home = "/srv/casas/{{var.helper}}", shell = "/bin/bash" },
+  { kind = "file", path = "/srv/casas/{{var.helper}}", type = "directory", owner = "{{var.helper}}" },
+]
+
+[[objectives]]
+id = "password"
+title = "Entra con su contraseña"
+checks = [{ kind = "user", name = "{{var.helper}}", password = "Brisa-{{var.badge}}" }]

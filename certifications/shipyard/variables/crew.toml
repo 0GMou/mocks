@@ -1,0 +1,30 @@
+[worker]
+kind = "choice"
+values = ["berta", "gorka", "leire"]
+
+[helper]
+kind = "string"
+characters = "lowercase"
+length = 6
+distinct-from = ["worker"]
+
+[uid]
+kind = "integer"
+minimum = 3000
+maximum = 3999
+
+[gid]
+kind = "integer"
+minimum = 3000
+maximum = 3999
+distinct-from = ["uid"]
+
+[badge]
+kind = "string"
+characters = "digits"
+length = 6
+
+[seal]
+kind = "string"
+characters = "alphanumeric"
+length = 10
