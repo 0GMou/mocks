@@ -5,7 +5,7 @@ order = 11
 minutes = 6
 level = "hard"
 statement = """
-Escribe el guion `/usr/local/bin/soltar`, que se pueda ejecutar. Tiene que acabar porque se envía a sí mismo la señal `TERM`, como si alguien lo hubiera parado. No vale acabar con `exit`.
+Escribe el guion `/usr/local/bin/soltar`, que se pueda ejecutar. Tiene que acabar porque se envía a sí mismo la señal `TERM`, como si alguien lo hubiera parado.
 """
 hints = ["En un guion, `$$` es el número de su propio proceso."]
 

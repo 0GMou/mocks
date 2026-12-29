@@ -8299,8 +8299,8 @@
         },
         {
           "path": "exercises/let-go.toml",
-          "sha256": "4153e8ee4a1f4aec4956d39cc188d600be506eb201e59b57e03f0037842f439a",
-          "size": 657
+          "sha256": "1d4c61d48d666f36355760ffca4de529b9f0e3c07a510ca74d845f83712e455d",
+          "size": 630
         },
         {
           "path": "exercises/light-board.toml",
