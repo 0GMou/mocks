@@ -20,8 +20,8 @@
         },
         {
           "path": "exercises/install-blank.toml",
-          "sha256": "e188aa77fba3a6754559b30656194e6cb9d274a758eef56ccb5cc4ae3ae309d7",
-          "size": 1665
+          "sha256": "209317083bfe5e9daf336621de23607acf9a26092423f7e3dd9c5e619427cab9",
+          "size": 1807
         },
         {
           "path": "exercises/light-rows.toml",
@@ -35,8 +35,8 @@
         },
         {
           "path": "exercises/serve-network.toml",
-          "sha256": "9c9562282e085e8381813c501bdcfa80e9e6d7a354949d79fba823b78551960b",
-          "size": 1557
+          "sha256": "41d2729f5fe9c82c442c44769fb5dccbd317e8503ab8979ff38163d9c6ca7996",
+          "size": 1563
         },
         {
           "path": "images/debian.toml",
