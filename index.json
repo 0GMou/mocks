@@ -2529,8 +2529,8 @@
         },
         {
           "path": "files/berth.pl",
-          "sha256": "8fd972363e43d9338c748e41578bb91c1064f71695cf76ff030bfce3fd162163",
-          "size": 3409
+          "sha256": "4cf6c5d479d89f677f926092aaa73f8a88d94f086c38f93198efa5b143ca0cbb",
+          "size": 3480
         },
         {
           "path": "files/horn.service",

@@ -23,8 +23,9 @@ sub record { "/dev/shm/berth-$_[0]" }
 
 if ($order eq 'stop') {
     open my $file, '<', record($place) or die "berth: nothing of mine is in the port $place\n";
-    chomp(my $process = <$file>);
-    kill 'TERM', $process or die "berth: it cannot be stopped: $!\n";
+    # Several can share a port, with other addresses or with UDP.
+    chomp(my @processes = <$file>);
+    kill 'TERM', @processes or die "berth: it cannot be stopped: $!\n";
     unlink record($place);
     exit;
 }
@@ -49,7 +50,7 @@ my %options = (LocalAddr => $address, LocalPort => $port, Proto => $is_udp ? 'ud
 %options = (%options, Listen => 16, ReuseAddr => 1) unless $is_udp;
 my $door = IO::Socket::INET->new(%options) or die "berth: cannot use $address:$port: $!\n";
 
-open my $file, '>', record($port) or die "berth: $!\n";
+open my $file, '>>', record($port) or die "berth: $!\n";
 defined(my $child = fork) or die "berth: $!\n";
 if ($child) {
     print $file "$child\n";
