@@ -5477,8 +5477,8 @@
         },
         {
           "path": "labs/bios.toml",
-          "sha256": "0499715eb52b71dacfdc3cecd1b439a247b5cd191177229d52df900cadc9e330",
-          "size": 262
+          "sha256": "46c6409cd18a86d3188a581d75badc6a9d74702c223b487aa51683cb6652572a",
+          "size": 261
         },
         {
           "path": "labs/core.toml",
@@ -5487,8 +5487,8 @@
         },
         {
           "path": "labs/installed.toml",
-          "sha256": "aef4a7accd627f202df48c0480448d4361615e2baba84e57c533e95477ffa815",
-          "size": 271
+          "sha256": "cccee8e079b5540a6f08ef75d24c7801e6e7e0a199b4514fe46d4fd6e9566c4b",
+          "size": 270
         },
         {
           "path": "labs/mixed.toml",
@@ -5952,7 +5952,7 @@
       "labs": [
         {
           "cpus": 2,
-          "disk-gib": 128,
+          "disk-gib": 48,
           "id": "bios",
           "internet": false,
           "machines": 1,
@@ -5988,7 +5988,7 @@
         },
         {
           "cpus": 2,
-          "disk-gib": 128,
+          "disk-gib": 64,
           "id": "installed",
           "internet": false,
           "machines": 1,
