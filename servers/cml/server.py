@@ -36,7 +36,9 @@ LICENSED = 5
 DEVICES = {"iol-xe": "router", "ioll2-xe": "switch"}
 KINDS = {**DEVICES, "alpine": "computer", "unmanaged_switch": "bridge", "external_connector": "outside"}
 START_SECONDS = 1.0
-FRR = "/usr/lib/frr"
+FRR = pathlib.Path("/usr/lib/frr")
+# What each router runs. The newest versions of `frr` give the addresses with the first one, which others lack.
+DAEMONS = [name for name in ("mgmtd", "zebra", "ospfd") if (FRR / name).exists()]
 # Where the cables are.
 FABRIC = f"cml-fabric-{os.getpid()}"
 turn = threading.RLock()
@@ -118,10 +120,8 @@ class Shell(Console):
             "while :; do\n"
             "  printf '\\n%s login: ' \"$(hostname)\"; read -r user\n"
             "  stty -echo; printf 'Password: '; read -r word; stty echo; echo\n"
-            '  [ "$user:$word" = cisco:cisco ] && break\n'
-            "  echo 'Login incorrect'\n"
+            "  if [ \"$user:$word\" = cisco:cisco ]; then PS1=\"$(hostname):~\\$ \" sh -i; else echo 'Login incorrect'; fi\n"
             "done\n"
-            "export PS1=\"$(hostname):~\\$ \"\nexec sh -i\n"
         )
         # A new node has nothing but what its maker writes.
         (node.folder / "configuration").write_text(node.configuration or "hostname inserthostname-here\n")
@@ -271,12 +271,15 @@ class Device(Console):
             self.mode = ">"
         elif words == ["exit"]:
             self.mode, self.is_awake = ">", False
+            self.say(f"\r\n\r\n{self.host} con0 is now available\r\n\r\nPress RETURN to get started.\r\n")
         elif words[:2] == ["terminal", "length"]:
             self.height = int(words[2])
         elif words[0] == "ping" and len(words) == 2:
             self.ping(words[1])
         elif self.mode != "#":
             self.wrong()
+        elif words == ["undebug", "all"]:
+            self.say("All possible debugging has been turned off\r\n")
         elif words == ["configure", "terminal"]:
             self.say("Enter configuration commands, one per line.  End with CNTL/Z.\r\n")
             self.mode = "(config)#"
@@ -569,14 +572,15 @@ class Node:
         run("sysctl", "-qw", "net.ipv4.ip_forward=1", inside=self.space)
         settings = pathlib.Path("/etc/frr") / self.space
         settings.mkdir(parents=True, exist_ok=True)
-        for name in ("zebra", "ospfd"):
+        for name in DAEMONS:
             (settings / f"{name}.conf").write_text("")
             shutil.chown(settings / f"{name}.conf", "frr", "frr")
-            command = ("ip", "netns", "exec", self.space, f"{FRR}/{name}", "-N", self.space)
+            command = ("ip", "netns", "exec", self.space, FRR / name, "-N", self.space)
             self.daemons.append(subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         (settings / "vtysh.conf").write_text("no service integrated-vtysh-config\n")
         for _ in range(100):
-            if "ospfd" in self.frr("-c", "show daemons"):
+            running = self.frr("-c", "show daemons").split()
+            if all(name in running for name in DAEMONS):
                 break
             time.sleep(0.1)
         # Two neighbours take much longer to know each other with the times of everyone.
@@ -713,6 +717,8 @@ class Server:
         match [method, *path]:
             case ["GET"]:
                 return {"id": lab.id, "lab_title": lab.title, "state": "STARTED"}
+            case ["PATCH"]:
+                lab.title = body["title"]
             case ["DELETE"]:
                 if any(node.state != "DEFINED_ON_CORE" for node in lab.nodes.values()):
                     raise Problem(400, "Lab is not wiped")

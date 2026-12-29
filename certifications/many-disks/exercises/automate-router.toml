@@ -22,7 +22,11 @@ run = "printf 'uci set system.@system[0].hostname={{var.name}}\\nuci set system.
 
 [[apply]]
 machine = "wrt"
-run = "wget -qO /tmp/puesta.sh http://{{machine.desk.address}}:8000/puesta.sh && sh -e /tmp/puesta.sh"
+# A device tells that something goes wrong with what it says, and not with a code.
+run = """
+wget -qO /tmp/puesta.sh http://{{machine.desk.address}}:8000/puesta.sh || echo "puesta.sh: not found"
+sh -e /tmp/puesta.sh
+"""
 
 [[objectives]]
 id = "name"

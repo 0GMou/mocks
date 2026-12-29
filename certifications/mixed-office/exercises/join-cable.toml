@@ -46,4 +46,4 @@ checks = [{ kind = "command", machine = "desk", run = "(Get-NetIPAddress -Interf
 [[objectives]]
 id = "joined"
 title = "desk llega a archive por el cable"
-checks = [{ kind = "command", machine = "desk", run = "(Test-NetConnection 10.50.0.1 -Port 5985 -WarningAction SilentlyContinue).TcpTestSucceeded", output-equals = "True", retry-seconds = 120 }]
+checks = [{ kind = "command", machine = "desk", run = "(Test-NetConnection 10.50.0.1 -Port 5985 -WarningAction SilentlyContinue).TcpTestSucceeded", output-equals = "True", retry-seconds = 45 }]

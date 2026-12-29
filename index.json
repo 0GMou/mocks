@@ -20,8 +20,8 @@
         },
         {
           "path": "exercises/install-blank.toml",
-          "sha256": "e188aa77fba3a6754559b30656194e6cb9d274a758eef56ccb5cc4ae3ae309d7",
-          "size": 1665
+          "sha256": "209317083bfe5e9daf336621de23607acf9a26092423f7e3dd9c5e619427cab9",
+          "size": 1807
         },
         {
           "path": "exercises/light-rows.toml",
@@ -35,8 +35,8 @@
         },
         {
           "path": "exercises/serve-network.toml",
-          "sha256": "9c9562282e085e8381813c501bdcfa80e9e6d7a354949d79fba823b78551960b",
-          "size": 1557
+          "sha256": "41d2729f5fe9c82c442c44769fb5dccbd317e8503ab8979ff38163d9c6ca7996",
+          "size": 1563
         },
         {
           "path": "images/debian.toml",
@@ -1297,13 +1297,13 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "497589802148ec30f2510089d8ed0ce4ade0e9130730d14495b9447958816434",
-          "size": 814
+          "sha256": "e8517d7318c53f32f9d239c7e69b22e919d96bd2ffe92593ffe2d74c09b63217",
+          "size": 829
         },
         {
           "path": "images/switch.toml",
-          "sha256": "4d5c354b3a6b99565cf49a1ccf7e4e9f9e6b99a3ba9ea265072f5f0eb6f55774",
-          "size": 816
+          "sha256": "1030598b0593bd5ca141bf3703d8485952d1a2b854135fdb8c325947fd388107",
+          "size": 831
         },
         {
           "path": "images/web.toml",
@@ -2529,8 +2529,8 @@
         },
         {
           "path": "files/berth.pl",
-          "sha256": "8fd972363e43d9338c748e41578bb91c1064f71695cf76ff030bfce3fd162163",
-          "size": 3409
+          "sha256": "4cf6c5d479d89f677f926092aaa73f8a88d94f086c38f93198efa5b143ca0cbb",
+          "size": 3480
         },
         {
           "path": "files/horn.service",
@@ -4248,8 +4248,8 @@
         },
         {
           "path": "exercises/automate-router.toml",
-          "sha256": "7af027acf28aedc33de7b3908720c7544ec3189305bcd6613cdccf6ac7b4afd8",
-          "size": 1347
+          "sha256": "1d3fe97e27d66ec1c43e090ca84b100796cafe83bc6653cc780484673e1b5be3",
+          "size": 1464
         },
         {
           "path": "exercises/change-password.toml",
@@ -5377,8 +5377,8 @@
         },
         {
           "path": "exercises/join-cable.toml",
-          "sha256": "7cda80be4b1bf68fdc6f191fd8177f5035728cfcc6354b46069298b36ba1b07f",
-          "size": 1763
+          "sha256": "62037e87296eb725e60fd35106953eed42e034a8995790266de5ca881b95cd08",
+          "size": 1762
         },
         {
           "path": "exercises/know-core.toml",
@@ -5427,8 +5427,8 @@
         },
         {
           "path": "exercises/share-parts.toml",
-          "sha256": "348e45559f7cd13999b3bac088eaaacd3966a6082b5f986962c90a1284b59911",
-          "size": 1832
+          "sha256": "24bef0db44fadc0f09d8b61b0ba3747cb3a7f6c00cc34b3eaa8c3cf4e5e98f01",
+          "size": 1713
         },
         {
           "path": "files/board.service",
@@ -5462,7 +5462,7 @@
         },
         {
           "path": "images/server-es.toml",
-          "sha256": "d4c1bfbbc07c21ccd049f0130d0d954bc23ac8d4cb64a731e543424a9589155f",
+          "sha256": "c918d93be6078c1ec37fae3197df21cba0d703220b322c891f2a0dc7950cfa75",
           "size": 910
         },
         {
@@ -5477,8 +5477,8 @@
         },
         {
           "path": "labs/bios.toml",
-          "sha256": "0499715eb52b71dacfdc3cecd1b439a247b5cd191177229d52df900cadc9e330",
-          "size": 262
+          "sha256": "46c6409cd18a86d3188a581d75badc6a9d74702c223b487aa51683cb6652572a",
+          "size": 261
         },
         {
           "path": "labs/core.toml",
@@ -5487,8 +5487,8 @@
         },
         {
           "path": "labs/installed.toml",
-          "sha256": "aef4a7accd627f202df48c0480448d4361615e2baba84e57c533e95477ffa815",
-          "size": 271
+          "sha256": "cccee8e079b5540a6f08ef75d24c7801e6e7e0a199b4514fe46d4fd6e9566c4b",
+          "size": 270
         },
         {
           "path": "labs/mixed.toml",
@@ -5507,7 +5507,7 @@
         },
         {
           "path": "labs/spanish.toml",
-          "sha256": "93f4caf298ac929b558fa0f349af61035ea3697265a4b82976150fcf41303751",
+          "sha256": "7419ba742158befc37f12be961c667760221ee21d7ec84536c22c515d51d9239",
           "size": 265
         },
         {
@@ -5952,7 +5952,7 @@
       "labs": [
         {
           "cpus": 2,
-          "disk-gib": 128,
+          "disk-gib": 48,
           "id": "bios",
           "internet": false,
           "machines": 1,
@@ -5988,7 +5988,7 @@
         },
         {
           "cpus": 2,
-          "disk-gib": 128,
+          "disk-gib": 64,
           "id": "installed",
           "internet": false,
           "machines": 1,
@@ -6057,7 +6057,7 @@
         },
         {
           "cpus": 2,
-          "disk-gib": 64,
+          "disk-gib": 40,
           "id": "spanish",
           "internet": false,
           "machines": 1,
@@ -6260,13 +6260,13 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "04caf3c8c96a14eda96b791ee1ee48c9b43b6cdbf68b7ce7d8a15a5162b02f14",
-          "size": 929
+          "sha256": "d2dcffac5d1460d7d8f52b8da1126ad81a1c5803f1a534ec5b2f0df774a49f02",
+          "size": 944
         },
         {
           "path": "images/switch.toml",
-          "sha256": "8ddc14b7b2b768efdad6c88e7f1367f3c62fd8538579c7f0269c3e23530ade48",
-          "size": 935
+          "sha256": "e9619913dd4abe92d621a70dcb88844ce2577e17e07ef147f601114d14ecd939",
+          "size": 950
         },
         {
           "path": "labs/campus.toml",
@@ -8299,8 +8299,8 @@
         },
         {
           "path": "exercises/let-go.toml",
-          "sha256": "4153e8ee4a1f4aec4956d39cc188d600be506eb201e59b57e03f0037842f439a",
-          "size": 657
+          "sha256": "1d4c61d48d666f36355760ffca4de529b9f0e3c07a510ca74d845f83712e455d",
+          "size": 630
         },
         {
           "path": "exercises/light-board.toml",

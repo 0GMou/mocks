@@ -20,7 +20,7 @@ until docker exec proxmox-server pvesh get /version > /dev/null 2>&1; do
     sleep 2
 done
 # In another computer the application gives this text with the names already in place.
-said=$(sed "s/@action@/prepare/; s/@name@/$name/" "$application/guest/proxmox.sh" |
+said=$(sed "s/@action@/prepare/; s/@name@/$name/; s/@token@/labs-tests/" "$application/guest/proxmox.sh" |
     docker exec --interactive proxmox-server bash)
 echo "$said" | grep -v Secret >&2
 value() {
