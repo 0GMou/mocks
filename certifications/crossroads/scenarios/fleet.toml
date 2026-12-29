@@ -7,4 +7,4 @@ variables = ["codes"]
 
 [[prepare]]
 machine = "boat1"
-run = "mkdir -p /srv/orders && serve 8000 /srv/orders"
+run = "mkdir -p /srv/orders"

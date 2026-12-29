@@ -12,6 +12,11 @@ Write in `boat1` the script `/srv/orders/anchor.sh`. When another boat runs it a
 hints = ["To try it, in another boat: `fetch http://{{machine.boat1.address}}:8000/anchor.sh | sudo sh`."]
 clean = ["boat2", "boat3", "boat4", "boat5", "boat6"]
 
+# Not in the scenario: in a container, what runs there is lost with each new exercise.
+[[prepare]]
+machine = "boat1"
+run = "serve 8000 /srv/orders"
+
 [[solve]]
 machine = "boat1"
 run = "echo 'echo \"$(hostname) {{var.second-code}}\" > /srv/anchor' > /srv/orders/anchor.sh"
