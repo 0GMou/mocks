@@ -13,4 +13,4 @@ run = "echo '{{machine.depot.address}} depot' >> /etc/hosts"
 [[objectives]]
 id = "name"
 title = "The name leads to the depot"
-checks = [{ kind = "command", machine = "crane", run = "getent hosts depot", output-matches = '^{{machine.depot.address}}\s' }]
+checks = [{ kind = "command", machine = "crane", run = "getent hosts depot", output-matches = '^{{machine.depot.address}}\s', retry-seconds = 5 }]

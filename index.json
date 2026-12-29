@@ -1117,8 +1117,8 @@
         },
         {
           "path": "exercises/know-neighbour.toml",
-          "sha256": "6a6194a785732fb2556b30bbc8431c2e53669dfffea1193fd636d69dec56aa6e",
-          "size": 1285
+          "sha256": "f483a4bd2337a5dd6ee4c9c195c4f9ae6717af1e8a987b7fe533749aa4d8f164",
+          "size": 1400
         },
         {
           "path": "exercises/name-lone-router.toml",
@@ -2414,8 +2414,8 @@
         },
         {
           "path": "exercises/name-depot.toml",
-          "sha256": "3ca4b138ec0a4762b390e03f6a8018832caf4cac4398aa5f11c32e95842a21d4",
-          "size": 565
+          "sha256": "27c1da8f5e0c19dfcd29d3e529e36e700368ebd97e3dff5604e5e63ed637d94b",
+          "size": 584
         },
         {
           "path": "exercises/name-processor.toml",
@@ -8324,8 +8324,8 @@
         },
         {
           "path": "exercises/name-deck.toml",
-          "sha256": "35b00c442cc4916791d5ebe2a5353565361ee77842f8f2da62819935cb22d2c4",
-          "size": 956
+          "sha256": "865bd27af7ae4e29f372b6b98d26e753c884d5818d7fdc650b4661011e408aa6",
+          "size": 975
         },
         {
           "path": "exercises/night-lamp.toml",
@@ -11102,8 +11102,8 @@
         },
         {
           "path": "exercises/name-server.toml",
-          "sha256": "cccb42953f0e2558e4acc2339f119bcd37dd94df232a8c4273ce4ecfd0069a34",
-          "size": 727
+          "sha256": "14ca0fb76b1d4d120cda6e049b061dc4bcbf05a3354890ca4707421e0e70f219",
+          "size": 746
         },
         {
           "path": "exercises/point-today.toml",
