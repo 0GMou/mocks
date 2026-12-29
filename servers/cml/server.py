@@ -36,7 +36,9 @@ LICENSED = 5
 DEVICES = {"iol-xe": "router", "ioll2-xe": "switch"}
 KINDS = {**DEVICES, "alpine": "computer", "unmanaged_switch": "bridge", "external_connector": "outside"}
 START_SECONDS = 1.0
-FRR = "/usr/lib/frr"
+FRR = pathlib.Path("/usr/lib/frr")
+# What each router runs. The newest versions of `frr` give the addresses with the first one, which others lack.
+DAEMONS = [name for name in ("mgmtd", "zebra", "ospfd") if (FRR / name).exists()]
 # Where the cables are.
 FABRIC = f"cml-fabric-{os.getpid()}"
 turn = threading.RLock()
@@ -570,14 +572,15 @@ class Node:
         run("sysctl", "-qw", "net.ipv4.ip_forward=1", inside=self.space)
         settings = pathlib.Path("/etc/frr") / self.space
         settings.mkdir(parents=True, exist_ok=True)
-        for name in ("zebra", "ospfd"):
+        for name in DAEMONS:
             (settings / f"{name}.conf").write_text("")
             shutil.chown(settings / f"{name}.conf", "frr", "frr")
-            command = ("ip", "netns", "exec", self.space, f"{FRR}/{name}", "-N", self.space)
+            command = ("ip", "netns", "exec", self.space, FRR / name, "-N", self.space)
             self.daemons.append(subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         (settings / "vtysh.conf").write_text("no service integrated-vtysh-config\n")
         for _ in range(100):
-            if "ospfd" in self.frr("-c", "show daemons"):
+            running = self.frr("-c", "show daemons").split()
+            if all(name in running for name in DAEMONS):
                 break
             time.sleep(0.1)
         # Two neighbours take much longer to know each other with the times of everyone.
