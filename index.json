@@ -5377,8 +5377,8 @@
         },
         {
           "path": "exercises/join-cable.toml",
-          "sha256": "7cda80be4b1bf68fdc6f191fd8177f5035728cfcc6354b46069298b36ba1b07f",
-          "size": 1763
+          "sha256": "62037e87296eb725e60fd35106953eed42e034a8995790266de5ca881b95cd08",
+          "size": 1762
         },
         {
           "path": "exercises/know-core.toml",
@@ -5427,8 +5427,8 @@
         },
         {
           "path": "exercises/share-parts.toml",
-          "sha256": "348e45559f7cd13999b3bac088eaaacd3966a6082b5f986962c90a1284b59911",
-          "size": 1832
+          "sha256": "24bef0db44fadc0f09d8b61b0ba3747cb3a7f6c00cc34b3eaa8c3cf4e5e98f01",
+          "size": 1713
         },
         {
           "path": "files/board.service",
@@ -5462,7 +5462,7 @@
         },
         {
           "path": "images/server-es.toml",
-          "sha256": "d4c1bfbbc07c21ccd049f0130d0d954bc23ac8d4cb64a731e543424a9589155f",
+          "sha256": "c918d93be6078c1ec37fae3197df21cba0d703220b322c891f2a0dc7950cfa75",
           "size": 910
         },
         {
@@ -5507,7 +5507,7 @@
         },
         {
           "path": "labs/spanish.toml",
-          "sha256": "93f4caf298ac929b558fa0f349af61035ea3697265a4b82976150fcf41303751",
+          "sha256": "7419ba742158befc37f12be961c667760221ee21d7ec84536c22c515d51d9239",
           "size": 265
         },
         {
@@ -6057,7 +6057,7 @@
         },
         {
           "cpus": 2,
-          "disk-gib": 64,
+          "disk-gib": 40,
           "id": "spanish",
           "internet": false,
           "machines": 1,

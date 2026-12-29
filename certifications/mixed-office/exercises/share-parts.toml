@@ -21,7 +21,6 @@ En `desk`, entra en `archive` y comparte la carpeta:
 
     Enter-PSSession archive -Credential archive\student
     New-SmbShare -Name Partes -Path C:\Partes -ReadAccess Everyone
-    New-NetFirewallRule -DisplayName 'Partes' -Direction Inbound -Protocol TCP -LocalPort 445 -Action Allow
     Exit-PSSession
 '''
 
@@ -29,7 +28,6 @@ En `desk`, entra en `archive` y comparte la carpeta:
 machine = "archive"
 run = '''
 New-SmbShare -Name Partes -Path C:\Partes -ReadAccess Everyone
-New-NetFirewallRule -DisplayName 'Partes' -Direction Inbound -Protocol TCP -LocalPort 445 -Action Allow
 '''
 
 [[objectives]]
@@ -43,4 +41,5 @@ checks = [
 [[objectives]]
 id = "read"
 title = "Tu usuario de desk lee el parte"
-checks = [{ kind = "command", machine = "desk", as-learner = true, run = 'Get-Content \\archive\Partes\parte.txt', output-contains = "{{var.notice}}" }]
+# Windows remembers for a few seconds that it could not get to a folder.
+checks = [{ kind = "command", machine = "desk", as-learner = true, run = 'Get-Content \\archive\Partes\parte.txt', output-contains = "{{var.notice}}", retry-seconds = 20 }]
