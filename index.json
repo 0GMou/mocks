@@ -4248,8 +4248,8 @@
         },
         {
           "path": "exercises/automate-router.toml",
-          "sha256": "7af027acf28aedc33de7b3908720c7544ec3189305bcd6613cdccf6ac7b4afd8",
-          "size": 1347
+          "sha256": "1d3fe97e27d66ec1c43e090ca84b100796cafe83bc6653cc780484673e1b5be3",
+          "size": 1464
         },
         {
           "path": "exercises/change-password.toml",
