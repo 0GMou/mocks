@@ -10486,8 +10486,8 @@
         },
         {
           "path": "exercises/shut-door.toml",
-          "sha256": "cf50e6435f5fda67381fbb5533e4a2f5deb7e237485e2ea22eced6548f59d77f",
-          "size": 2553
+          "sha256": "4da59c84e4ba1ada9cd29ecb65746c8807744790f4be7c99d556aeb81d4b6e11",
+          "size": 2820
         },
         {
           "path": "exercises/sign-report.toml",
