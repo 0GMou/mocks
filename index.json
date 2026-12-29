@@ -1297,13 +1297,13 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "497589802148ec30f2510089d8ed0ce4ade0e9130730d14495b9447958816434",
-          "size": 814
+          "sha256": "e8517d7318c53f32f9d239c7e69b22e919d96bd2ffe92593ffe2d74c09b63217",
+          "size": 829
         },
         {
           "path": "images/switch.toml",
-          "sha256": "4d5c354b3a6b99565cf49a1ccf7e4e9f9e6b99a3ba9ea265072f5f0eb6f55774",
-          "size": 816
+          "sha256": "1030598b0593bd5ca141bf3703d8485952d1a2b854135fdb8c325947fd388107",
+          "size": 831
         },
         {
           "path": "images/web.toml",
@@ -6260,13 +6260,13 @@
         },
         {
           "path": "images/router.toml",
-          "sha256": "04caf3c8c96a14eda96b791ee1ee48c9b43b6cdbf68b7ce7d8a15a5162b02f14",
-          "size": 929
+          "sha256": "d2dcffac5d1460d7d8f52b8da1126ad81a1c5803f1a534ec5b2f0df774a49f02",
+          "size": 944
         },
         {
           "path": "images/switch.toml",
-          "sha256": "8ddc14b7b2b768efdad6c88e7f1367f3c62fd8538579c7f0269c3e23530ade48",
-          "size": 935
+          "sha256": "e9619913dd4abe92d621a70dcb88844ce2577e17e07ef147f601114d14ecd939",
+          "size": 950
         },
         {
           "path": "labs/campus.toml",

@@ -118,10 +118,8 @@ class Shell(Console):
             "while :; do\n"
             "  printf '\\n%s login: ' \"$(hostname)\"; read -r user\n"
             "  stty -echo; printf 'Password: '; read -r word; stty echo; echo\n"
-            '  [ "$user:$word" = cisco:cisco ] && break\n'
-            "  echo 'Login incorrect'\n"
+            "  if [ \"$user:$word\" = cisco:cisco ]; then PS1=\"$(hostname):~\\$ \" sh -i; else echo 'Login incorrect'; fi\n"
             "done\n"
-            "export PS1=\"$(hostname):~\\$ \"\nexec sh -i\n"
         )
         # A new node has nothing but what its maker writes.
         (node.folder / "configuration").write_text(node.configuration or "hostname inserthostname-here\n")
@@ -271,12 +269,15 @@ class Device(Console):
             self.mode = ">"
         elif words == ["exit"]:
             self.mode, self.is_awake = ">", False
+            self.say(f"\r\n\r\n{self.host} con0 is now available\r\n\r\nPress RETURN to get started.\r\n")
         elif words[:2] == ["terminal", "length"]:
             self.height = int(words[2])
         elif words[0] == "ping" and len(words) == 2:
             self.ping(words[1])
         elif self.mode != "#":
             self.wrong()
+        elif words == ["undebug", "all"]:
+            self.say("All possible debugging has been turned off\r\n")
         elif words == ["configure", "terminal"]:
             self.say("Enter configuration commands, one per line.  End with CNTL/Z.\r\n")
             self.mode = "(config)#"
@@ -713,6 +714,8 @@ class Server:
         match [method, *path]:
             case ["GET"]:
                 return {"id": lab.id, "lab_title": lab.title, "state": "STARTED"}
+            case ["PATCH"]:
+                lab.title = body["title"]
             case ["DELETE"]:
                 if any(node.state != "DEFINED_ON_CORE" for node in lab.nodes.values()):
                     raise Problem(400, "Lab is not wiped")
