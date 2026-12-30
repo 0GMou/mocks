@@ -1,0 +1,13 @@
+[cellar-range]
+kind = "network"
+pool = "10.40.0.0/18"
+prefix = 24
+
+[room]
+kind = "choice"
+values = ["pantry", "laundry", "studio"]
+
+[room-range]
+kind = "network"
+pool = "10.40.64.0/18"
+prefix = 27

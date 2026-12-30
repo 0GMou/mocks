@@ -1,0 +1,13 @@
+title = "Share through a single network"
+statement = '''
+`archive` shares `C:\Partes` through all its networks. Make it reachable only through `store`, where its address is `{{var.archive-address}}`: close its port 445 in the adapter `office`, and only in that one.
+'''
+hints = ["`New-NetFirewallRule` can be about a single adapter with `-InterfaceAlias`.", "A rule that blocks wins over another one that allows."]
+solution = '''
+Inside `archive`:
+
+    New-NetFirewallRule -DisplayName 'Partes solo por store' -Direction Inbound -InterfaceAlias office -Protocol TCP -LocalPort 445 -Action Block
+'''
+
+[objectives]
+only.title = "It is reached through store, and not through office"

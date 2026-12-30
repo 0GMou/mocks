@@ -1,0 +1,51 @@
+title = "An imitated provider, and the real internet"
+
+# A range of the internet. It only means something else inside this lab.
+[[networks]]
+id = "provider"
+cidr = "8.8.8.0/24"
+
+[[networks]]
+id = "street"
+cidr = "10.93.0.0/24"
+internet = true
+
+[[machines]]
+id = "resolver"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "provider", address = "8.8.8.8" }]
+
+[[machines]]
+id = "visitor"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "provider" }, { network = "street" }]
+
+[[prepare]]
+machine = "resolver"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "resolver"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "visitor"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "visitor"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

@@ -1,0 +1,4 @@
+title = "Con tu propio router"
+introduction = "`gate` es un OpenWrt. Si no das ningún disco, se descarga uno. No tiene contraseña."
+lab = "own-router"
+variables = ["labels"]

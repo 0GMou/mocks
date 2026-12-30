@@ -1,0 +1,16 @@
+block = "islands"
+title = "Measure the disk"
+scenario = "alone"
+order = 5
+minutes = 2
+statement = "Write in `/srv/disk` how many GiB the disk of the system has, without decimals. The lab asks for 4, but a cloud can give more."
+hints = ["`lsblk` says the size of each disk."]
+solution = "Run `lsblk`, look at the disk that has `/` inside and write its size with `echo SIZE | sudo tee /srv/disk`."
+
+[[solve]]
+run = "lsblk -lnsbo TYPE,SIZE \"$(findmnt -no SOURCE /)\" | awk '$1 == \"disk\" { print int($2 / 1073741824) }' > /srv/disk"
+
+[[objectives]]
+id = "disk"
+title = "The size is that of the disk"
+checks = [{ kind = "script", script = "scripts/same-disk.sh" }]

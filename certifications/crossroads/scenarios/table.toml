@@ -1,0 +1,5 @@
+title = "The table"
+introduction = """
+`salt` and `pepper` are joined by a cable, `table`, with their first card. The second card of `pepper` has another cable, `loose`, with nothing at the other end.
+"""
+lab = "table"

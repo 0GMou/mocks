@@ -1,0 +1,22 @@
+title = "With a report"
+order = 5
+instructions = "One question, and afterwards a text that **you** review."
+duration-minutes = 5
+pass = { score = 50, official = false }
+feedback = "full"
+
+[deliverable]
+title = "Report of the night"
+instructions = "Write which lights you have seen, and **from where**."
+minutes = 5
+checklist = ["It names two lights.", "It says from where you saw them.", "It fits on one page."]
+
+[[sources]]
+title = "Convention on the International Regulations for Preventing Collisions at Sea"
+url = "https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx"
+checked = "2026-12-28"
+
+[[sections]]
+id = "lamps"
+title = "Lights"
+questions = ["lamps"]

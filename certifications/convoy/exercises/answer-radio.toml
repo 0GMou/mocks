@@ -1,0 +1,30 @@
+block = "launch"
+title = "Answer the radio"
+scenario = "launch"
+order = 2
+minutes = 5
+statement = """
+`radio` calls `cabin` in the port {{var.radio-port}}, and it has to hear `{{var.call}}`.
+
+The program `answer` does it: `answer <port> <text>` waits in a port and says the text to whoever calls. It has to go on when you close the terminal, so write `nohup` before it and `&` at the end.
+"""
+hints = ["To hear it yourself, from `cabin`: `bash -c 'cat < /dev/tcp/127.0.0.1/{{var.radio-port}}'`."]
+solution = """
+    nohup answer {{var.radio-port}} {{var.call}} > /dev/null 2>&1 &
+"""
+
+[[solve]]
+machine = "cabin"
+as-learner = true
+run = "nohup answer {{var.radio-port}} {{var.call}} > /dev/null 2>&1 &"
+
+[[objectives]]
+id = "open"
+title = "The radio reaches the port"
+checks = [{ kind = "port", machine = "cabin", port = "{{var.radio-port}}", from = "radio", retry-seconds = 5 }]
+
+[[objectives]]
+id = "heard"
+title = "The radio hears what it has to hear"
+points = 2
+checks = [{ kind = "command", machine = "radio", run = "bash -c 'cat < /dev/tcp/{{machine.cabin.address}}/{{var.radio-port}}'", output-equals = "{{var.call}}", retry-seconds = 5 }]

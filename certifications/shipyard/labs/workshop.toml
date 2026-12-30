@@ -1,9 +1,11 @@
 title = "El taller"
 variables = ["panel"]
+learner-data = ["crew-size"]
 
 [[networks]]
 id = "yard"
 cidr = "10.76.0.0/24"
+internet = true
 
 [[machines]]
 id = "bench"

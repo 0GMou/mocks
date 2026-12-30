@@ -1,0 +1,34 @@
+block = "ranges"
+title = "Hang the plates"
+scenario = "offices"
+order = 2
+minutes = 5
+level = "easy"
+statement = """
+Each machine needs a plate that says who it is. Write in the file `/srv/plate` of `front-office-01`, in one line, the name that its own system has, a space, and its address in `back-office`. Do the same in `archive`.
+
+`hostname` says the name, and `ip address` the address.
+"""
+hints = ["`echo \"$(hostname) 10.20.30.7\" | sudo tee /srv/plate` writes the line with the name of the machine."]
+
+[[solve]]
+machine = "front-office-01"
+run = "echo \"$(hostname) {{machine.front-office-01.address}}\" > /srv/plate"
+
+[[solve]]
+machine = "archive"
+run = "echo \"$(hostname) {{machine.archive.address}}\" > /srv/plate"
+
+[[objectives]]
+id = "front"
+title = "front-office-01 has its plate"
+points = 2
+checks = [
+  { kind = "command", machine = "front-office-01", run = "cat /srv/plate", output-equals = "front-office-01 {{machine.front-office-01.address}}" },
+  { kind = "script", machine = "front-office-01", script = "scripts/plate.sh" },
+]
+
+[[objectives]]
+id = "archive"
+title = "archive has its own"
+checks = [{ kind = "command", machine = "archive", run = "cat /srv/plate", output-equals = "archive {{machine.archive.address}}" }]

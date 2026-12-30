@@ -1,0 +1,20 @@
+title = "Red Hat Enterprise Linux 10, sin LVM"
+os = "linux"
+architecture = "x86-64"
+cpu-level = "x86-64-v3"
+initialization = "cloud-init"
+
+[license]
+name = "Red Hat Developer Subscription"
+url = "https://developers.redhat.com/about"
+notice = "Hace falta una cuenta gratuita de Red Hat."
+
+# The same installer as the other one is good, and any other that has the same packages too.
+[[sources]]
+kind = "learner"
+id = "any-installer"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://developers.redhat.com/products/rhel/download"
+format = "iso"
+instructions = "Entra con tu cuenta y descarga un instalador completo (DVD) de la versión 10. Sirve cualquiera, porque **no** hay una lista de archivos admitidos."
+installation = { kickstart = "files/plain.ks" }

@@ -1,0 +1,11 @@
+block = "limits"
+title = "Turn on a service"
+scenario = "container"
+order = 1
+minutes = 2
+statement = "Turn on the service `cron` of `box`, and make it start with the system. A container has no services, so this cannot be done here."
+
+[[objectives]]
+id = "cron"
+title = "The service is on"
+checks = [{ kind = "service", name = "cron", running = true, enabled = true }]

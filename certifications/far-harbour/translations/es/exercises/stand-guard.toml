@@ -1,0 +1,6 @@
+title = "Hacer guardia"
+statement = "`/etc/watch` dice cuántas personas hay de guardia: es el número que tú has dado. Escribe en `/home/guard/watch.txt` ese número y nada más."
+solution = "Ejecuta `cat /etc/watch > ~/watch.txt`."
+
+[objectives.watch]
+title = "El número es correcto, y lo ha escrito la guardia"

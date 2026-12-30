@@ -1,0 +1,19 @@
+block = "files"
+title = "Preparar la hoja de los turnos"
+scenario = "weekend"
+minutes = 3
+requires = ["user", "team"]
+covers = ["owners"]
+statement = "Crea el archivo `/srv/turnos`, de `{{var.user}}` y del grupo `guardia`. Los dos pueden leerlo y cambiarlo, y nadie más puede leerlo."
+
+[[solve]]
+run = "install -o {{var.user}} -g guardia -m 660 /dev/null /srv/turnos"
+
+[[objectives]]
+id = "rota"
+title = "La hoja tiene su dueño, su grupo y sus permisos"
+checks = [
+  { kind = "file", path = "/srv/turnos", type = "file", owner = "{{var.user}}", group = "guardia" },
+  # Only the last three digits say who can read and write.
+  { kind = "command", run = "stat -c %03a /srv/turnos | tail -c 4", output-equals = "660" },
+]

@@ -1,0 +1,22 @@
+block = "systems"
+title = "Encender una farola"
+scenario = "pocket"
+order = 8
+minutes = 8
+statement = "Crea el servicio `farola`, que ejecuta `/usr/bin/sleep infinity`. Tiene que estar en marcha y arrancar con el sistema. Un contenedor no tiene servicios: para esto hace falta un ordenador entero."
+hints = ["Un servicio es un archivo de `/etc/systemd/system`, como `farola.service`. `systemctl enable` necesita que tenga `[Install]` y `WantedBy=multi-user.target`."]
+
+[[solve]]
+run = """
+printf '[Service]\\nExecStart=/usr/bin/sleep infinity\\n[Install]\\nWantedBy=multi-user.target\\n' > /etc/systemd/system/farola.service
+systemctl daemon-reload
+systemctl enable --now farola
+"""
+
+[[objectives]]
+id = "lamp"
+title = "La farola está encendida, y se encenderá sola"
+checks = [
+  { kind = "service", name = "farola", running = true, enabled = true },
+  { kind = "command", run = "systemctl show -p ExecStart --value farola", output-contains = "/usr/bin/sleep infinity" },
+]

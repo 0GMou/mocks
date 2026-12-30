@@ -1,0 +1,34 @@
+title = "A loose cable in the simulator"
+
+[[networks]]
+id = "table"
+kind = "link"
+
+# Only one machine has it, so there is nothing at its other end.
+[[networks]]
+id = "loose"
+kind = "link"
+
+[[machines]]
+id = "pc1"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "table" }]
+
+[[machines]]
+id = "pc2"
+image = "computer"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 1
+interfaces = [{ network = "table" }, { network = "loose" }]
+
+[[prepare]]
+machine = "pc1"
+run = "sudo hostname pc1"
+
+[[prepare]]
+machine = "pc2"
+run = "sudo hostname pc2"

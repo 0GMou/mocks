@@ -1,0 +1,12 @@
+standard = "1.0"
+id = "quiet-lab"
+version = "1.0.0"
+language = "en"
+title = "The quiet laboratory"
+description = "Its index says that it does not use the internet, and it does."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "shelf"
+title = "The shelf"

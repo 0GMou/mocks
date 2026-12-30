@@ -1,0 +1,7 @@
+title = "Una puerta solo para la bodega"
+statement = "`depot` está en dos redes. Deja algo escuchando en su puerto TCP 7200 a lo que `vault` llegue desde la bodega y `crane` no llegue desde el muelle."
+hints = ["`hostname -I` dice las dos direcciones de `depot`. La del muelle es `{{machine.depot.address}}`."]
+solution = "En `depot`, ejecuta `berth listen DIRECCIÓN:7200` con la dirección de `depot` que está dentro de `{{var.hold}}`."
+
+[objectives.door]
+title = "Solo está abierta para la bodega"

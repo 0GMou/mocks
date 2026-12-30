@@ -1,0 +1,5 @@
+title = "The table in the simulator"
+introduction = """
+`pc1` and `pc2` are joined by a cable, with their card `eth0`. The card `eth1` of `pc2` has another cable, with nothing at the other end.
+"""
+lab = "table-simulator"

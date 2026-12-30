@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stops the machine for good, as if it had broken. It is only inside it, so that nobody writes its orders in
+# their own computer by mistake.
+set -e
+mv /sbin/init /sbin/init.hundido
+sync
+echo c > /proc/sysrq-trigger

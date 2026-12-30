@@ -1,0 +1,33 @@
+block = "accounts"
+title = "Despedir a todas las visitas"
+order = 7
+scenario = "visitors"
+minutes = 5
+# It does not need anybody new to have come: there is always somebody of yesterday.
+undoes = ["visitor"]
+statement = "Borra todas las cuentas que tengan un número del 5000 al 5999, con sus carpetas personales."
+hints = [
+  "`getent passwd` muestra todas las cuentas. El número es lo tercero de cada línea.",
+  "`userdel` tiene una opción para borrar también la carpeta.",
+]
+solution = """
+Busca sus nombres:
+
+    getent passwd | awk -F: '$3 >= 5000 && $3 <= 5999 { print $1 }'
+
+Después ejecuta `sudo userdel -r` con cada uno.
+"""
+
+[[solve]]
+run = "getent passwd | awk -F: '$3 >= 5000 && $3 <= 5999 { print $1 }' | while read -r name; do userdel -r \"$name\" 2>/dev/null; done"
+
+[[objectives]]
+id = "accounts"
+title = "No queda ninguna cuenta de visita"
+points = 2
+checks = [{ kind = "command", run = "getent passwd | awk -F: '$3 >= 5000 && $3 <= 5999 { print $1 }'", output-equals = "" }]
+
+[[objectives]]
+id = "homes"
+title = "Tampoco quedan sus carpetas"
+checks = [{ kind = "command", run = "find /home -mindepth 1 -maxdepth 1 -uid +4999 -uid -6000", output-equals = "" }]

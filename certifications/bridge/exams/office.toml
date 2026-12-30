@@ -1,0 +1,11 @@
+title = "Simulacro del puente"
+instructions = "Una tarea en la oficina y otra en el almacén, en 30 minutos."
+duration-minutes = 30
+pass = { score = 70, official = false }
+feedback = "full"
+internet = "allowed"
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["extend-office", "keep-count"]

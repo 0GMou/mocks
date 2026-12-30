@@ -1,0 +1,8 @@
+title = "La lancha y su radio"
+introduction = """
+Eres `harbour-master-night` en `cabin`, que está en `{{machine.cabin.address}}`. No puedes administrarla.
+
+Hay otra máquina, `radio`, en la que nadie puede entrar. Aun así, sirve para comprobar lo que haces.
+
+`/etc/motto` tiene el lema que diste, tal como lo escribiste, y `/etc/prepared` dice cuándo se prepararon las máquinas.
+"""

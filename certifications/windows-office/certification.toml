@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "windows-office"
-version = "1.0.2"
+version = "1.1.0"
 language = "en"
 title = "The desks of Vela"
 description = "A Windows server, a Windows client and a domain with both. The learner provides the installers."
@@ -12,5 +12,24 @@ id = "machines"
 title = "One machine"
 
 [[blocks]]
+id = "files"
+title = "Files"
+
+[[blocks]]
+id = "services"
+title = "Services"
+
+[[blocks]]
+id = "store"
+title = "The storeroom"
+
+[[blocks]]
 id = "domain"
 title = "Domain"
+
+[[learner-data]]
+id = "badge"
+title = "Badge of the storeroom"
+instructions = "The storeroom shows it in its page. It is made up: any with this form is good, `VELA-0000`."
+pattern = "VELA-[0-9]{4}"
+secret = false

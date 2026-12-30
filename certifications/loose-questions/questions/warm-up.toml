@@ -1,0 +1,103 @@
+# It goes before those of its block that say nothing, which have a 0.
+block = "kinds"
+title = "Elegir"
+order = -1
+covers = ["answer"]
+
+[[questions]]
+id = "one"
+kind = "multiple"
+text = "¿Qué **flota**?"
+grading = "partial"
+answers = ["cork"]
+options = [
+  { id = "cork", text = "El corcho" },
+  { id = "anchor", text = "El ancla" },
+  { id = "lead", text = "El plomo" },
+]
+
+[[questions]]
+id = "all"
+kind = "multiple"
+text = "¿Qué hace falta para salir a navegar?"
+grading = "partial"
+points = 3
+answers = ["boat", "water", "crew"]
+options = [
+  { id = "boat", text = "Un barco" },
+  { id = "water", text = "Agua" },
+  { id = "crew", text = "Alguien que lo lleve" },
+]
+
+[[questions]]
+id = "papers"
+kind = "multiple"
+text = "¿Qué papeles lleva la carga?"
+grading = "partial"
+points = 2
+penalty = 0.5
+answers = ["manifest", "bill"]
+explanation = "Son dos: la lista de lo que hay y el recibo."
+
+[[questions.options]]
+id = "manifest"
+text = "El manifiesto"
+explanation = "Es la lista de todo lo que va a bordo."
+
+[[questions.options]]
+id = "bill"
+text = "El conocimiento de embarque"
+explanation = "Es el recibo que da el barco a quien le entrega la carga."
+
+[[questions.options]]
+id = "menu"
+text = "El menú"
+explanation = "El menú es de la cocina."
+
+[[questions.options]]
+id = "song"
+text = "La canción del puerto"
+
+[[questions]]
+id = "fog"
+kind = "single"
+text = "La niebla se anuncia con la bandera de la **cruz**. ¿Cuál es?"
+answer = "cross"
+options = [
+  { id = "disc", text = "![Bandera con un círculo](assets/disc.svg)" },
+  { id = "cross", text = "![Bandera con una cruz](assets/cross.svg)" },
+  { id = "stripes", text = "![Bandera con tres franjas](assets/stripes.svg)" },
+]
+
+[[questions]]
+id = "count-lines"
+kind = "multiple"
+text = "¿Con qué se sabe cuántas líneas tiene `aviso.txt`?"
+answers = ["direct", "pipe"]
+
+[[questions.options]]
+id = "direct"
+text = "`wc -l aviso.txt`"
+
+[[questions.options]]
+id = "pipe"
+text = """
+```bash
+cat aviso.txt |
+  wc -l
+```
+"""
+
+[[questions.options]]
+id = "list"
+text = "`ls -l aviso.txt`"
+
+[[questions.options]]
+id = "loop"
+text = """
+```bash
+for hoja in aviso.txt; do
+  echo "$hoja"
+done
+```
+"""

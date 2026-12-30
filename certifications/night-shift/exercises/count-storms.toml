@@ -1,0 +1,35 @@
+block = "files"
+title = "Contar los temporales"
+scenario = "storm"
+minutes = 15
+level = "hard"
+covers = ["texts"]
+statement = """
+Escribe el programa `/usr/local/bin/temporales`. Recibe la ruta de un diario, y solo escribe cuántas de sus líneas dicen `temporal`:
+
+    temporales /srv/diario.txt
+"""
+hints = [
+  "`grep -c` cuenta las líneas que tienen una palabra.",
+  "En un programa del intérprete de órdenes, `\"$1\"` es lo primero que recibe.",
+  "Un archivo solo es un programa si tiene permiso para ejecutarse: `chmod +x`.",
+]
+solution = """
+Escribe esto en `/usr/local/bin/temporales`, y después ejecuta `sudo chmod +x /usr/local/bin/temporales`:
+
+    #!/bin/sh
+    grep -c temporal "$1"
+"""
+
+[[solve]]
+run = "printf '#!/bin/sh\\ngrep -c temporal \"$1\"\\n' > /usr/local/bin/temporales && chmod 755 /usr/local/bin/temporales"
+
+[[objectives]]
+id = "tonight"
+title = "Cuenta los de esta noche"
+checks = [{ kind = "command", run = "/usr/local/bin/temporales /srv/diario.txt", output-equals = "{{var.storms}}" }]
+
+[[objectives]]
+id = "yesterday"
+title = "Cuenta los de ayer"
+checks = [{ kind = "command", run = "/usr/local/bin/temporales /srv/diario-ayer.txt", output-equals = "4" }]

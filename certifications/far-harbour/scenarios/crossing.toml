@@ -1,0 +1,12 @@
+title = "The crossing"
+introduction = """
+`ashore`, in `{{machine.ashore.address}}`, and `afloat`, in `{{machine.afloat.address}}`, are in the same network.
+
+Both have the program `berth`, which publishes a folder or reads what another one publishes. Run it alone to see how it is used.
+"""
+lab = "crossing"
+variables = ["crossing"]
+
+[[prepare]]
+machine = "ashore"
+run = "install -d -o student /srv/www /srv/www/lights /srv/orders"

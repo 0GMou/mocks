@@ -1,0 +1,6 @@
+title = "Two systems"
+introduction = """
+`front-office-01` has Windows, and `cart` has Debian. Both are in the network `back-office`, where `front-office-01` is `{{machine.front-office-01.address}}`.
+"""
+lab = "mixed"
+variables = ["codes"]

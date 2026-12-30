@@ -1,0 +1,17 @@
+title = "Add an administrator in Spanish"
+statement = '''
+In a Windows in Spanish, the groups of the system also have their name in Spanish.
+
+1. Create the local user `{{var.user}}`, with any password, and add it to the group of the administrators.
+2. Find out the language of the system: `(Get-WinSystemLocale).Name`.
+'''
+hints = ["`Get-LocalGroup` shows the groups."]
+solution = '''
+    New-LocalUser {{var.user}} -Password (Read-Host -AsSecureString)
+    Add-LocalGroupMember Administradores {{var.user}}
+'''
+
+[objectives]
+administrator.title = "The user is an administrator"
+language.title = "Language of the system"
+language.accepted = ["es-ES"]

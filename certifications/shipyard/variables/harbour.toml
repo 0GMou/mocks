@@ -20,3 +20,8 @@ value = "{{var.service}}-{{var.old-port}}"
 [mark]
 kind = "choice"
 values = ["{{var.name}}"]
+
+[bell-port]
+kind = "integer"
+minimum = 3100
+maximum = 3999

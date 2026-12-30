@@ -1,0 +1,9 @@
+title = "Luces"
+
+[questions.sides]
+text = "¿Qué luces lleva un barco a los lados por la noche?"
+explanation = "Roja a la izquierda y verde a la derecha, mirando hacia delante."
+options.red.text = "Una roja"
+options.green.text = "Una verde"
+options.blue.text = "Una azul"
+options.violet.text = "Una violeta"

@@ -1,0 +1,3 @@
+title = "Borrowed addresses"
+introduction = "The network of `stall`, in `{{machine.stall.address}}`, and `visitor`, in `{{machine.visitor.address}}`, is not private: it is one of the internet that is only used in examples. `stall` has the program `berth`. Run it alone to see how it is used."
+lab = "borrowed"

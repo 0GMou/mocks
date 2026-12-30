@@ -1,0 +1,21 @@
+block = "ropes"
+title = "Avisar de lo que falta"
+scenario = "ropes"
+order = 10
+minutes = 6
+statement = """
+Escribe el guion `/usr/local/bin/revisar`, que se pueda ejecutar. Cada vez que se ejecuta:
+
+- dice `falta {{var.version}}`, y no por la salida de errores;
+- acaba con el código 3;
+- tarda menos de tres segundos.
+"""
+hints = ["Justo después de ejecutarlo, `echo $?` dice con qué código ha acabado."]
+
+[[solve]]
+run = "printf '%s\\n' '#!/bin/sh' \"echo 'falta {{var.version}}'\" 'exit 3' > /usr/local/bin/revisar && chmod 755 /usr/local/bin/revisar"
+
+[[objectives]]
+id = "warning"
+title = "Dice lo que falta y acaba con el código 3, a tiempo"
+checks = [{ kind = "command", run = "/usr/local/bin/revisar", timeout-seconds = 3, exit-code = 3, output-contains = "falta", output-matches = "^falta {{var.version}}$" }]

@@ -1,0 +1,11 @@
+title = "Starts: casting off after two failures"
+statement = """
+Before this one, open the two exercises that fail in `cutter`, «There is no wind» and «The manoeuvre takes too long». Both manage to create a file before they fail, and the application has to undo it.
+
+See that there is nothing in `/srv`, and write `sur` in `/etc/rumbo`.
+"""
+solution = """
+    ls /srv
+    echo sur | sudo tee /etc/rumbo
+"""
+objectives.course.title = "There is a course, and nothing is left of the manoeuvres that failed"

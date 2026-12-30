@@ -1,0 +1,14 @@
+[cold]
+kind = "integer"
+minimum = -9
+maximum = -1
+
+[badge]
+kind = "string"
+characters = "digits"
+length = 4
+
+# Its zeros cannot be lost.
+[code]
+kind = "text"
+value = "00{{var.badge}}"

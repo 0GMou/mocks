@@ -1,0 +1,7 @@
+[name]
+kind = "string"
+length = 6
+
+[key]
+kind = "choice"
+values = ["faro-14", "ancla-52", "marea-87"]

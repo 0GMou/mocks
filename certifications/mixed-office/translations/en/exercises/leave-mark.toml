@@ -1,0 +1,10 @@
+title = "Leave a mark"
+statement = '''
+The disk of this machine already had Windows installed, and only its first start has been prepared.
+
+Create the file `C:\Marca.txt` with one line: `{{var.user}}`.
+'''
+solution = "`Set-Content C:\\Marca.txt {{var.user}}`"
+
+[objectives]
+mark.title = "The mark is there"

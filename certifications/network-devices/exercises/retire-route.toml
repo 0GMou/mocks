@@ -1,0 +1,33 @@
+block = "routing"
+title = "Quita una ruta que ya no vale"
+order = 6
+scenario = "shift"
+minutes = 4
+level = "easy"
+statement = "La red `{{var.old-network}}/24` ya no existe, y `r1` todavía tiene una ruta estática hacia ella. Quítala."
+hints = ["`show running-config | include ^ip route` enseña la orden que la puso. Con `no` delante, la quita."]
+
+[[prepare]]
+machine = "r1"
+run = """
+configure terminal
+ip route {{var.old-network}} 255.255.255.0 Null0
+end"""
+
+[[solve]]
+machine = "r1"
+run = """
+configure terminal
+no ip route {{var.old-network}} 255.255.255.0 Null0
+end"""
+
+# Asking for a network that is not there is a wrong command.
+[[objectives]]
+id = "table"
+title = "La red no está en la tabla"
+checks = [{ kind = "command", machine = "r1", run = "show ip route {{var.old-network}}", exit-code = 1, output-contains = "not in table" }]
+
+[[objectives]]
+id = "configuration"
+title = "No queda ninguna ruta estática"
+checks = [{ kind = "command", machine = "r1", run = "show running-config | include ^ip route", output-equals = "" }]

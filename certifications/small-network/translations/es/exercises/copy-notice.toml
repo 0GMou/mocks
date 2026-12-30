@@ -2,3 +2,4 @@ title = "Copiar el aviso"
 statement = "Copia el aviso original en `/srv/web/notice.txt`, dentro de `web`."
 hints = ["`python3` puede descargar un archivo con `urllib.request`."]
 objectives.copied.title = "La copia tiene el código del original"
+objectives.copied.advice = "Solo `web` llega a `storage`, así que la copia se hace desde ella. Repasa [las máquinas de Lumen](lessons/machines.md)."

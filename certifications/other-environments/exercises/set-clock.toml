@@ -1,0 +1,33 @@
+block = "door"
+title = "Say who gives the time"
+scenario = "door"
+order = 5
+minutes = 4
+statement = """
+Create a set of DHCP options with the tag `Name` and the value `clock`:
+
+- its NTP server is `10.53.0.4`;
+- its NetBIOS node type is 2.
+
+It is not necessary to give it to any network.
+"""
+solution = """
+In the console of your account, or in a terminal with the key of the lab and the program `aws`:
+
+    aws ec2 create-dhcp-options --dhcp-configurations 'Key=ntp-servers,Values=10.53.0.4' 'Key=netbios-node-type,Values=2' --tag-specifications 'ResourceType=dhcp-options,Tags=[{Key=Name,Value=clock}]'
+"""
+
+[[solve]]
+resource = "AWS::EC2::DHCPOptions"
+name = "clock"
+properties = { NtpServers = ["10.53.0.4"], NetbiosNodeType = 2 }
+
+[[objectives]]
+id = "clock"
+title = "The options exist"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::DHCPOptions", name = "clock" }]
+
+[[objectives]]
+id = "node"
+title = "The node type is 2"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::DHCPOptions", name = "clock", properties = { NetbiosNodeType = 2 } }]

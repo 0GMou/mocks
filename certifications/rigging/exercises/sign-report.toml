@@ -1,0 +1,32 @@
+block = "ropes"
+title = "Firmar el parte"
+scenario = "ropes"
+order = 8
+minutes = 3
+level = "easy"
+statement = """
+En tu carpeta está `parte.txt`, que es tuyo. Añádele al final, sin usar `sudo`, esta línea:
+
+    Revisado por {{var.hand}}.
+"""
+
+# Without administrator: the copy has to belong to the learner, who writes in it later.
+[[prepare]]
+file = "files/report.txt"
+to = "/home/grumete/parte.txt"
+as-learner = true
+
+[[solve]]
+as-learner = true
+run = "echo 'Revisado por {{var.hand}}.' >> ~/parte.txt"
+
+[[objectives]]
+id = "owner"
+title = "El parte es tuyo"
+checks = [{ kind = "file", path = "/home/grumete/parte.txt", owner = "grumete" }]
+
+[[objectives]]
+id = "line"
+title = "Lleva la firma detrás de lo que ya decía"
+points = 2
+checks = [{ kind = "file", path = "/home/grumete/parte.txt", matches = "^Parte de la jarcia\\nCabos en su sitio\\.\\nRevisado por {{var.hand}}\\.$" }]

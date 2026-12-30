@@ -1,0 +1,15 @@
+block = "charts"
+title = "Name the processor"
+scenario = "crossed"
+order = 5
+minutes = 2
+statement = "Write in `/srv/processor`, in `lefty`, the name that the system gives to its processor."
+solution = "Run `uname -m | sudo tee /srv/processor`."
+
+[[solve]]
+run = "uname -m > /srv/processor"
+
+[[objectives]]
+id = "processor"
+title = "The name is that of the processor"
+checks = [{ kind = "command", run = "[ \"$(cat /srv/processor)\" = \"$(uname -m)\" ]" }]

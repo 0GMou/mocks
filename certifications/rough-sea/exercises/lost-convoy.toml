@@ -1,0 +1,16 @@
+block = "return"
+title = "No empieza: el convoy se pierde y avisa a puerto"
+scenario = "lost-convoy"
+order = 2
+minutes = 4
+level = "easy"
+statement = """
+Si el laboratorio llega a empezar, la aplicación ha dado por bueno un laboratorio que no se pudo preparar, y el fallo es suyo.
+
+El convoy se apunta en el puerto y después se pierde. Lo correcto es que la aplicación diga que ha fallado un paso en `escort`, con el texto `El escolta ha perdido el rumbo`, y que antes de borrar las máquinas devuelva lo que tenían apuntado. En su actividad se lee `El convoy no llegó a zarpar, y se ha devuelto su registro`.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ kind = "command", machine = "flagship", run = "true", exit-code = 1 }]

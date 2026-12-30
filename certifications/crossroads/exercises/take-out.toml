@@ -1,0 +1,54 @@
+block = "outside"
+title = "Take the north out to the internet"
+scenario = "crossing"
+order = 7
+minutes = 20
+level = "hard"
+reboot = true
+statement = """
+`router` reaches the internet, and `north-inn` does not. Make `north-inn` go out through `router`:
+
+- `north-inn` sends to `router` everything that is not for its own network;
+- `router` passes it on, and hides it behind its own address, because nobody outside knows how to answer to `{{var.north-inn}}`.
+
+The machines are restarted before checking it, so it has to be there when they start. Try it with `ping -c 1 1.1.1.1`: names do not work in `north-inn`, and they do not have to.
+"""
+hints = [
+  "To try it by hand: in `router`, `sudo sysctl -w net.ipv4.ip_forward=1` and `sudo iptables -t nat -A POSTROUTING -s {{var.north}} ! -d {{var.north}} -j MASQUERADE`. In `north-inn`, `sudo ip route replace default via {{var.north-door}}`.",
+  "For the restart, a service of systemd of the kind `oneshot`, with `After=network-online.target`, can run those same commands. A file in `/etc/sysctl.d/` also keeps the first one.",
+]
+
+[[solve]]
+machine = "router"
+file = "files/way-out.service"
+to = "/etc/systemd/system/way-out.service"
+substitute = true
+
+[[solve]]
+machine = "router"
+run = "systemctl daemon-reload && systemctl enable --now way-out"
+
+[[solve]]
+machine = "north-inn"
+file = "files/road.service"
+to = "/etc/systemd/system/road.service"
+substitute = true
+
+[[solve]]
+machine = "north-inn"
+run = "systemctl daemon-reload && systemctl enable --now road"
+
+[[objectives]]
+id = "ready"
+title = "router passes on what is not for it"
+checks = [{ kind = "command", machine = "router", run = "cat /proc/sys/net/ipv4/ip_forward", output-equals = "1", retry-seconds = 20 }]
+
+[[objectives]]
+id = "out"
+title = "north-inn reaches the internet through router"
+points = 3
+checks = [
+  { kind = "command", machine = "router", run = "timeout 5 bash -c '</dev/tcp/1.1.1.1/443'", retry-seconds = 30 },
+  { kind = "command", machine = "north-inn", run = "ip route get 1.1.1.1", output-contains = "via {{var.north-door}} " },
+  { kind = "command", machine = "north-inn", run = "timeout 5 bash -c '</dev/tcp/1.1.1.1/443'", retry-seconds = 30 },
+]

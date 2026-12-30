@@ -1,0 +1,3 @@
+title = "Un equipo con consola"
+introduction = "`box` puede ser un Alpine, dentro de Cisco Modeling Labs, o un OpenWrt, en tu ordenador. En el Alpine entras con `cisco` y `cisco`, y las órdenes de administrador llevan `sudo` delante."
+lab = "console"

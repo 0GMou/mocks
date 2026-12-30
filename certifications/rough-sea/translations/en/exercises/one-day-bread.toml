@@ -1,0 +1,13 @@
+title = "Starts: the system expires tomorrow"
+statement = """
+The license of this system is invented, and says that it works for one day. `/etc/zarpa` has the date on which the lab was made.
+
+Write in `/etc/vence`, in the same way, the date on which it expires. The page of the lab must say the same one.
+
+Grade it, leave the lab made and come back tomorrow: its page must say that it has expired. The machine still works, because Debian does not mind.
+"""
+hints = ["`date -d '2030-01-31 + 1 day' +%F` says which day goes after that date."]
+solution = """
+    date -d "$(cat /etc/zarpa) + 1 day" +%F | sudo tee /etc/vence
+"""
+objectives.date.title = "/etc/vence says on which day it expires"

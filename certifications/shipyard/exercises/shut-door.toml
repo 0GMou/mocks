@@ -3,11 +3,28 @@ title = "Cerrar una puerta de la grúa"
 scenario = "piers"
 order = 1
 minutes = 8
+revision = 2
 statement = """
 En `crane` hay dos servicios que cualquiera de la red puede usar, en los puertos {{var.open-port}} y {{var.closed-port}}. Se llaman `door@{{var.open-port}}` y `door@{{var.closed-port}}`, y cada uno lee la dirección en la que escucha de `/etc/door/<puerto>`.
 
 El {{var.closed-port}} solo lo puede usar la propia `crane`. El otro se queda como está.
+
+> [!WARNING]
+> No vale con apagarlo. Al acabar, los dos servicios:
+>
+> - siguen encendidos;
+> - arrancan con el sistema.
+
+## Cómo se llega
+
+A `crane` se llega desde los muelles, para probar cada puerto: `curl -sI http://{{machine.crane.address}}:{{var.closed-port}}`.
 """
+
+# Without `minutes`: it can be written another day.
+[deliverable]
+title = "Aviso a los muelles"
+instructions = "Escribe a quien trabaja en los muelles qué puerto ya no puede usar, y cuál sí. Tómate el tiempo que quieras."
+checklist = ["Dice que el {{var.closed-port}} está cerrado.", "Dice que el {{var.open-port}} sigue abierto."]
 
 [[prepare]]
 machine = "crane"
@@ -18,6 +35,11 @@ to = "/etc/systemd/system/door@.service"
 machine = "crane"
 run = "mkdir -p /etc/door && echo ADDRESS=0.0.0.0 | tee /etc/door/{{var.open-port}} > /etc/door/{{var.closed-port}} && systemctl daemon-reload && systemctl enable --now door@{{var.open-port}} door@{{var.closed-port}}"
 
+# A service is on before it listens, and until then both doors look closed.
+[[prepare]]
+machine = "crane"
+run = "for port in {{var.open-port}} {{var.closed-port}}; do curl -sI --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:$port; done"
+
 [[solve]]
 machine = "crane"
 run = "echo ADDRESS=127.0.0.1 > /etc/door/{{var.closed-port}} && systemctl restart door@{{var.closed-port}}"
@@ -25,13 +47,18 @@ run = "echo ADDRESS=127.0.0.1 > /etc/door/{{var.closed-port}} && systemctl resta
 [[objectives]]
 id = "closed"
 title = "Desde los muelles no se llega al puerto {{var.closed-port}}"
+advice = "Mira `/etc/door/{{var.closed-port}}`: con `0.0.0.0` escucha a toda la red, como esta luz, que se ve desde cualquier sitio. ![Baliza que se enciende y se apaga](assets/beacon.gif)"
 checks = [
   { kind = "port", machine = "crane", port = "{{var.closed-port}}", from = "dock1", open = false },
   { kind = "port", machine = "crane", port = "{{var.closed-port}}", from = "dock2", open = false },
   { kind = "port", machine = "crane", port = "{{var.closed-port}}", retry-seconds = 10 },
+  { kind = "service", machine = "crane", name = "door@{{var.closed-port}}", running = true, enabled = true },
 ]
 
 [[objectives]]
 id = "open"
 title = "Al puerto {{var.open-port}} sí"
-checks = [{ kind = "port", machine = "crane", port = "{{var.open-port}}", from = "dock1" }]
+checks = [
+  { kind = "port", machine = "crane", port = "{{var.open-port}}", from = "dock1" },
+  { kind = "service", machine = "crane", name = "door@{{var.open-port}}", running = true, enabled = true },
+]

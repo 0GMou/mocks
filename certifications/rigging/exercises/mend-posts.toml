@@ -1,0 +1,47 @@
+block = "bells"
+title = "Arreglar los puestos de aviso"
+scenario = "bells"
+order = 4
+minutes = 10
+level = "hard"
+statement = """
+- `pregon@` es un servicio que dice lo que hay en `/srv/pregon` en el puerto que lleva detrás de la arroba. Enciende el del 8000 y el del {{var.post-port}}.
+- `roldana` no se enciende, porque en su unidad el programa no es el que tiene que ser: es `/usr/bin/sleep`. Arréglala y enciéndela.
+"""
+hints = ["`systemctl cat roldana` dice dónde está su unidad. Después de cambiarla, `systemctl daemon-reload`."]
+
+[[prepare]]
+file = "files/crier.pl"
+to = "/usr/local/bin/pregon"
+mode = "0755"
+
+[[prepare]]
+file = "files/crier.service"
+to = "/etc/systemd/system/pregon@.service"
+
+[[prepare]]
+file = "files/pulley.service"
+to = "/etc/systemd/system/roldana.service"
+
+[[prepare]]
+run = "echo 'Todo en orden' > /srv/pregon && systemctl daemon-reload && { systemctl start roldana || true; }"
+
+[[solve]]
+run = "systemctl start pregon@8000 pregon@{{var.post-port}} && sed -i 's#/usr/local/bin/roldana-vieja#/usr/bin/sleep#' /etc/systemd/system/roldana.service && systemctl daemon-reload && systemctl restart roldana"
+
+[[objectives]]
+id = "posts"
+title = "Los dos puestos avisan"
+points = 2
+checks = [
+  { use = "listens", with = { port = 8000 } },
+  { use = "listens", with = { port = "{{var.post-port}}" } },
+]
+
+[[objectives]]
+id = "pulley"
+title = "La roldana gira y ningún puesto ha fallado"
+checks = [
+  { use = "healthy" },
+  { kind = "service", name = "roldana", running = true },
+]

@@ -1,0 +1,6 @@
+title = "The router alone"
+introduction = """
+`wrt` has OpenWrt and it is in no network, so there is only its console.
+"""
+lab = "lone-router"
+variables = ["codes"]

@@ -1,0 +1,17 @@
+[meadow]
+kind = "network"
+pool = "10.96.0.0/12"
+prefix = 22
+
+# Beyond the first 256, so what changes is not only the last number.
+[far-gate]
+kind = "address"
+network = "meadow"
+minimum = 300
+maximum = 900
+
+[near-gate]
+kind = "address"
+network = "meadow"
+minimum = 10
+maximum = 99

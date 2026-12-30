@@ -1,0 +1,45 @@
+title = "A house with two doors in the same street"
+
+[[networks]]
+id = "street"
+cidr = "10.66.0.0/24"
+
+[[machines]]
+id = "house"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "street", address = "10.66.0.20" }, { network = "street", address = "10.66.0.21" }]
+
+[[machines]]
+id = "caller"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "street" }]
+
+[[prepare]]
+machine = "house"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "house"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "caller"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "caller"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

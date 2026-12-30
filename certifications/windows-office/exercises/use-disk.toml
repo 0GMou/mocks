@@ -1,0 +1,42 @@
+block = "store"
+title = "Use a new disk"
+order = 1
+scenario = "store"
+minutes = 10
+statement = '''
+`store` has a second disk of 1 GB without anything. Leave it ready: a single volume, with NTFS, with the letter `S` and the label `Store`.
+
+Write also the size of `C:`, which is another disk.
+'''
+hints = [
+  "A new disk is first turned on (`Set-Disk -IsOffline $false`) and initialized, then divided into partitions and then formatted.",
+  "`Get-Disk` shows the new one as `RAW`.",
+]
+solution = '''
+    $disk = Get-Disk | Where-Object PartitionStyle -eq RAW
+    $disk | Set-Disk -IsOffline $false
+    $disk | Initialize-Disk -PartitionStyle GPT
+    $disk | New-Partition -DriveLetter S -UseMaximumSize | Format-Volume -FileSystem NTFS -NewFileSystemLabel Store
+
+`Get-Volume C` says the size of the other one.
+'''
+
+[[solve]]
+run = '''
+$disk = Get-Disk | Where-Object PartitionStyle -eq RAW
+$disk | Set-Disk -IsOffline $false
+$disk | Initialize-Disk -PartitionStyle GPT
+$disk | New-Partition -DriveLetter S -UseMaximumSize | Format-Volume -FileSystem NTFS -NewFileSystemLabel Store
+'''
+timeout-seconds = 180
+
+[[objectives]]
+id = "volume"
+title = "S: is in the new disk, with NTFS and its label"
+checks = [{ kind = "script", script = "scripts/new-volume.ps1" }]
+
+[[objectives]]
+id = "size"
+title = "Size of C: in GB, without decimals"
+accepted = ["79", "80"]
+checks = [{ kind = "command", run = "(Get-Volume C).Size -gt 75GB", output-equals = "True" }]

@@ -1,0 +1,7 @@
+title = "Fails: the buoy takes too long"
+statement = """
+If the lab gets to start, the application has waited for a preparation longer than its certification says, and it is its fault.
+
+The right thing is that it cuts it after 5 seconds, that it says that a step has run out of time in `buoy`, that it does not let you grade and that the router is as it was.
+"""
+objectives.none.title = "Nothing: this exercise should not have started"

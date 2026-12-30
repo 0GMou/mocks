@@ -1,0 +1,28 @@
+title = "Alpine en el simulador, OpenWrt en casa"
+os = "other"
+architecture = "x86-64"
+# Only Alpine asks for them.
+credentials = { user = "cisco", password = "cisco" }
+
+[shell]
+prompt = '^(root@[^:]+:[^#]*#|[\w.-]+:\S+[$#]) ?$'
+error = '(not found|[Ii]nvalid|Usage: )'
+answers = [{ when = 'Please press Enter to activate this console\.\s*$', write = "" }]
+# Only the simulator asks for it. What it reads when it starts is a script.
+configuration = """echo "hostname $(hostname)"; echo USERNAME=cisco; echo PASSWORD=cisco; \
+ip -o -4 address show dev eth0 | awk '{ print "ip address add " $4 " dev eth0" }'; echo ip link set eth0 up"""
+start-seconds = 180
+
+[[sources]]
+kind = "simulator"
+service = "cml"
+node = "alpine"
+
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/openwrt-25.12.7-x86-64-generic-ext4-combined-efi.img.gz"
+format = "raw"
+packaging = "gzip"
+checksum = "sha256:774ebdb6b35f7fc3e02f2ad6a5461854e90175c94ce896ac7ab5a960819f20a1"
+size-mib = 14

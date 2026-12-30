@@ -1,0 +1,9 @@
+title = "A Windows that nobody prepares"
+statement = '''
+This exercise cannot be done yet: its disk already has a user, and the application does not know how to enter a Windows that it has not prepared itself. It has to say so here, before asking you for the disk.
+
+The day that it can be done, you will only have to create the folder `C:\Cerca`.
+'''
+
+[objectives]
+folder.title = "The folder exists"

@@ -1,0 +1,4 @@
+[key]
+kind = "string"
+characters = "lowercase"
+length = 8

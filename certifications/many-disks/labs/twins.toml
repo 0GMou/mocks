@@ -1,0 +1,21 @@
+title = "Dos ordenadores del mismo disco"
+
+[[networks]]
+id = "room"
+cidr = "10.85.0.0/24"
+
+[[machines]]
+id = "first"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "room" }]
+
+[[machines]]
+id = "second"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "room" }]

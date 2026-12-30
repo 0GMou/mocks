@@ -1,0 +1,4 @@
+title = "Find out in which disk it was installed"
+statement = "While it was being installed, `plain` wrote in `/etc/disco` the size that its disk had. Since then it has grown to 24 GiB. And there is no LVM here: `lsblk` shows the partitions and no volume."
+objectives.size.title = "Size of the disk when it was installed, in GiB"
+objectives.size.accepted = ["20", "20 GiB"]

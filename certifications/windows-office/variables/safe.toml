@@ -1,0 +1,4 @@
+[seal]
+kind = "string"
+characters = "alphanumeric"
+length = 12

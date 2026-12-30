@@ -1,0 +1,32 @@
+block = "return"
+title = "Empieza despacio: cancélalo a medias"
+scenario = "slow-convoy"
+order = 3
+minutes = 8
+level = "easy"
+statement = """
+Este laboratorio tarda un minuto más en prepararse. Si llega a empezar, lo has dejado terminar, y así se tiene que borrar sin avisos.
+
+Escribe `norte` en `/etc/rumbo` de los dos barcos y corrige.
+
+Después borra el laboratorio, empieza otra vez y cancélalo mientras se prepara. Las máquinas tienen que desaparecer, y en la actividad se lee `El convoy no llegó a zarpar, y se ha devuelto su registro`.
+"""
+solution = "En los dos barcos: `echo norte | sudo tee /etc/rumbo`"
+
+[[solve]]
+machine = "flagship"
+run = "echo norte > /etc/rumbo"
+
+[[solve]]
+machine = "escort"
+run = "echo norte > /etc/rumbo"
+
+[[objectives]]
+id = "flagship"
+title = "flagship tiene rumbo"
+checks = [{ kind = "file", machine = "flagship", path = "/etc/rumbo", matches = '^norte\s*$' }]
+
+[[objectives]]
+id = "escort"
+title = "escort tiene el mismo"
+checks = [{ kind = "file", machine = "escort", path = "/etc/rumbo", matches = '^norte\s*$' }]

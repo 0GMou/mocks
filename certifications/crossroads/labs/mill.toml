@@ -1,0 +1,9 @@
+title = "A Windows alone that runs machines"
+
+[[machines]]
+id = "mill"
+image = "windows-server"
+cpus = { minimum = 2, ideal = 4 }
+memory-mib = { minimum = 4096, ideal = 4096 }
+disk-gib = 64
+nested-virtualization = true

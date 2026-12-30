@@ -1,0 +1,32 @@
+block = "outside"
+title = "Cross the river and the sea"
+scenario = "river"
+order = 4
+minutes = 5
+statement = """
+`ferry` has to bring two things to its file `/srv/cargo`, one in each line:
+
+1. what the page of `quay` says, `http://{{machine.quay.address}}:8000/`;
+2. the line that begins with `Suite:` in `http://deb.debian.org/debian/dists/stable/Release`.
+"""
+hints = ["`fetch http://deb.debian.org/debian/dists/stable/Release | grep '^Suite:'` leaves only that line."]
+
+[[solve]]
+machine = "ferry"
+run = "{ fetch http://{{machine.quay.address}}:8000/; fetch http://deb.debian.org/debian/dists/stable/Release | grep '^Suite:'; } > /srv/cargo"
+
+[[objectives]]
+id = "near"
+title = "The first line comes from the other machine"
+checks = [
+  { kind = "command", machine = "ferry", run = "sed -n 1p /srv/cargo", output-equals = "{{var.code}}" },
+  { kind = "port", machine = "quay", port = 8000, from = "ferry" },
+]
+
+[[objectives]]
+id = "far"
+title = "The second one comes from the internet"
+checks = [
+  { kind = "command", machine = "ferry", run = "sed -n 2p /srv/cargo", output-equals = "Suite: stable" },
+  { kind = "command", machine = "ferry", run = "fetch http://deb.debian.org/debian/dists/stable/Release", output-contains = "Suite: stable", retry-seconds = 20 },
+]

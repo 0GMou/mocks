@@ -1,0 +1,15 @@
+title = "Dos barcos con un lastre raro"
+introduction = "`sloop` pide de 513 a 1001 MiB de memoria, y `ketch`, 777 justos. Dentro, la orden `bodega` dice cuánta tiene cada uno, en MiB."
+lab = "ballast"
+
+[[prepare]]
+machine = "sloop"
+file = "files/bodega"
+to = "/usr/local/bin/bodega"
+mode = "0755"
+
+[[prepare]]
+machine = "ketch"
+file = "files/bodega"
+to = "/usr/local/bin/bodega"
+mode = "0755"

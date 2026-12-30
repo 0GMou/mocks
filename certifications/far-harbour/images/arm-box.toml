@@ -1,0 +1,8 @@
+title = "Debian 13 (container for Arm)"
+os = "linux"
+architecture = "arm64"
+
+[[sources]]
+kind = "container"
+reference = "docker.io/library/debian:13@sha256:419b787bd9e8f8f0228a16dfcac9bf92cdeb73516777577dd78d8d2525af146c"
+size-mib = 48

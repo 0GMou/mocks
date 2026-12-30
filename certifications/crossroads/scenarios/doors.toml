@@ -1,0 +1,12 @@
+title = "The two doors"
+introduction = """
+`house` has two cards in the same network: the first one is `10.66.0.20`, and the second one `10.66.0.21`.
+
+In every machine, `sudo serve 8000 /srv/board` publishes the folder `/srv/board` in the port 8000 of all its IPv4 addresses, and `sudo serve 8000 /srv/board <address>` only in that one. `::` means every address, of IPv4 and of IPv6. `sudo serve stop 8000` stops it. `fetch http://<address>:8000/` writes what a page says.
+"""
+lab = "doors"
+variables = ["codes"]
+
+[[prepare]]
+machine = "house"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"

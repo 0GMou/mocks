@@ -1,0 +1,19 @@
+# Between the brackets of an expression, the hyphen and the last two signs would be something else.
+[letters]
+kind = "choice"
+values = ["a-c", "x-z", "x^]"]
+
+[count]
+kind = "integer"
+minimum = 3
+maximum = 6
+
+[letter]
+kind = "string"
+characters = "lowercase"
+length = 1
+
+[long-seal]
+kind = "string"
+characters = "alphanumeric"
+length = 128

@@ -31,12 +31,15 @@ import urllib.parse
 import uuid
 
 USER, PASSWORD, TOKEN = "admin", "a password", "pass-%d"
-# The free edition only turns on these at once.
+KINDS = {"iol-xe": "router", "ioll2-xe": "switch", "alpine": "computer", "unmanaged_switch": "bridge", "external_connector": "outside"}
+# The free edition only turns on five of each of these at once, and what joins them is not counted. The real one
+# says it like this of the computers. Of the devices, it is a guess.
 LICENSED = 5
-DEVICES = {"iol-xe": "router", "ioll2-xe": "switch"}
-KINDS = {**DEVICES, "alpine": "computer", "unmanaged_switch": "bridge", "external_connector": "outside"}
+COUNTED = {"router": "node licenses", "switch": "node licenses", "computer": "auxiliary node slots"}
 START_SECONDS = 1.0
-FRR = "/usr/lib/frr"
+FRR = pathlib.Path("/usr/lib/frr")
+# What each router runs. The newest versions of `frr` give the addresses with the first one, which others lack.
+DAEMONS = [name for name in ("mgmtd", "zebra", "ospfd") if (FRR / name).exists()]
 # Where the cables are.
 FABRIC = f"cml-fabric-{os.getpid()}"
 turn = threading.RLock()
@@ -118,10 +121,8 @@ class Shell(Console):
             "while :; do\n"
             "  printf '\\n%s login: ' \"$(hostname)\"; read -r user\n"
             "  stty -echo; printf 'Password: '; read -r word; stty echo; echo\n"
-            '  [ "$user:$word" = cisco:cisco ] && break\n'
-            "  echo 'Login incorrect'\n"
+            "  if [ \"$user:$word\" = cisco:cisco ]; then PS1=\"$(hostname):~\\$ \" sh -i; else echo 'Login incorrect'; fi\n"
             "done\n"
-            "export PS1=\"$(hostname):~\\$ \"\nexec sh -i\n"
         )
         # A new node has nothing but what its maker writes.
         (node.folder / "configuration").write_text(node.configuration or "hostname inserthostname-here\n")
@@ -271,18 +272,22 @@ class Device(Console):
             self.mode = ">"
         elif words == ["exit"]:
             self.mode, self.is_awake = ">", False
+            self.say(f"\r\n\r\n{self.host} con0 is now available\r\n\r\nPress RETURN to get started.\r\n")
         elif words[:2] == ["terminal", "length"]:
             self.height = int(words[2])
         elif words[0] == "ping" and len(words) == 2:
             self.ping(words[1])
         elif self.mode != "#":
             self.wrong()
+        elif words == ["undebug", "all"]:
+            self.say("All possible debugging has been turned off\r\n")
         elif words == ["configure", "terminal"]:
             self.say("Enter configuration commands, one per line.  End with CNTL/Z.\r\n")
             self.mode = "(config)#"
         elif words == ["write", "memory"]:
-            self.startup.write_text(self.written())
-            self.say("Building configuration...\r\n[OK]\r\n")
+            self.save()
+        elif words == ["copy", "running-config", "startup-config"]:
+            self.asks = ("Destination filename [startup-config]? ", self.save_as)
         elif words[0] == "show":
             order, _, wanted = line.partition(" | include ")
             said = self.shown(order)
@@ -291,6 +296,17 @@ class Device(Console):
             else:
                 self.left = [one for one in said.splitlines() if re.search(wanted, one)]
                 self.show_lines(self.height - 1 if self.height else len(self.left))
+        else:
+            self.wrong()
+
+    def save(self):
+        self.startup.write_text(self.written())
+        self.say("Building configuration...\r\n[OK]\r\n")
+
+    def save_as(self, name):
+        self.asks = None
+        if name in ("", "startup-config"):
+            self.save()
         else:
             self.wrong()
 
@@ -428,6 +444,8 @@ class Device(Console):
         elif words == ["switchport", "mode", "access"]:
             pass
         elif words[:3] == ["switchport", "access", "vlan"] and self.place:
+            if int(words[3]) not in self.vlans:
+                self.say(f"% Access VLAN does not exist. Creating vlan {words[3]}\r\n")
             self.move(self.place[1], int(words[3]))
         elif words[-1] == "shutdown" and self.place:
             state = "up" if words[0] == "no" else "down"
@@ -518,9 +536,11 @@ class Node:
     def start(self):
         if self.state in ("STARTED", "BOOTED", "QUEUED"):
             return
-        on = [node for lab in self.lab.server.labs.values() for node in lab.nodes.values() if node.definition in DEVICES and node.state in ("STARTED", "BOOTED")]
-        if self.definition in DEVICES and len(on) >= LICENSED:
-            raise Problem(403, f"Your license allows only {LICENSED} running nodes")
+        counted = COUNTED.get(self.kind)
+        nodes = [node for lab in self.lab.server.labs.values() for node in lab.nodes.values()]
+        on = [node for node in nodes if COUNTED.get(node.kind) == counted and node.state in ("STARTED", "BOOTED")]
+        if counted and len(on) >= LICENSED:
+            raise Problem(400, f"{len(on)} of {LICENSED} {counted} are in use")
         self.folder.mkdir(parents=True, exist_ok=True)
         run("ip", "netns", "add", self.space)
         run("ip", "link", "set", "lo", "up", inside=self.space)
@@ -555,14 +575,15 @@ class Node:
         run("sysctl", "-qw", "net.ipv4.ip_forward=1", inside=self.space)
         settings = pathlib.Path("/etc/frr") / self.space
         settings.mkdir(parents=True, exist_ok=True)
-        for name in ("zebra", "ospfd"):
+        for name in DAEMONS:
             (settings / f"{name}.conf").write_text("")
             shutil.chown(settings / f"{name}.conf", "frr", "frr")
-            command = ("ip", "netns", "exec", self.space, f"{FRR}/{name}", "-N", self.space)
+            command = ("ip", "netns", "exec", self.space, FRR / name, "-N", self.space)
             self.daemons.append(subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         (settings / "vtysh.conf").write_text("no service integrated-vtysh-config\n")
         for _ in range(100):
-            if "ospfd" in self.frr("-c", "show daemons"):
+            running = self.frr("-c", "show daemons").split()
+            if all(name in running for name in DAEMONS):
                 break
             time.sleep(0.1)
         # Two neighbours take much longer to know each other with the times of everyone.
@@ -699,6 +720,8 @@ class Server:
         match [method, *path]:
             case ["GET"]:
                 return {"id": lab.id, "lab_title": lab.title, "state": "STARTED"}
+            case ["PATCH"]:
+                lab.title = body["title"]
             case ["DELETE"]:
                 if any(node.state != "DEFINED_ON_CORE" for node in lab.nodes.values()):
                     raise Problem(400, "Lab is not wiped")

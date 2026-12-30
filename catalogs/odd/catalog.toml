@@ -1,0 +1,6 @@
+# The version of the catalog decides nothing: each certification has its own.
+standard = "2.0"
+language = "en"
+title = "The odd shelf"
+description = "Certifications of other versions, and an index that does not always tell the truth."
+x-owner = "The harbour school"

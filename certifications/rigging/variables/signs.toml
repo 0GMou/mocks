@@ -1,0 +1,24 @@
+# What Markdown and HTML would not show as it is. Each one has a single value, to see all of them at once.
+[stars]
+kind = "choice"
+values = ["a*b*c"]
+
+[lows]
+kind = "choice"
+values = ["_d_ __e__"]
+
+[bar]
+kind = "choice"
+values = ["x|y"]
+
+[tags]
+kind = "choice"
+values = ["<b>z</b>"]
+
+[both]
+kind = "choice"
+values = ["p&q &amp;"]
+
+[tick]
+kind = "choice"
+values = ["f`g"]

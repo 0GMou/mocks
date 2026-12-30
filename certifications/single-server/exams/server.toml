@@ -1,0 +1,14 @@
+title = "Simulacro del servidor entero"
+instructions = "Cinco tareas en 45 minutos, siempre en el mismo orden. Son de tres laboratorios, y solo uno está encendido a la vez. Puedes parar el reloj."
+duration-minutes = 45
+pass = { score = 70, official = false }
+feedback = "full"
+internet = "lab-offline"
+pausable = true
+
+# None of those of different labs depends on another, so without `shuffle` their order would change.
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["mount-disk", "create-group", "date-ledger", "create-user", "share-folder"]
+shuffle = false

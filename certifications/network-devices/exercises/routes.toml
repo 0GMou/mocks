@@ -8,6 +8,7 @@ reboot = true
 statement = "Configura OSPF en el área 0 de los dos routers, para que `pc1` alcance a `pc2`. La configuración tiene que seguir ahí después de apagarlos."
 hints = ["Lo que no se guarda se pierde al apagar el router."]
 
+# It asks for the name of the file, and proposes the right one.
 [[solve]]
 machine = "r1"
 run = """
@@ -15,7 +16,7 @@ configure terminal
 router ospf 1
 network 0.0.0.0 255.255.255.255 area 0
 end
-write memory"""
+copy running-config startup-config"""
 
 [[solve]]
 machine = "r2"

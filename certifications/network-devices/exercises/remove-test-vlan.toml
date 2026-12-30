@@ -1,0 +1,37 @@
+block = "switching"
+title = "Quita la VLAN de las obras"
+order = 2
+scenario = "floor"
+minutes = 6
+statement = "Durante las obras, alguien puso `Ethernet0/2` de `s1` en la VLAN 300. Devuelve el puerto a la VLAN 1 y borra la 300."
+hints = ["Una VLAN se borra con `no` delante de la orden que la crea. Sus puertos no vuelven solos a la 1."]
+
+# The VLAN does not exist yet, so the switch warns with a line that looks like an error, and makes it.
+[[prepare]]
+machine = "s1"
+run = """
+configure terminal
+interface Ethernet0/2
+switchport mode access
+switchport access vlan 300
+end"""
+
+[[solve]]
+machine = "s1"
+run = """
+configure terminal
+interface Ethernet0/2
+switchport access vlan 1
+exit
+no vlan 300
+end"""
+
+[[objectives]]
+id = "gone"
+title = "La VLAN 300 ya no existe"
+checks = [{ kind = "command", machine = "s1", run = "show vlan id 300", output-contains = "not found" }]
+
+[[objectives]]
+id = "port"
+title = "El puerto está en la VLAN 1"
+checks = [{ kind = "command", machine = "s1", run = "show vlan brief", output-matches = "(?m)^1 +default +active +[^\\n]*Et0/2" }]

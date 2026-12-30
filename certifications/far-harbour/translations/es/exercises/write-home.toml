@@ -1,0 +1,6 @@
+title = "Escribir a casa"
+statement = "Escribe `All well` en el archivo `/srv/letter` de `abroad`."
+solution = "Ejecuta `echo 'All well' | sudo tee /srv/letter`."
+
+[objectives.letter]
+title = "La carta está escrita"

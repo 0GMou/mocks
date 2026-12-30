@@ -1,0 +1,7 @@
+title = "Cerrar la respuesta"
+statement = "Nadie más que `keeper` puede leer `/home/keeper/answer.txt`, en `tower`, y nadie puede escribir en él: ni siquiera `keeper`."
+hints = ["El modo de un archivo tiene tres números: el de su dueño, el de su grupo y el de los demás."]
+solution = "Ejecuta `chmod 400 ~/answer.txt`."
+
+[objectives.mode]
+title = "Solo lo lee su dueño"

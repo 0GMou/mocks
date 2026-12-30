@@ -1,0 +1,4 @@
+title = "La guardia del pañol"
+introduction = "Trabajas en `bench` como `grumete`, que puede administrarla con `sudo`."
+lab = "loft"
+variables = ["bells"]

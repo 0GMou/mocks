@@ -1,0 +1,14 @@
+title = "Un servidor sin escritorio"
+
+[[networks]]
+id = "office"
+cidr = "10.42.0.0/24"
+internet = true
+
+[[machines]]
+id = "core"
+image = "server-core"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1536, ideal = 2048 }
+disk-gib = 40
+interfaces = [{ network = "office" }]

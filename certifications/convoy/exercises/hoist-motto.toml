@@ -1,0 +1,55 @@
+block = "launch"
+title = "Paint the motto"
+scenario = "launch"
+order = 1
+minutes = 6
+statement = """
+Write the script `/home/harbour-master-night/hoist.sh`. It receives a motto as its only argument, and leaves it in `/home/harbour-master-night/flag`, in one line and between square brackets. With `Fair winds`, the file says `[Fair winds]`.
+
+It is run with your motto, which is in `/etc/motto`, and also with another one. Each sign and each space has to arrive.
+"""
+hints = [
+  "In a script, `$1` is the first argument.",
+  "Without quotes, the shell joins the spaces that are together. `\"$1\"` keeps them.",
+]
+solution = """
+The script only needs one line:
+
+    printf '[%s]\\n' "$1" > ~/flag
+
+To try it: `sh ~/hoist.sh "$(cat /etc/motto)"; cat ~/flag`.
+"""
+
+[[solve]]
+machine = "cabin"
+as-learner = true
+run = "echo 'printf \"[%s]\\n\" \"$1\" > ~/flag' > ~/hoist.sh"
+
+[[apply]]
+machine = "cabin"
+as-learner = true
+run = "sh ~/hoist.sh \"$LEARNER_MOTTO\""
+
+[[objectives]]
+id = "own"
+title = "The flag has your motto"
+checks = [
+  { kind = "command", machine = "cabin", run = "test \"$(cat /home/harbour-master-night/flag)\" = \"[$(cat /etc/motto)]\"" },
+  { kind = "file", machine = "cabin", path = "/home/harbour-master-night/flag", owner = "harbour-master-night" },
+]
+
+[[objectives]]
+id = "other"
+title = "The script works with any other motto"
+checks = [
+  { kind = "command", machine = "cabin", as-learner = true, run = "sh ~/hoist.sh 'Two  spaces & a *' && cat ~/flag", output-equals = "[Two  spaces & a *]" },
+]
+
+# It is what the lab says of the learner, so it is achieved with the others or something is wrong in it.
+[[objectives]]
+id = "nobody"
+title = "You have done it without being the administrator"
+checks = [
+  { kind = "command", machine = "cabin", as-learner = true, run = "test -s ~/hoist.sh && id -un", output-equals = "harbour-master-night" },
+  { kind = "command", machine = "cabin", as-learner = true, run = "! sudo -n true 2> /dev/null" },
+]

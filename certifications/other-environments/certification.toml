@@ -1,9 +1,9 @@
 standard = "1.0"
 id = "other-environments"
-version = "1.1.1"
+version = "1.2.0"
 language = "en"
 title = "The offices of Lumen"
-description = "A Windows machine that the learner provides, a container and the account of the learner in a cloud."
+description = "A Windows machine that the learner provides, a container, the account of the learner in a cloud, and what none of them can do."
 image = "assets/card.svg"
 license = "AGPL-3.0-only"
 
@@ -18,3 +18,13 @@ title = "Container"
 [[blocks]]
 id = "cloud"
 title = "Cloud"
+
+[[blocks]]
+id = "door"
+title = "The front door"
+description = "Other things that an account can have, besides networks."
+
+[[blocks]]
+id = "limits"
+title = "What is refused"
+description = "Exercises that are right and that the application has to refuse, saying why."

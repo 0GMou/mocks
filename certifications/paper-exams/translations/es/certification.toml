@@ -1,0 +1,9 @@
+title = "Exámenes de la escuela de prácticos"
+description = "Once exámenes cortos sin máquinas, cada uno con sus reglas de tiempo, puntos y orden."
+
+[blocks.harbour]
+title = "En el puerto"
+description = "Banderas, carga y luces."
+
+[blocks.storm]
+title = "En alta mar"

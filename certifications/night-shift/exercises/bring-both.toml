@@ -1,0 +1,35 @@
+block = "accounts"
+title = "Crear a los dos a la vez"
+scenario = "weekend"
+minutes = 4
+gives = ["user", "guest"]
+covers = ["users"]
+statement = """
+Crea dos usuarios, los dos con carpeta personal:
+
+- `{{var.user}}`, que se queda;
+- `{{var.guest}}`, cuya cuenta caduca el 31 de diciembre de 2031.
+"""
+
+[[solve]]
+run = "useradd -m {{var.user}}"
+
+[[solve]]
+run = "useradd -m -e 2031-12-31 {{var.guest}}"
+
+[[objectives]]
+id = "user"
+title = "Existe el usuario {{var.user}}, con su carpeta"
+checks = [
+  { kind = "user", name = "{{var.user}}" },
+  { kind = "file", path = "/home/{{var.user}}", type = "directory", owner = "{{var.user}}" },
+]
+
+[[objectives]]
+id = "guest"
+title = "Existe el usuario {{var.guest}}, con su carpeta, y su cuenta caduca el día pedido"
+checks = [
+  { kind = "user", name = "{{var.guest}}" },
+  { kind = "file", path = "/home/{{var.guest}}", type = "directory", owner = "{{var.guest}}" },
+  { kind = "command", run = "chage -i -l {{var.guest}} | grep '^Account expires'", output-contains = "2031-12-31" },
+]

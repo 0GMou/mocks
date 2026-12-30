@@ -1,0 +1,16 @@
+block = "systems"
+title = "Contar lo que sabe hacer el procesador"
+scenario = "new-processor"
+order = 11
+minutes = 4
+level = "easy"
+statement = "Este Debian solo arranca en un procesador con AVX-512. Escribe en `/etc/avx512` cuántas de las capacidades de su procesador empiezan por `avx512`: están en la línea `flags` de `/proc/cpuinfo`."
+hints = ["`grep -m1 ^flags /proc/cpuinfo | tr ' ' '\\n'` escribe una en cada línea."]
+
+[[solve]]
+run = "grep -m1 ^flags /proc/cpuinfo | tr ' ' '\\n' | grep -c ^avx512 > /etc/avx512"
+
+[[objectives]]
+id = "amount"
+title = "El archivo dice cuántas son"
+checks = [{ kind = "command", run = "count=$(grep -m1 ^flags /proc/cpuinfo | tr ' ' '\\n' | grep -c ^avx512) && test \"$(cat /etc/avx512)\" = \"$count\"" }]

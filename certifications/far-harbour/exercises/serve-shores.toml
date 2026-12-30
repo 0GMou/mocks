@@ -1,0 +1,21 @@
+block = "charts"
+title = "Serve both shores"
+scenario = "two-shores"
+order = 1
+minutes = 4
+statement = "Leave `ferry` listening in the TCP port 7000 of its two addresses, so that `pine` and `palm` reach it, each one from its shore."
+solution = "In `ferry`, run `berth listen 0.0.0.0:7000`."
+
+[[solve]]
+machine = "ferry"
+run = "berth listen 0.0.0.0:7000"
+
+[[objectives]]
+id = "pine"
+title = "pine reaches the ferry"
+checks = [{ kind = "port", machine = "ferry", port = 7000, from = "pine" }]
+
+[[objectives]]
+id = "palm"
+title = "palm reaches the ferry"
+checks = [{ kind = "port", machine = "ferry", port = 7000, from = "palm" }]

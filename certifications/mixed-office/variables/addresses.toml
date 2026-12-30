@@ -1,0 +1,10 @@
+[store-network]
+kind = "network"
+pool = "10.80.0.0/12"
+prefix = 24
+
+[archive-address]
+kind = "address"
+network = "store-network"
+minimum = 10
+maximum = 99

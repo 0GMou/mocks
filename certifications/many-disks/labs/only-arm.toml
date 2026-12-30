@@ -1,0 +1,8 @@
+title = "Un Debian solo para Arm"
+
+[[machines]]
+id = "arm"
+image = "debian-arm"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4

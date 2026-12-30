@@ -1,0 +1,25 @@
+block = "services"
+title = "Point at the notice of today"
+order = 5
+scenario = "desk"
+minutes = 3
+level = "easy"
+statement = "In `client`, make `/srv/notices/today` a symbolic link to `/srv/notices/{{var.code}}.txt`, which is already there. Write the whole path."
+hints = ["`ln -s` makes a symbolic link: first what it leads to, and then its name."]
+solution = "Run `sudo ln -s /srv/notices/{{var.code}}.txt /srv/notices/today` in `client`."
+
+[[prepare]]
+machine = "client"
+run = "mkdir -p /srv/notices && echo 'Notice of today: {{var.code}}' > /srv/notices/{{var.code}}.txt"
+
+[[solve]]
+machine = "client"
+run = "ln -sfn /srv/notices/{{var.code}}.txt /srv/notices/today"
+
+[[objectives]]
+id = "link"
+title = "The link leads to the notice of today"
+checks = [
+  { kind = "file", machine = "client", path = "/srv/notices/today", type = "link", target = "/srv/notices/{{var.code}}.txt" },
+  { kind = "command", machine = "client", run = "cat /srv/notices/today", output-equals = "Notice of today: {{var.code}}" },
+]

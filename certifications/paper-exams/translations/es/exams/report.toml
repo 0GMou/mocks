@@ -1,0 +1,8 @@
+title = "Con un parte"
+instructions = "Una pregunta, y después un texto que revisas **tú**."
+sections.lamps.title = "Luces"
+
+[deliverable]
+title = "Parte de la noche"
+instructions = "Escribe qué luces has visto, y **desde dónde**."
+checklist = ["Nombra dos luces.", "Dice desde dónde las viste.", "Cabe en una página."]

@@ -1,0 +1,64 @@
+block = "ropes"
+title = "Rellenar una plantilla"
+scenario = "ropes"
+order = 5
+minutes = 8
+statement = """
+En las plantillas de `/srv/plantillas`, el hueco del cabo se escribe `{{var.mark}}`. Una vez relleno, ahí pone `{{var.rope}}`. Los huecos de otras herramientas, como `{{ mastil }}` o `{{.Altura}}`, se dejan como están.
+
+1. Mira la línea `Cabo:` de los cinco archivos. Escribe en `/srv/sin-rellenar` los nombres de los que todavía tienen ahí el hueco, uno en cada línea y por orden alfabético.
+2. Haz `/srv/relleno.txt`, que es `dos.txt` con el hueco relleno y lo demás igual.
+"""
+solution = """
+```bash
+cd /srv/plantillas
+grep -l '^Cabo: {{' * | sudo tee /srv/sin-rellenar
+sed 's/{{.*}}/{{var.rope}}/' dos.txt | sudo tee /srv/relleno.txt
+```
+"""
+
+[[prepare]]
+file = "files/label.txt"
+to = "/srv/plantillas/una.txt"
+substitute = true
+
+# These two and what the script writes arrive with their braces.
+[[prepare]]
+file = "files/rope.txt"
+to = "/srv/plantillas/dos.txt"
+substitute = false
+
+[[prepare]]
+file = "files/rope.txt"
+to = "/srv/plantillas/tres.txt"
+
+[[prepare]]
+script = "scripts/braces.sh"
+
+[[prepare]]
+run = "printf '%s\\n' 'Cabo: {{var.rope}}' 'Otra herramienta: {{ mastil }} {{.Altura}}' > /srv/plantillas/orden.txt"
+
+[[solve]]
+run = "cd /srv/plantillas && grep -l '^Cabo: {{' * > /srv/sin-rellenar && sed 's/{{.*}}/{{var.rope}}/' dos.txt > /srv/relleno.txt"
+
+[[objectives]]
+id = "empty"
+title = "La lista tiene los que están sin rellenar"
+points = 2
+checks = [{ kind = "file", path = "/srv/sin-rellenar", matches = "^dos\\.txt\\nguion\\.txt\\ntres\\.txt$" }]
+
+[[objectives]]
+id = "filled"
+title = "La copia de dos.txt está rellena"
+checks = [{ kind = "file", path = "/srv/relleno.txt", matches = "^Cabo: {{var.rope}}\\nMena: 24$" }]
+
+[[objectives]]
+id = "same"
+title = "Las plantillas siguen como estaban"
+checks = [
+  { kind = "file", path = "/srv/plantillas/una.txt", contains = "Cabo: {{var.rope}}\nHueco: {{var.mark}}\nOtra herramienta: {{ mastil }} {{.Altura}}" },
+  { kind = "file", path = "/srv/plantillas/dos.txt", contains = "Cabo: {{var.mark}}" },
+  { kind = "file", path = "/srv/plantillas/tres.txt", contains = "Cabo: {{var.mark}}" },
+  { kind = "file", path = "/srv/plantillas/guion.txt", contains = "Cabo: {{var.mark}}" },
+  { kind = "file", path = "/srv/plantillas/orden.txt", contains = "Otra herramienta: {{ mastil }} {{.Altura}}" },
+]

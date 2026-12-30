@@ -1,4 +1,4 @@
 title = "Las dos oficinas"
-introduction = "`r1` y `r2` están unidos por un cable en `Ethernet0/0`. Detrás de cada uno hay un ordenador: `pc1` en el norte y `pc2` en el sur."
+introduction = "`r1` y `r2` están unidos por un cable en `Ethernet0/0`. Detrás de cada uno, en `Ethernet0/1`, hay un ordenador: `pc1` en el norte y `pc2` en el sur. En el norte, `r1` es `{{machine.r1.address}}`, y en el sur, `r2` es `{{machine.r2.address}}`."
 lab = "offices"
 variables = ["wide"]

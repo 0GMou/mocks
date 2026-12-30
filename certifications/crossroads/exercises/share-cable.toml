@@ -1,0 +1,40 @@
+block = "cables"
+title = "A cable for two, and a loose one"
+scenario = "table"
+order = 4
+minutes = 10
+statement = """
+Turn on the first card of the two machines and give it an address, so that each one reaches the other:
+
+- `10.99.0.1/24` in `salt`;
+- `10.99.0.2/24` in `pepper`.
+
+Turn on the second card of `pepper` too, with `10.99.9.1/24`. Nobody answers at the other end of its cable, because there is nobody.
+"""
+hints = ["`sudo ip link set <card> up` turns on a card, and `sudo ip address add 10.99.0.1/24 dev <card>` gives it an address."]
+
+[[solve]]
+machine = "salt"
+run = "card=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2; exit }'); ip link set $card up; ip address add 10.99.0.1/24 dev $card"
+
+[[solve]]
+machine = "pepper"
+run = "set -- $(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2 }'); ip link set $1 up; ip link set $2 up; ip address add 10.99.0.2/24 dev $1; ip address add 10.99.9.1/24 dev $2"
+
+[[objectives]]
+id = "pair"
+title = "salt and pepper reach each other"
+points = 2
+checks = [
+  { kind = "command", machine = "salt", run = "ping -c 1 -W 2 10.99.0.2", retry-seconds = 5 },
+  { kind = "command", machine = "pepper", run = "ping -c 1 -W 2 10.99.0.1", retry-seconds = 5 },
+]
+
+[[objectives]]
+id = "loose"
+title = "The second card of pepper is on, with its address and nobody at the other end"
+checks = [
+  { kind = "command", machine = "pepper", run = "ip -o -4 address show up", output-contains = " 10.99.9.1/24 " },
+  { kind = "command", machine = "pepper", run = "ping -c 1 -W 2 10.99.9.2", exit-code = 1 },
+  { kind = "command", machine = "pepper", run = "cat \"/sys/class/net/$(ip -o -4 address show | awk '$4 == \"10.99.0.2/24\" { print $2 }')/address\"", output-equals = "{{machine.pepper.mac}}" },
+]

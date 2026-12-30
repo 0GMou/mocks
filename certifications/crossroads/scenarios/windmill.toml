@@ -1,0 +1,5 @@
+title = "The windmill"
+introduction = """
+`windmill` can have virtual machines inside, and it is in no network.
+"""
+lab = "windmill"

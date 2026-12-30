@@ -1,0 +1,15 @@
+block = "boats"
+title = "Greet the stranger"
+scenario = "foreign"
+order = 3
+minutes = 2
+statement = "Write in `/srv/processor`, in `stranger`, the name that the system gives to its processor."
+solution = "Run `uname -m > /srv/processor`."
+
+[[solve]]
+run = "uname -m > /srv/processor"
+
+[[objectives]]
+id = "processor"
+title = "The name is right"
+checks = [{ kind = "file", path = "/srv/processor", matches = "^aarch64$" }]

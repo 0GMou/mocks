@@ -1,0 +1,5 @@
+title = "Mock exam of the bridge"
+instructions = "One task in the office and another in the store, in 30 minutes."
+
+[sections.tasks]
+title = "Tasks"

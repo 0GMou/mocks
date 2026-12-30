@@ -1,0 +1,63 @@
+block = "network"
+title = "Dar algo que arrancar a los dos"
+scenario = "rows"
+order = 3
+minutes = 20
+statement = """
+Los dos ordenadores vacíos piden por la red algo que arrancar, y nadie se lo da. Haz que `server` les dé iPXE por TFTP, y que iPXE ejecute un guion tuyo:
+
+- `/srv/tftp` es la carpeta que se publica, con `snponly.efi`, que está en `/usr/lib/ipxe`;
+- `/srv/tftp/hola.ipxe` es el guion, y escribe `Hola desde la fila`;
+- el ordenador que arranca recibe `snponly.efi`, y el que ya tiene iPXE, `hola.ipxe`.
+
+Después, apaga y enciende `blank1` y `blank2` en su consola. Cuenta lo que se han llevado de verdad, que está en el registro de `dnsmasq`.
+"""
+hints = [
+  "`enable-tftp`, `tftp-root`, `dhcp-match` y `dhcp-boot` son las opciones de `dnsmasq` que hacen falta. `journalctl -fu dnsmasq` enseña lo que pide cada uno.",
+  "iPXE se presenta con la opción 175: `dhcp-match=set:ipxe,175`. Un `dhcp-boot` que empieza por `tag:ipxe` es solo para él, y uno que empieza por `tag:!ipxe`, para los demás.",
+  "Un guion de iPXE empieza por `#!ipxe`. `echo` escribe, y `sleep 600` deja tiempo para leerlo.",
+]
+solution = """
+1. Copia el cargador: `sudo cp /usr/lib/ipxe/snponly.efi /srv/tftp/`.
+2. Escribe `/srv/tftp/hola.ipxe`:
+
+       #!ipxe
+       echo Hola desde la fila
+       sleep 600
+
+3. Añade a `/etc/dnsmasq.d/row.conf`:
+
+       enable-tftp
+       tftp-root=/srv/tftp
+       dhcp-match=set:ipxe,175
+       dhcp-boot=tag:!ipxe,snponly.efi
+       dhcp-boot=tag:ipxe,hola.ipxe
+
+4. Ejecuta `sudo systemctl restart dnsmasq`.
+5. Apaga y enciende `blank1` y `blank2`. `blank2` tarda más, porque antes prueba el cable en el que no hay nadie.
+"""
+
+# A loader without signature asks for the script only if it has started. The firmware also asks for what it is
+# told, so what counts is the script after the loader.
+[[objectives]]
+id = "first"
+title = "blank1 ha arrancado y se ha llevado el guion"
+checks = [{ kind = "command", machine = "server", run = """
+journalctl -u dnsmasq -o cat | awk -v own={{machine.blank1.address}} '
+$1 == "sent" && $NF == own && /snponly[.]efi to / { loaded = 1 }
+$1 == "sent" && $NF == own && /hola[.]ipxe to / && loaded { started = 1 }
+END { exit !started }'""", retry-seconds = 10 }]
+
+[[objectives]]
+id = "second"
+title = "blank2 también"
+checks = [{ kind = "command", machine = "server", run = """
+journalctl -u dnsmasq -o cat | awk -v other={{machine.blank1.address}} '
+$1 == "sent" && $NF != other && /snponly[.]efi to / { loaded = 1 }
+$1 == "sent" && $NF != other && /hola[.]ipxe to / && loaded { started = 1 }
+END { exit !started }'""", retry-seconds = 10 }]
+
+[[objectives]]
+id = "says"
+title = "El guion saluda"
+checks = [{ kind = "file", machine = "server", path = "/srv/tftp/hola.ipxe", matches = "(?s)^#!ipxe\\s.*Hola desde la fila" }]

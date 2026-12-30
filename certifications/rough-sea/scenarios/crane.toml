@@ -1,0 +1,5 @@
+title = "La grúa del muelle"
+lab = "dock"
+
+[[prepare]]
+run = "mkdir -p /srv/averias"

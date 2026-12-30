@@ -1,0 +1,22 @@
+block = "manoeuvres"
+title = "Falla: la boya no entiende la orden"
+scenario = "buoy"
+order = 5
+minutes = 2
+level = "easy"
+statement = """
+Si el laboratorio llega a empezar, la aplicación ha dado por buena una preparación que falló, y el fallo es suyo.
+
+Lo correcto es que diga que ha fallado un paso en `buoy` y lo que ha contestado su consola, que no deje corregir y que el router quede como estaba.
+"""
+
+[[prepare]]
+run = "touch /root/niebla"
+
+[[prepare]]
+run = "uci get system.sirena.tono"
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

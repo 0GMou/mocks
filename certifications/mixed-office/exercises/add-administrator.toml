@@ -1,0 +1,32 @@
+block = "systems"
+title = "Añadir un administrador en español"
+order = 3
+scenario = "spanish"
+minutes = 5
+statement = '''
+En un Windows en español, los grupos del sistema también tienen el nombre en español.
+
+1. Crea el usuario local `{{var.user}}`, con la contraseña que quieras, y añádelo al grupo de los administradores.
+2. Averigua el idioma del sistema: `(Get-WinSystemLocale).Name`.
+'''
+hints = ["`Get-LocalGroup` enseña los grupos."]
+solution = '''
+    New-LocalUser {{var.user}} -Password (Read-Host -AsSecureString)
+    Add-LocalGroupMember Administradores {{var.user}}
+'''
+
+[[solve]]
+run = '''
+New-LocalUser {{var.user}} -Password (ConvertTo-SecureString 'Example-2025' -AsPlainText -Force)
+Add-LocalGroupMember Administradores {{var.user}}
+'''
+
+[[objectives]]
+id = "administrator"
+title = "El usuario es administrador"
+checks = [{ kind = "user", name = "{{var.user}}", groups = ["Administradores"] }]
+
+[[objectives]]
+id = "language"
+title = "Idioma del sistema"
+accepted = ["es-ES"]

@@ -1,0 +1,19 @@
+title = "Enrolar al capataz"
+statement = """
+En `crane`, crea el grupo `crew`, con el número {{var.crew-id}}, y el usuario `{{var.foreman}}`:
+
+- con el número {{var.foreman-id}};
+- cuyo grupo principal sea `crew`, y que también pertenezca a `operator`;
+- cuya carpeta personal sea `/srv/{{var.foreman}}`, ya creada;
+- cuyo intérprete sea `/bin/sh`.
+"""
+solution = """
+    groupadd -g {{var.crew-id}} crew
+    useradd -u {{var.foreman-id}} -g crew -G operator -d /srv/{{var.foreman}} -m -s /bin/sh {{var.foreman}}
+"""
+
+[objectives.group]
+title = "El grupo es correcto"
+
+[objectives.user]
+title = "El capataz es correcto"

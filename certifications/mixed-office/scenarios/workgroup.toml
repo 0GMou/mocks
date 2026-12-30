@@ -1,0 +1,19 @@
+title = "Sin dominio"
+introduction = '''
+`archive` guarda los partes. No tiene escritorio, y solo se entra en él desde `desk`, con la contraseña que la aplicación enseña de `desk`:
+
+    Enter-PSSession archive -Credential archive\student
+
+No hay dominio: las dos máquinas se reconocen porque su usuario y su contraseña son los mismos.
+'''
+lab = "workgroup"
+variables = ["notices", "people"]
+
+[[prepare]]
+machine = "archive"
+script = "scripts/open-archive.ps1"
+
+[[prepare]]
+machine = "desk"
+script = "scripts/know-archive.ps1"
+timeout-seconds = 180

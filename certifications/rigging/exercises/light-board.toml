@@ -1,0 +1,43 @@
+block = "ropes"
+title = "Encender la pizarra"
+scenario = "ropes"
+order = 18
+minutes = 8
+statement = """
+`pizarra <puerto>` enseña en el navegador lo que hay en `/srv/pizarra`.
+
+1. Escribe la página `/srv/pizarra/{{var.room}}/index.html`, que diga `Cabo de hoy: {{var.rope}}`.
+2. Deja la pizarra encendida en el puerto {{var.board-port}}. Así sigue aunque cierres la sesión:
+
+       setsid pizarra {{var.board-port}} > /dev/null 2>&1 < /dev/null &
+
+Cuando acabes, abre desde aquí la pizarra de {{var.room}}.
+"""
+
+[deliverable]
+title = "Parte de la {{var.room}}"
+instructions = "Escribe en dos líneas qué cabo toca hoy en la {{var.room}} y **en qué puerto** se lee."
+checklist = ["Dice que el cabo de hoy es la {{var.rope}}.", "Dice que el puerto es el {{var.board-port}}."]
+
+[[prepare]]
+file = "files/board.pl"
+to = "/usr/local/bin/pizarra"
+mode = "0755"
+
+[[prepare]]
+run = "mkdir -p /srv/pizarra/{{var.room}}"
+
+[[solve]]
+run = "echo '<h1>Cabo de hoy: {{var.rope}}</h1>' > /srv/pizarra/{{var.room}}/index.html; setsid /usr/local/bin/pizarra {{var.board-port}} > /dev/null 2>&1 < /dev/null &"
+
+[[objectives]]
+id = "page"
+title = "La página dice el cabo de hoy"
+advice = "En `/srv/pizarra/{{var.room}}/index.html` tiene que leerse `Cabo de hoy: {{var.rope}}`, seguido y con esas mayúsculas."
+checks = [{ kind = "file", path = "/srv/pizarra/{{var.room}}/index.html", contains = "Cabo de hoy: {{var.rope}}" }]
+
+[[objectives]]
+id = "light"
+title = "La pizarra está encendida en el puerto {{var.board-port}}"
+advice = "`pizarra {{var.board-port}}`, sin nada detrás, dice por qué no se enciende."
+checks = [{ kind = "port", port = "{{var.board-port}}", retry-seconds = 5 }]

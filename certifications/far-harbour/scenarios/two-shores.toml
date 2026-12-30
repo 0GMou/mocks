@@ -1,0 +1,3 @@
+title = "Two shores"
+introduction = "`ferry` is on both shores: in `10.44.0.0/24`, with `pine`, and in `192.168.44.0/24`, with `palm`. It has the program `berth`. Run it alone to see how it is used."
+lab = "two-shores"

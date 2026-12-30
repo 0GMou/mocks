@@ -1,0 +1,26 @@
+title = "Pintar el lema"
+statement = """
+Escribe el guion `/home/harbour-master-night/hoist.sh`. Recibe un lema como único argumento, y lo deja en `/home/harbour-master-night/flag`, en una línea y entre corchetes. Con `Buen viento`, el archivo dice `[Buen viento]`.
+
+Se ejecuta con tu lema, que está en `/etc/motto`, y también con otro. Tiene que llegar cada signo y cada espacio.
+"""
+hints = [
+  "En un guion, `$1` es el primer argumento.",
+  "Sin comillas, el intérprete junta los espacios seguidos. `\"$1\"` los conserva.",
+]
+solution = """
+El guion solo necesita una línea:
+
+    printf '[%s]\\n' "$1" > ~/flag
+
+Para probarlo: `sh ~/hoist.sh "$(cat /etc/motto)"; cat ~/flag`.
+"""
+
+[objectives.own]
+title = "La bandera tiene tu lema"
+
+[objectives.other]
+title = "El guion sirve con cualquier otro lema"
+
+[objectives.nobody]
+title = "Lo has hecho sin ser administrador"

@@ -1,0 +1,42 @@
+# Its point of the syllabus is in the other block.
+block = "values"
+title = "Números con signo y sin él"
+order = 1
+covers = ["write"]
+variables = ["watch"]
+
+[[questions]]
+id = "zero"
+kind = "number"
+text = "Todos los barcos han salido. ¿Cuántos quedan en el puerto?"
+value = 0
+unit = "barcos"
+
+[[questions]]
+id = "freezing"
+kind = "number"
+text = "Hay una temperatura que se escribe igual en grados Celsius y en Fahrenheit: cuarenta bajo cero. Escríbela con cifras."
+value = -40
+unit = "°C"
+
+[[questions]]
+id = "addresses"
+kind = "number"
+text = "Una dirección IPv4 tiene 32 bits. ¿Cuántas direcciones distintas puede haber?"
+value = 4294967296
+explanation = "Es 2 multiplicado por sí mismo 32 veces."
+
+[[questions]]
+id = "tide"
+kind = "number"
+text = "La regla del muelle marca **{{var.tide}} m**. Escribe lo que marca."
+value = "{{var.tide}}"
+tolerance = 0.05
+unit = "m"
+
+[[questions]]
+id = "cold"
+kind = "number"
+text = "El termómetro del faro marca **{{var.cold}} °C**. Escribe lo que marca."
+value = "{{var.cold}}"
+unit = "°C"

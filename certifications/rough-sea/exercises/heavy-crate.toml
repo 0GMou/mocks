@@ -1,0 +1,16 @@
+block = "supplies"
+title = "No empieza: la descarga pesa más de lo anunciado"
+scenario = "heavy-crate"
+order = 2
+minutes = 2
+level = "easy"
+statement = """
+Si el laboratorio llega a empezar, la aplicación ha usado un archivo que pesa doce veces más de lo que anuncia la certificación, y el fallo es suyo.
+
+Lo correcto es que corte la descarga antes de que acabe, lo diga y la tire. En las imágenes que guarda no puede haber ninguna «OpenWrt que pesa de más», y al empezar otra vez pasa lo mismo.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

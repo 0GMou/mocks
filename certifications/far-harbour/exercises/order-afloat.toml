@@ -1,0 +1,45 @@
+block = "islands"
+title = "Give orders to who is afloat"
+scenario = "crossing"
+order = 3
+minutes = 10
+level = "hard"
+statement = """
+Write in `ashore` the script `/srv/orders/afloat.sh`. When `afloat` runs it as administrator, it has to:
+
+- create the group `lookout`;
+- write `{{var.vessel}}` in `/etc/vessel`.
+
+It is checked in an `afloat` as you found it, so what you do there by hand does not count.
+"""
+hints = ["To try it: in `ashore`, `berth serve 0.0.0.0:8090 /srv/orders`. In `afloat`, `berth get {{machine.ashore.address}}:8090/afloat.sh | sudo sh`."]
+solution = """
+The script only needs two lines:
+
+    groupadd lookout
+    echo {{var.vessel}} > /etc/vessel
+"""
+clean = ["afloat"]
+
+[[solve]]
+machine = "ashore"
+as-learner = true
+run = "printf 'groupadd lookout\\necho {{var.vessel}} > /etc/vessel\\n' > /srv/orders/afloat.sh"
+
+[[apply]]
+machine = "ashore"
+run = "berth stop 8091 2> /dev/null; berth serve {{machine.ashore.address}}:8091 /srv/orders"
+
+[[apply]]
+machine = "afloat"
+run = "berth get {{machine.ashore.address}}:8091/afloat.sh > /tmp/afloat.sh && sh -e /tmp/afloat.sh"
+
+[[objectives]]
+id = "group"
+title = "The script creates the group"
+checks = [{ kind = "group", machine = "afloat", name = "lookout" }]
+
+[[objectives]]
+id = "vessel"
+title = "The script writes the name"
+checks = [{ kind = "file", machine = "afloat", path = "/etc/vessel", matches = "^{{var.vessel}}$" }]

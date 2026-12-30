@@ -1,0 +1,13 @@
+title = "Know when the evaluation ends"
+statement = '''
+Write in `C:\Fin.txt` the day on which the evaluation of this Windows ends, as `2027-01-31`. This command says it:
+
+    cscript //nologo C:\Windows\System32\slmgr.vbs /xpr
+
+The application also shows when this lab ends. It has to be the same day.
+'''
+hints = ["`slmgr` writes the month before the day, as in the United States."]
+solution = "`Set-Content C:\\Fin.txt 2027-01-31`, with the day that `slmgr` has said."
+
+[objectives]
+end.title = "It is the day that Windows says"

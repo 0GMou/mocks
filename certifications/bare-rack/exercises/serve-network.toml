@@ -36,5 +36,5 @@ id = "files"
 title = "Ofrece el instalador"
 checks = [
   { kind = "port", protocol = "udp", port = 69 },
-  { kind = "command", run = "curl -s tftp://{{machine.server.address}}/$(cd /srv/tftp && find . -name bootnetx64.efi | head -1 | cut -c3-) | head -c 2", output-equals = "MZ" },
+  { kind = "command", run = "curl -s -m 10 tftp://{{machine.server.address}}/$(cd /srv/tftp && find . -name bootnetx64.efi | head -1 | cut -c3-) | head -c 2", output-equals = "MZ" },
 ]

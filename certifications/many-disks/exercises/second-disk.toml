@@ -1,0 +1,36 @@
+block = "systems"
+title = "Usar el segundo disco"
+scenario = "bios"
+order = 3
+minutes = 8
+reboot = true
+statement = """
+`old` tiene un disco vacío de 1 GiB. Dale formato `ext4` con la etiqueta `carga` y móntalo en `/srv/carga`, también después de reiniciar.
+
+El ordenador tiene que seguir arrancando de su propio disco.
+"""
+hints = ["`lsblk -f` dice qué disco no tiene nada. Su nombre puede cambiar de un arranque a otro, así que en `/etc/fstab` usa la etiqueta: `LABEL=carga`."]
+
+[[solve]]
+run = """
+set -e
+disk=$(lsblk -dnbpo NAME,SIZE | awk '$2 == 1073741824 { print $1 }')
+mkfs.ext4 -q -F -L carga "$disk"
+mkdir -p /srv/carga
+echo 'LABEL=carga /srv/carga ext4 defaults 0 2' >> /etc/fstab
+systemctl daemon-reload
+mount /srv/carga
+"""
+
+[[objectives]]
+id = "format"
+title = "El disco tiene su formato y su etiqueta"
+checks = [{ kind = "command", run = "blkid -t LABEL=carga -o value -s TYPE", output-equals = "ext4" }]
+
+[[objectives]]
+id = "mount"
+title = "Está montado después de reiniciar, y el sistema sigue en su disco"
+checks = [
+  { kind = "command", run = "findmnt -no FSTYPE,LABEL /srv/carga", output-matches = "^ext4 +carga$" },
+  { kind = "command", run = "test \"$(findmnt -no SOURCE /)\" != \"$(findmnt -no SOURCE /srv/carga)\" && test ! -d /sys/firmware/efi" },
+]

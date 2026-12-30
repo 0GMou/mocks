@@ -1,0 +1,8 @@
+title = "A container for another processor"
+
+[[machines]]
+id = "stranger"
+image = "arm-box"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 64, ideal = 128 }
+disk-gib = 1

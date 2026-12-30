@@ -1,0 +1,4 @@
+title = "El almacén y la cuenta"
+introduction = "`shelves` está en `{{machine.shelves.address}}` y no sale a internet. En tu cuenta está su red, `suelo`, con el rango `10.61.0.0/16`, y su identificador está en `/etc/ground-network`."
+lab = "store"
+variables = ["store"]

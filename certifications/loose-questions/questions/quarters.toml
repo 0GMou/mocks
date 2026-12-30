@@ -1,0 +1,28 @@
+block = "values"
+title = "Trozos de punto"
+order = 4
+
+[[questions]]
+id = "small"
+kind = "single"
+text = "¿Dónde se mira la hora de la marea?"
+points = 0.25
+answer = "table"
+options = [
+  { id = "table", text = "En la tabla de mareas" },
+  { id = "menu", text = "En el menú" },
+]
+
+[[questions]]
+id = "large"
+kind = "multiple"
+text = "¿Qué dos luces lleva un barco a los lados?"
+points = 1.5
+grading = "partial"
+answers = ["red", "green"]
+options = [
+  { id = "red", text = "Una roja" },
+  { id = "green", text = "Una verde" },
+  { id = "blue", text = "Una azul" },
+  { id = "violet", text = "Una violeta" },
+]

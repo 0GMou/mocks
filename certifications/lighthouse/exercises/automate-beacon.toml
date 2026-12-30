@@ -33,7 +33,7 @@ run = "python3 -c 'import urllib.request as r; print(r.urlopen(\"http://{{machin
 [[objectives]]
 id = "team"
 title = "The group {{var.team}} exists"
-advice = "Go back to [who gives the orders](lessons/lamp.md): what counts is what the script does, and not what you do in `beacon`."
+advice = "Go back to [who gives the orders](lessons/lamp.md#who-gives-the-orders): what counts is what the script does, and not what you do in `beacon`."
 checks = [{ kind = "group", machine = "beacon", name = "{{var.team}}" }]
 
 [[objectives]]

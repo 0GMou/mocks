@@ -1,7 +1,16 @@
 title = "La ronda de la puerta"
-introduction = "Eres `guardia` en `booth`, que está en `{{machine.booth.address}}`. No puedes administrarla: `sudo` no te deja."
+introduction = """
+Eres `guardia` en `booth`, que está en `{{machine.booth.address}}`. No puedes administrarla: `sudo` no te deja.
+
+La puerta es la `{{var.gate-code}}`. La máquina se guarda preparada, así que ese código es el mismo en todos los laboratorios que hagas. El cartel cambia en cada uno.
+"""
 lab = "gate"
 variables = ["crew"]
 
+# `\e` starts a colour, so whoever enters reads the greeting in yellow.
 [[prepare]]
-run = "echo '{{var.seal}}' > /etc/cartel; echo \"Turno de ${LEARNER_CREW_SIZE} personas\" > /etc/motd"
+run = "echo '{{var.seal}}' > /etc/cartel; printf '\e[33mTurno de %s personas\e[0m\n' \"$LEARNER_CREW_SIZE\" > /etc/motd"
+
+# Each one signs under the one before, which has to be there: first the lab, then this and then the exercise.
+[[prepare]]
+run = "grep -q '^puerta ' /etc/parte && echo 'turno {{var.badge}}' >> /etc/parte"

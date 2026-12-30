@@ -1,0 +1,384 @@
+{
+  "badge": {
+    "colour": "red"
+  },
+  "certifications": [
+    {
+      "description": "Its lesson is not the one that the index says.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "d895f7bf82332f1f504bbd700e86c46bcdd23ff1e559087d83b2905314fd28b6",
+          "size": 255
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "c59230391dc226059fba34f5c32660e383e5a0befecca059a78a5c8599b8ed23",
+          "size": 256
+        },
+        {
+          "path": "lessons/seal.md",
+          "sha256": "838920b132a54ef2cab98dac10ea779a89aa40bfaba8243c48c477685539e8d5",
+          "size": 116
+        },
+        {
+          "path": "lessons/seal.toml",
+          "sha256": "7fca54b4379556cc9d8d58bc748da0d8f0a7236a7839f46e58edfc275103e8bc",
+          "size": 35
+        }
+      ],
+      "folder": "certifications/broken-seal",
+      "id": "broken-seal",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": [],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "theory"
+      ],
+      "standard": "1.0",
+      "title": "The broken seal",
+      "translations": {},
+      "version": "1.0.1"
+    },
+    {
+      "description": "It needs a newer application.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "ef32b93422590d8e67c047763d67ff9cc627f894e4ebadf7dbd3b2f774f5cb84",
+          "size": 209
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "c252e5dc5421080c23954d4c26009b863adb73e2caa4936028e3a5b034c6a880",
+          "size": 252
+        },
+        {
+          "path": "lessons/note.md",
+          "sha256": "733cac99a89f97bfba39b0e4274197d2fc04e35b8c6319a5abb1b311f8a97487",
+          "size": 101
+        },
+        {
+          "path": "lessons/note.toml",
+          "sha256": "272a0315818a964385622813fbc16922b5f82745ad06f37212e4310042de373a",
+          "size": 33
+        }
+      ],
+      "folder": "certifications/next-major",
+      "id": "next-major",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": "in another way",
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "theory",
+        "telepathy"
+      ],
+      "standard": "2.0",
+      "title": "Written for 2.0",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
+      "badge": {
+        "colour": "red"
+      },
+      "description": "It needs a newer application, although only its second number is higher.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "af364ab39c8cd342a3d01c715d4deafcbb4304b2d0887a1c327b4f9382bc2466",
+          "size": 192
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "6b037d4af914a7f9e329a576f1ba3c6a8ce66042f326f8a41d8f0cd84630ee09",
+          "size": 295
+        },
+        {
+          "path": "lessons/note.md",
+          "sha256": "733cac99a89f97bfba39b0e4274197d2fc04e35b8c6319a5abb1b311f8a97487",
+          "size": 101
+        },
+        {
+          "path": "lessons/note.toml",
+          "sha256": "272a0315818a964385622813fbc16922b5f82745ad06f37212e4310042de373a",
+          "size": 33
+        }
+      ],
+      "folder": "certifications/next-minor",
+      "id": "next-minor",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": [],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "theory"
+      ],
+      "standard": "1.1",
+      "title": "Written for 1.1",
+      "translations": {},
+      "version": "1.0.0",
+      "x-owner": "The harbour school"
+    },
+    {
+      "description": "Its author has to bring it up to date.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "094fffbb7bd5b3eff891937d0124d4d7a4cd1386e2c06c2572f3ba8725ea54cb",
+          "size": 181
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "cce55b4b0f7cf03c7c12635589538406ba50091c503971dd31f055a77190f04a",
+          "size": 245
+        },
+        {
+          "path": "lessons/note.md",
+          "sha256": "733cac99a89f97bfba39b0e4274197d2fc04e35b8c6319a5abb1b311f8a97487",
+          "size": 101
+        },
+        {
+          "path": "lessons/note.toml",
+          "sha256": "272a0315818a964385622813fbc16922b5f82745ad06f37212e4310042de373a",
+          "size": 33
+        }
+      ],
+      "folder": "certifications/old-days",
+      "id": "old-days",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": [],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "theory"
+      ],
+      "standard": "0.9",
+      "title": "Written for 0.9",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
+      "description": "Its index says that it does not use the internet, and it does.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "7244ae1b458e32769a994338fdff0897bc1f599c5b3631a3223a74c129628fae",
+          "size": 253
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "74891e4d5689913726e666dcf44f10cdb3e8fa54b50268da41c4cccb1fa5bf9e",
+          "size": 275
+        },
+        {
+          "path": "exercises/leave-note.toml",
+          "sha256": "9c4dbcaa8a52ca34046ddef016334684616fa30dbc8c2fcad3f54ee56255f70b",
+          "size": 310
+        },
+        {
+          "path": "images/debian.toml",
+          "sha256": "9b9980efdbf65d50fcea1d6a57af3291f2278213fb0024ac83e65aac0cd5be2b",
+          "size": 473
+        },
+        {
+          "path": "labs/desk.toml",
+          "sha256": "a3e4791e91f7d1510b9e84a371b4a46a284b5ea3943d5275aecd8f15eecfc9d7",
+          "size": 280
+        },
+        {
+          "path": "scenarios/desk.toml",
+          "sha256": "f84dc096865a927809fb5f1d63a49e7c157a585cd9ab956c30af3fda159396e8",
+          "size": 32
+        }
+      ],
+      "folder": "certifications/quiet-lab",
+      "id": "quiet-lab",
+      "image": "assets/card.svg",
+      "images": [
+        {
+          "architecture": "x86-64",
+          "firmware": "uefi",
+          "id": "debian",
+          "sources": [
+            {
+              "kind": "disk",
+              "providers": [
+                "hyper-v",
+                "kvm",
+                "proxmox"
+              ],
+              "size-mib": 218
+            }
+          ],
+          "title": "Debian 13"
+        }
+      ],
+      "labs": [
+        {
+          "badge": {
+            "colour": "red"
+          },
+          "cpus": 1,
+          "disk-gib": 4,
+          "id": "desk",
+          "internet": false,
+          "machines": 1,
+          "memory-mib": {
+            "ideal": 1024,
+            "minimum": 512
+          },
+          "nested-virtualization": false,
+          "providers": [
+            "hyper-v",
+            "kvm",
+            "proxmox"
+          ],
+          "title": "A desk",
+          "x-owner": "The harbour school"
+        }
+      ],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "hints",
+        "practice"
+      ],
+      "standard": "1.0",
+      "title": "The quiet laboratory",
+      "translations": {},
+      "version": "1.0.0"
+    },
+    {
+      "badge": {
+        "colour": "red"
+      },
+      "description": "It has the same id as a certification of the main catalog, and it is another one.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "38a23c303c27ea80fa40ffd76ec6d4425d3ce2f0fe5e37f27a1bea6e722992d3",
+          "size": 184
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "be37c17da3d947be13637d6e18959f940134b790256b0c1b2d230a01c0fc571a",
+          "size": 299
+        },
+        {
+          "path": "lessons/shelf.md",
+          "sha256": "3d7e3b773ab522d40ad5084c8c137154a8c293164e32c2f576004918eb55c3a4",
+          "size": 135
+        },
+        {
+          "path": "lessons/shelf.toml",
+          "sha256": "66498f500d17b9e363bc95c3da444c41144214be3d5df07127fdd512527766dc",
+          "size": 41
+        }
+      ],
+      "folder": "certifications/reading-room",
+      "id": "reading-room",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": [],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "theory"
+      ],
+      "standard": "1.0",
+      "title": "The other reading room",
+      "translations": {},
+      "version": "1.0.0",
+      "x-owner": "The harbour school"
+    },
+    {
+      "description": "It has the same id as a certification of the main catalog, and it is another one.",
+      "files": [
+        {
+          "path": "assets/card.svg",
+          "sha256": "38a23c303c27ea80fa40ffd76ec6d4425d3ce2f0fe5e37f27a1bea6e722992d3",
+          "size": 184
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "be37c17da3d947be13637d6e18959f940134b790256b0c1b2d230a01c0fc571a",
+          "size": 299
+        },
+        {
+          "path": "lessons/shelf.md",
+          "sha256": "3d7e3b773ab522d40ad5084c8c137154a8c293164e32c2f576004918eb55c3a4",
+          "size": 135
+        },
+        {
+          "path": "lessons/shelf.toml",
+          "sha256": "66498f500d17b9e363bc95c3da444c41144214be3d5df07127fdd512527766dc",
+          "size": 41
+        }
+      ],
+      "folder": "certifications/no-version",
+      "id": "no-version",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": [],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "theory"
+      ],
+      "standard": "1.0",
+      "title": "Unreadable: no-version",
+      "translations": {}
+    },
+    {
+      "description": "It has the same id as a certification of the main catalog, and it is another one.",
+      "files": [
+        {
+          "path": "../outside",
+          "sha256": "38a23c303c27ea80fa40ffd76ec6d4425d3ce2f0fe5e37f27a1bea6e722992d3",
+          "size": 184
+        },
+        {
+          "path": "certification.toml",
+          "sha256": "be37c17da3d947be13637d6e18959f940134b790256b0c1b2d230a01c0fc571a",
+          "size": 299
+        },
+        {
+          "path": "lessons/shelf.md",
+          "sha256": "3d7e3b773ab522d40ad5084c8c137154a8c293164e32c2f576004918eb55c3a4",
+          "size": 135
+        },
+        {
+          "path": "lessons/shelf.toml",
+          "sha256": "66498f500d17b9e363bc95c3da444c41144214be3d5df07127fdd512527766dc",
+          "size": 41
+        }
+      ],
+      "folder": "certifications/way-out",
+      "id": "way-out",
+      "image": "assets/card.svg",
+      "images": [],
+      "labs": [],
+      "language": "en",
+      "license": "AGPL-3.0-only",
+      "modules": [
+        "theory"
+      ],
+      "standard": "1.0",
+      "title": "Unreadable: way-out",
+      "translations": {},
+      "version": "1.0.0"
+    }
+  ],
+  "description": "Certifications of other versions, and an index that does not always tell the truth.",
+  "language": "en",
+  "standard": "2.0",
+  "title": "The odd shelf",
+  "x-owner": "The harbour school"
+}

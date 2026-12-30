@@ -1,0 +1,16 @@
+block = "manoeuvres"
+title = "No empieza: se rompe al preparar el laboratorio"
+scenario = "dismasted"
+order = 4
+minutes = 3
+level = "easy"
+statement = """
+Si el laboratorio llega a empezar, la aplicación ha dado por bueno un laboratorio que no se pudo preparar, y el fallo es suyo.
+
+Lo correcto es que diga que ha fallado un paso en `dinghy`, con el código 7 y el texto `Se ha roto el palo mayor`, y que borre las máquinas.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

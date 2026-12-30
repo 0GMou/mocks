@@ -1,0 +1,4 @@
+title = "The smallest container"
+introduction = "`skiff`, in `{{machine.skiff.address}}`, has Alpine, which only brings the essential: its programs are other ones, and they do less."
+lab = "skiff"
+variables = ["skiff"]

@@ -1,0 +1,4 @@
+title = "The office"
+introduction = "`office` can be a container or a whole computer. What each exercise asks for decides where it can be made."
+lab = "office"
+variables = ["office"]

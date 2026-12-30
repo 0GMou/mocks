@@ -1,0 +1,7 @@
+title = "Averiguar el límite"
+statement = "`crane` no puede usar toda la memoria de tu equipo. Escribe en `/srv/limit`, en `crane`, cuántos bytes puede usar como mucho: solo el número."
+hints = ["Lo que puede usar un contenedor está en `/sys/fs/cgroup`. La memoria está en `memory.max`."]
+solution = "Ejecuta `cat /sys/fs/cgroup/memory.max > /srv/limit`."
+
+[objectives.limit]
+title = "El número es el del contenedor"

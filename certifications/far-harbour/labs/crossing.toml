@@ -1,0 +1,35 @@
+title = "The crossing"
+
+[[networks]]
+id = "strait"
+cidr = "10.64.0.0/24"
+
+# The application chooses the address of this one.
+[[machines]]
+id = "ashore"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+interfaces = [{ network = "strait" }]
+pages = [{ id = "lights", title = "The lights", port = 8080, path = "/lights/" }]
+
+[[machines]]
+id = "afloat"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "strait", address = "10.64.0.20" }]
+
+[[prepare]]
+machine = "ashore"
+file = "files/berth.pl"
+to = "/usr/local/bin/berth"
+mode = "755"
+
+[[prepare]]
+machine = "afloat"
+file = "files/berth.pl"
+to = "/usr/local/bin/berth"
+mode = "755"

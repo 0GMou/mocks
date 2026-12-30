@@ -1,0 +1,14 @@
+title = "Windows con usuario público"
+os = "windows"
+architecture = "x86-64"
+# Nadie prepara su primer arranque: se entra con el usuario que ya trae.
+initialization = "none"
+credentials = { user = "albor", password = "Publica-2025" }
+
+[[sources]]
+id = "vhdx"
+kind = "learner"
+providers = ["hyper-v", "kvm"]
+url = "https://example.com/albor"
+format = "vhdx"
+instructions = "Este disco no existe. La aplicación tiene que decir que no puede preparar este sistema antes de pedirlo."

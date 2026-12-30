@@ -14,9 +14,16 @@ solution = """
 Copy `/etc/systemd/system/setup.service` as `panel.service`, change its port and its folder, and run `sudo systemctl enable --now panel`.
 """
 
+[deliverable]
+title = "Note for the next keeper"
+instructions = "Write how the panel is turned on again if it stops, and **where** it is seen. It is in the port {{var.panel-port}}."
+minutes = 10
+checklist = ["It says how to turn it on.", "It says in which port it is: {{var.panel-port}}.", "It does not say any password."]
+
 [[prepare]]
 machine = "control"
 run = "mkdir -p /srv/panel && echo '<h1>Cantil {{var.signature}}</h1>' > /srv/panel/index.html"
+x-why = { reason = "It has something to show", seen = [1, 2] }
 
 [[solve]]
 machine = "control"
@@ -37,8 +44,9 @@ checks = [{ kind = "service", machine = "control", name = "panel", running = tru
 [[objectives]]
 id = "answers"
 title = "The panel answers in its port"
+x-seen = [1903, 1931]
 points = 2
 advice = "Look at what the service says with `journalctl -u panel`."
 checks = [
-  { kind = "command", machine = "control", run = "python3 -c 'import urllib.request as r; print(r.urlopen(\"http://127.0.0.1:{{var.panel-port}}\").read().decode())'", output-contains = "{{var.signature}}", retry-seconds = 20 },
+  { kind = "command", machine = "control", run = "python3 -c 'import urllib.request as r; print(r.urlopen(\"http://127.0.0.1:{{var.panel-port}}\").read().decode())'", output-contains = "{{var.signature}}", retry-seconds = 20, x-why = "It takes a moment to start" },
 ]

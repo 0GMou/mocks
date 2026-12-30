@@ -4,6 +4,7 @@ scenario = "shift"
 minutes = 3
 requires = ["user"]
 gives = ["administrator"]
+covers = ["permission"]
 statement = "Haz que `{{var.user}}` pueda administrar el servidor, con el grupo `sudo`."
 
 [[solve]]

@@ -1,0 +1,21 @@
+block = "door"
+title = "Add another group"
+scenario = "door"
+order = 2
+minutes = 4
+statement = "Create in the network `front` the security group `counter`, with the description `Who comes in by the counter`. It needs no rules, nor any tag."
+solution = """
+In the console of your account, or in a terminal with the key of the lab and the program `aws`, with the identifier of `front` in place of `NETWORK`:
+
+    aws ec2 create-security-group --group-name counter --description 'Who comes in by the counter' --vpc-id NETWORK
+"""
+
+[[solve]]
+resource = "AWS::EC2::SecurityGroup"
+name = "counter"
+properties = { GroupName = "counter", GroupDescription = "Who comes in by the counter", VpcId = "{{resource.front}}" }
+
+[[objectives]]
+id = "counter"
+title = "The group exists, with its description"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::SecurityGroup", name = "counter", properties = { GroupDescription = "Who comes in by the counter" } }]

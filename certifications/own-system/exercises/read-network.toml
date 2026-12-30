@@ -1,0 +1,16 @@
+block = "systems"
+title = "Averiguar si se instaló con internet"
+scenario = "rhel"
+order = 4
+minutes = 3
+level = "easy"
+statement = "Mientras se instalaba, `hat` apuntó en `/etc/red` lo que decía `ip route`. Con salida a internet, una de sus líneas empieza por `default`."
+
+[[objectives]]
+id = "internet"
+title = "¿Tenía salida a internet? (sí o no)"
+accepted = ["no"]
+checks = [
+  { kind = "file", path = "/etc/red", type = "file" },
+  { kind = "command", run = "grep -c '^default' /etc/red", exit-code = 1, output-equals = "0" },
+]

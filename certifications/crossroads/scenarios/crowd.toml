@@ -1,0 +1,9 @@
+title = "Ten machines"
+introduction = """
+- `s1` and `s2` are joined by two cables, in `Ethernet0/0` and `Ethernet0/1` of both. `s3` hangs from `s2`.
+- `pc1` and `pc2` are in `s1`, `pc3` in `s2` and `pc4` in `s3`. They are `10.104.0.1`, `10.104.0.2`, `10.104.0.3` and `10.104.0.4`.
+- `pc5`, which is `10.105.0.5/24`, is in `Ethernet0/0` of `r1`.
+- `r2` is joined to nothing.
+"""
+lab = "crowd"
+variables = ["codes"]

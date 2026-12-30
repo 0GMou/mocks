@@ -1,0 +1,5 @@
+# The lab keeps its machines, so this is the same in all of them.
+[gate-code]
+kind = "string"
+characters = "alphanumeric"
+length = 6

@@ -1,0 +1,18 @@
+block = "files"
+title = "Empezar el cuaderno"
+scenario = "storm"
+# Before the others, which do not say theirs. By its name it would go among them.
+order = -1
+minutes = 3
+level = "easy"
+covers = ["texts"]
+statement = "Crea el archivo `/srv/cuaderno`, que solo dice `Temporal {{var.code}}`."
+
+[[solve]]
+run = "echo 'Temporal {{var.code}}' > /srv/cuaderno"
+
+[[objectives]]
+id = "log"
+title = "El cuaderno dice qué temporal es"
+points = 0.5
+checks = [{ kind = "file", path = "/srv/cuaderno", type = "file", matches = "^Temporal {{var.code}}$" }]

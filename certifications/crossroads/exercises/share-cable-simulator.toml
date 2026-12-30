@@ -1,0 +1,36 @@
+block = "cables"
+title = "A cable for two, and a loose one, in the simulator"
+scenario = "table-simulator"
+order = 5
+minutes = 5
+statement = """
+Turn on the card `eth0` of the two computers and give it an address, so that each one reaches the other:
+
+- `10.99.0.1/24` in `pc1`;
+- `10.99.0.2/24` in `pc2`.
+
+Turn on `eth1` in `pc2` too, with `10.99.9.1/24`. Nobody answers at the other end of its cable, because there is nobody.
+"""
+hints = ["`sudo ip link set eth0 up`, and then `sudo ip address add 10.99.0.1/24 dev eth0`."]
+
+[[solve]]
+machine = "pc1"
+run = "sudo ip link set eth0 up; sudo ip address add 10.99.0.1/24 dev eth0"
+
+[[solve]]
+machine = "pc2"
+run = "sudo ip link set eth0 up; sudo ip address add 10.99.0.2/24 dev eth0; sudo ip link set eth1 up; sudo ip address add 10.99.9.1/24 dev eth1"
+
+[[objectives]]
+id = "pair"
+title = "pc1 and pc2 reach each other"
+points = 2
+checks = [
+  { kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.99.0.2", output-contains = "1 packets received", retry-seconds = 10 },
+  { kind = "command", machine = "pc2", run = "ping -c 1 -W 2 10.99.0.1", output-contains = "1 packets received", retry-seconds = 10 },
+]
+
+[[objectives]]
+id = "loose"
+title = "The card eth1 of pc2 is on, with its address"
+checks = [{ kind = "command", machine = "pc2", run = "ip -o -4 address show up dev eth1", output-contains = " 10.99.9.1/24 " }]

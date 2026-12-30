@@ -4,6 +4,7 @@ scenario = "shift"
 minutes = 3
 requires = ["administrator"]
 undoes = ["administrator"]
+covers = ["permission"]
 statement = "`{{var.user}}` ya no debe poder administrar el servidor, de ninguna manera, pero conserva su cuenta."
 
 [[solve]]

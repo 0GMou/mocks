@@ -1,0 +1,4 @@
+title = "La mesa de los cabos"
+introduction = "Trabajas en `bench` como `grumete`, que puede administrarla con `sudo`."
+lab = "loft"
+variables = ["ropes"]

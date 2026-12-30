@@ -1,0 +1,8 @@
+title = "Name your router"
+statement = """
+`gate` has to be called `{{var.name}}`, also after losing its power.
+
+`uci commit` writes the file, but it takes a few seconds to reach the disk: end with `sync`.
+"""
+hints = ["The name is in `system.@system[0].hostname`."]
+objectives.name.title = "It has the name that is asked for"

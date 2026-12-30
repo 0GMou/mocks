@@ -1,0 +1,25 @@
+block = "systems"
+title = "Name a router that is alone"
+scenario = "lone-router"
+order = 5
+minutes = 5
+level = "easy"
+reboot = true
+statement = """
+`wrt` is joined to nothing, so there is only its console. Call it `{{var.code}}`, and that it still has that name after its power is cut.
+
+`uci commit` writes the file, but it takes some seconds to reach the disk: end with `sync`.
+"""
+hints = ["`uci set system.@system[0].hostname={{var.code}}`", "`ip link` shows which cards it has."]
+
+[[solve]]
+run = """
+uci set system.@system[0].hostname={{var.code}}
+uci commit system
+sync
+"""
+
+[[objectives]]
+id = "name"
+title = "It has its name, also after being turned off"
+checks = [{ kind = "command", run = "uci get system.@system[0].hostname", output-matches = "(?m)^{{var.code}}\\r?$" }]

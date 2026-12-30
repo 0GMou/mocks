@@ -1,0 +1,5 @@
+title = "Una despensa con pan para un día"
+lab = "pantry"
+
+[[prepare]]
+run = "date +%F > /etc/zarpa"

@@ -1,0 +1,7 @@
+title = "Dos ordenadores sin nada"
+introduction = """
+`blank1` y `blank2` están vacíos. Arrancan con UEFI, primero de su disco y después de cada una de sus tarjetas, en orden. La primera tarjeta de `blank2` va a un cable en el que no hay nadie, y la segunda, a la fila.
+
+`server` está en `{{machine.server.address}}` y ya reparte direcciones con `dnsmasq`, que se configura en `/etc/dnsmasq.d/row.conf`. A `blank1`, cuya tarjeta es `{{machine.blank1.mac}}`, le ofrece siempre `{{machine.blank1.address}}`.
+"""
+lab = "rows"

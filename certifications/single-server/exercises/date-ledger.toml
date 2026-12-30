@@ -1,0 +1,15 @@
+block = "storage"
+title = "Averiguar cuándo se escribió en un archivo"
+scenario = "visitors"
+minutes = 3
+statement = "Hace años que nadie firma en `/srv/visitas/cuaderno`. ¿En qué mes se escribió en él por última vez? Contesta con el nombre del mes."
+hints = ["`ls -l` lo dice con tres letras en inglés. En `stat`, es la línea `Modify`."]
+solution = "`ls -l /srv/visitas/cuaderno` dice `Apr 12  2019`: fue en abril."
+
+[[prepare]]
+run = "mkdir -p /srv/visitas && echo 'Firmas de las visitas' > /srv/visitas/cuaderno && touch -d '2019-04-12 10:00' /srv/visitas/cuaderno"
+
+[[objectives]]
+id = "month"
+title = "Mes en que se escribió por última vez"
+accepted = ["abril"]

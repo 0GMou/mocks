@@ -1,0 +1,33 @@
+block = "bells"
+title = "El latido de la guardia"
+scenario = "bells"
+order = 2
+minutes = 5
+reboot = true
+statement = """
+Mientras hay guardia, `latido.timer` hace que se toque el archivo `/run/latido` cada diez segundos, y la primera vez, a los treinta. Ya está en `/etc/systemd/system`, pero apagado.
+
+Haz que lata siempre que la máquina esté encendida. Antes de comprobarlo se reinicia, y lo que hay en `/run` desaparece.
+"""
+
+[[prepare]]
+file = "files/pulse.service"
+to = "/etc/systemd/system/latido.service"
+
+[[prepare]]
+file = "files/pulse.timer"
+to = "/etc/systemd/system/latido.timer"
+
+[[prepare]]
+run = "systemctl daemon-reload"
+
+[[solve]]
+run = "systemctl enable --now latido.timer"
+
+[[objectives]]
+id = "pulse"
+title = "La guardia late después de reiniciar"
+checks = [
+  { kind = "service", name = "latido.timer", running = true, enabled = true },
+  { kind = "file", path = "/run/latido", type = "file", retry-seconds = 60 },
+]

@@ -1,0 +1,8 @@
+title = "The dark lamp"
+
+[[machines]]
+id = "lamp"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4

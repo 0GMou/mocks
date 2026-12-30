@@ -1,0 +1,21 @@
+block = "ropes"
+title = "Etiquetar un cabo"
+scenario = "ropes"
+order = 1
+minutes = 3
+level = "easy"
+statement = """
+Crea la carpeta `/srv/{{var.place}}` y, dentro, el archivo `etiqueta`, que tiene una sola línea:
+
+    {{var.version}} de {{var.rope}}
+
+Cópiala tal cual: un punto es un punto, y los paréntesis o los corchetes también van.
+"""
+
+[[solve]]
+run = "mkdir -p /srv/{{var.place}} && echo '{{var.version}} de {{var.rope}}' > /srv/{{var.place}}/etiqueta"
+
+[[objectives]]
+id = "label"
+title = "La etiqueta dice la versión y el cabo, y nada más"
+checks = [{ use = "label", with = { place = "{{var.place}}", text = "{{var.version}} de {{var.rope}}" } }]

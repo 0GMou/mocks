@@ -1,0 +1,24 @@
+block = "storm"
+title = "The storm"
+introduction = "It is 12:00. A storm is {{var.miles}} miles away, and it moves 10 miles every hour."
+variables = ["storm"]
+together = true
+
+[[questions]]
+id = "hours"
+kind = "number"
+text = "Storm, 1 of 3. How many hours does it need to arrive?"
+value = "{{var.hours}}"
+unit = "hours"
+
+[[questions]]
+id = "arrival"
+kind = "number"
+text = "Storm, 2 of 3. At what hour does it arrive? Write it from 0 to 23."
+value = "{{var.arrival}}"
+
+[[questions]]
+id = "last"
+kind = "number"
+text = "Storm, 3 of 3. A boat needs one hour to come back. What is the last hour at which it can turn round, with your two answers before?"
+value = "{{var.last}}"

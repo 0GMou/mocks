@@ -1,0 +1,44 @@
+block = "store"
+title = "A machine inside another one"
+order = 3
+scenario = "store"
+minutes = 20
+statement = '''
+Install Hyper-V in `store` with its tools, and restart it. Then create in it a virtual machine called `crate`, with 512 MB of memory and without a disk, and leave it on.
+
+It has nothing to start. That it is on is enough.
+'''
+hints = ["The feature is called `Hyper-V`. `-IncludeManagementTools` adds what is needed to use it."]
+solution = '''
+    Install-WindowsFeature Hyper-V -IncludeManagementTools -Restart
+
+And once it starts again:
+
+    New-VM crate -MemoryStartupBytes 512MB -NoVHD
+    Start-VM crate
+'''
+
+[[solve]]
+run = "Install-WindowsFeature Hyper-V -IncludeManagementTools"
+timeout-seconds = 1200
+restart = true
+
+# Hyper-V takes a while to answer after the start.
+[[solve]]
+run = '''
+$ErrorActionPreference = 'Stop'
+while ((Get-Service vmms).Status -ne 'Running') { Start-Sleep 2 }
+New-VM crate -MemoryStartupBytes 512MB -NoVHD
+Start-VM crate
+'''
+timeout-seconds = 300
+
+[[objectives]]
+id = "service"
+title = "Hyper-V is running"
+checks = [{ kind = "service", name = "vmms", running = true, enabled = true, retry-seconds = 60 }]
+
+[[objectives]]
+id = "crate"
+title = "The machine is on"
+checks = [{ kind = "command", run = "(Get-VM crate).State", output-equals = "Running", retry-seconds = 60 }]

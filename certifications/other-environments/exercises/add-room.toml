@@ -1,0 +1,39 @@
+block = "cloud"
+title = "Add a room"
+scenario = "annex"
+order = 3
+minutes = 8
+statement = """
+Add to the network `annex` the part `{{var.room}}`, with the range `{{var.room-range}}`. The machines that are made in it have to:
+
+- receive a public address;
+- be called as their resource, and not as their address (the setting *Hostname type*).
+"""
+hints = ["The two settings are not asked for when it is made. They are changed afterwards, in the settings of the subnet."]
+solution = """
+In the console of your account, create the subnet and then edit its settings. Or in a terminal with the key of the lab and the program `aws`, with the identifiers in place of `NETWORK` and `PART`:
+
+    aws ec2 create-subnet --vpc-id NETWORK --cidr-block {{var.room-range}} --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value={{var.room}}}]'
+    aws ec2 modify-subnet-attribute --subnet-id PART --map-public-ip-on-launch
+    aws ec2 modify-subnet-attribute --subnet-id PART --private-dns-hostname-type-on-launch resource-name
+"""
+
+[[solve]]
+resource = "AWS::EC2::Subnet"
+name = "{{var.room}}"
+properties = { CidrBlock = "{{var.room-range}}", VpcId = "{{resource.annex}}", MapPublicIpOnLaunch = true, PrivateDnsNameOptionsOnLaunch = { HostnameType = "resource-name" } }
+
+[[objectives]]
+id = "room"
+title = "The part exists, with its range"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "{{var.room}}", properties = { CidrBlock = "{{var.room-range}}" }, retry-seconds = 20 }]
+
+[[objectives]]
+id = "public"
+title = "It gives public addresses"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "{{var.room}}", properties = { MapPublicIpOnLaunch = true } }]
+
+[[objectives]]
+id = "names"
+title = "Its machines are called as their resource"
+checks = [{ kind = "cloud-resource", resource = "AWS::EC2::Subnet", name = "{{var.room}}", properties = { "PrivateDnsNameOptionsOnLaunch.HostnameType" = "resource-name" } }]

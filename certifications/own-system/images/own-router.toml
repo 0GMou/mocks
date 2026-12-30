@@ -1,0 +1,38 @@
+title = "OpenWrt, tuyo o descargado"
+os = "other"
+architecture = "x86-64"
+# It has no password until somebody gives it one.
+credentials = { user = "root", password = "" }
+
+[shell]
+prompt = 'root@[^:]+:[^#]*# $'
+error = '(not found|Invalid argument|Usage:|uci: )'
+answers = [{ when = 'Please press Enter to activate this console\.\s*$', write = "" }]
+save = ["uci commit", "sync"]
+start-seconds = 180
+
+# Whoever gives nothing has this one.
+[[sources]]
+kind = "disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/openwrt-25.12.7-x86-64-generic-ext4-combined-efi.img.gz"
+format = "raw"
+packaging = "gzip"
+checksum = "sha256:774ebdb6b35f7fc3e02f2ad6a5461854e90175c94ce896ac7ab5a960819f20a1"
+size-mib = 14
+
+[[sources]]
+kind = "learner"
+id = "own-disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/"
+format = "raw"
+instructions = "Sirve el disco de cualquier OpenWrt de 64 bits que arranque con UEFI, como `generic-ext4-combined-efi.img.gz`. Descomprímelo antes: se admite el `.img`, y **no** el `.img.gz`."
+
+[[sources]]
+kind = "learner"
+id = "own-vhd"
+providers = ["hyper-v", "kvm"]
+url = "https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/"
+format = "vhd"
+instructions = "Sirve también en un `.vhd`, como los que hace Hyper-V."

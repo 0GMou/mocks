@@ -1,0 +1,13 @@
+title = "Register whoever keeps the store"
+statement = """
+Make in `keeper`, with `useradd`, the user `guarda`:
+
+- it is also in the group `almacen`, which does not exist yet;
+- its password is `{{var.key}}`.
+
+Do it right the first time: using `userdel` leaves the exercise with nothing.
+"""
+hints = ["A user is added to other groups with `useradd -G`, or later with `usermod -aG`."]
+objectives.user.title = "The user exists and is in the group"
+objectives.password.title = "Its password is the one that is asked for"
+objectives.way.title = "It has been done with useradd"

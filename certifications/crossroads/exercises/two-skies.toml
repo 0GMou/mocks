@@ -1,0 +1,33 @@
+block = "outside"
+title = "Two skies at once"
+scenario = "provider-street"
+order = 3
+minutes = 5
+statement = """
+`visitor` reaches the imitated `8.8.8.8` by one card and the real internet by another one. Leave in it the file `/srv/skies` with two lines:
+
+1. what the page `http://8.8.8.8:8053/` says;
+2. the line that begins with `Suite:` in `http://deb.debian.org/debian/dists/stable/Release`.
+"""
+hints = ["`fetch http://deb.debian.org/debian/dists/stable/Release | grep '^Suite:'` leaves only that line."]
+
+[[solve]]
+machine = "visitor"
+run = "{ fetch http://8.8.8.8:8053/; fetch http://deb.debian.org/debian/dists/stable/Release | grep '^Suite:'; } > /srv/skies"
+
+[[objectives]]
+id = "near"
+title = "The first line is that of the imitated provider"
+checks = [
+  { kind = "command", machine = "visitor", run = "sed -n 1p /srv/skies", output-equals = "{{var.code}}" },
+  { kind = "command", machine = "visitor", run = "fetch http://8.8.8.8:8053/", output-contains = "{{var.code}}" },
+]
+
+[[objectives]]
+id = "far"
+title = "The second one comes from the internet, where resolver does not arrive"
+checks = [
+  { kind = "command", machine = "visitor", run = "sed -n 2p /srv/skies", output-equals = "Suite: stable" },
+  { kind = "command", machine = "visitor", run = "fetch http://deb.debian.org/debian/dists/stable/Release", output-contains = "Suite: stable", retry-seconds = 20 },
+  { kind = "command", machine = "resolver", run = "fetch http://deb.debian.org/debian/dists/stable/Release", exit-code = 1 },
+]

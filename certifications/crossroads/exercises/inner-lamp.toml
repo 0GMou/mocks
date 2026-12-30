@@ -1,0 +1,32 @@
+block = "six"
+title = "A lamp that only shines inside"
+scenario = "coast"
+order = 3
+minutes = 5
+statement = """
+Publish the folder `/srv/lamp` of `lighthouse` in the port {{var.lamp-port}}, but only in `::1`, which is the address of IPv6 by which a machine talks to itself.
+
+So it answers in `http://[::1]:{{var.lamp-port}}/` inside `lighthouse`, and neither in `127.0.0.1` nor to `boat`.
+"""
+
+[[solve]]
+machine = "lighthouse"
+run = "serve {{var.lamp-port}} /srv/lamp ::1"
+
+[[objectives]]
+id = "inside"
+title = "It answers in ::1"
+checks = [
+  { kind = "port", machine = "lighthouse", port = "{{var.lamp-port}}", retry-seconds = 5 },
+  { kind = "command", machine = "lighthouse", run = "fetch 'http://[::1]:{{var.lamp-port}}/'", output-contains = "{{var.second-code}}" },
+]
+
+[[objectives]]
+id = "outside"
+title = "It is on, and it answers nowhere else"
+checks = [
+  { kind = "port", machine = "lighthouse", port = "{{var.lamp-port}}", retry-seconds = 5 },
+  { kind = "command", machine = "lighthouse", run = "fetch http://127.0.0.1:{{var.lamp-port}}/", exit-code = 1 },
+  { kind = "port", machine = "lighthouse", port = "{{var.lamp-port}}", from = "boat", open = false },
+  { kind = "command", machine = "boat", run = "fetch 'http://[{{var.lamp}}]:{{var.lamp-port}}/'", exit-code = 1 },
+]

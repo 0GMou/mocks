@@ -1,0 +1,3 @@
+# The neighbours of the archive, with their hardware address.
+# {{machine.front-office-01.mac}}
+{{machine.front-office-01.address}} front-office-01

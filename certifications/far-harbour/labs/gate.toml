@@ -1,0 +1,26 @@
+title = "The gate"
+learner-data = ["pass", "crew-size"]
+# It is only kept in the computers that can. In a cloud, `prepare` runs each time.
+keep-prepared = true
+
+[[networks]]
+id = "gate"
+cidr = "10.70.0.0/24"
+
+[[machines]]
+id = "booth"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+learner-user = "guard"
+learner-admin = false
+interfaces = [{ network = "gate" }]
+
+[[prepare]]
+script = "scripts/open-gate.sh"
+timeout-seconds = 120
+
+# What is outside is given back. Who is inside sees it in this file until the machine is deleted.
+[[release]]
+run = "echo \"Pass given back, the one that ends in ${LEARNER_PASS#FAR-}\" >> /var/log/gate.log; sync; sleep 5"

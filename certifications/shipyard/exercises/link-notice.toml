@@ -11,6 +11,8 @@ En `/srv/avisos` está el aviso `{{var.label}}.txt`.
 - Haz que `/srv/avisos/hoy` sea un enlace simbólico a `/srv/avisos/{{var.label}}.txt`, con la ruta completa.
 - El aviso sigue siendo un archivo, de `{{var.worker}}` y con los permisos `640`.
 - Crea la carpeta `/srv/avisos/viejos`.
+
+Los avisos salen de [esta plantilla](files/notices/template.txt), por si quieres compararlo.
 """
 solution = "`sudo ln -s /srv/avisos/{{var.label}}.txt /srv/avisos/hoy` y `sudo mkdir /srv/avisos/viejos`."
 

@@ -1,0 +1,6 @@
+title = "Contestar el correo"
+statement = "Entra en `tower`. En tu carpeta, `arrival.txt` dice quién eres, qué barco llega y dónde está `depot`. Copia su línea sobre `depot`, entera y sola, en `/home/keeper/answer.txt`."
+solution = "Ejecuta `grep depot ~/arrival.txt > ~/answer.txt`."
+
+[objectives.answer]
+title = "La respuesta es correcta, y es tuya"

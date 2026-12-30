@@ -1,6 +1,13 @@
 block = "signals"
 title = "Carga"
 order = 2
+introduction = """
+Antes de cargar hay que saber [cómo se llega](#cómo-se-llega).
+
+## Cómo se llega
+
+Por el muelle largo, y nunca por debajo de la grúa.
+"""
 
 [[questions]]
 id = "heaviest"
@@ -8,15 +15,33 @@ kind = "single"
 text = "¿Dónde va lo que más pesa?"
 answer = "bottom"
 penalty = 1
-options = [{ id = "bottom", text = "Abajo" }, { id = "top", text = "Arriba" }, { id = "bow", text = "En la proa" }]
+# TOML 1.1 admits an inline table in several lines, with a comma at the end, and `\x41`, which is an A.
+options = [
+  {
+    id = "bottom",
+    text = "\x41bajo",
+    explanation = """
+\x41bajo, para que el barco no se vuelque.
+
+> [!WARNING]
+> Antes de cerrar la bodega:
+>
+> - cuenta las cajas;
+> - mira que `peso` no pase del máximo.
+""",
+  },
+  { id = "top", text = "Arriba" },
+  { id = "bow", text = "En la proa" },
+]
 
 [[questions]]
 id = "density"
 kind = "number"
-text = "¿Cuánto pesa un metro cúbico de agua de mar?"
+text = "¿Cuánto pesa un metro cúbico de agua de mar? Lo que pesan tres tanques está en [la hoja de la carga](files/load.csv)."
 value = 1.025
 tolerance = 0.005
 unit = "t"
+explanation = "Se divide lo que pesa un tanque entre lo que cabe en él, como en [la hoja resuelta](files/load-solved.csv)."
 
 [[questions]]
 id = "papers"
@@ -30,3 +55,43 @@ id = "knot"
 kind = "text"
 text = "¿Qué nudo hace un lazo que no se corre?"
 accepted = ["as de guía", "as de guia"]
+
+[[questions]]
+id = "overboard"
+kind = "single"
+text = "Alguien ha caído al agua. ¿Qué bandera se iza?"
+answer = "oscar"
+options = [
+  { id = "oscar", text = "![Bandera partida en diagonal, roja y amarilla](assets/oscar.jpeg)" },
+  { id = "bravo", text = "![Bandera roja](assets/bravo.jpg)" },
+  { id = "november", text = "![Bandera a cuadros azules y blancos](assets/november.webp)" },
+]
+explanation = "Es Oscar: ![Bandera partida en diagonal, roja y amarilla](assets/oscar.jpeg)"
+
+[[questions]]
+id = "what-they-say"
+kind = "match"
+text = "Une cada bandera con lo que avisa."
+grading = "partial"
+points = 2
+pairs = [
+  { id = "bravo", left = "![Bandera roja](assets/bravo.jpg)", right = "Carga peligrosa" },
+  { id = "oscar", left = "![Bandera partida en diagonal, roja y amarilla](assets/oscar.jpeg)", right = "Alguien en el agua" },
+  { id = "november", left = "![Bandera a cuadros azules y blancos](assets/november.webp)", right = "No" },
+]
+
+[[questions]]
+id = "blast"
+kind = "single"
+text = """
+Un barco que se cruza contigo hace sonar esto. ¿Qué va a hacer?
+
+![Sirena de un barco](assets/horn.mp3)
+"""
+shuffle = false
+answer = "right"
+options = [
+  { id = "right", text = "Girar a la derecha: es un toque corto" },
+  { id = "left", text = "Girar a la izquierda: son dos toques cortos" },
+  { id = "back", text = "Ir hacia atrás: son tres toques cortos" },
+]

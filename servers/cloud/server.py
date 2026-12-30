@@ -186,7 +186,7 @@ PRICES = json.loads((FOLDER / "prices.json").read_text())
 
 
 class Unknown(Exception):
-    pass
+    """What nobody has. It carries the name that the real one gives to that."""
 
 
 class Others:
@@ -241,6 +241,8 @@ class Others:
 
             return {"PriceList": [json.dumps(one) for one in PRICES if is_wanted(one)]}
         if action == "GetResourceRequestStatus":
+            if asked["RequestToken"] not in self.requests:
+                raise Unknown("RequestTokenNotFoundException")
             return {"ProgressEvent": self.requests[asked["RequestToken"]]}
         kind, name = asked["TypeName"], asked.get("Identifier")
         if action == "CreateResource":
@@ -251,7 +253,7 @@ class Others:
             found = [{"Identifier": name, "Properties": "{}"} for name in things]
             return {"TypeName": kind, "ResourceDescriptions": found}
         if name not in things:
-            raise Unknown
+            raise Unknown("ResourceNotFoundException")
         if action == "GetResource":
             whole = {"Identifier": name, "Properties": json.dumps(things[name])}
             return {"TypeName": kind, "ResourceDescription": whole}
@@ -567,8 +569,8 @@ def main(image, folder, port="5000"):
                 backend = ec2_backends["123456789012"][region]
                 try:
                     status, said = "200 OK", others.answer(backend, target.split(".")[1], asked)
-                except Unknown:
-                    status, said = "400 Bad Request", {"__type": "ResourceNotFoundException"}
+                except Unknown as unknown:
+                    status, said = "400 Bad Request", {"__type": str(unknown)}
             start(status, [("Content-Type", "application/x-amz-json-1.0")])
             return [json.dumps(said).encode()]
         if b"Action=DescribeType&" in asked:

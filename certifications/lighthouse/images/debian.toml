@@ -2,6 +2,7 @@ title = "Debian 13"
 os = "linux"
 architecture = "x86-64"
 initialization = "cloud-init"
+x-chosen-by = "Second keeper"
 
 [[sources]]
 kind = "disk"
@@ -11,6 +12,7 @@ format = "raw"
 packaging = "tar-xz"
 checksum = "sha512:fa99a94c20404b39599616709aecb30b5fdc44097d140d81f1d69073b9d17dbf5ecc7118fbf546c5e9237e5f0a1626cd96ef8a4efbb07757393e8b35d0f6197e"
 size-mib = 218
+x-mirror = { city = "Cantil", tried = [2025, 2026] }
 
 [[sources]]
 kind = "cloud"

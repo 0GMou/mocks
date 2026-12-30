@@ -1,0 +1,24 @@
+block = "masts"
+title = "Buscar la tarjeta del trinquete"
+scenario = "hoist"
+order = 3
+minutes = 4
+level = "easy"
+statement = """
+Averigua en `fore` las dos direcciones de su tarjeta en la red del laboratorio, que es la misma en la que `deck` tiene `{{machine.deck.address}}`:
+
+- la física, que está en `/sys/class/net/<tarjeta>/address`;
+- la IP, que la dice `hostname -I`.
+
+Las de `deck` no valen.
+"""
+
+[[objectives]]
+id = "card"
+title = "Dirección física de la tarjeta de fore"
+accepted = ["{{machine.fore.mac}}"]
+
+[[objectives]]
+id = "address"
+title = "Dirección IP de fore"
+accepted = ["{{machine.fore.address}}"]

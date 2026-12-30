@@ -1,0 +1,56 @@
+block = "switching"
+title = "Da nombre a los cuatro"
+order = 3
+scenario = "campus"
+minutes = 5
+level = "easy"
+statement = "Los cuatro conmutadores se llaman igual. Llama `{{var.building}}-1` a `s1`, `{{var.building}}-2` a `s2`, `{{var.building}}-3` a `s3` y `{{var.building}}-4` a `s4`."
+hints = ["`hostname`, en la configuración global."]
+
+[[solve]]
+machine = "s1"
+run = """
+configure terminal
+hostname {{var.building}}-1
+end"""
+
+[[solve]]
+machine = "s2"
+run = """
+configure terminal
+hostname {{var.building}}-2
+end"""
+
+[[solve]]
+machine = "s3"
+run = """
+configure terminal
+hostname {{var.building}}-3
+end"""
+
+[[solve]]
+machine = "s4"
+run = """
+configure terminal
+hostname {{var.building}}-4
+end"""
+
+[[objectives]]
+id = "s1"
+title = "s1 tiene su nombre"
+checks = [{ kind = "command", machine = "s1", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-1" }]
+
+[[objectives]]
+id = "s2"
+title = "s2 tiene su nombre"
+checks = [{ kind = "command", machine = "s2", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-2" }]
+
+[[objectives]]
+id = "s3"
+title = "s3 tiene su nombre"
+checks = [{ kind = "command", machine = "s3", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-3" }]
+
+[[objectives]]
+id = "s4"
+title = "s4 tiene su nombre"
+checks = [{ kind = "command", machine = "s4", run = "show running-config | include ^hostname", output-equals = "hostname {{var.building}}-4" }]

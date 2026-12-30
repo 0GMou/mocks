@@ -1,0 +1,40 @@
+block = "services"
+title = "Greet the visitors with a script"
+order = 6
+scenario = "desk"
+minutes = 10
+level = "hard"
+requires = ["point-today"]
+statement = """
+Write the script `/srv/orders/desk.sh` in `web`. When `client` runs it as administrator, `/etc/motd` of `client` has to say only what `/srv/notices/today` says.
+
+It is checked in a `client` as you found it, with the link of today already made, so what you do there by hand does not count.
+"""
+hints = [
+  "`cat one > other` leaves in the second file only what the first one says.",
+  "To try it, run this in `client`: `python3 -c 'import urllib.request as r; print(r.urlopen(\"http://{{machine.web.address}}:{{var.web-port}}/desk.sh\").read().decode())' | sudo sh`.",
+]
+solution = """
+The script only needs one line:
+
+    cat /srv/notices/today > /etc/motd
+"""
+clean = ["client"]
+
+[[solve]]
+machine = "web"
+as-learner = true
+run = "echo 'cat /srv/notices/today > /etc/motd' > /srv/orders/desk.sh"
+
+[[apply]]
+machine = "client"
+script = "scripts/follow-orders.sh"
+
+[[objectives]]
+id = "greeting"
+title = "Whoever enters reads the notice of today, and its link is still there"
+points = 2
+checks = [
+  { kind = "command", machine = "client", run = "cat /etc/motd", output-equals = "Notice of today: {{var.code}}" },
+  { kind = "file", machine = "client", path = "/srv/notices/today", type = "link", target = "/srv/notices/{{var.code}}.txt" },
+]

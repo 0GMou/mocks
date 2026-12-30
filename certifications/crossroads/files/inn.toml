@@ -1,0 +1,19 @@
+# The pages of the inn. The kitchen and the yard are published apart, with `serve`.
+[[pages]]
+title = "The board"
+port = 8000
+path = "/board/today?view=all&order=1"
+word = "{{var.code}}"
+
+[[pages]]
+title = "The safe"
+port = {{var.safe-port}}
+certificate = "/etc/ssl/inn.crt"
+key = "/etc/ssl/inn.key"
+word = "{{var.second-code}}"
+
+[[pages]]
+title = "The counter of visits"
+port = 8300
+cookie = "{{var.visits-cookie}}"
+word = "{{var.counter-code}}"

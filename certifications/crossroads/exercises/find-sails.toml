@@ -1,0 +1,22 @@
+block = "crowd"
+title = "Find out whether it can carry others"
+scenario = "windmill"
+order = 4
+minutes = 5
+statement = """
+A machine can have others inside if its processor says so, in the line `flags` of `/proc/cpuinfo`: `vmx` in those of Intel, and `svm` in those of AMD.
+
+Write in the file `/srv/sails` which of the two words `windmill` has.
+"""
+hints = ["`grep -o -w -m 1 -e vmx -e svm /proc/cpuinfo`"]
+
+[[solve]]
+run = "grep -o -w -e vmx -e svm /proc/cpuinfo | head -n 1 > /srv/sails"
+
+[[objectives]]
+id = "word"
+title = "/srv/sails has the word of its processor"
+checks = [
+  { kind = "file", path = "/srv/sails", matches = '^(vmx|svm)\s*$' },
+  { kind = "command", run = "grep -q -w \"$(cat /srv/sails)\" /proc/cpuinfo" },
+]

@@ -1,0 +1,12 @@
+standard = "0.9"
+id = "old-days"
+version = "1.0.0"
+language = "en"
+title = "Written for 0.9"
+description = "Its author has to bring it up to date."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "shelf"
+title = "The shelf"

@@ -1,0 +1,9 @@
+title = "Machines inside a machine"
+
+[[machines]]
+id = "shell"
+image = "debian"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4
+nested-virtualization = true

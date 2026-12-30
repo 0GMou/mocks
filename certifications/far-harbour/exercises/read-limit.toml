@@ -1,0 +1,17 @@
+block = "pier"
+title = "Find out the limit"
+scenario = "pier"
+order = 10
+minutes = 3
+statement = "`crane` cannot use all the memory of your computer. Write in `/srv/limit`, in `crane`, how many bytes it can use at most: only the number."
+hints = ["What a container can use is in `/sys/fs/cgroup`. The memory is in `memory.max`."]
+solution = "Run `cat /sys/fs/cgroup/memory.max > /srv/limit`."
+
+[[solve]]
+machine = "crane"
+script = "scripts/limit.sh"
+
+[[objectives]]
+id = "limit"
+title = "The number is that of the container"
+checks = [{ kind = "script", machine = "crane", script = "scripts/same-limit.sh" }]

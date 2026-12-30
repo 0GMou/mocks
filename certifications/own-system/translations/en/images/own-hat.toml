@@ -1,0 +1,4 @@
+title = "Red Hat 10.3 or compatible"
+license.notice = "Only if you give the installer of Red Hat: a free account is needed to download it. The disk of AlmaLinux does not need it."
+sources.official-disk.instructions = "Without an account: download a `GenericCloud` disk of AlmaLinux 10.3. With an account of Red Hat, the complete installer (DVD) of 10.3 is good too."
+sources.official-installer.instructions = "Sign in with your account and download the complete installer (DVD) of 10.3."

@@ -1,0 +1,12 @@
+title = "Everything explained"
+order = 4
+instructions = "One question of each kind, always in the same order. At the end you see each answer with its explanation."
+duration-minutes = 30
+pass = { score = 50, official = false }
+feedback = "full"
+
+[[sections]]
+id = "kinds"
+title = "One of each kind"
+questions = ["kinds"]
+shuffle = false

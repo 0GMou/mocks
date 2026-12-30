@@ -1,0 +1,8 @@
+title = "Un Debian para procesadores con AVX-512"
+
+[[machines]]
+id = "new"
+image = "debian-v4"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4

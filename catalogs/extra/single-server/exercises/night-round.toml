@@ -1,0 +1,33 @@
+block = "storage"
+title = "La ronda de noche"
+scenario = "crew"
+order = 90
+minutes = 5
+variables = ["night"]
+statement = """
+El termómetro marca `{{var.cold}}` grados y el candado se abre con `{{var.code}}`.
+
+- Escribe en `/srv/frio` solo los grados, con su signo.
+- Escribe en `/srv/candado` solo la clave, con todas sus cifras.
+"""
+hints = ["`sudo tee` escribe en un archivo del administrador lo que recibe."]
+solution = """
+`echo '{{var.cold}}' | sudo tee /srv/frio` y `echo '{{var.code}}' | sudo tee /srv/candado`.
+
+Las órdenes están también en [este archivo](files/round.txt).
+"""
+
+[[solve]]
+run = "echo '{{var.cold}}' > /srv/frio; echo '{{var.code}}' > /srv/candado"
+
+[[objectives]]
+id = "cold"
+title = "Los grados están en /srv/frio"
+points = 0.5
+checks = [{ kind = "file", path = "/srv/frio", matches = "^{{var.cold}}$" }]
+
+[[objectives]]
+id = "lock"
+title = "La clave está en /srv/candado"
+points = 1.25
+checks = [{ kind = "command", run = "cat /srv/candado", output-equals = "{{var.code}}" }]

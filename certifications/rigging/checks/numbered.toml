@@ -1,0 +1,6 @@
+parameters = ["name", "number"]
+
+[[checks]]
+kind = "group"
+name = "{{param.name}}"
+gid = "{{param.number}}"

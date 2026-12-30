@@ -1,0 +1,4 @@
+# Spaces, accents and what the shell reads in another way when nobody quotes it.
+[berth]
+kind = "choice"
+values = ["Muelle 'del Añil' (norte)", "Cañón & Cía; *pañol* #2"]

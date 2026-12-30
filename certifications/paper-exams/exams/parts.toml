@@ -1,0 +1,29 @@
+title = "No way back"
+order = 6
+instructions = "Three parts. The first one lasts one minute and the second one, two. You can stop the clock."
+duration-minutes = 10
+pass = { score = 50, official = false }
+navigation = "forward-only"
+pausable = true
+feedback = "full"
+
+[[sections]]
+id = "flags"
+title = "Flags"
+questions = ["signals"]
+duration-minutes = 1
+break-minutes = 3
+
+# Three sheets of four, always from the lowest number to the highest.
+[[sections]]
+id = "sheets"
+title = "Sheets"
+questions = ["cargo"]
+count = 3
+shuffle = false
+duration-minutes = 2
+
+[[sections]]
+id = "lamps"
+title = "Lights"
+questions = ["lamps"]

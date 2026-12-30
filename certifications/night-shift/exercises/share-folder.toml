@@ -3,6 +3,7 @@ title = "Preparar la carpeta del turno"
 scenario = "shift"
 minutes = 3
 requires = ["user"]
+covers = ["owners"]
 statement = "Crea la carpeta `/srv/turno-{{var.code}}`, de `{{var.user}}` y de su grupo. Los dos pueden entrar y escribir en ella, y nadie más puede entrar."
 
 [[solve]]

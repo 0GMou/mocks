@@ -1,0 +1,15 @@
+title = "The sign of the door"
+introduction = "`box` is in no network of the lab. Its address is `{{machine.box.address}}`."
+lab = "container"
+variables = ["box"]
+
+[[prepare]]
+file = "files/sign.txt"
+to = "/srv/sign.txt"
+mode = "640"
+owner = "mail"
+substitute = true
+
+[[prepare]]
+script = "scripts/visitors.sh"
+as-learner = true

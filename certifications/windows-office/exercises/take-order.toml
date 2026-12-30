@@ -1,0 +1,48 @@
+block = "machines"
+title = "Attend with little permission"
+order = 5
+scenario = "counter"
+minutes = 10
+statement = '''
+Somebody has left `order.txt` on your desktop, with the name of who asks for something.
+
+1. Add a second line to it that only says `served`.
+2. Find out as who you have entered, and to which local group you belong. `whoami` and `net user clerk` say it.
+3. Try to create a user: `New-LocalUser trial -NoPassword`. Windows has to refuse it.
+'''
+hints = ["The desktop is a folder: `$HOME\\Desktop`."]
+solution = '''
+    Add-Content $HOME\Desktop\order.txt 'served'
+    whoami
+    net user clerk
+
+`net user` writes `*Users` in the line of the local groups. The administrators are in `*Administrators`.
+'''
+
+# It runs as the learner, so the file is on their desktop and it is theirs.
+[[prepare]]
+script = "scripts/leave-order.ps1"
+as-learner = true
+
+[[solve]]
+run = "Add-Content $HOME\\Desktop\\order.txt 'served'"
+as-learner = true
+
+[[objectives]]
+id = "order"
+title = "The order is served, and the name is still there"
+checks = [{ kind = "script", script = "scripts/served-order.ps1", as-learner = true }]
+
+[[objectives]]
+id = "who"
+title = "What whoami says"
+accepted = ['counter\clerk']
+
+[[objectives]]
+id = "group"
+title = "Local group to which you belong"
+accepted = ["Users", "*Users"]
+checks = [
+  { kind = "user", name = "clerk", groups = ["Users"] },
+  { kind = "user", name = "trial", exists = false },
+]

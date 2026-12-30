@@ -1,0 +1,40 @@
+block = "routers"
+title = "Cerrar la consola del router"
+scenario = "lone"
+order = 5
+minutes = 8
+reboot = true
+statement = """
+Cualquiera que se siente delante de `gate` es su administrador. Haz que su consola pida usuario y contraseña, también después de que se le vaya la luz:
+
+- la contraseña de `root` es `Faro-{{var.name}}`;
+- la opción `ttylogin` de la configuración `system` vale `1`.
+"""
+hints = ["`passwd` cambia la contraseña, y `uci set system.@system[0].ttylogin=1`, la opción. Guárdala con `uci commit` y `sync`."]
+
+# There is only one machine, so its name is not needed.
+[[credentials]]
+user = "root"
+password = "Faro-{{var.name}}"
+
+[[solve]]
+run = """
+printf 'Faro-{{var.name}}\\nFaro-{{var.name}}\\n' | passwd root
+uci set system.@system[0].ttylogin=1
+uci commit system
+sync
+"""
+
+[[objectives]]
+id = "asks"
+title = "La consola pide usuario y contraseña"
+checks = [{ kind = "command", run = "uci get system.@system[0].ttylogin", output-equals = "1" }]
+
+# Whoever corrects it has just entered by the console, so the password that it asks for is the right one.
+[[objectives]]
+id = "password"
+title = "La contraseña es la que se pide"
+checks = [
+  { kind = "command", run = "uci get system.@system[0].ttylogin", output-equals = "1" },
+  { kind = "command", run = "grep -c '^root:[$]' /etc/shadow", output-equals = "1" },
+]

@@ -1,0 +1,15 @@
+block = "islands"
+title = "Write home"
+scenario = "abroad"
+order = 8
+minutes = 2
+statement = "Write `All well` in the file `/srv/letter` of `abroad`."
+solution = "Run `echo 'All well' | sudo tee /srv/letter`."
+
+[[solve]]
+run = "echo 'All well' > /srv/letter"
+
+[[objectives]]
+id = "letter"
+title = "The letter is written"
+checks = [{ kind = "file", path = "/srv/letter", matches = "^All well$" }]

@@ -1,0 +1,9 @@
+title = "Windows Server 2025, already installed"
+[sources.vhdx]
+instructions = "Download the 64-bit VHD edition in English. The `vhdx` disk of a Windows of yours prepared with `sysprep /generalize /oobe` is also good."
+
+[sources.qcow2]
+instructions = "It is the same disk, in the format that Proxmox admits: `qemu-img convert -O qcow2 server.vhdx server.qcow2`."
+
+[license]
+notice = "The evaluation works for 180 days and must be activated over the internet in the first 10."

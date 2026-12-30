@@ -1,0 +1,18 @@
+block = "nowhere"
+title = "Un Windows que solo está en la nube"
+order = 1
+scenario = "only-cloud"
+minutes = 5
+statement = '''
+Este ejercicio todavía no se puede hacer: la aplicación no prepara máquinas con Windows en AWS. Tiene que decirlo aquí, sin pedirte que conectes una cuenta y sin crear nada en ella.
+
+El día que se pueda, solo habrá que crear la carpeta `C:\Lejos`.
+'''
+
+[[solve]]
+run = 'New-Item -ItemType Directory C:\Lejos'
+
+[[objectives]]
+id = "folder"
+title = "La carpeta existe"
+checks = [{ kind = "file", path = 'C:\Lejos', type = "directory" }]

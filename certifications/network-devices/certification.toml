@@ -1,9 +1,9 @@
 standard = "1.0"
 id = "network-devices"
-version = "1.0.1"
+version = "1.1.0"
 language = "es"
 title = "La red de Faro"
-description = "Routers y conmutadores de Cisco, dentro de Cisco Modeling Labs."
+description = "Routers, conmutadores y un cortafuegos de Cisco, dentro de Cisco Modeling Labs."
 image = "assets/card.svg"
 license = "AGPL-3.0-only"
 
@@ -14,3 +14,7 @@ title = "Encaminamiento"
 [[blocks]]
 id = "switching"
 title = "Conmutación"
+
+[[blocks]]
+id = "security"
+title = "Seguridad"

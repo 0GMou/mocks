@@ -1,0 +1,36 @@
+block = "services"
+title = "Print again"
+order = 1
+scenario = "server"
+minutes = 5
+statement = '''
+Somebody left the service `Spooler` stopped, and it does not start with the system. Start it, also for the next times.
+
+- Do not use `sc`: with it the exercise has 0 points.
+- Try to do without `Get-Service`. It only gives a warning.
+'''
+hints = ["`Set-Service` can change how it starts and start it at the same time."]
+solution = "`Set-Service Spooler -StartupType Automatic -Status Running`"
+
+[[prepare]]
+run = "Stop-Service Spooler -Force; Set-Service Spooler -StartupType Manual"
+
+[[solve]]
+run = "Set-Service Spooler -StartupType Automatic -Status Running"
+
+[[objectives]]
+id = "running"
+title = "The service is running"
+checks = [{ kind = "service", name = "Spooler", running = true, retry-seconds = 30 }]
+
+[[objectives]]
+id = "enabled"
+title = "It runs, and it starts with the system"
+checks = [{ kind = "service", name = "Spooler", running = true, enabled = true, retry-seconds = 30 }]
+
+[[tool-limits]]
+program = "sc"
+
+[[tool-limits]]
+program = "Get-Service"
+on-breach = "warn"

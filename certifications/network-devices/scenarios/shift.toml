@@ -1,0 +1,24 @@
+title = "El cambio de turno"
+introduction = "Las dos oficinas ya están unidas: `172.20.0.1` es `r1` y `172.20.0.2` es `r2`, en `Ethernet0/0`. `r2` es de otro equipo y ya usa OSPF. En el norte, detrás de `Ethernet0/1`, `r1` es `{{machine.r1.address}}`, y `pc1`, `{{machine.pc1.address}}`."
+lab = "offices"
+variables = ["shift"]
+
+[[prepare]]
+machine = "r1"
+run = """
+configure terminal
+interface Ethernet0/0
+ip address 172.20.0.1 255.255.255.252
+no shutdown
+end"""
+
+[[prepare]]
+machine = "r2"
+run = """
+configure terminal
+interface Ethernet0/0
+ip address 172.20.0.2 255.255.255.252
+no shutdown
+router ospf 7
+network 0.0.0.0 255.255.255.255 area {{var.area}}
+end"""

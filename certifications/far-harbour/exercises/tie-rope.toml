@@ -1,0 +1,31 @@
+block = "rooms"
+title = "Tie the rope"
+scenario = "rope"
+order = 3
+minutes = 5
+statement = "Give the address `10.66.0.1/24` to the card of `tug`, and `10.66.0.2/24` to that of `barge`, so that they reach each other. Only whole computers of your own can have a cable like this one."
+hints = ["`ip address` says which card has no address."]
+solution = """
+With the name of that card in place of `CARD`, and the other address in `barge`:
+
+    sudo ip link set CARD up
+    sudo ip address add 10.66.0.1/24 dev CARD
+"""
+
+[[solve]]
+machine = "tug"
+script = "scripts/hold-rope.sh"
+
+[[solve]]
+machine = "barge"
+script = "scripts/hold-rope.sh"
+
+[[objectives]]
+id = "tug"
+title = "tug reaches barge"
+checks = [{ kind = "command", machine = "tug", run = "ip -4 -br address | grep -qw 10.66.0.1/24 && ping -c 1 -W 2 10.66.0.2" }]
+
+[[objectives]]
+id = "barge"
+title = "barge reaches tug"
+checks = [{ kind = "command", machine = "barge", run = "ip -4 -br address | grep -qw 10.66.0.2/24 && ping -c 1 -W 2 10.66.0.1" }]

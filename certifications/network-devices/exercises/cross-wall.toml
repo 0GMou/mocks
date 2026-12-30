@@ -1,0 +1,33 @@
+block = "security"
+title = "Abre la muralla en un solo sentido"
+order = 2
+scenario = "wall"
+minutes = 12
+statement = """
+`wall` deja salir lo de dentro, pero no deja entrar nada, ni siquiera las respuestas a un `ping`. Escribe en la interfaz `fuera` una regla para que:
+
+- `pc1` alcance a `pc2` con `ping`;
+- `pc2` siga sin alcanzar a `pc1`.
+"""
+hints = ["La respuesta a un `ping` es un mensaje `echo-reply`. Una lista (`access-list … extended`) no hace nada hasta que `access-group` la pone en una interfaz."]
+
+[[solve]]
+machine = "wall"
+run = """
+configure terminal
+access-list RESPUESTAS extended permit icmp any any echo-reply
+access-group RESPUESTAS in interface fuera
+end"""
+
+[[objectives]]
+id = "out"
+title = "pc1 alcanza a pc2"
+checks = [{ kind = "command", machine = "pc1", run = "ping -c 3 -W 2 10.63.2.10", output-matches = "[1-3] packets received", retry-seconds = 20 }]
+
+[[objectives]]
+id = "one-way"
+title = "Se ha abierto en un solo sentido"
+checks = [
+  { kind = "command", machine = "pc1", run = "ping -c 3 -W 2 10.63.2.10", output-matches = "[1-3] packets received", retry-seconds = 20 },
+  { kind = "command", machine = "pc2", run = "ping -c 2 -W 2 10.63.1.10", output-contains = "100% packet loss" },
+]

@@ -1,0 +1,34 @@
+block = "routing"
+title = "Repara la salida del norte"
+order = 4
+scenario = "shift"
+minutes = 4
+level = "easy"
+statement = "`pc1` no alcanza a su propio router, `{{machine.r1.address}}`, y ayer sí. Averigua qué le pasa a `r1` y repáralo."
+hints = ["`show ip interface brief` dice qué interfaces están apagadas."]
+
+[[prepare]]
+machine = "r1"
+run = """
+configure terminal
+interface Ethernet0/1
+shutdown
+end"""
+
+[[solve]]
+machine = "r1"
+run = """
+configure terminal
+interface Ethernet0/1
+no shutdown
+end"""
+
+[[objectives]]
+id = "on"
+title = "La interfaz está encendida"
+checks = [{ kind = "command", machine = "r1", run = "show ip interface Ethernet0/1", output-contains = "Ethernet0/1 is up, line protocol is up" }]
+
+[[objectives]]
+id = "reach"
+title = "pc1 alcanza a r1"
+checks = [{ kind = "command", machine = "pc1", run = "ping -c 1 -W 2 {{machine.r1.address}}", output-contains = "1 packets received", retry-seconds = 30 }]

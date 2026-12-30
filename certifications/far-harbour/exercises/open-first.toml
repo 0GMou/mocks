@@ -1,0 +1,16 @@
+block = "charts"
+title = "Open the first door"
+scenario = "first-address"
+order = 2
+minutes = 3
+statement = "Leave `first` listening in the TCP port 7000, so that `next` reaches it in `{{machine.first.address}}`."
+solution = "In `first`, run `berth listen 0.0.0.0:7000`."
+
+[[solve]]
+machine = "first"
+run = "berth listen 0.0.0.0:7000"
+
+[[objectives]]
+id = "door"
+title = "The next one reaches the first"
+checks = [{ kind = "port", machine = "first", port = 7000, from = "next" }]

@@ -4,9 +4,9 @@ architecture = "x86-64"
 
 [shell]
 prompt = '^[\w.-]+(\([\w./-]+\))?[>#] ?$'
-begin = ["disable", "enable", "terminal length 0"]
+begin = ["disable", "enable", "undebug all", "terminal length 0"]
 error = '^%( |[A-Z][a-z])'
-notice = '^% ?(Use |Warning|Generating |Applying |Access VLAN does not exist|Only classful)'
+notice = '^% ?(Use |Warning|Generating |Applying |Access VLAN does not exist|Only classful|The key modulus size|Key pair was generated at)'
 answers = [
   { when = '\[yes/no\]: ?$', write = "no" },
   # What the learner was reading.
@@ -14,6 +14,7 @@ answers = [
 ]
 save = ["write memory"]
 configuration = "show running-config"
+saved-configuration = "show startup-config"
 
 [[sources]]
 kind = "simulator"

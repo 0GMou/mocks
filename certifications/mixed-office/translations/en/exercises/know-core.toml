@@ -1,0 +1,27 @@
+title = "Work without a desktop"
+statement = '''
+`core` has the same ISO as the other servers, but another edition: it has no desktop.
+
+1. Find out which system it is: `(Get-ComputerInfo OsName).OsName`.
+2. Find out of which kind its installation is: `(Get-ComputerInfo WindowsInstallationType).WindowsInstallationType`.
+3. Create the local group `Visitantes`.
+'''
+solution = '''
+    (Get-ComputerInfo OsName).OsName
+    (Get-ComputerInfo WindowsInstallationType).WindowsInstallationType
+    New-LocalGroup Visitantes
+
+The certification asks first for Windows Server 2022. This ISO does not have it, so the second edition of the list has been installed.
+'''
+
+[objectives]
+system.title = "Name of the system"
+system.accepted = [
+  "Microsoft Windows Server 2025 Standard Evaluation",
+  "Windows Server 2025 Standard Evaluation",
+  "Microsoft Windows Server 2025 Standard",
+  "Windows Server 2025 Standard",
+]
+type.title = "Kind of installation"
+type.accepted = ["Server Core"]
+group.title = "The group Visitantes exists"

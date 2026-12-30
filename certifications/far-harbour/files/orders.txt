@@ -1,0 +1,3 @@
+Orders of the day
+ship {{var.ship}}
+depot {{machine.depot.address}}

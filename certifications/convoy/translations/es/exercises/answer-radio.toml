@@ -1,0 +1,16 @@
+title = "Contestar a la radio"
+statement = """
+`radio` llama a `cabin` por el puerto {{var.radio-port}}, y tiene que oír `{{var.call}}`.
+
+Lo hace el programa `answer`: `answer <puerto> <texto>` espera en un puerto y dice el texto a quien llama. Tiene que seguir cuando cierres la terminal, así que escribe `nohup` delante y `&` al final.
+"""
+hints = ["Para oírlo tú, desde `cabin`: `bash -c 'cat < /dev/tcp/127.0.0.1/{{var.radio-port}}'`."]
+solution = """
+    nohup answer {{var.radio-port}} {{var.call}} > /dev/null 2>&1 &
+"""
+
+[objectives.open]
+title = "La radio llega al puerto"
+
+[objectives.heard]
+title = "La radio oye lo que tiene que oír"

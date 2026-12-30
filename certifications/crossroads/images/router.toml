@@ -1,0 +1,26 @@
+title = "Cisco router"
+os = "other"
+architecture = "x86-64"
+
+[shell]
+prompt = '^[\w.-]+(\([\w./-]+\))?[>#] ?$'
+begin = ["disable", "enable", "undebug all", "terminal length 0"]
+error = '^%( |[A-Z][a-z])'
+notice = '^% ?(Use |Warning|Generating |Applying |Access VLAN does not exist|Only classful)'
+answers = [
+  { when = '\[yes/no\]: ?$', write = "no" },
+  # What the learner was reading.
+  { when = '--More-- ?$', write = "q" },
+]
+save = ["write memory"]
+configuration = "show running-config"
+
+[[sources]]
+kind = "simulator"
+service = "cml"
+node = "iol-xe"
+
+[license]
+name = "Cisco Modeling Labs"
+url = "https://www.cisco.com/c/en/us/products/cloud-systems-management/modeling-labs/index.html"
+notice = "The images of Cisco can only be used inside Cisco Modeling Labs. The free edition is for personal use and needs an account."

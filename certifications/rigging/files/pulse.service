@@ -1,0 +1,6 @@
+[Unit]
+Description=Latido de la guardia
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/touch /run/latido

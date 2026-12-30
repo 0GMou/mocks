@@ -1,0 +1,36 @@
+block = "accounts"
+title = "Dar sitio a la visita con un programa concreto"
+order = 6
+scenario = "visitors"
+minutes = 4
+requires = ["visitor"]
+statement = """
+Mete a `{{var.guest}}` en el grupo `{{var.room}}`, además del suyo:
+
+- usa `{{var.tool}}`;
+- no uses `{{var.other-tool}}`;
+- no abras `{{var.editor}}`, o el ejercicio entero vale 0.
+"""
+hints = ["Consulta `man {{var.tool}}`. En `usermod`, la opción `-a` conserva los grupos que ya tiene."]
+solution = """
+Hay dos formas, y aquí se pide la de `{{var.tool}}`:
+
+- `sudo gpasswd -a {{var.guest}} {{var.room}}`
+- `sudo usermod -aG {{var.room}} {{var.guest}}`
+"""
+
+[[tool-limits]]
+program = "{{var.editor}}"
+
+[[solve]]
+run = "gpasswd -a {{var.guest}} {{var.room}}"
+
+[[objectives]]
+id = "member"
+title = "{{var.guest}} pertenece al grupo {{var.room}}"
+checks = [{ use = "member", with = { user = "{{var.guest}}", group = "{{var.room}}" } }]
+
+[[objectives]]
+id = "tool"
+title = "Se usó {{var.tool}}, y no {{var.other-tool}}"
+checks = [{ kind = "procedure", used = [{ program = "{{var.tool}}" }], not-used = [{ program = "{{var.other-tool}}" }] }]

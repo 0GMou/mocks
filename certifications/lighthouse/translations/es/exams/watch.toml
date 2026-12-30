@@ -7,3 +7,8 @@ practice.title = "En la torre"
 
 [allowed-material]
 signatures.title = "Tabla de firmas"
+
+[deliverable]
+title = "Parte de la guardia"
+instructions = "Escribe qué ha pasado en tu guardia, para quien suba después."
+checklist = ["Dice qué se hizo en `control`.", "Dice qué hace `beacon` sola.", "Cabe en cinco líneas."]

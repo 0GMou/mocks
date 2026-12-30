@@ -1,0 +1,5 @@
+title = "The office and the account"
+cloud.permissions = [
+  "Create and delete networks in a single region",
+  "Create and delete the parts of those networks",
+]

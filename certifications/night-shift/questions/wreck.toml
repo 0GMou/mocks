@@ -1,0 +1,40 @@
+block = "accounts"
+title = "Una cuenta que no entra"
+covers = ["users", "permission"]
+together = true
+introduction = """
+`olga` no puede entrar desde ayer. Esto dice el servidor:
+
+```text
+# chage -l olga | grep '^Account expires'
+Account expires     : Mar 01, 2031
+# date +%F
+2031-03-04
+# id -nG olga
+olga guardia
+```
+"""
+
+[[questions]]
+id = "why"
+kind = "single"
+text = "¿Por qué no puede entrar?"
+answer = "expired"
+
+[[questions.options]]
+id = "expired"
+text = "Su cuenta ha caducado"
+
+[[questions.options]]
+id = "group"
+text = "No está en ningún grupo"
+
+[[questions.options]]
+id = "missing"
+text = "Su cuenta no existe"
+
+[[questions]]
+id = "how"
+kind = "text"
+text = "¿Con qué programa se cambia esa fecha, sin tocar nada más?"
+accepted = ["chage", "usermod"]

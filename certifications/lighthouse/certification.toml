@@ -1,6 +1,6 @@
 standard = "1.0"
 id = "lighthouse"
-version = "1.0.0"
+version = "1.1.0"
 language = "en"
 title = "The lighthouse of Cantil"
 description = "Two machines that keep a lamp on. It uses the parts of the format that the other certifications do not have."
@@ -10,11 +10,13 @@ authors = ["The keepers of Cantil"]
 report = "https://github.com/0GMou/mocks/issues"
 # The keys that start with `x-` belong to whoever writes it, and nobody else reads them.
 x-reviewed-by = "Second keeper"
+x-history = [{ year = 1903, keepers = ["first", "second"] }, { year = 1931, keepers = [] }]
 
 [[blocks]]
 id = "lamp"
 title = "The lamp"
 description = "How it turns and who gives it orders."
+x-colour = "yellow"
 
 [[blocks]]
 id = "keeping"

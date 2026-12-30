@@ -1,0 +1,6 @@
+title = "El fin de semana"
+introduction = "Cuidas el servidor del faro hasta el lunes, y puede venir alguien de visita."
+lab = "server"
+variables = ["shift"]
+# There is no room for all that these exercises require, so what does not come out is solved before them.
+draw = { accounts = 2, files = 2 }

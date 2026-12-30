@@ -1,0 +1,28 @@
+block = "ropes"
+title = "Copiar dos sellos"
+scenario = "ropes"
+variables = ["marks"]
+order = 3
+minutes = 3
+level = "easy"
+statement = """
+Copia los dos sellos en `/srv/sellos`, uno en cada línea y en este orden:
+
+| Sello | Letras y cifras | Qué dice |
+| --- | --- | --- |
+| Corto | 1 | `{{var.letter}}` |
+| Largo | 128 | `{{var.long-seal}}` |
+"""
+
+[[solve]]
+run = "printf '%s\\n' {{var.letter}} {{var.long-seal}} > /srv/sellos"
+
+[[objectives]]
+id = "short"
+title = "La primera línea es el sello corto"
+checks = [{ kind = "file", path = "/srv/sellos", matches = "^{{var.letter}}(\\n|$)" }]
+
+[[objectives]]
+id = "long"
+title = "La segunda es el sello largo, entero"
+checks = [{ kind = "file", path = "/srv/sellos", matches = "\\n{{var.long-seal}}$" }]

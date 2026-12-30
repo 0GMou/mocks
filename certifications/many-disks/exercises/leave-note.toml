@@ -1,0 +1,15 @@
+block = "systems"
+title = "Dejar una nota"
+scenario = "pocket"
+order = 7
+minutes = 2
+level = "easy"
+statement = "Escribe `Vuelvo en un minuto` en `/srv/nota`. Para esto basta un contenedor."
+
+[[solve]]
+run = "echo 'Vuelvo en un minuto' > /srv/nota"
+
+[[objectives]]
+id = "note"
+title = "La nota está escrita"
+checks = [{ kind = "file", path = "/srv/nota", matches = "^Vuelvo en un minuto$" }]

@@ -1,0 +1,26 @@
+block = "manoeuvres"
+title = "Levantar la grúa, si nada lo impide"
+scenario = "crane"
+order = 9
+minutes = 3
+level = "easy"
+statement = "Todo está en orden, y por eso puedes leer esto. Levanta la grúa: escribe `arriba` en `/srv/grua`."
+solution = "`echo arriba | sudo tee /srv/grua`"
+
+[[prepare]]
+run = "if [ -e /srv/averias/grua ]; then echo 'La grúa está rota' >&2; exit 4; fi"
+
+[[prepare]]
+run = "if [ -e /srv/averias/niebla ]; then sleep 30; fi"
+timeout-seconds = 5
+
+[[solve]]
+run = """
+if [ -e /srv/averias/cabo ]; then echo 'El cabo se ha partido' >&2; exit 5; fi
+echo arriba > /srv/grua
+"""
+
+[[objectives]]
+id = "up"
+title = "La grúa está arriba"
+checks = [{ kind = "file", path = "/srv/grua", matches = '^arriba\s*$' }]

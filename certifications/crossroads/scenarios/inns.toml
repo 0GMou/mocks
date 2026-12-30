@@ -1,0 +1,41 @@
+title = "The two inns"
+introduction = """
+`inn` has several pages, and `stable` has one. The application opens them with the buttons of each machine, and asks for them inside the machine itself, in `127.0.0.1`.
+
+`sudo serve 8100 /srv/kitchen` publishes the folder `/srv/kitchen` in the port 8100 of all the IPv4 addresses of the machine, and `sudo serve 8100 /srv/kitchen <address>` only in that one. `fetch http://<address>:8100/` writes what a page says.
+"""
+lab = "inns"
+variables = ["codes", "counter"]
+
+[[prepare]]
+machine = "inn"
+file = "files/inn.py"
+to = "/usr/local/bin/inn"
+mode = "755"
+
+[[prepare]]
+machine = "inn"
+file = "files/inn.toml"
+to = "/etc/inn.toml"
+substitute = true
+
+[[prepare]]
+machine = "inn"
+file = "files/inn.service"
+to = "/etc/systemd/system/inn.service"
+
+[[prepare]]
+machine = "inn"
+script = "scripts/open-inn.sh"
+
+[[prepare]]
+machine = "inn"
+run = "mkdir -p /srv/yard && echo '<p>The word of the yard is <b>{{var.fourth-code}}</b></p>' > /srv/yard/index.html && serve 8200 /srv/yard {{machine.inn.address}}"
+
+[[prepare]]
+machine = "stable"
+run = "mkdir -p /srv/board && echo '<h1>The stable</h1><p>The word of this page is <b>{{var.third-code}}</b></p>' > /srv/board/index.html && serve 8000 /srv/board"
+
+[[prepare]]
+machine = "inn"
+run = "mkdir -p /srv/kitchen && echo '<h1>The kitchen</h1><p>The soup is ready.</p>' > /srv/kitchen/index.html && serve 8100 /srv/kitchen"

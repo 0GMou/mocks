@@ -1,0 +1,28 @@
+block = "workgroup"
+title = "Compartir por una sola red"
+order = 5
+scenario = "workgroup"
+requires = ["share-parts"]
+undoes = ["share-parts"]
+minutes = 10
+statement = '''
+`archive` comparte `C:\Partes` por todas sus redes. Haz que solo se llegue a ella por `store`, donde su dirección es `{{var.archive-address}}`: cierra su puerto 445 en la tarjeta `office`, y solo en esa.
+'''
+hints = ["`New-NetFirewallRule` puede referirse a una sola tarjeta con `-InterfaceAlias`.", "Una regla que bloquea gana a otra que deja pasar."]
+solution = '''
+Dentro de `archive`:
+
+    New-NetFirewallRule -DisplayName 'Partes solo por store' -Direction Inbound -InterfaceAlias office -Protocol TCP -LocalPort 445 -Action Block
+'''
+
+[[solve]]
+machine = "archive"
+run = "New-NetFirewallRule -DisplayName 'Partes solo por store' -Direction Inbound -InterfaceAlias office -Protocol TCP -LocalPort 445 -Action Block"
+
+[[objectives]]
+id = "only"
+title = "Se llega por store, y no por office"
+checks = [
+  { kind = "port", machine = "archive", port = 445, from = "desk", open = false, retry-seconds = 10 },
+  { kind = "command", machine = "desk", run = "(Test-NetConnection {{var.archive-address}} -Port 445 -WarningAction SilentlyContinue).TcpTestSucceeded", output-equals = "True" },
+]

@@ -1,0 +1,2 @@
+title = "Direcciones prestadas"
+introduction = "La red de `stall`, en `{{machine.stall.address}}`, y `visitor`, en `{{machine.visitor.address}}`, no es privada: es una de las de internet que solo se usan en los ejemplos. `stall` tiene el programa `berth`. Ejecútalo solo para ver cómo se usa."

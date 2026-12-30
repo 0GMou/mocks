@@ -1,0 +1,31 @@
+block = "ropes"
+title = "Enlazar el parte de hoy"
+scenario = "ropes"
+order = 14
+minutes = 5
+statement = """
+El parte de hoy es `/srv/partes/{{var.badge}}.txt`.
+
+- Haz que `/srv/partes/hoy` sea un enlace simbólico que lleve a él, con la ruta completa.
+- El parte tiene que ser de `grumete` y tener los permisos `640`.
+"""
+
+[[prepare]]
+file = "files/report.txt"
+to = "/srv/partes/{{var.badge}}.txt"
+mode = "0644"
+owner = "root"
+
+[[solve]]
+run = "ln -sfn /srv/partes/{{var.badge}}.txt /srv/partes/hoy && chown grumete /srv/partes/{{var.badge}}.txt && chmod 640 /srv/partes/{{var.badge}}.txt"
+
+[[objectives]]
+id = "link"
+title = "El enlace lleva al parte de hoy"
+checks = [{ kind = "file", path = "/srv/partes/hoy", type = "link", target = "/srv/partes/{{var.badge}}.txt" }]
+
+# Of a link, this is what it leads to, and nothing if it leads nowhere.
+[[objectives]]
+id = "leads"
+title = "Por el enlace se lee el parte, con su dueño y sus permisos"
+checks = [{ kind = "file", path = "/srv/partes/hoy", type = "link", contains = "Cabos en su sitio.", owner = "grumete", mode = "640" }]

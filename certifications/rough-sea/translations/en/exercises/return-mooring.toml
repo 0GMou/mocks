@@ -1,0 +1,12 @@
+title = "Giving back the mooring before leaving"
+statement = """
+`ferry` has a borrowed mooring. Before the machines are deleted, the application looks at whether you have given it back.
+
+Create the file `/etc/amarre/devuelto` and grade. Then delete the lab in these three ways, and start the exercise again between one and the next:
+
+1. With the file created: the lab disappears without any warning.
+2. Without creating it: it also disappears, and the application warns that something could not be given back. Its activity says `Nadie ha devuelto el amarre`: nobody has given the mooring back.
+3. With the machine broken: run `sudo hundir`, which stops it forever, and delete the lab. It takes about two minutes more, because the application waits for it, and it ends with the same warning. In a container `hundir` does not work.
+"""
+solution = "`sudo touch /etc/amarre/devuelto`"
+objectives.returned.title = "The mooring has been given back"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Pregón en el puerto %i
+
+[Service]
+ExecStart=/usr/local/bin/pregon %i /srv/pregon
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

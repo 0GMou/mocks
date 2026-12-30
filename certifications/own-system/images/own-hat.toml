@@ -1,0 +1,35 @@
+title = "Red Hat 10.3 o compatible"
+os = "linux"
+architecture = "x86-64"
+cpu-level = "x86-64-v3"
+initialization = "cloud-init"
+
+[license]
+name = "Red Hat Developer Subscription"
+url = "https://developers.redhat.com/about"
+notice = "Solo si das el instalador de Red Hat: para descargarlo hace falta una cuenta gratuita. El disco de AlmaLinux no la necesita."
+
+# Either of them is enough.
+[[sources]]
+kind = "learner"
+id = "official-disk"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://repo.almalinux.org/almalinux/10/cloud/x86_64/images/"
+format = "qcow2"
+instructions = "Sin cuenta: descarga un disco `GenericCloud` de AlmaLinux 10.3. Con cuenta de Red Hat, también sirve el instalador completo (DVD) de la 10.3."
+admitted = [
+  { name = "AlmaLinux-10-GenericCloud-10.3-20261116.0.x86_64.qcow2", checksum = "sha256:845d3a4e41fde973bdbf9763b62a88538c1a1fadc2332a89f6ea01e2c17c78ee" },
+  { name = "AlmaLinux-10-GenericCloud-10.3-20261207.0.x86_64.qcow2", checksum = "sha256:b8efabfc602bc911b9345a004906b4bcc42e8ef164f9f207076ccd3305020c78" },
+]
+
+[[sources]]
+kind = "learner"
+id = "official-installer"
+providers = ["hyper-v", "kvm", "proxmox"]
+url = "https://developers.redhat.com/products/rhel/download"
+format = "iso"
+instructions = "Entra con tu cuenta y descarga el instalador completo (DVD) de la 10.3."
+admitted = [
+  { name = "rhel-10.3-x86_64-dvd.iso", checksum = "sha256:e75131f850de8baef88d3822c63abe1f66434992be168afed30506906a69ceff" },
+]
+installation = { kickstart = "files/system.ks", disk-gib = 12 }

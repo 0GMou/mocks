@@ -1,0 +1,27 @@
+block = "manoeuvres"
+title = "Empieza: zarpar después de dos fallos"
+scenario = "dock"
+order = 3
+minutes = 5
+level = "easy"
+statement = """
+Antes de este, abre los dos ejercicios que fallan en `cutter`, «No hay viento» y «La maniobra tarda demasiado». Los dos alcanzan a crear un archivo antes de fallar, y la aplicación lo tiene que deshacer.
+
+Mira que en `/srv` no hay nada, y escribe `sur` en `/etc/rumbo`.
+"""
+solution = """
+    ls /srv
+    echo sur | sudo tee /etc/rumbo
+"""
+
+[[solve]]
+run = "echo sur > /etc/rumbo"
+
+[[objectives]]
+id = "course"
+title = "Hay rumbo, y no queda nada de las maniobras que fallaron"
+checks = [
+  { kind = "file", path = "/etc/rumbo", matches = '^sur\s*$' },
+  { kind = "file", path = "/srv/vela", exists = false },
+  { kind = "file", path = "/srv/ancla", exists = false },
+]

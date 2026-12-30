@@ -1,0 +1,36 @@
+block = "office"
+title = "Preguntar a la cuenta desde la oficina"
+scenario = "office"
+order = 2
+minutes = 12
+level = "hard"
+statement = """
+En la red `remota` hay una parte nueva, `sotano`. Averigua su identificador, que empieza por `subnet-`, preguntando a tu cuenta desde `desk`, y escríbelo solo en `/srv/sotano`.
+
+La clave de la cuenta no está en `desk`. Llévala tú: en la cuenta del laboratorio, pulsa «Copiar para Linux» y pégalo en la terminal de `desk`. Dura una hora y solo sirve para redes y sus partes. No la pegues en ningún otro sitio.
+"""
+hints = [
+  "Lo que has pegado deja la clave en `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` y `AWS_SESSION_TOKEN`, y la región en `AWS_DEFAULT_REGION`. Solo lo sabe esa terminal.",
+  "`curl` sabe firmar lo que pide a la cuenta: mira `--aws-sigv4` en su ayuda.",
+  "Un contenedor no trae `curl`. Ahí se instala antes, con `apt-get`.",
+]
+solution = """
+Con la clave ya pegada en la terminal de `desk`:
+
+    curl -s "https://ec2.$AWS_DEFAULT_REGION.amazonaws.com/?Action=DescribeSubnets&Filter.1.Name=tag%3AName&Filter.1.Value.1=sotano&Version=2016-11-15" --aws-sigv4 "aws:amz:$AWS_DEFAULT_REGION:ec2" --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" -H "x-amz-security-token: $AWS_SESSION_TOKEN" | grep -o 'subnet-[0-9a-f]*' | head -n 1 | sudo tee /srv/sotano
+"""
+
+[[prepare]]
+resource = "AWS::EC2::Subnet"
+id = "cellar"
+name = "sotano"
+properties = { CidrBlock = "10.60.0.0/24", VpcId = "{{resource.remote}}" }
+
+# Only what is needed to compare is left in the machine, and not the answer.
+[[prepare]]
+run = "printf %s '{{resource.cellar}}' | sha256sum | cut -d ' ' -f 1 > /etc/sotano.sum"
+
+[[objectives]]
+id = "cellar"
+title = "El identificador es el de la parte"
+checks = [{ kind = "script", script = "scripts/same-cellar.sh" }]

@@ -1,0 +1,32 @@
+block = "outside"
+title = "The four doors of the crossing"
+scenario = "crossing"
+order = 5
+minutes = 5
+level = "easy"
+statement = """
+`router` has a card in each network, in this order: `outside`, `north`, `south` and `east`. After them it has one more, which is the one that leads to the internet.
+
+Write in the file `/srv/doors` of `router` four lines, one for each of the four networks and in that order, with the name of the card and its address without the length: `eth7 10.20.30.1`.
+"""
+hints = ["`ip -br -4 address` shows each card with its address in one line."]
+
+[[solve]]
+machine = "router"
+run = "for address in {{machine.router.address}} {{var.north-door}} {{var.south-door}} 10.95.0.1; do ip -o -4 address show | awk -v address=$address 'index($4, address \"/\") == 1 { print $2, address }'; done > /srv/doors"
+
+[[objectives]]
+id = "doors"
+title = "/srv/doors has the four cards, in their order"
+points = 2
+checks = [{ kind = "script", machine = "router", script = "scripts/doors.sh" }]
+
+[[objectives]]
+id = "alone"
+title = "It is written, and each network is only for its own"
+checks = [
+  { kind = "file", machine = "router", path = "/srv/doors", matches = '(?m)^\S+ {{var.north-door}}\s*$' },
+  { kind = "command", machine = "north-inn", run = "ping -c 1 -W 2 {{var.north-door}}" },
+  { kind = "command", machine = "south-inn", run = "ping -c 1 -W 2 {{var.south-door}}" },
+  { kind = "command", machine = "north-inn", run = "ip -o -4 address show scope global | wc -l", output-equals = "1" },
+]

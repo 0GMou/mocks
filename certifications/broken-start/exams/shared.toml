@@ -1,0 +1,16 @@
+title = "Simulacro en una sola máquina"
+instructions = """
+Dos tareas en 25 minutos, las dos en la misma máquina.
+
+Hasta que entregues el simulacro solo tienes su consola, también en la tarea que no trata del arranque. La contraseña de `root` está en la otra.
+"""
+duration-minutes = 25
+pass = { score = 70, official = false }
+feedback = "full"
+internet = "lab-offline"
+shared-machines = true
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["repair-mounts", "leave-notice"]

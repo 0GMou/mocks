@@ -1,0 +1,8 @@
+title = "Un Debian para cualquier procesador"
+
+[[machines]]
+id = "any"
+image = "debian-any"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4

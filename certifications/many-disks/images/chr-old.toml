@@ -1,18 +1,17 @@
 title = "MikroTik CHR 7.24 (vhd)"
 os = "other"
 architecture = "x86-64"
+cpu-level = "x86-64-v1"
 firmware = "bios"
 # What follows the user asks for a console without colours.
 credentials = { user = "admin+ct", password = "" }
 
 [shell]
 prompt = '\[admin@[^\]]+\] [^>]*> $'
-error = '(bad command name|expected |failure:|input does not match|syntax error|invalid value|no such item)'
 answers = [
   { when = 'software license\? \[Y/n\]:\s*$', write = "n" },
   { when = 'new password>\s*$', write = "Brisa-2026" },
 ]
-configuration = "/export"
 start-seconds = 240
 
 [license]

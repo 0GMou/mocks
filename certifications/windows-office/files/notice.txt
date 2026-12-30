@@ -1,0 +1,4 @@
+﻿Notices of Vela
+Keeper: {{var.user}}
+Server: {{machine.server.address}}
+Café: closed

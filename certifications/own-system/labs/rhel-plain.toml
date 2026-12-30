@@ -1,0 +1,8 @@
+title = "El mismo instalador, con otras respuestas"
+
+[[machines]]
+id = "plain"
+image = "rhel-plain"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1536, ideal = 2048 }
+disk-gib = 24

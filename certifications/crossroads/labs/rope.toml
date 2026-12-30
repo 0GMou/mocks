@@ -1,0 +1,25 @@
+title = "Two cables between two ships"
+
+[[networks]]
+id = "strand-a"
+kind = "link"
+
+[[networks]]
+id = "strand-b"
+kind = "link"
+
+[[machines]]
+id = "bow"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "strand-a" }, { network = "strand-b" }]
+
+[[machines]]
+id = "stern"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "strand-a" }, { network = "strand-b" }]

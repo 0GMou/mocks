@@ -1,0 +1,36 @@
+block = "systems"
+title = "A machine inside the machine"
+scenario = "mill"
+order = 4
+minutes = 20
+level = "hard"
+statement = """
+`mill` has no network at all, but it can run virtual machines.
+
+1. Install the role Hyper-V with its management tools, and restart it. It does not need internet.
+2. Make a machine called `seed`, of generation 2, with 512 MB of memory and without disk, and turn it on.
+"""
+hints = [
+  "As administrator: `Install-WindowsFeature Hyper-V -IncludeManagementTools -Restart`.",
+  "`New-VM -Name seed -Generation 2 -MemoryStartupBytes 512MB -NoVHD`, and then `Start-VM seed`.",
+]
+
+[[solve]]
+run = "$ErrorActionPreference = 'Stop'; Install-WindowsFeature Hyper-V -IncludeManagementTools | Out-Null"
+timeout-seconds = 900
+restart = true
+
+[[solve]]
+run = "$ErrorActionPreference = 'Stop'; while ((Get-Service vmms).Status -ne 'Running') { Start-Sleep 2 }; New-VM -Name seed -Generation 2 -MemoryStartupBytes 512MB -NoVHD | Out-Null; Start-VM seed"
+timeout-seconds = 300
+
+[[objectives]]
+id = "role"
+title = "The role is installed and works"
+checks = [{ kind = "service", name = "vmms", running = true, enabled = true }]
+
+[[objectives]]
+id = "seed"
+title = "seed is on"
+points = 2
+checks = [{ kind = "command", run = "Get-VM seed | ForEach-Object { \"$($_.State) $($_.Generation) $($_.MemoryStartup / 1MB)\" }", output-equals = "Running 2 512" }]

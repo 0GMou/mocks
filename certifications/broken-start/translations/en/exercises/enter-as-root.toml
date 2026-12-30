@@ -1,0 +1,13 @@
+title = "Enter with the recovered password"
+statement = """
+The password of `root` in `server` is `{{var.key}}` again.
+
+Become `root` with it and create the file `/root/recuperado`. Use `su`, not `sudo`, and do not change the password.
+"""
+hints = ["`su -` asks for the password of `root` and opens a session of its own."]
+solution = """
+1. Run `su -` and write `{{var.key}}`.
+2. Run `touch /root/recuperado`.
+"""
+objectives.file.title = "The file belongs to root, and the password of root is still the same"
+objectives.way.title = "su was used, and sudo was not"

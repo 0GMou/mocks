@@ -1,0 +1,9 @@
+title = "Un barril sin fondo"
+
+[[machines]]
+id = "cellar"
+image = "debian-ashore"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 8
+extra-disks = [{ size-gib = 65536 }]

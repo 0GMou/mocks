@@ -1,0 +1,14 @@
+block = "shelf"
+title = "Leave a note"
+scenario = "desk"
+minutes = 2
+statement = "Create the empty file `/srv/note`."
+solution = "`sudo touch /srv/note`."
+
+[[solve]]
+run = "touch /srv/note"
+
+[[objectives]]
+id = "note"
+title = "The note is there"
+checks = [{ kind = "file", path = "/srv/note", type = "file" }]

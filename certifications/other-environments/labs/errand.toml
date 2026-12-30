@@ -1,0 +1,7 @@
+title = "An errand with a role"
+
+# A function cannot exist without a role, so the application must refuse it too.
+[cloud]
+service = "aws"
+permissions = ["Create and delete functions, which cannot exist without a role"]
+resources = ["AWS::Lambda::Function"]

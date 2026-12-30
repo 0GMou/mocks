@@ -1,0 +1,37 @@
+block = "ropes"
+title = "Callar la sirena"
+scenario = "ropes"
+order = 15
+minutes = 5
+statement = """
+Desde que empieza el ejercicio, en esta máquina hay dos programas:
+
+- la sirena, que escucha en el puerto UDP {{var.siren-port}};
+- la gaviota, que cada segundo manda un graznido a ese puerto desde otro cualquiera.
+
+`/srv/sirena/sirena.pid` y `/srv/sirena/gaviota.pid` tienen el número de proceso de cada uno. Para la sirena, sin parar la gaviota.
+
+Si apagas o reinicias la máquina se paran los dos, y hay que empezar el ejercicio de nuevo.
+"""
+
+[[prepare]]
+file = "files/siren.pl"
+to = "/usr/local/bin/sirena"
+mode = "0755"
+
+[[prepare]]
+script = "scripts/start-siren.sh"
+
+[[solve]]
+run = "kill $(cat /srv/sirena/sirena.pid) && sleep 1"
+
+[[objectives]]
+id = "quiet"
+title = "Nadie escucha en el puerto UDP {{var.siren-port}}"
+points = 2
+checks = [{ kind = "port", protocol = "udp", port = "{{var.siren-port}}", open = false }]
+
+[[objectives]]
+id = "gull"
+title = "La gaviota sigue graznando"
+checks = [{ kind = "command", run = "tr '\\0' ' ' < /proc/$(cat /srv/sirena/gaviota.pid)/cmdline", output-contains = "sirena llama {{var.siren-port}}" }]

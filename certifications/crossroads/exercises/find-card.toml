@@ -1,0 +1,25 @@
+block = "ranges"
+title = "Find a card by its hardware address"
+scenario = "offices"
+order = 3
+minutes = 5
+level = "easy"
+statement = """
+Someone has to change the cable of the card `{{machine.front-office-01.mac}}` of `front-office-01`, and does not know how the system calls it.
+
+Write its name, such as `eth7`, in the file `/srv/card` of `front-office-01`.
+"""
+hints = ["`ip link` shows the name of each card in one line, and its hardware address in the next one."]
+
+[[solve]]
+machine = "front-office-01"
+run = "ip -o link show | awk 'index($0, \"{{machine.front-office-01.mac}}\") { sub(/[:@].*/, \"\", $2); print $2 }' > /srv/card"
+
+[[objectives]]
+id = "name"
+title = "/srv/card has the name of that card"
+checks = [
+  { kind = "command", machine = "front-office-01", run = "cat \"/sys/class/net/$(cat /srv/card)/address\"", output-equals = "{{machine.front-office-01.mac}}" },
+  { kind = "script", machine = "front-office-01", script = "scripts/card.sh" },
+]
+advice = "The card that has another name is in the network `hall`."

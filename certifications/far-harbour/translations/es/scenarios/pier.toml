@@ -1,0 +1,11 @@
+title = "El muelle"
+introduction = """
+Cuatro contenedores:
+
+- `crane`, en `{{machine.crane.address}}`;
+- `depot`, en `{{machine.depot.address}}`, que también tiene una tarjeta en la bodega, `{{var.hold}}`;
+- `vault`, en `{{machine.vault.address}}`, que solo está en la bodega y no deja entrar a nadie;
+- `tower`, en `{{machine.tower.address}}`, donde eres `keeper` y no puedes administrar nada.
+
+`crane` y `depot` tienen el programa `berth`, que escucha en un puerto o publica una carpeta. Ejecútalo solo para ver cómo se usa. Un contenedor conserva sus archivos cuando se apaga, pero no los programas que tenía en marcha.
+"""

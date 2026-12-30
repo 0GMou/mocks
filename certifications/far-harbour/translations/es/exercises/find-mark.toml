@@ -1,0 +1,6 @@
+title = "Mirar si hay sitio dentro"
+statement = "Un procesador que puede encender máquinas virtuales tiene en `/proc/cpuinfo` la marca `vmx` o la marca `svm`. Escribe en `/srv/mark` la que tenga `shell`, y nada más."
+solution = "Ejecuta `grep -owE 'vmx|svm' /proc/cpuinfo | head -n 1 | sudo tee /srv/mark`."
+
+[objectives.mark]
+title = "La marca es la del procesador"

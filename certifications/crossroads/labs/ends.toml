@@ -1,0 +1,45 @@
+title = "The two ends of a row"
+
+[[networks]]
+id = "row"
+cidr = "192.168.70.0/24"
+
+[[machines]]
+id = "first"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "row", address = "192.168.70.1" }]
+
+[[machines]]
+id = "last"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "row", address = "192.168.70.254" }]
+
+[[prepare]]
+machine = "first"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "first"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "last"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "last"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

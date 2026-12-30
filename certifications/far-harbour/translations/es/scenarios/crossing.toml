@@ -1,0 +1,6 @@
+title = "La travesía"
+introduction = """
+`ashore`, en `{{machine.ashore.address}}`, y `afloat`, en `{{machine.afloat.address}}`, están en la misma red.
+
+Los dos tienen el programa `berth`, que publica una carpeta o lee lo que publica otro. Ejecútalo solo para ver cómo se usa.
+"""

@@ -1,0 +1,32 @@
+block = "systems"
+title = "The plates of two systems"
+scenario = "mixed"
+order = 2
+minutes = 5
+level = "easy"
+statement = """
+Leave a plate in each machine, with the name that its own system says with `hostname`:
+
+- in `front-office-01`, the file `C:\\plate.txt` with two lines: its name, and below the name of its network adapter, which `Get-NetAdapter` says;
+- in `cart`, the file `/srv/plate` with one line: its name.
+"""
+hints = ["In Windows: `hostname | Set-Content C:\\plate.txt`, and then `(Get-NetAdapter).Name | Add-Content C:\\plate.txt`."]
+
+[[solve]]
+machine = "front-office-01"
+run = "hostname | Set-Content C:\\plate.txt; (Get-NetAdapter).Name | Add-Content C:\\plate.txt"
+
+[[solve]]
+machine = "cart"
+run = "hostname > /srv/plate"
+
+[[objectives]]
+id = "windows"
+title = "C:\\plate.txt says the whole name and the network of the adapter"
+points = 2
+checks = [{ kind = "command", machine = "front-office-01", run = "Get-Content C:\\plate.txt", output-matches = '(?i)^\s*front-office-01\s*\n\s*back-office\s*$' }]
+
+[[objectives]]
+id = "debian"
+title = "/srv/plate says the name of cart"
+checks = [{ kind = "command", machine = "cart", run = "cat /srv/plate", output-equals = "cart" }]

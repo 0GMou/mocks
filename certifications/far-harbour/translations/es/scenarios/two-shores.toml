@@ -1,0 +1,2 @@
+title = "Dos orillas"
+introduction = "`ferry` está en las dos orillas: en `10.44.0.0/24`, con `pine`, y en `192.168.44.0/24`, con `palm`. Tiene el programa `berth`. Ejecútalo solo para ver cómo se usa."

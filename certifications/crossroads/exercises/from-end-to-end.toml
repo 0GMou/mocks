@@ -1,0 +1,36 @@
+block = "ranges"
+title = "From one end to the other"
+scenario = "ends"
+order = 6
+minutes = 5
+level = "easy"
+statement = """
+Publish the folder `/srv/board` in the port 8000 of the two machines, so that each one reads that of the other:
+
+- `first` is `{{machine.first.address}}`;
+- `last` is `{{machine.last.address}}`.
+"""
+
+[[solve]]
+machine = "first"
+run = "serve 8000 /srv/board"
+
+[[solve]]
+machine = "last"
+run = "serve 8000 /srv/board"
+
+[[objectives]]
+id = "last"
+title = "first reads the board of last"
+checks = [
+  { kind = "port", machine = "last", port = 8000, from = "first", retry-seconds = 5 },
+  { kind = "command", machine = "first", run = "fetch http://192.168.70.254:8000/", output-contains = "{{var.second-code}}" },
+]
+
+[[objectives]]
+id = "first"
+title = "last reads the board of first"
+checks = [
+  { kind = "port", machine = "first", port = 8000, from = "last", retry-seconds = 5 },
+  { kind = "command", machine = "last", run = "fetch http://192.168.70.1:8000/", output-contains = "{{var.code}}" },
+]

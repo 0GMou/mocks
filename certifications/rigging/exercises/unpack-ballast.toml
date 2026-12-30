@@ -1,0 +1,30 @@
+block = "ropes"
+title = "Descargar el lastre"
+scenario = "ropes"
+order = 9
+minutes = 5
+statement = """
+`/srv/lastre.tar.gz` ha llegado entero si `sha256sum` dice de él:
+
+    76af0e2ce0b936f5dcbd827b176698edb9e27241d67a1ab3306101041afc034a
+
+Desempaquétalo dentro de la carpeta `/srv/lastre`, que tienes que crear. El paquete se queda donde está.
+"""
+
+[[prepare]]
+file = "files/ballast.tar.gz"
+to = "/srv/lastre.tar.gz"
+
+[[solve]]
+run = "mkdir -p /srv/lastre && tar -xzf /srv/lastre.tar.gz -C /srv/lastre"
+
+[[objectives]]
+id = "inside"
+title = "Lo que había dentro está en la carpeta, sin que falte un byte"
+points = 2
+checks = [{ kind = "command", run = "sha256sum /srv/lastre/plomo.bin", output-contains = "3a3151c5f1f61f1a686b53863a4b18efa3c19897f41c4ff766d57d5f91bc8592" }]
+
+[[objectives]]
+id = "package"
+title = "El paquete sigue entero"
+checks = [{ kind = "command", run = "sha256sum /srv/lastre.tar.gz", output-contains = "76af0e2ce0b936f5dcbd827b176698edb9e27241d67a1ab3306101041afc034a" }]

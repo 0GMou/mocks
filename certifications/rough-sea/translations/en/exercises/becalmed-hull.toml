@@ -1,0 +1,7 @@
+title = "Does not start: the installation never ends"
+statement = """
+If the lab gets to start, the application has used a system that was not completely installed, and it is its fault.
+
+The right thing is that it gets tired of waiting, says so and throws the disk away. It takes one hour, more or less, and it can be cancelled at any moment: nothing is left then either, and the next time it starts from the beginning.
+"""
+objectives.none.title = "Nothing: this exercise should not have started"

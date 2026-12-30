@@ -1,0 +1,12 @@
+title = "Two, or the storm"
+order = 10
+instructions = "It picks two things. The storm is only one of them, although it has three questions."
+duration-minutes = 10
+pass = { score = 50, official = false }
+feedback = "full"
+
+[[sections]]
+id = "drawn"
+title = "What comes out"
+questions = ["cargo", "storm"]
+count = 2

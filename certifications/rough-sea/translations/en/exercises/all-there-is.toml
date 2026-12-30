@@ -1,0 +1,18 @@
+title = "Starts: it wants more than there is"
+statement = """
+No computer has what `raft` would like, so it receives what there is, and that is not an error. In a cloud it only receives what it needs, because it is paid for.
+
+Write a number in each file:
+
+- in `/etc/remos`, the processors that it has;
+- in `/etc/lastre`, its memory, as `bodega` says it.
+
+Compare them with those of your computer. If you open or close another lab, its memory can change: write it just before grading.
+"""
+hints = ["The command `nproc` says how many processors there are."]
+solution = """
+    nproc | sudo tee /etc/remos
+    bodega | sudo tee /etc/lastre
+"""
+objectives.processors.title = "/etc/remos says how many processors it has"
+objectives.memory.title = "/etc/lastre says how much memory it has"

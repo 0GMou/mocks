@@ -6,3 +6,4 @@ image = "debian-bios"
 cpus = { minimum = 1, ideal = 1 }
 memory-mib = { minimum = 512, ideal = 512 }
 disk-gib = 4
+extra-disks = [{ size-gib = 1 }]

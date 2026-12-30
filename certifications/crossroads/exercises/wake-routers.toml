@@ -1,0 +1,41 @@
+block = "crowd"
+title = "Wake up the two routers"
+scenario = "crowd"
+order = 6
+minutes = 10
+reboot = true
+statement = """
+- `Ethernet0/0` of `r1` has to be on, with the address `10.105.0.1/24`, so that `pc5` reaches it.
+- `r2` has no cable in it, but it needs a name: `{{var.code}}`.
+
+Both have to be the same after their power is cut.
+"""
+hints = ["`hostname {{var.code}}`, from `configure terminal`.", "What is not saved with `write memory` is lost when they are turned off."]
+
+[[solve]]
+machine = "r1"
+run = """
+configure terminal
+interface Ethernet0/0
+ip address 10.105.0.1 255.255.255.0
+no shutdown
+end
+write memory"""
+
+[[solve]]
+machine = "r2"
+run = """
+configure terminal
+hostname {{var.code}}
+end
+write memory"""
+
+[[objectives]]
+id = "reach"
+title = "pc5 reaches r1"
+checks = [{ kind = "command", machine = "pc5", run = "ping -c 1 -W 2 10.105.0.1", output-contains = "1 packets received", retry-seconds = 60 }]
+
+[[objectives]]
+id = "name"
+title = "r2 has its name"
+checks = [{ kind = "command", machine = "r2", run = "show running-config | include ^hostname", output-matches = '(?m)^hostname {{var.code}}\s*$' }]

@@ -6,6 +6,7 @@ maximum = 8900
 [team]
 kind = "choice"
 values = ["keepers", "watchers", "pilots"]
+x-meaning = { keepers = "those of the lamp", others = ["those of the coast", "those of the boats"] }
 
 [signature]
 kind = "string"

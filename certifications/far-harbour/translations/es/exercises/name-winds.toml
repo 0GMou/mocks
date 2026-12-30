@@ -1,0 +1,7 @@
+title = "Nombrar los cuatro vientos"
+statement = "Escribe en `/srv/winds`, en `rose`, las cuatro direcciones que tiene en las redes del laboratorio, una en cada línea y en cualquier orden."
+hints = ["`hostname -I` dice las direcciones de una máquina. Las del laboratorio empiezan por `10.71`, `10.72`, `10.73` y `10.74`."]
+solution = "Ejecuta `hostname -I | tr ' ' '\\n' | grep -E '^10[.]7[1-4][.]' | sudo tee /srv/winds`."
+
+[objectives.winds]
+title = "Las cuatro direcciones están"

@@ -1,0 +1,19 @@
+block = "systems"
+title = "Dejar una marca"
+order = 4
+scenario = "installed"
+minutes = 5
+statement = '''
+El disco de esta máquina ya tenía Windows instalado, y solo se ha preparado su primer arranque.
+
+Crea el archivo `C:\Marca.txt` con una línea: `{{var.user}}`.
+'''
+solution = "`Set-Content C:\\Marca.txt {{var.user}}`"
+
+[[solve]]
+run = 'Set-Content C:\Marca.txt {{var.user}}'
+
+[[objectives]]
+id = "mark"
+title = "La marca está"
+checks = [{ kind = "file", path = 'C:\Marca.txt', type = "file", matches = "^{{var.user}}$" }]

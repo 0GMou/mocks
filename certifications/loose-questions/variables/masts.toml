@@ -1,0 +1,23 @@
+# Three flags for three masts: there are just enough of them.
+[first]
+kind = "choice"
+values = ["Alfa", "Bravo", "Oscar"]
+
+[second]
+kind = "choice"
+values = ["Alfa", "Bravo", "Oscar"]
+distinct-from = ["first"]
+
+[third]
+kind = "choice"
+values = ["Alfa", "Bravo", "Oscar"]
+distinct-from = ["first", "second"]
+
+[boats]
+kind = "choice"
+values = [3, 4, 5]
+
+[anchors]
+kind = "lookup"
+from = "boats"
+values = { 3 = 6, 4 = 8, 5 = 10 }

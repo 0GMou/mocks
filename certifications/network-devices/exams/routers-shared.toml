@@ -1,0 +1,12 @@
+title = "Simulacro de los dos routers, sin cambiar de equipos"
+instructions = "Tres tareas en los mismos dos routers, así que lo que rompas en una afecta a las demás. Antes de corregir se apagan y se encienden: lo que no guardes en ellos se pierde."
+duration-minutes = 40
+pass = { score = 70, official = false }
+feedback = "full"
+reboot = true
+shared-machines = true
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["join-routers", "routes", "protect-router"]

@@ -1,0 +1,18 @@
+block = "files"
+title = "Izar la bandera roja"
+scenario = "storm"
+minutes = 2
+level = "easy"
+covers = ["texts"]
+statement = "Crea el archivo `/srv/bandera-roja`, vacío."
+
+[[solve]]
+run = "touch /srv/bandera-roja"
+
+[[objectives]]
+id = "flag"
+title = "La bandera está, y no dice nada"
+checks = [
+  { kind = "file", path = "/srv/bandera-roja", type = "file" },
+  { kind = "command", run = "cat /srv/bandera-roja", output-equals = "" },
+]

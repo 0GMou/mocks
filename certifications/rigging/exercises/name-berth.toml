@@ -1,0 +1,36 @@
+block = "ropes"
+title = "Apuntar el nombre de un muelle"
+scenario = "ropes"
+variables = ["berth"]
+order = 6
+minutes = 4
+statement = """
+En `/srv/muelles` hay una carpeta que se llama así, con sus espacios, sus tildes y sus signos:
+
+    {{var.berth}}
+
+Crea dentro el archivo `lista.txt`, con el nombre de la carpeta como única línea. No crees ninguna otra.
+"""
+hints = ["Entre comillas dobles, estos signos no significan nada para la terminal."]
+
+[[prepare]]
+run = 'mkdir -p "/srv/muelles/{{var.berth}}"'
+
+[[solve]]
+run = 'echo "{{var.berth}}" > "/srv/muelles/{{var.berth}}/lista.txt"'
+
+[[objectives]]
+id = "place"
+title = "La lista está en esa carpeta, que es la única"
+checks = [
+  { kind = "file", path = "/srv/muelles/{{var.berth}}/lista.txt", type = "file" },
+  { kind = "command", run = "ls /srv/muelles", output-equals = "{{var.berth}}" },
+]
+
+[[objectives]]
+id = "text"
+title = "Dice el nombre de la carpeta"
+checks = [
+  { kind = "command", run = 'cat "/srv/muelles/{{var.berth}}/lista.txt"', output-equals = "{{var.berth}}" },
+  { kind = "script", script = "scripts/same-berth.sh" },
+]

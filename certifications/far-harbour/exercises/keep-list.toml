@@ -1,0 +1,29 @@
+block = "pier"
+title = "A list that stays"
+scenario = "pier"
+order = 8
+minutes = 5
+reboot = true
+statement = """
+In `depot`, `/srv/tonight` is a link to a place that is emptied each time the container starts.
+
+Make `/srv/tonight` a file that stays, with the text `Ready for {{var.ship}}`. The containers are restarted before checking.
+"""
+hints = ["`ls -l /srv/tonight` says where it leads. What you write there goes to the other place."]
+solution = """
+    rm /srv/tonight
+    echo 'Ready for {{var.ship}}' > /srv/tonight
+"""
+
+[[solve]]
+machine = "depot"
+run = "rm /srv/tonight && echo 'Ready for {{var.ship}}' > /srv/tonight"
+
+[[objectives]]
+id = "list"
+title = "The list is still there after a restart"
+# The second one says that a step of the scenario has restarted it too.
+checks = [
+  { kind = "file", machine = "depot", path = "/srv/tonight", type = "file", matches = "^Ready for {{var.ship}}$" },
+  { kind = "file", machine = "depot", path = "/etc/restarted", matches = "^yes$" },
+]

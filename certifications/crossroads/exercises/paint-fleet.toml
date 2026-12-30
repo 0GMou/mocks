@@ -1,0 +1,65 @@
+block = "crowd"
+title = "Paint the whole fleet"
+scenario = "fleet"
+order = 2
+minutes = 10
+level = "easy"
+statement = """
+Leave in each of the six machines the file `/srv/flag` with one line: the name of the machine, a space and `{{var.code}}`. In `boat1` it is `boat1 {{var.code}}`.
+
+Each one counts apart.
+"""
+
+[[solve]]
+machine = "boat1"
+run = "echo \"$(hostname) {{var.code}}\" > /srv/flag"
+
+[[solve]]
+machine = "boat2"
+run = "echo \"$(hostname) {{var.code}}\" > /srv/flag"
+
+[[solve]]
+machine = "boat3"
+run = "echo \"$(hostname) {{var.code}}\" > /srv/flag"
+
+[[solve]]
+machine = "boat4"
+run = "echo \"$(hostname) {{var.code}}\" > /srv/flag"
+
+[[solve]]
+machine = "boat5"
+run = "echo \"$(hostname) {{var.code}}\" > /srv/flag"
+
+[[solve]]
+machine = "boat6"
+run = "echo \"$(hostname) {{var.code}}\" > /srv/flag"
+
+[[objectives]]
+id = "boat1"
+title = "boat1 has its flag"
+checks = [{ kind = "command", machine = "boat1", run = "cat /srv/flag", output-equals = "boat1 {{var.code}}" }]
+
+[[objectives]]
+id = "boat2"
+title = "boat2 has its flag"
+checks = [{ kind = "command", machine = "boat2", run = "cat /srv/flag", output-equals = "boat2 {{var.code}}" }]
+
+[[objectives]]
+id = "boat3"
+title = "boat3 has its flag"
+checks = [{ kind = "command", machine = "boat3", run = "cat /srv/flag", output-equals = "boat3 {{var.code}}" }]
+
+[[objectives]]
+id = "boat4"
+title = "boat4 has its flag"
+checks = [{ kind = "command", machine = "boat4", run = "cat /srv/flag", output-equals = "boat4 {{var.code}}" }]
+
+[[objectives]]
+id = "boat5"
+title = "boat5 has its flag"
+checks = [{ kind = "command", machine = "boat5", run = "cat /srv/flag", output-equals = "boat5 {{var.code}}" }]
+
+[[objectives]]
+id = "boat6"
+title = "boat6 has its flag"
+checks = [{ kind = "command", machine = "boat6", run = "cat /srv/flag", output-equals = "boat6 {{var.code}}" }]

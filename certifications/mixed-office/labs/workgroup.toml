@@ -1,0 +1,37 @@
+title = "Dos servidores sin dominio"
+variables = ["addresses"]
+
+[[networks]]
+id = "office"
+cidr = "10.41.0.0/24"
+
+[[networks]]
+id = "store"
+cidr = "{{var.store-network}}"
+
+# Solo une las dos máquinas: dar las direcciones es parte de un ejercicio.
+[[networks]]
+id = "cable"
+kind = "link"
+
+# Solo se entra en ella desde `desk`.
+[[machines]]
+id = "archive"
+image = "server-core"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1536, ideal = 2048 }
+disk-gib = 40
+learner-access = false
+interfaces = [
+  { network = "office", address = "10.41.0.10" },
+  { network = "store", address = "{{var.archive-address}}" },
+  { network = "cable" },
+]
+
+[[machines]]
+id = "desk"
+image = "server"
+cpus = { minimum = 2, ideal = 4 }
+memory-mib = { minimum = 2048, ideal = 4096 }
+disk-gib = 64
+interfaces = [{ network = "office" }, { network = "store" }, { network = "cable" }]

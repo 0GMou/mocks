@@ -1,0 +1,26 @@
+title = "Share without a domain"
+statement = '''
+Share the folder `C:\Partes` of `archive` with the name `Partes`, so that anybody who has a user can read it.
+
+From the desktop of `desk` it has to work without asking for any password:
+
+    Get-Content \\archive\Partes\parte.txt
+
+Whoever enters `desk` from the terminal does it without a password, so Windows has none to give to `archive`. To try it from there, write it first with `net use \\archive\Partes /user:archive\student *`.
+'''
+hints = [
+  "`New-SmbShare` shares a folder, and `-ReadAccess Everyone` lets everybody read it.",
+  "If `desk` does not reach it, look at whether the firewall of `archive` lets the port 445 through.",
+]
+solution = '''
+In `desk`, enter `archive` and share the folder:
+
+    Enter-PSSession archive -Credential archive\student
+    New-SmbShare -Name Partes -Path C:\Partes -ReadAccess Everyone
+    New-NetFirewallRule -DisplayName 'Partes' -Direction Inbound -Protocol TCP -LocalPort 445 -Action Allow
+    Exit-PSSession
+'''
+
+[objectives]
+shared.title = "archive shares the folder and desk reaches it"
+read.title = "Your user of desk reads the report"

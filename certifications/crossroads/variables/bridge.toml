@@ -1,0 +1,16 @@
+[bridge]
+kind = "network"
+pool = "fd00::/16"
+prefix = 64
+
+[west-end]
+kind = "address"
+network = "bridge"
+minimum = 1
+maximum = 9
+
+[east-end]
+kind = "address"
+network = "bridge"
+minimum = 10
+maximum = 99

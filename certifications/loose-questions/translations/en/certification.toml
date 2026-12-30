@@ -1,0 +1,21 @@
+title = "Loose questions of the Academy of Puerto Viejo"
+description = "Only questions, of every kind and with everything odd that they can have. Nothing else is translated."
+
+[blocks.kinds]
+title = "Q & A: a < b, <b>c</b>, *d* and `e`"
+description = "How to answer each *kind* of question."
+
+[blocks.values]
+title = "Numbers and data"
+
+[blocks.later]
+title = "What is not written yet"
+
+[syllabus.answer]
+title = "Answer each kind of question"
+
+[syllabus.write]
+title = "Write a number"
+
+[syllabus.sail]
+title = "Sail at night"

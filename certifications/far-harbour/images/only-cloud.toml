@@ -1,0 +1,15 @@
+title = "Debian 13 / Ubuntu 24.04, only in a cloud"
+os = "linux"
+architecture = "x86-64"
+initialization = "cloud-init"
+
+[[sources]]
+kind = "cloud"
+service = "aws"
+reference = "136693071363/debian-13-amd64-20261217-2695"
+
+[[sources]]
+kind = "cloud"
+service = "oci"
+reference = "Canonical-Ubuntu-24.04-aarch64"
+architecture = "arm64"

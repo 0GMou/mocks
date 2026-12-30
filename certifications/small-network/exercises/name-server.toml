@@ -18,6 +18,6 @@ id = "name"
 title = "The notice can be read by its name"
 points = 2
 checks = [
-  { kind = "command", machine = "client", run = "getent hosts {{var.host}}", output-contains = "{{machine.web.address}}" },
+  { kind = "command", machine = "client", run = "getent hosts {{var.host}}", output-contains = "{{machine.web.address}}", retry-seconds = 5 },
   { kind = "script", machine = "client", script = "scripts/read-notice.sh", as-learner = true, retry-seconds = 30 },
 ]

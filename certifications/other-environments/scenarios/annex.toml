@@ -1,0 +1,15 @@
+title = "The annex"
+introduction = "The network `annex`, with the range `10.40.0.0/16`, is already in the account, and it has a part, `cellar`."
+lab = "cloud"
+variables = ["annex"]
+
+[[prepare]]
+resource = "AWS::EC2::VPC"
+id = "annex"
+name = "annex"
+properties = { CidrBlock = "10.40.0.0/16" }
+
+[[prepare]]
+resource = "AWS::EC2::Subnet"
+name = "cellar"
+properties = { CidrBlock = "{{var.cellar-range}}", VpcId = "{{resource.annex}}" }

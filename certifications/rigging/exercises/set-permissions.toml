@@ -1,0 +1,58 @@
+block = "ropes"
+title = "Permisos de cuatro cifras"
+scenario = "ropes"
+order = 7
+minutes = 6
+statement = """
+Los permisos pueden tener cuatro cifras. La primera dice si un programa se ejecuta con los permisos de su dueño, o si lo que se crea en una carpeta es del grupo de la carpeta. `stat -c %a` las enseña.
+
+- `/usr/local/bin/medir` ya no tiene que ejecutarse con los permisos de su dueño: déjalo en `755`.
+- `/usr/local/bin/prensar` se queda como está, con su dueño y sus permisos.
+- Lo que se cree en la carpeta `/srv/gavieros` tiene que ser de su grupo: déjala en `2770`.
+"""
+hints = ["`chmod` admite las cuatro cifras. Para quitar la primera de un programa sirve `chmod u-s`."]
+
+[[prepare]]
+file = "files/measure.sh"
+to = "/usr/local/bin/medir"
+mode = "4755"
+
+[[prepare]]
+file = "files/measure.sh"
+to = "/usr/local/bin/prensar"
+mode = "4755"
+owner = "grumete"
+
+[[prepare]]
+file = "files/report.txt"
+to = "/srv/gavieros/parte.txt"
+mode = "0640"
+
+[[prepare]]
+run = "groupadd -f gavieros && chgrp gavieros /srv/gavieros && chmod 0770 /srv/gavieros"
+
+[[solve]]
+run = "chmod u-s /usr/local/bin/medir && chmod 2770 /srv/gavieros"
+
+[[objectives]]
+id = "before"
+title = "Permisos que tenía medir al empezar, con sus cuatro cifras"
+accepted = ["4755"]
+
+[[objectives]]
+id = "plain"
+title = "medir ya no se ejecuta con los permisos de su dueño"
+checks = [{ kind = "file", path = "/usr/local/bin/medir", mode = "0755" }]
+
+[[objectives]]
+id = "folder"
+title = "Lo que se crea en la carpeta es de su grupo"
+checks = [{ kind = "file", path = "/srv/gavieros", type = "directory", mode = "2770" }]
+
+[[objectives]]
+id = "same"
+title = "prensar y el parte de la carpeta siguen como estaban"
+checks = [
+  { kind = "file", path = "/usr/local/bin/prensar", owner = "grumete", mode = "4755" },
+  { kind = "file", path = "/srv/gavieros/parte.txt", owner = "root", mode = "0640" },
+]

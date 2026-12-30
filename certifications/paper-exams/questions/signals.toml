@@ -1,0 +1,42 @@
+# Practice asks 3 of the 5. No exam looks at that number.
+block = "harbour"
+title = "Flags"
+order = 1
+count = 3
+
+[[questions]]
+id = "diver"
+kind = "single"
+text = "Flag: which one says that there is a diver in the water?"
+answer = "alfa"
+options = [{ id = "alfa", text = "Alfa" }, { id = "bravo", text = "Bravo" }, { id = "oscar", text = "Oscar" }]
+
+[[questions]]
+id = "danger"
+kind = "single"
+text = "Flag: which one says that the cargo is dangerous?"
+penalty = 0.5
+answer = "bravo"
+options = [{ id = "alfa", text = "Alfa" }, { id = "bravo", text = "Bravo" }, { id = "oscar", text = "Oscar" }]
+
+[[questions]]
+id = "overboard"
+kind = "single"
+text = "Flag: which one says that somebody has fallen into the water?"
+answer = "oscar"
+options = [{ id = "alfa", text = "Alfa" }, { id = "bravo", text = "Bravo" }, { id = "oscar", text = "Oscar" }]
+
+[[questions]]
+id = "pilot"
+kind = "single"
+text = "Flag: which one asks for a pilot?"
+answer = "golf"
+options = [{ id = "golf", text = "Golf" }, { id = "bravo", text = "Bravo" }, { id = "oscar", text = "Oscar" }]
+
+[[questions]]
+id = "trial"
+kind = "single"
+text = "Flag: which of these two names is shorter?"
+scored = false
+answer = "alfa"
+options = [{ id = "alfa", text = "Alfa" }, { id = "bravo", text = "Bravo" }]

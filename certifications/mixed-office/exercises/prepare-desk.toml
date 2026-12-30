@@ -1,0 +1,41 @@
+block = "workgroup"
+title = "Preparar un puesto sin tocarlo"
+order = 3
+scenario = "workgroup"
+requires = ["share-parts"]
+minutes = 15
+statement = '''
+Escribe en `archive` el script `C:\Partes\puesto.ps1`. Cuando `desk` lo ejecute como administrador, tiene que:
+
+- crear el grupo local `Lectores`;
+- escribir `{{var.user}}` en `C:\Cartel.txt`.
+
+Se comprueba en un `desk` como lo encontraste, así que lo que hagas en él a mano no cuenta.
+'''
+hints = ['Para probarlo, ejecuta esto en `desk`: `powershell -ExecutionPolicy Bypass -File \\archive\Partes\puesto.ps1`.']
+solution = '''
+Dentro de `archive`:
+
+    Set-Content C:\Partes\puesto.ps1 'New-LocalGroup Lectores', 'Set-Content C:\Cartel.txt {{var.user}}'
+'''
+clean = ["desk"]
+
+[[solve]]
+machine = "archive"
+run = '''Set-Content C:\Partes\puesto.ps1 'New-LocalGroup Lectores', 'Set-Content C:\Cartel.txt {{var.user}}' '''
+
+# El usuario del alumno es quien puede leer lo que comparte `archive`.
+[[apply]]
+machine = "desk"
+as-learner = true
+run = 'powershell -NoProfile -ExecutionPolicy Bypass -File \\archive\Partes\puesto.ps1'
+
+[[objectives]]
+id = "group"
+title = "El grupo Lectores existe"
+checks = [{ kind = "group", machine = "desk", name = "Lectores" }]
+
+[[objectives]]
+id = "sign"
+title = "El cartel tiene el nombre"
+checks = [{ kind = "file", machine = "desk", path = 'C:\Cartel.txt', matches = "(?m)^{{var.user}}$" }]

@@ -1,0 +1,8 @@
+title = "The office"
+
+[[machines]]
+id = "office"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4

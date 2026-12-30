@@ -1,0 +1,11 @@
+title = "Volver a encender la lámpara"
+statement = "Alguien se llevó un disco de `lamp`, y todavía lo espera cada vez que arranca. Haz que arranque como siempre. La contraseña de `root` es `{{var.key}}`."
+hints = ["Lo que se monta al arrancar está en `/etc/fstab`."]
+solution = """
+1. Apaga y enciende `lamp`, y espera a que su consola pida la contraseña de `root`.
+2. Borra de `/etc/fstab` la línea de `/srv/oil`.
+3. Ejecuta `systemctl reboot`.
+"""
+
+[objectives.starts]
+title = "Arranca sin esperar un disco que no está"

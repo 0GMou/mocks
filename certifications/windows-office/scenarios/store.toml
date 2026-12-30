@@ -1,0 +1,3 @@
+title = "The storeroom"
+introduction = '`store` has a disk that nobody has used yet. `C:\Store\badge.txt` has your badge, and `C:\Store\prepared.txt` says when the machine was prepared.'
+lab = "store"

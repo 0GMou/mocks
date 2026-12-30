@@ -1,0 +1,25 @@
+block = "supplies"
+title = "Empieza: el sistema caduca mañana"
+scenario = "pantry"
+order = 5
+minutes = 5
+level = "easy"
+statement = """
+La licencia de este sistema es inventada, y dice que funciona un día. `/etc/zarpa` tiene la fecha en que se hizo el laboratorio.
+
+Escribe en `/etc/vence`, de la misma forma, la fecha en que caduca. La página del laboratorio tiene que decir la misma.
+
+Corrige, deja el laboratorio hecho y vuelve mañana: su página tiene que decir que ha caducado. La máquina sigue funcionando, porque a Debian no le importa.
+"""
+hints = ["`date -d '2030-01-31 + 1 day' +%F` dice qué día va después de esa fecha."]
+solution = """
+    date -d "$(cat /etc/zarpa) + 1 day" +%F | sudo tee /etc/vence
+"""
+
+[[solve]]
+run = 'date -d "$(cat /etc/zarpa) + 1 day" +%F > /etc/vence'
+
+[[objectives]]
+id = "date"
+title = "/etc/vence dice qué día caduca"
+checks = [{ kind = "command", run = '[ "$(cat /etc/vence)" = "$(date -d "$(cat /etc/zarpa) + 1 day" +%F)" ]' }]

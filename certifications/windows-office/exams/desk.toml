@@ -1,0 +1,16 @@
+title = "Mock exam of the server and the desk"
+order = 1
+duration-minutes = 40
+pass = { score = 70, official = false }
+internet = "lab-offline"
+pausable = true
+instructions = "Each task has its own machine as it was at the beginning. Nothing has to be deleted: `Remove-Item` is forbidden, also with its other names, such as `del` or `rm`."
+
+[[sections]]
+id = "tasks"
+title = "Tasks"
+exercises = ["create-user", "share-archive", "stop-printing"]
+shuffle = false
+
+[[tool-limits]]
+program = "Remove-Item"

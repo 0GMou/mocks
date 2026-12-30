@@ -1,0 +1,4 @@
+title = "Un router sin nadie más"
+introduction = "`gate` es un OpenWrt, y su consola no pide nada a quien se sienta delante."
+lab = "lone"
+variables = ["labels"]

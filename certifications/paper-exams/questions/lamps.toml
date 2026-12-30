@@ -1,0 +1,17 @@
+block = "harbour"
+title = "Lights"
+order = 3
+
+[[questions]]
+id = "sides"
+kind = "multiple"
+text = "Which lights does a boat have on its sides at night?"
+grading = "partial"
+answers = ["red", "green"]
+explanation = "Red on the left and green on the right, looking ahead."
+options = [
+  { id = "red", text = "A red one" },
+  { id = "green", text = "A green one" },
+  { id = "blue", text = "A blue one" },
+  { id = "violet", text = "A violet one" },
+]

@@ -1,0 +1,9 @@
+[radio-port]
+kind = "integer"
+minimum = 7000
+maximum = 7999
+
+[call]
+kind = "string"
+characters = "lowercase"
+length = 8

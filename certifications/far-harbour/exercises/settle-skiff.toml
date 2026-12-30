@@ -1,0 +1,43 @@
+block = "boats"
+title = "Settle in the skiff"
+scenario = "skiff"
+order = 2
+minutes = 5
+statement = """
+In `skiff`:
+
+- create the user `{{var.mate}}`, with the number {{var.mate-id}};
+- write its name in the file `/srv/log`, which has to be of that user;
+- leave something listening in the TCP port 7000.
+"""
+hints = [
+  "`adduser --help` and `nc --help` say what they can do here. There is no `useradd`.",
+  "`nc -lk -p PORT -e PROGRAM` goes on listening after each visit. With `&` at the end you can go on writing.",
+]
+solution = """
+    adduser -D -u {{var.mate-id}} {{var.mate}}
+    echo {{var.mate}} > /srv/log
+    chown {{var.mate}} /srv/log
+    nohup nc -lk -p 7000 -e cat > /dev/null 2>&1 &
+"""
+
+[[solve]]
+run = "adduser -D -u {{var.mate-id}} {{var.mate}} && echo {{var.mate}} > /srv/log && chown {{var.mate}} /srv/log"
+
+[[solve]]
+run = "nohup nc -lk -p 7000 -e cat > /dev/null 2>&1 &"
+
+[[objectives]]
+id = "mate"
+title = "The mate is aboard"
+checks = [{ kind = "user", name = "{{var.mate}}", uid = "{{var.mate-id}}" }]
+
+[[objectives]]
+id = "log"
+title = "The log is of the mate"
+checks = [{ kind = "file", path = "/srv/log", owner = "{{var.mate}}", matches = "^{{var.mate}}$" }]
+
+[[objectives]]
+id = "port"
+title = "Something listens"
+checks = [{ kind = "port", port = 7000 }]

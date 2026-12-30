@@ -1,0 +1,14 @@
+title = "Una lista que se queda"
+statement = """
+En `depot`, `/srv/tonight` es un enlace a un sitio que se vacía cada vez que arranca el contenedor.
+
+Haz que `/srv/tonight` sea un archivo que se quede, con el texto `Ready for {{var.ship}}`. Los contenedores se reinician antes de corregir.
+"""
+hints = ["`ls -l /srv/tonight` dice adónde lleva. Lo que escribas ahí va a parar al otro sitio."]
+solution = """
+    rm /srv/tonight
+    echo 'Ready for {{var.ship}}' > /srv/tonight
+"""
+
+[objectives.list]
+title = "La lista sigue ahí después de reiniciar"

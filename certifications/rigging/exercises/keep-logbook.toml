@@ -1,0 +1,35 @@
+block = "bells"
+title = "Apuntar en la bitácora"
+scenario = "bells"
+order = 5
+minutes = 6
+reboot = true
+statement = """
+Escribe el guion `/srv/anotar.sh`, que deje en `/srv/bitacora` la línea `Guardia {{var.shift}}`.
+
+Al comprobar, se borra esa bitácora, el guion se ejecuta como administrador y, después, la máquina se reinicia. Lo que se guarda en `/run` no sobrevive, tampoco si se llega a ello por un enlace.
+"""
+
+[[solve]]
+run = "echo 'echo \"Guardia {{var.shift}}\" > /srv/bitacora' > /srv/anotar.sh"
+
+[[apply]]
+run = "rm -f /srv/bitacora && touch /run/antes-de-anotar"
+
+[[apply]]
+run = "sh -e /srv/anotar.sh"
+
+[[objectives]]
+id = "written"
+title = "La bitácora sigue escrita después de reiniciar"
+points = 2
+checks = [{ kind = "file", path = "/srv/bitacora", matches = "^Guardia {{var.shift}}$" }]
+
+[[objectives]]
+id = "after"
+title = "El reinicio ha sido después de anotar"
+# A container keeps what is in `/run` after a restart. An exercise that looks at a service is not done in one.
+checks = [
+  { kind = "file", path = "/run/antes-de-anotar", exists = false },
+  { kind = "service", name = "dbus", running = true },
+]

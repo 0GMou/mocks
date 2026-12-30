@@ -1,7 +1,7 @@
 title = "Un turno en el taller"
 order = 2
-instructions = "Todo pasa en la misma máquina, sin internet, y se reinicia antes de corregir. Solo puedes volver una vez al principio. Si usas `perl`, el examen se queda en cero."
-duration-minutes = 45
+instructions = "Todo pasa en la misma máquina, sin internet, y se reinicia antes de corregir. Solo puedes volver una vez al principio. Si usas `perl`, el examen se queda en cero; si usas `nano`, solo se te avisa. Antes de empezar, practica [el aviso de hoy](exercises/link-notice.toml)."
+duration-minutes = 50
 pass = { score = 60, official = false }
 internet = "lab-offline"
 max-restores = 1
@@ -9,15 +9,31 @@ reboot = true
 shared-machines = true
 feedback = "full"
 
+[deliverable]
+title = "Parte del turno"
+instructions = "Escribe qué dejas hecho y qué queda por hacer, para quien llegue después. No hay prisa: [así se avisa en un barco](https://www.imo.org/en/OurWork/Safety/Pages/IntCodeSignals.aspx)."
+checklist = ["Dice qué está hecho.", "Dice qué queda por hacer.", "Lo entiende quien no ha estado."]
+
 [[tool-limits]]
 program = "perl"
+
+[[tool-limits]]
+program = "nano"
+on-breach = "warn"
 
 [[sections]]
 id = "shift"
 title = "El turno"
-exercises = ["link-notice", "enlist-worker", "listen-udp", "pack-manifest", "close-safe"]
+exercises = ["link-notice", "enlist-worker", "listen-udp", "pack-manifest", "close-safe", "publish-panel"]
 
 [[allowed-material]]
 id = "help"
 kind = "system"
 title = "La ayuda de la máquina"
+
+# The internet is only cut in the machine, so this one still opens in the browser.
+[[allowed-material]]
+id = "code"
+kind = "website"
+title = "Código internacional de señales"
+url = "https://www.imo.org/en/OurWork/Safety/Pages/IntCodeSignals.aspx"

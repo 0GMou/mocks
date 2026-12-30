@@ -1,0 +1,56 @@
+block = "files"
+title = "Share a folder for a group"
+order = 6
+scenario = "server"
+minutes = 10
+statement = '''
+Leave a folder for the group `Archivists`, with the tools that are asked for and in this order:
+
+1. Create the folder `C:\Catalog` with `New-Item`.
+2. Share it as `Catalog` with `New-SmbShare`, so that everyone can change what it has. Do not use `net`.
+3. With `icacls`, give the group `Archivists` the permission to modify the folder and everything that is made inside.
+'''
+hints = [
+  "`New-SmbShare` has a parameter `-ChangeAccess`.",
+  "In PowerShell, what has parentheses goes between quotes: `'Archivists:(OI)(CI)M'`.",
+]
+solution = '''
+    New-Item -ItemType Directory C:\Catalog
+    New-SmbShare -Name Catalog -Path C:\Catalog -ChangeAccess Everyone
+    icacls C:\Catalog /grant 'Archivists:(OI)(CI)M'
+'''
+
+[[solve]]
+run = '''
+New-Item -ItemType Directory C:\Catalog
+New-SmbShare -Name Catalog -Path C:\Catalog -ChangeAccess Everyone
+icacls C:\Catalog /grant 'Archivists:(OI)(CI)M'
+'''
+
+[[objectives]]
+id = "share"
+title = "Everyone can change what is shared"
+checks = [{ kind = "command", run = "(Get-SmbShareAccess Catalog | Where-Object AccountName -eq Everyone).AccessRight", output-equals = "Change" }]
+
+[[objectives]]
+id = "permission"
+title = "The group can modify the folder"
+checks = [{ use = "folder-right", with = { folder = 'C:\Catalog', account = "Archivists", right = "Modify" } }]
+
+[[objectives]]
+id = "order"
+title = "The folder and the share were made with PowerShell, in that order"
+
+[[objectives.checks]]
+kind = "procedure"
+in-order = true
+used = [
+  { program = "New-Item", arguments = "Catalog" },
+  { program = "New-SmbShare", arguments = "-Name Catalog" },
+]
+not-used = [{ program = "net" }]
+
+[[objectives]]
+id = "icacls"
+title = "The permission was given with icacls"
+checks = [{ kind = "procedure", used = [{ program = "icacls", arguments = "/grant.*Archivists" }] }]

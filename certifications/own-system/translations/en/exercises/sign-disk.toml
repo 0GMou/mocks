@@ -1,0 +1,3 @@
+title = "Sign the disk"
+statement = "Write in `/etc/firma` the version of Debian that your disk has, as `/etc/debian_version` says it."
+objectives.signature.title = "The signature says the version"

@@ -1,0 +1,21 @@
+title = "Deciding what breaks down"
+statement = """
+In this dock you decide what fails. Create in `/srv/averias` the files that you want, empty:
+
+| File | What has to happen afterwards |
+| --- | --- |
+| `grua` | «Raising the crane» does not start, and says `La grúa está rota` (the crane is broken) |
+| `niebla` | «Raising the crane» does not start, because it takes too long |
+| `cabo` | «Hanging the cargo» does not start if you have not raised the crane yourself, and says `El cabo se ha partido` (the rope has snapped) |
+
+Without any of them, both exercises work.
+
+Write `revisado` in `/etc/parte` and grade before you open another exercise: what is left halfway is undone. To repair something, delete its file and open again the exercise that failed.
+"""
+solution = """
+To make the crane fail:
+
+    sudo touch /srv/averias/grua
+    echo revisado | sudo tee /etc/parte
+"""
+objectives.report.title = "The report says that it has been looked at"

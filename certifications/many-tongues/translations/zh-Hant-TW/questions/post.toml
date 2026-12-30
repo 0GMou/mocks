@@ -1,0 +1,16 @@
+title = "今天的郵件"
+
+[questions.parcels]
+text = "包裹放在哪裡？"
+explanation = "比較重的放在下面。"
+options.below.text = "下面"
+options.sail.text = "船帆上"
+options.mast.text = "桅杆上"
+
+[questions.colour]
+text = "寄到 **Pedra** 的信要貼什麼顏色的郵票？"
+accepted = ["紅色", "紅"]
+
+[questions.price]
+text = "一張藍色郵票和一張紅色郵票一共要多少？"
+unit = "枚硬幣"

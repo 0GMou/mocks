@@ -1,0 +1,7 @@
+title = "Fails: the engine of Windows stops"
+statement = """
+If the lab gets to start, the application has given as good a preparation that failed, and it is its fault.
+
+The right thing is that it says that a step has failed in `steamer`, with the code 3 and the text `El motor se ha parado` (the engine has stopped), that it does not let you grade and that the machine is as it was.
+"""
+objectives.none.title = "Nothing: this exercise should not have started"

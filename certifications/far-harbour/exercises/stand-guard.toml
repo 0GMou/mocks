@@ -1,0 +1,19 @@
+block = "islands"
+title = "Stand guard"
+scenario = "gate"
+order = 6
+minutes = 3
+statement = "`/etc/watch` says how many people are on watch: it is the number that you gave. Write in `/home/guard/watch.txt` that number and nothing else."
+solution = "Run `cat /etc/watch > ~/watch.txt`."
+
+[[solve]]
+as-learner = true
+run = "cat /etc/watch > ~/watch.txt"
+
+[[objectives]]
+id = "watch"
+title = "The number is right, and the guard has written it"
+checks = [
+  { kind = "file", path = "/home/guard/watch.txt", owner = "guard" },
+  { kind = "script", script = "scripts/same-watch.sh", as-learner = true },
+]

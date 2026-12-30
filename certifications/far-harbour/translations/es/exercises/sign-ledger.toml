@@ -1,0 +1,10 @@
+title = "Firmar el libro"
+statement = "`/srv/orders.txt`, en `crane`, dice qué barco llega hoy. Como `{{var.foreman}}`, escribe en `/srv/ledger/today.txt` una línea con su nombre, un espacio y el sello `{{var.seal}}`. Las órdenes solo las pueden leer `daemon` y su grupo, y tienen que seguir así."
+hints = ["`sudo -u {{var.foreman}} sh -c '…'` ejecuta algo como otro usuario."]
+solution = "El barco es `{{var.ship}}`: `sudo -u {{var.foreman}} sh -c 'echo {{var.ship}} {{var.seal}} > /srv/ledger/today.txt'`."
+
+[objectives.line]
+title = "El libro tiene el barco y el sello"
+
+[objectives.owner]
+title = "Lo ha escrito el capataz"

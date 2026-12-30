@@ -1,0 +1,8 @@
+title = "Without a domain"
+introduction = '''
+`archive` keeps the reports. It has no desktop, and the only way into it is from `desk`, with the password that the application shows for `desk`:
+
+    Enter-PSSession archive -Credential archive\student
+
+There is no domain: the two machines recognize each other because their user and their password are the same.
+'''

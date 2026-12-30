@@ -1,0 +1,29 @@
+block = "pier"
+title = "Post the board"
+scenario = "pier"
+order = 7
+minutes = 5
+statement = """
+In `depot`, publish the folder `/srv/board` in the port 8000. Its page, `index.html`, has to say `Arrives {{var.ship}}`, and `crane` has to be able to read it.
+
+When you finish, open the board from here. If you save the lab, the page stays and what publishes it does not: start it again.
+"""
+hints = ["`berth get {{machine.depot.address}}:8000/`, in `crane`, reads the page."]
+solution = """
+    echo '<h1>Arrives {{var.ship}}</h1>' > /srv/board/index.html
+    berth serve 0.0.0.0:8000 /srv/board
+"""
+
+[[solve]]
+machine = "depot"
+run = "echo '<h1>Arrives {{var.ship}}</h1>' > /srv/board/index.html && berth serve 0.0.0.0:8000 /srv/board"
+
+[[objectives]]
+id = "page"
+title = "The page is written"
+checks = [{ kind = "file", machine = "depot", path = "/srv/board/index.html", contains = "Arrives {{var.ship}}" }]
+
+[[objectives]]
+id = "published"
+title = "The crane can read it"
+checks = [{ kind = "command", machine = "crane", run = "berth get {{machine.depot.address}}:8000/", output-contains = "Arrives {{var.ship}}" }]

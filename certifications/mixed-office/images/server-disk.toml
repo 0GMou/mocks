@@ -1,0 +1,26 @@
+title = "Windows Server 2025, ya instalado"
+os = "windows"
+architecture = "x86-64"
+initialization = "windows-unattend"
+
+[[sources]]
+id = "vhdx"
+kind = "learner"
+providers = ["hyper-v", "kvm"]
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+format = "vhdx"
+instructions = "Descarga la edición VHD de 64 bits en inglés. También sirve el disco `vhdx` de un Windows tuyo preparado con `sysprep /generalize /oobe`."
+
+[[sources]]
+id = "qcow2"
+kind = "learner"
+providers = ["proxmox"]
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+format = "qcow2"
+instructions = "Es el mismo disco, en el formato que admite Proxmox: `qemu-img convert -O qcow2 servidor.vhdx servidor.qcow2`."
+
+[license]
+name = "Windows Server 2025"
+url = "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+notice = "La evaluación funciona 180 días y hay que activarla por internet en los 10 primeros."
+online-activation = true

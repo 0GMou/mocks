@@ -6,7 +6,7 @@ minutes = 5
 level = "easy"
 reboot = true
 statement = """
-`wrt` se tiene que llamar `{{var.name}}`, también después de que se le vaya la luz. Hazlo con `uci`, sin editar `/etc/config/system` con `vi`.
+`wrt` se tiene que llamar `{{var.name}}`, también después de que se le vaya la luz. Se cambia con `uci`.
 
 `uci commit` escribe el archivo, pero tarda unos segundos en llegar al disco: acaba con `sync`.
 """
@@ -23,8 +23,3 @@ sync
 id = "name"
 title = "Se llama como se pide"
 checks = [{ kind = "command", machine = "wrt", run = "uci get system.@system[0].hostname", output-matches = "(?m)^{{var.name}}\\r?$" }]
-
-[[objectives]]
-id = "way"
-title = "Se ha hecho con uci"
-checks = [{ kind = "procedure", machine = "wrt", used = [{ program = "uci", arguments = "commit" }], not-used = [{ program = "vi" }] }]

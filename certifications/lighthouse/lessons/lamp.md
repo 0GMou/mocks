@@ -1,6 +1,6 @@
 # How a lamp speaks
 
-Each lamp has a **signature**: how long it takes to turn and how long it stays dark. Whoever sees it from the sea knows where they are.
+Each lamp has a **signature**: how long it takes to turn and how long it stays dark. Whoever sees it from the sea knows where they are. If you already know it, go to [who gives the orders](#who-gives-the-orders).
 
 ![The lamp of Cantil turning at night](assets/lamp.webm "assets/lamp.vtt")
 

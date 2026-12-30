@@ -1,0 +1,3 @@
+[building]
+kind = "choice"
+values = ["MUELLE", "TORRE", "LONJA"]

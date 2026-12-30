@@ -1,0 +1,28 @@
+title = "The first address"
+
+[[networks]]
+id = "lane"
+cidr = "10.45.0.0/24"
+
+# A computer admits it. The clouds, and the programs of containers, can keep it for themselves.
+[[machines]]
+id = "first"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "lane", address = "10.45.0.1" }]
+
+[[machines]]
+id = "next"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "lane", address = "10.45.0.20" }]
+
+[[prepare]]
+machine = "first"
+file = "files/berth.pl"
+to = "/usr/local/bin/berth"
+mode = "755"

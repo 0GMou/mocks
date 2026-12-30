@@ -1,0 +1,84 @@
+title = "The crossing of four roads"
+variables = ["roads"]
+
+[[networks]]
+id = "outside"
+cidr = "10.94.0.0/24"
+internet = true
+
+[[networks]]
+id = "north"
+cidr = "{{var.north}}"
+
+[[networks]]
+id = "south"
+cidr = "{{var.south}}"
+
+[[networks]]
+id = "east"
+cidr = "10.95.0.0/24"
+
+[[machines]]
+id = "router"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [
+  { network = "outside" },
+  { network = "north", address = "{{var.north-door}}" },
+  { network = "south", address = "{{var.south-door}}" },
+  { network = "east", address = "10.95.0.1" },
+]
+
+[[machines]]
+id = "north-inn"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "north", address = "{{var.north-inn}}" }]
+
+[[machines]]
+id = "south-inn"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "south", address = "{{var.south-inn}}" }]
+
+[[prepare]]
+machine = "router"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "router"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "north-inn"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "north-inn"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "south-inn"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "south-inn"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

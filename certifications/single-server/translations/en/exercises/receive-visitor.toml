@@ -1,0 +1,5 @@
+title = "Receive a visitor"
+statement = "Create the user `{{var.guest}}`, with a home folder and the number {{var.visit-number}}."
+hints = ["`useradd` has an option for the number and another one for the folder."]
+solution = "Run `sudo useradd -m -u {{var.visit-number}} {{var.guest}}`."
+objectives.visitor.title = "The user {{var.guest}} has number {{var.visit-number}} and its folder"

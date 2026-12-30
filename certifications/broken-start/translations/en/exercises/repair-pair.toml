@@ -1,0 +1,18 @@
+title = "Repair two machines at once"
+statement = """
+Someone took a disk out of `server` and another one out of `backup`, and neither of them ends its start.
+
+Make both start as always. Each one has its own password of `root`, and they are written in `desk`, in `/srv/claves.txt`.
+"""
+hints = [
+  "Enter `desk` first and read the note with `cat`.",
+  "What is mounted at startup is in `/etc/fstab`.",
+]
+solution = """
+1. In `desk`, run `cat /srv/claves.txt`.
+2. Turn `server` off and on, open its console and wait until it asks for the password of `root`.
+3. Delete the line of `/srv/archive` from `/etc/fstab` and run `systemctl reboot`.
+4. Do the same in `backup`, with its password.
+"""
+objectives.server.title = "server starts and does not wait for a disk that does not exist"
+objectives.backup.title = "backup starts and does not wait for a disk that does not exist"

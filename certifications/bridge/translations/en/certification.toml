@@ -1,0 +1,10 @@
+title = "The bridge of Arcilla"
+description = "An office that is at once in a machine and in the account of the learner in the cloud."
+
+[blocks.office]
+title = "The office"
+description = "A machine that is kept prepared and knows what there is in the account."
+
+[blocks.store]
+title = "The store"
+description = "A machine that is restarted before checking, and that is prepared again each time that it goes back."

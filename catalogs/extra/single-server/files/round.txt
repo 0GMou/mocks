@@ -1,0 +1,2 @@
+echo GRADOS | sudo tee /srv/frio
+echo CLAVE | sudo tee /srv/candado

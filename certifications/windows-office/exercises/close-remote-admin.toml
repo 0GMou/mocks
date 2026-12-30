@@ -1,0 +1,43 @@
+block = "services"
+title = "Nobody from outside"
+order = 2
+scenario = "server"
+minutes = 5
+statement = '''
+This server is only managed from its own desktop. Stop the services `WinRM` and `RemoteRegistry`, and disable them so that nothing starts them.
+'''
+solution = '''
+    Set-Service WinRM -StartupType Disabled
+    Set-Service RemoteRegistry -StartupType Disabled
+    Stop-Service WinRM, RemoteRegistry
+'''
+
+[[solve]]
+run = '''
+Set-Service WinRM -StartupType Disabled
+Set-Service RemoteRegistry -StartupType Disabled
+Stop-Service WinRM, RemoteRegistry
+'''
+
+[[objectives]]
+id = "stopped"
+title = "Both are stopped"
+checks = [
+  { kind = "service", name = "WinRM", running = false, enabled = false },
+  { kind = "service", name = "RemoteRegistry", running = false, enabled = false },
+]
+
+[[objectives]]
+id = "one"
+title = "Windows says that WinRM is disabled"
+checks = [{ kind = "command", run = "(Get-Service WinRM).StartType", output-matches = "^Disabled$" }]
+
+[[objectives]]
+id = "list"
+title = "Windows says it of both in a list"
+
+[[objectives.checks]]
+kind = "command"
+run = 'Get-Service RemoteRegistry, WinRM | ForEach-Object { "$($_.Name) $($_.StartType)" }'
+output-matches = "(?m)^RemoteRegistry Disabled$"
+output-contains = "WinRM Disabled"

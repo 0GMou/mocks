@@ -1,0 +1,3 @@
+title = "Use an installer without answers"
+statement = "This exercise cannot be started, and it is here to see how the application says it: its system is only in an installer, and nobody has written how to install it. If it started, it would be enough to write `hola` in `/etc/motd`."
+objectives.greeting.title = "It greets"

@@ -1,0 +1,20 @@
+title = "El relevo"
+instructions = "Dos partes que se sortean. En la primera, las preguntas y la tarea van mezcladas."
+duration-minutes = 30
+pass = { score = 60, official = false }
+feedback = "full"
+
+[[sections]]
+id = "arrive"
+title = "Llegada"
+questions = ["accounts"]
+quotas = { accounts = 3 }
+exercises = ["create-user", "create-guest", "allow-by-group"]
+draw = { accounts = 1 }
+
+# `create-numbered-user` does the same as `create-user`, of the other part, so they never come out together.
+[[sections]]
+id = "leave"
+title = "Salida"
+exercises = ["create-numbered-user", "forbid", "share-folder", "close-folder"]
+draw = { accounts = 1, files = 1 }

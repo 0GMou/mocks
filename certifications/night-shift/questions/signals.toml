@@ -1,0 +1,42 @@
+block = "files"
+title = "Permisos de los archivos"
+covers = ["owners"]
+
+[[questions]]
+id = "digits"
+kind = "text"
+text = "¿Con qué tres cifras puede el dueño leer y escribir un archivo, y nadie más nada?"
+accepted = ["600"]
+explanation = "Leer vale 4 y escribir vale 2. La primera cifra es la del dueño, y las otras son las de su grupo y las de los demás."
+
+[[questions]]
+id = "enter"
+kind = "single"
+text = "¿Qué permiso hace falta para entrar en una carpeta?"
+answer = "run"
+explanation = "En una carpeta, el permiso de ejecutar es el de entrar. El de leer solo deja ver los nombres de lo que tiene."
+
+[[questions.options]]
+id = "read"
+text = "Leer"
+
+[[questions.options]]
+id = "write"
+text = "Escribir"
+
+[[questions.options]]
+id = "run"
+text = "Ejecutar"
+
+[[questions]]
+id = "owner"
+kind = "text"
+text = "¿Qué programa cambia el dueño de un archivo?"
+accepted = ["chown"]
+
+[[questions]]
+id = "count"
+kind = "number"
+text = "Un archivo tiene los permisos `640`. ¿Cuántas personas pueden leerlo, sin contar a `root`, si su dueño no está en su grupo y el grupo tiene 3 personas?"
+value = 4
+explanation = "El dueño y las tres personas del grupo. Los demás no pueden, porque la última cifra es 0."

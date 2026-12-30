@@ -1,0 +1,8 @@
+title = "Un disco o un instalador, lo que haya"
+
+[[machines]]
+id = "keeper"
+image = "own-hat"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 1536, ideal = 2048 }
+disk-gib = 16

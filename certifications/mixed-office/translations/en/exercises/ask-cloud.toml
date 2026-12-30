@@ -1,0 +1,9 @@
+title = "A Windows that is only in the cloud"
+statement = '''
+This exercise cannot be done yet: the application does not prepare machines with Windows in AWS. It has to say so here, without asking you to connect an account and without making anything in it.
+
+The day that it can be done, you will only have to create the folder `C:\Lejos`.
+'''
+
+[objectives]
+folder.title = "The folder exists"

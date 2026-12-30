@@ -1,0 +1,10 @@
+parameters = ["machine", "path"]
+
+# The application can give it more, or take some back, after the learner has looked.
+[[checks]]
+kind = "command"
+machine = "{{param.machine}}"
+run = """
+told=$(cat {{param.path}}) && real=$(/usr/local/bin/bodega) || exit 1
+[ "$told" -ge $((real * 8 / 10)) ] && [ "$told" -le $((real * 12 / 10)) ]
+"""

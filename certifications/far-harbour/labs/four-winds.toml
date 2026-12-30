@@ -1,0 +1,30 @@
+title = "Four winds"
+
+[[networks]]
+id = "north"
+cidr = "10.71.0.0/24"
+
+[[networks]]
+id = "east"
+cidr = "10.72.0.0/24"
+
+[[networks]]
+id = "south"
+cidr = "10.73.0.0/24"
+
+[[networks]]
+id = "west"
+cidr = "10.74.0.0/24"
+
+[[machines]]
+id = "rose"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [
+  { network = "north", address = "10.71.0.10" },
+  { network = "east", address = "10.72.0.10" },
+  { network = "south", address = "10.73.0.10" },
+  { network = "west", address = "10.74.0.10" },
+]

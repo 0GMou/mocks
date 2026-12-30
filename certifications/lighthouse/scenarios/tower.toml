@@ -14,3 +14,10 @@ to = "/etc/systemd/system/setup.service"
 [[prepare]]
 machine = "control"
 run = "systemctl enable --now setup.service"
+
+# It has a translation, but a machine always receives the original.
+[[prepare]]
+machine = "control"
+file = "files/signatures.txt"
+to = "/srv/setup/signatures.txt"
+x-why = "So that the machines can also ask for it"

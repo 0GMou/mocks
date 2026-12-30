@@ -1,0 +1,6 @@
+title = "The valley"
+introduction = """
+`west` is `10.97.1.1` in its own bank, and `east` is `10.97.2.1` in the other one. A cable, `bridge`, joins the first card of each one, and nobody has given addresses to it.
+"""
+lab = "valley"
+variables = ["bridge"]

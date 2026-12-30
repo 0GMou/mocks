@@ -1,0 +1,22 @@
+title = "A Windows and a Debian"
+
+[[networks]]
+id = "back-office"
+cidr = "10.106.0.0/24"
+
+[[machines]]
+id = "front-office-01"
+image = "windows-server"
+cpus = { minimum = 2, ideal = 4 }
+memory-mib = { minimum = 2048, ideal = 4096 }
+disk-gib = 64
+interfaces = [{ network = "back-office", address = "10.106.0.10" }]
+pages = [{ id = "site", title = "The page of IIS", port = 80 }]
+
+[[machines]]
+id = "cart"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "back-office" }]

@@ -1,0 +1,12 @@
+standard = "1.0"
+id = "reading-room"
+version = "1.0.0"
+language = "en"
+title = "The other reading room"
+description = "It has the same id as a certification of the main catalog, and it is another one."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "shelf"
+title = "The shelf"

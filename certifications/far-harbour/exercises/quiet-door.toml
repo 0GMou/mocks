@@ -1,0 +1,20 @@
+block = "pier"
+title = "A door only for the hold"
+scenario = "pier"
+order = 6
+minutes = 5
+statement = "`depot` is in two networks. Leave something listening in its TCP port 7200 that `vault` reaches from the hold and `crane` does not reach from the quay."
+hints = ["`hostname -I` says the two addresses of `depot`. The one of the quay is `{{machine.depot.address}}`."]
+solution = "In `depot`, run `berth listen ADDRESS:7200` with the address of `depot` that is inside `{{var.hold}}`."
+
+[[solve]]
+machine = "depot"
+run = "for one in $(hostname -I); do [ \"$one\" = {{machine.depot.address}} ] || berth listen \"$one:7200\"; done"
+
+[[objectives]]
+id = "door"
+title = "It is only open for the hold"
+checks = [
+  { kind = "port", machine = "depot", port = 7200, from = "vault" },
+  { kind = "port", machine = "depot", port = 7200, open = false, from = "crane" },
+]

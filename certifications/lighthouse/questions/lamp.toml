@@ -6,6 +6,7 @@ covers = ["signature"]
 [[questions]]
 id = "turns"
 kind = "number"
+x-seen = [1, 2]
 text = "How many times does the lamp of Cantil turn in a minute?"
 value = 15
 unit = "turns"
@@ -42,5 +43,5 @@ answer = "script"
 options = [
   { id = "script", text = "Write what it needs in `control` and let it apply it", explanation = "It gives the same result as many times as it is made." },
   { id = "notes", text = "Follow by hand a list of steps", explanation = "It works, but it depends on whoever follows it.", credit = 0.5 },
-  { id = "memory", text = "Remember how it was", explanation = "Nobody remembers it the second winter." },
+  { id = "memory", text = "Remember how it was", explanation = "Nobody remembers it the second winter.", x-seen = { by = ["first", "second"], times = 2 } },
 ]

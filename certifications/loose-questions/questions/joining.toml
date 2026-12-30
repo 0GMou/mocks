@@ -1,0 +1,47 @@
+block = "kinds"
+title = "Unir"
+covers = ["answer"]
+variables = ["masts"]
+
+[[questions]]
+id = "plain"
+kind = "match"
+text = "Une cada parte del barco con su sitio, mirando hacia delante."
+pairs = [
+  { id = "port", left = "Babor", right = "A la izquierda" },
+  { id = "starboard", left = "Estribor", right = "A la derecha" },
+  { id = "bow", left = "Proa", right = "Delante" },
+]
+
+[[questions]]
+id = "capitals"
+kind = "match"
+text = "Une lo que hace `ls` con la opción que lo pide. Cuentan las mayúsculas."
+decoys = ["`-s`"]
+pairs = [
+  { id = "reverse", left = "Dar la lista **al revés**", right = "`-r`" },
+  { id = "inside", left = "Entrar en **las carpetas**", right = "`-R`" },
+  { id = "size", left = "Ordenar por tamaño, con `ls`", right = "`-S`" },
+]
+
+[[questions]]
+id = "masts"
+kind = "match"
+text = "En el palo de proa ondea **{{var.first}}**, en el del medio, **{{var.second}}**, y en el de popa, **{{var.third}}**. Une cada palo con su bandera."
+pairs = [
+  { id = "bow", left = "Proa", right = "{{var.first}}" },
+  { id = "middle", left = "Medio", right = "{{var.second}}" },
+  { id = "stern", left = "Popa", right = "{{var.third}}" },
+]
+
+[[questions]]
+id = "anchors"
+kind = "match"
+text = "Cada barco lleva **dos** anclas. ¿Cuántas hay?"
+grading = "partial"
+decoys = ["{{var.boats}} anclas"]
+explanation = "En {{var.boats}} barcos hay {{var.anchors}} anclas."
+pairs = [
+  { id = "one", left = "En 1 barco", right = "2 anclas" },
+  { id = "many", left = "En {{var.boats}} barcos", right = "{{var.anchors}} anclas" },
+]

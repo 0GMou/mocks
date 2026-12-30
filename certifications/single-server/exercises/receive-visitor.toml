@@ -1,0 +1,20 @@
+block = "accounts"
+title = "Recibir a una visita"
+order = 5
+scenario = "visitors"
+minutes = 4
+gives = ["visitor"]
+statement = "Crea el usuario `{{var.guest}}`, con carpeta personal y el número {{var.visit-number}}."
+hints = ["`useradd` tiene una opción para el número y otra para la carpeta."]
+solution = "Ejecuta `sudo useradd -m -u {{var.visit-number}} {{var.guest}}`."
+
+[[solve]]
+run = "useradd -m -u {{var.visit-number}} {{var.guest}}"
+
+[[objectives]]
+id = "visitor"
+title = "El usuario {{var.guest}} tiene el número {{var.visit-number}} y su carpeta"
+checks = [
+  { kind = "user", name = "{{var.guest}}", uid = "{{var.visit-number}}" },
+  { kind = "file", path = "/home/{{var.guest}}", type = "directory", owner = "{{var.guest}}" },
+]

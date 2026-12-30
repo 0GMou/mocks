@@ -1,0 +1,42 @@
+block = "routers"
+title = "Quitar una nota del router"
+scenario = "lone"
+order = 4
+minutes = 5
+level = "easy"
+reboot = true
+statement = """
+Las obras han terminado, y `gate` todavía las anuncia. En su configuración `system`:
+
+- quita la opción `notes`;
+- escribe `{{var.name}}` en la opción `description`.
+
+Se hace con `uci`. Lo que no guardas en el disco (`uci commit` y `sync`) se pierde al apagarlo.
+"""
+hints = ["`uci show system` enseña lo que hay, y `uci delete` quita una opción."]
+
+[[prepare]]
+run = """
+uci set system.@system[0].notes='Obras en el muelle'
+uci commit system
+sync
+"""
+
+[[solve]]
+run = """
+uci delete system.@system[0].notes
+uci set system.@system[0].description={{var.name}}
+uci commit system
+sync
+"""
+
+# Asking for what is not there is a wrong command.
+[[objectives]]
+id = "note"
+title = "La nota ya no está"
+checks = [{ kind = "command", run = "uci get system.@system[0].notes", exit-code = 1 }]
+
+[[objectives]]
+id = "description"
+title = "La descripción es la que se pide"
+checks = [{ kind = "command", run = "uci get system.@system[0].description", output-equals = "{{var.name}}" }]

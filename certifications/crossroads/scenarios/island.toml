@@ -1,0 +1,14 @@
+title = "The island"
+introduction = """
+`port` is in the network `bay`. `island` is in no network, so nothing reaches it, and it reaches nothing.
+"""
+lab = "island"
+variables = ["codes"]
+
+[[prepare]]
+machine = "port"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"
+
+[[prepare]]
+machine = "port"
+run = "serve 8000 /srv/board"

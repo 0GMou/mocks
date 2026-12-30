@@ -4,8 +4,22 @@ scenario = "gate"
 order = 1
 minutes = 5
 statement = """
+Los carteles de la puerta los firma quien iza [las banderas](lessons/flags.md), con la suya:
+
+![Bandera roja y amarilla, la del turno de hoy](assets/oscar.jpeg)
+
 - El cartel está en `/etc/cartel`. Escribe aquí lo que dice.
 - Haz `/home/guardia/ronda.txt`, que solo tú puedas leer, con las personas que hay hoy en el turno, que lo dice `/etc/turno`. Escribe aquí con qué orden se le quita a un archivo el permiso de los demás.
+"""
+hints = ["El cartel es solo texto: `cat /etc/cartel`. Lo que hay que saber de señales está en [lo que avisa](lessons/flags.md#lo-que-avisa)."]
+solution = """
+`cat /etc/cartel` lo enseña. Lo demás, con `cat /etc/turno > ~/ronda.txt` y `chmod 600 ~/ronda.txt`.
+
+Antes de salir a hacer la ronda, mira si está izada Bravo, que avisa de una carga peligrosa:
+
+![Bandera roja](assets/bravo.jpg)
+
+Está explicado en [las banderas](lessons/flags.md).
 """
 
 [[solve]]

@@ -17,7 +17,7 @@ El script solo necesita dos líneas:
 
 [objectives.team]
 title = "Existe el grupo {{var.team}}"
-advice = "Vuelve a [quién da las órdenes](lessons/lamp.md): cuenta lo que hace el script, y no lo que haces en `beacon`."
+advice = "Vuelve a [quién da las órdenes](lessons/lamp.md#quién-da-las-órdenes): cuenta lo que hace el script, y no lo que haces en `beacon`."
 
 [objectives.signature]
 title = "La firma está escrita"

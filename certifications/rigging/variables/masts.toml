@@ -1,0 +1,8 @@
+[signal]
+kind = "string"
+characters = "alphanumeric"
+length = 12
+
+[host]
+kind = "choice"
+values = ["proa.cierzo.example", "trinquete.cierzo.example"]

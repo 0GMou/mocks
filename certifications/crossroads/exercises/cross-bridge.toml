@@ -1,0 +1,41 @@
+block = "cables"
+title = "Cross the bridge"
+scenario = "valley"
+order = 1
+minutes = 10
+statement = """
+The first card of each machine is that of the bridge, and it has no address. The second one is that of its bank, and it is already right.
+
+- Turn on the card of the bridge in both, with `10.97.0.1/30` in `west` and `10.97.0.2/30` in `east`.
+- Add the routes that are missing, so that `10.97.1.1` and `10.97.2.1` reach each other across the bridge.
+
+`ping -I 10.97.1.1 10.97.2.1` tries it from `west`, going out with the address of its bank.
+"""
+hints = ["`ip -br address` shows which card has no address.", "In `west`: `sudo ip route add 10.97.2.0/24 via 10.97.0.2`."]
+
+[[solve]]
+machine = "west"
+run = "card=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2; exit }'); ip link set $card up; ip address add 10.97.0.1/30 dev $card; ip route add 10.97.2.0/24 via 10.97.0.2"
+
+[[solve]]
+machine = "east"
+run = "card=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2; exit }'); ip link set $card up; ip address add 10.97.0.2/30 dev $card; ip route add 10.97.1.0/24 via 10.97.0.1"
+
+[[objectives]]
+id = "cards"
+title = "Each card has only its own address"
+checks = [
+  { kind = "command", machine = "west", run = "ip -o -4 address show scope global | awk '{ print $4 }' | sort", output-equals = "10.97.0.1/30\n10.97.1.1/24" },
+  { kind = "command", machine = "east", run = "ip -o -4 address show scope global | awk '{ print $4 }' | sort", output-equals = "10.97.0.2/30\n10.97.2.1/24" },
+  { kind = "command", machine = "west", run = "cat \"/sys/class/net/$(ip -o -4 address show | awk '$4 == \"10.97.0.1/30\" { print $2 }')/address\"", output-equals = "{{machine.west.mac}}" },
+]
+advice = "The first card in the order of `ip link` is that of the bridge."
+
+[[objectives]]
+id = "banks"
+title = "Each bank reaches the other one"
+points = 2
+checks = [
+  { kind = "command", machine = "west", run = "ping -c 1 -W 2 -I 10.97.1.1 10.97.2.1", retry-seconds = 5 },
+  { kind = "command", machine = "east", run = "ping -c 1 -W 2 -I 10.97.2.1 10.97.1.1", retry-seconds = 5 },
+]

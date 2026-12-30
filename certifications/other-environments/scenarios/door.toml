@@ -1,0 +1,11 @@
+title = "The front door"
+introduction = "The network `front`, with the range `10.53.0.0/16`, is already in the account. It has a security group, `door`, which says who comes in."
+lab = "door"
+
+# Its name is a property, so it has no tag.
+[[prepare]]
+resource = "AWS::EC2::SecurityGroup"
+name = "door"
+properties = { GroupName = "door", GroupDescription = "Who comes in by the front door", VpcId = "{{resource.front}}", SecurityGroupIngress = [
+  { IpProtocol = "tcp", FromPort = 8443, ToPort = 8443, CidrIp = "10.0.0.0/8" },
+] }

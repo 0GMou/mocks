@@ -1,0 +1,6 @@
+title = "Dar un nombre al almacén"
+statement = "Nadie en `crane` sabe quién es `depot`. Haz que su nombre lleve a su dirección, `{{machine.depot.address}}`."
+solution = "Ejecuta `echo '{{machine.depot.address}} depot' >> /etc/hosts`."
+
+[objectives.name]
+title = "El nombre lleva al almacén"

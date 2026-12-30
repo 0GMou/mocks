@@ -1,0 +1,17 @@
+title = "El pañol"
+variables = ["board"]
+
+[[networks]]
+id = "loft"
+cidr = "10.91.0.0/24"
+
+# The disk that it asks for is smaller than the one of the image, so it has that of the image.
+[[machines]]
+id = "bench"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 1
+learner-user = "grumete"
+interfaces = [{ network = "loft", address = "10.91.0.10" }]
+pages = [{ id = "board", title = "La pizarra de {{var.room}}, en el {{var.board-port}}", port = "{{var.board-port}}", path = "/{{var.room}}/" }]

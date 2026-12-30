@@ -1,0 +1,17 @@
+title = "Colgar el tablón"
+statement = """
+En `depot`, publica la carpeta `/srv/board` en el puerto 8000. Su página, `index.html`, tiene que decir `Arrives {{var.ship}}`, y `crane` tiene que poder leerla.
+
+Cuando acabes, abre el tablón desde aquí. Si guardas el laboratorio, la página se queda y lo que la publica no: vuelve a ponerlo en marcha.
+"""
+hints = ["`berth get {{machine.depot.address}}:8000/`, en `crane`, lee la página."]
+solution = """
+    echo '<h1>Arrives {{var.ship}}</h1>' > /srv/board/index.html
+    berth serve 0.0.0.0:8000 /srv/board
+"""
+
+[objectives.page]
+title = "La página está escrita"
+
+[objectives.published]
+title = "La grúa puede leerla"

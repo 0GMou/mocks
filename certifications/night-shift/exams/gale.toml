@@ -1,0 +1,12 @@
+title = "Temporal en la guardia"
+instructions = "Dos tareas, siempre una corta y una larga."
+duration-minutes = 30
+pass = { score = 60, official = false }
+feedback = "full"
+
+# Two of 2 minutes and two of 15: the draw that is most like the others has one of each.
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["raise-flag", "name-report", "count-storms", "find-writer"]
+draw = { files = 2 }

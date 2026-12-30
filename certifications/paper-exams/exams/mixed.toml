@@ -1,0 +1,13 @@
+title = "Two flags at most"
+order = 7
+instructions = "Always five questions, and never more than two about flags."
+duration-minutes = 10
+pass = { score = 50, official = false }
+feedback = "full"
+
+[[sections]]
+id = "both"
+title = "Flags and cargo"
+questions = ["signals", "cargo"]
+quotas = { signals = 2, cargo = 4 }
+count = 5

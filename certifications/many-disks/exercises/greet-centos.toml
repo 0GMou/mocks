@@ -1,0 +1,18 @@
+block = "systems"
+title = "Saludar desde el CentOS del tar.gz"
+scenario = "centos"
+order = 13
+minutes = 3
+level = "easy"
+statement = "Quien entre tiene que leer `Hola desde CentOS`: escríbelo en `/etc/motd`. Este sistema ya no recibe arreglos y su disco solo funciona aquí con Proxmox VE."
+
+[[solve]]
+run = "echo 'Hola desde CentOS' > /etc/motd"
+
+[[objectives]]
+id = "greeting"
+title = "Saluda"
+checks = [
+  { kind = "file", path = "/etc/motd", contains = "Hola desde CentOS" },
+  { kind = "command", run = ". /etc/os-release && echo $ID $VERSION_ID", output-equals = "centos 7" },
+]

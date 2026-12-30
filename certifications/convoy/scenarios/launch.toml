@@ -1,0 +1,10 @@
+title = "The launch and its radio"
+introduction = """
+You are `harbour-master-night` in `cabin`, which is at `{{machine.cabin.address}}`. You cannot administer it.
+
+There is another machine, `radio`, and nobody can enter it. Even so, it is used to check what you do.
+
+`/etc/motto` has the motto that you gave, exactly as you wrote it, and `/etc/prepared` says when the machines were prepared.
+"""
+lab = "launch"
+variables = ["radio"]

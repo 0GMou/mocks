@@ -1,0 +1,13 @@
+title = "A night at the inn"
+order = 1
+instructions = "The three exercises happen in the same two machines. Their pages open as always, with their buttons, and they stop when you hand it in: leave one open, and reload it afterwards."
+duration-minutes = 20
+pass = { score = 70, official = false }
+internet = "lab-offline"
+shared-machines = true
+feedback = "full"
+
+[[sections]]
+id = "night"
+title = "The pages"
+exercises = ["open-pages", "count-visits", "quiet-kitchen"]

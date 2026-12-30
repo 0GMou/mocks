@@ -1,0 +1,5 @@
+title = "Leave a notice for whoever enters"
+statement = "Write `{{var.key}}` in `/etc/motd` of `server`, which is what whoever enters reads. You can keep what it already says."
+hints = ["`tee -a` adds a line at the end of a file."]
+solution = "Run `echo {{var.key}} | sudo tee -a /etc/motd`. If you are already `root`, leave out `sudo`."
+objectives.notice.title = "The notice is in /etc/motd"

@@ -1,0 +1,8 @@
+title = "The other processor"
+
+[[machines]]
+id = "lefty"
+image = "crossed"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 4

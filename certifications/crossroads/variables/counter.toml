@@ -1,0 +1,12 @@
+[counter-code]
+kind = "string"
+length = 8
+
+# The cookies of another lab, which the browser may still have, have another name.
+[visits-tag]
+kind = "string"
+length = 5
+
+[visits-cookie]
+kind = "text"
+value = "visits-{{var.visits-tag}}"

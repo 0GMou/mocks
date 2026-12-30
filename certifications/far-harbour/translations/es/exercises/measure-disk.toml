@@ -1,0 +1,7 @@
+title = "Medir el disco"
+statement = "Escribe en `/srv/disk` cuántos GiB tiene el disco del sistema, sin decimales. El laboratorio pide 4, pero una nube puede dar más."
+hints = ["`lsblk` dice el tamaño de cada disco."]
+solution = "Ejecuta `lsblk`, mira el disco que tiene `/` dentro y escribe su tamaño con `echo SIZE | sudo tee /srv/disk`."
+
+[objectives.disk]
+title = "El tamaño es el del disco"

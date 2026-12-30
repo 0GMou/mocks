@@ -1,0 +1,3 @@
+title = "The dry dock"
+introduction = "`hull` is a computer without any system, waiting for its turn. The plate of its card is `{{machine.hull.mac}}`, and it will have the address `{{machine.hull.address}}`. Your place is `yard`."
+lab = "dry-dock"

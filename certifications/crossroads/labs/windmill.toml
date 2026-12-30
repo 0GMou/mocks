@@ -1,0 +1,9 @@
+title = "A windmill"
+
+[[machines]]
+id = "windmill"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+nested-virtualization = true

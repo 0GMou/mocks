@@ -1,0 +1,10 @@
+[hold]
+kind = "network"
+pool = "10.62.0.0/16"
+prefix = 24
+
+[vault-address]
+kind = "address"
+network = "hold"
+minimum = 30
+maximum = 60

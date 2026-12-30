@@ -1,0 +1,16 @@
+block = "pier"
+title = "Give a name to the depot"
+scenario = "pier"
+order = 4
+minutes = 3
+statement = "Nobody in `crane` knows who `depot` is. Make its name lead to its address, `{{machine.depot.address}}`."
+solution = "Run `echo '{{machine.depot.address}} depot' >> /etc/hosts`."
+
+[[solve]]
+machine = "crane"
+run = "echo '{{machine.depot.address}} depot' >> /etc/hosts"
+
+[[objectives]]
+id = "name"
+title = "The name leads to the depot"
+checks = [{ kind = "command", machine = "crane", run = "getent hosts depot", output-matches = '^{{machine.depot.address}}\s', retry-seconds = 5 }]

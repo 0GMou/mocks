@@ -1,0 +1,41 @@
+block = "voyage"
+title = "Change the course"
+scenario = "voyage"
+order = 1
+minutes = 5
+statement = """
+`lead` gives its file `/srv/course/course.txt` to the ships that ask. In `escort`, the service `follow` asks for it and leaves it in `/run/follow/course`.
+
+- In `lead`, the second line has to say `heading {{var.heading}}`. The first one does not change.
+- See in `escort` that the new course has arrived.
+- `/etc/follow.conf`, in `escort`, says whom it asks. Write here that address, without the port.
+"""
+hints = ["`nano /srv/course/course.txt` opens the file in `lead`. You do not need `sudo`, because it is yours."]
+solution = """
+In `lead`:
+
+    sed -i '2s/.*/heading {{var.heading}}/' /srv/course/course.txt
+
+After a few seconds, in `escort`:
+
+    cat /run/follow/course /etc/follow.conf
+"""
+
+[[solve]]
+machine = "lead"
+as-learner = true
+run = "sed -i '2s/.*/heading {{var.heading}}/' /srv/course/course.txt"
+
+[[objectives]]
+id = "arrives"
+title = "escort has the new course"
+points = 2
+checks = [
+  { kind = "service", machine = "escort", name = "follow", running = true, enabled = true },
+  { kind = "command", machine = "escort", run = "cat /run/follow/course", output-equals = "convoy {{var.convoy-code}}\nheading {{var.heading}}", retry-seconds = 30 },
+]
+
+[[objectives]]
+id = "address"
+title = "Address that escort asks"
+accepted = ["{{machine.lead.address}}"]

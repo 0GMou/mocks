@@ -1,0 +1,37 @@
+title = "Los palos"
+variables = ["wire"]
+
+[[networks]]
+id = "masts"
+cidr = "10.92.0.0/24"
+
+[[machines]]
+id = "deck"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+learner-user = "grumete"
+interfaces = [{ network = "masts", address = "10.92.0.10" }]
+
+[[machines]]
+id = "fore"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+learner-user = "grumete"
+interfaces = [{ network = "masts" }]
+
+[[prepare]]
+machine = "deck"
+file = "files/crier.pl"
+to = "/usr/local/bin/pregon"
+mode = "0755"
+
+[[prepare]]
+machine = "fore"
+file = "files/look.sh"
+to = "/usr/local/bin/mirar"
+mode = "0755"
+substitute = true

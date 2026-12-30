@@ -1,0 +1,45 @@
+block = "security"
+title = "Entra en el router por SSH"
+order = 1
+scenario = "offices"
+minutes = 8
+statement = """
+Prepara `r1` para que se entre en él por SSH:
+
+- el dominio es `faro.example`, y las claves RSA, de 3072 bits;
+- entra el usuario `faro`, con la contraseña `{{var.password}}`;
+- las líneas `vty` de la 0 a la 4 preguntan a los usuarios del propio router y solo admiten SSH.
+
+Las claves no se escriben en la configuración. Si vuelves a un punto anterior, el usuario estará ahí y las claves no: hay que crearlas otra vez.
+"""
+hints = ["`crypto key generate rsa modulus 3072` crea las claves, y necesita antes el nombre del router y el dominio."]
+
+[[solve]]
+machine = "r1"
+run = """
+configure terminal
+ip domain name faro.example
+username faro secret {{var.password}}
+crypto key generate rsa modulus 3072
+line vty 0 4
+login local
+transport input ssh
+end"""
+
+[[objectives]]
+id = "keys"
+title = "El router tiene sus claves"
+checks = [
+  { kind = "command", machine = "r1", run = "show crypto key mypubkey rsa", output-contains = "R1.faro.example" },
+  { kind = "command", machine = "r1", run = "show ip ssh", output-contains = "SSH Enabled" },
+]
+
+[[objectives]]
+id = "user"
+title = "El usuario existe"
+checks = [{ kind = "command", machine = "r1", run = "show running-config | include ^username", output-matches = "(?m)^username faro .*(secret|password) " }]
+
+[[objectives]]
+id = "lines"
+title = "Se entra solo por SSH"
+checks = [{ kind = "command", machine = "r1", run = "show running-config | section ^line vty 0 4", output-matches = "(?s)login local.*transport input ssh *(\\r?\\n|$)" }]

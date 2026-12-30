@@ -1,0 +1,49 @@
+block = "crowd"
+title = "Two cables between two switches"
+scenario = "crowd"
+order = 5
+minutes = 10
+level = "hard"
+statement = """
+`s1` and `s2` are joined by two cables, and only one of them works: the other one is kept off so that nothing goes round in circles. Join the two in the group 1, with LACP in mode `active`, so that they work as a single one:
+
+- `Ethernet0/0` and `Ethernet0/1` in `s1`;
+- `Ethernet0/0` and `Ethernet0/1` in `s2`.
+"""
+hints = ["`interface range Ethernet0/0 - 1`, and then `channel-group 1 mode active`.", "`show etherchannel summary` says how each cable is: `P` is that it works inside the group."]
+
+[[solve]]
+machine = "s1"
+run = """
+configure terminal
+interface range Ethernet0/0 - 1
+channel-group 1 mode active
+end"""
+
+[[solve]]
+machine = "s2"
+run = """
+configure terminal
+interface range Ethernet0/0 - 1
+channel-group 1 mode active
+end"""
+
+[[objectives]]
+id = "first"
+title = "s1 has the two cables in the group"
+checks = [{ kind = "command", machine = "s1", run = "show etherchannel summary", output-matches = '(?m)^1 +Po1\(SU\) +LACP +Et0/0\(P\) +Et0/1\(P\)', retry-seconds = 60 }]
+
+[[objectives]]
+id = "second"
+title = "s2 has its own"
+checks = [{ kind = "command", machine = "s2", run = "show etherchannel summary", output-matches = '(?m)^1 +Po1\(SU\) +LACP +Et0/0\(P\) +Et0/1\(P\)', retry-seconds = 60 }]
+
+[[objectives]]
+id = "reach"
+title = "They work as one, and pc1 still reaches pc3 and pc4"
+checks = [
+  { kind = "command", machine = "s1", run = "show etherchannel summary", output-contains = "Po1(SU)" },
+  { kind = "command", machine = "s2", run = "show etherchannel summary", output-contains = "Po1(SU)" },
+  { kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.104.0.3", output-contains = "1 packets received", retry-seconds = 60 },
+  { kind = "command", machine = "pc1", run = "ping -c 1 -W 2 10.104.0.4", output-contains = "1 packets received", retry-seconds = 60 },
+]

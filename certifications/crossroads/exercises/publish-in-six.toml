@@ -1,0 +1,29 @@
+block = "six"
+title = "Publish a board in IPv6"
+scenario = "coast"
+order = 2
+minutes = 5
+statement = """
+Publish the folder `/srv/board` of `lighthouse` in the port 8000, so that `boat` reads it in these two addresses:
+
+- `http://[{{machine.lighthouse.address}}]:8000/`, by `sea`;
+- `http://[{{var.lamp}}]:8000/`, by `bay`.
+"""
+hints = ["What only listens in the addresses of IPv4 is not there for whoever arrives by IPv6.", "`sudo serve 8000 /srv/board ::`"]
+
+[[solve]]
+machine = "lighthouse"
+run = "serve 8000 /srv/board ::"
+
+[[objectives]]
+id = "sea"
+title = "boat reads it by sea"
+checks = [
+  { kind = "port", machine = "lighthouse", port = 8000, from = "boat", retry-seconds = 5 },
+  { kind = "command", machine = "boat", run = "fetch 'http://[{{machine.lighthouse.address}}]:8000/'", output-contains = "{{var.code}}" },
+]
+
+[[objectives]]
+id = "bay"
+title = "boat reads it by bay"
+checks = [{ kind = "command", machine = "boat", run = "fetch 'http://[{{var.lamp}}]:8000/'", output-contains = "{{var.code}}", retry-seconds = 5 }]

@@ -1,0 +1,30 @@
+block = "load"
+title = "Empieza: pide una memoria impar"
+scenario = "ballast"
+order = 6
+minutes = 5
+level = "easy"
+statement = """
+Algunos programas de máquinas virtuales solo admiten cantidades pares de memoria. La aplicación redondea si hace falta, y las dos máquinas tienen que arrancar.
+
+Escribe en `/etc/lastre` de cada una el número que dice `bodega`. Es algo menor que el de la página del laboratorio, porque el sistema se guarda una parte. Si abres o cierras otro laboratorio, puede cambiar: hazlo justo antes de corregir.
+"""
+solution = "En cada máquina: `bodega | sudo tee /etc/lastre`"
+
+[[solve]]
+machine = "sloop"
+run = "/usr/local/bin/bodega > /etc/lastre"
+
+[[solve]]
+machine = "ketch"
+run = "/usr/local/bin/bodega > /etc/lastre"
+
+[[objectives]]
+id = "sloop"
+title = "sloop dice cuánta memoria tiene"
+checks = [{ use = "memory", with = { machine = "sloop", path = "/etc/lastre" } }]
+
+[[objectives]]
+id = "ketch"
+title = "ketch dice cuánta memoria tiene"
+checks = [{ use = "memory", with = { machine = "ketch", path = "/etc/lastre" } }]

@@ -1,0 +1,38 @@
+title = "The launch"
+learner-data = ["motto"]
+keep-prepared = true
+
+[[networks]]
+id = "bay"
+cidr = "10.81.0.0/24"
+
+# The longest name that a learner can have, and without permission to administer anything.
+[[machines]]
+id = "cabin"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+learner-user = "harbour-master-night"
+learner-admin = false
+interfaces = [{ network = "bay" }]
+
+[[machines]]
+id = "radio"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+learner-access = false
+interfaces = [{ network = "bay" }]
+
+[[prepare]]
+machine = "cabin"
+file = "files/answer.pl"
+to = "/usr/local/bin/answer"
+mode = "755"
+
+# The motto has no pattern: it has to arrive with its quotes, its spaces and its signs.
+[[prepare]]
+machine = "cabin"
+run = "printf %s \"$LEARNER_MOTTO\" > /etc/motto; date '+%F %T' > /etc/prepared"

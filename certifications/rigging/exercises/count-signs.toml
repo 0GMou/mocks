@@ -1,0 +1,27 @@
+block = "ropes"
+title = "Contar signos"
+scenario = "ropes"
+variables = ["marks"]
+order = 2
+minutes = 4
+statement = """
+Escribe en `/srv/signos` una sola línea, sin espacios, con estas tres partes seguidas:
+
+1. `{{var.letters}}`, tal como lo lees.
+2. Otros {{var.count}} signos, elegidos entre esos mismos tres. Son tres signos sueltos: el de en medio también es uno, y no abrevia nada.
+3. {{var.count}} almohadillas (`#`).
+"""
+hints = ["`head -c 4` se queda con los cuatro primeros signos de lo que recibe, y `wc -c` cuenta los que hay."]
+
+[[solve]]
+run = "{ printf %s '{{var.letters}}'; yes '{{var.letters}}' | tr -d '\\n' | head -c {{var.count}}; yes '#' | tr -d '\\n' | head -c {{var.count}}; echo; } > /srv/signos"
+
+[[objectives]]
+id = "signs"
+title = "Después de los tres primeros hay {{var.count}} de esos mismos signos"
+checks = [{ kind = "file", path = "/srv/signos", matches = "^{{var.letters}}[{{var.letters}}]{{{var.count}}}(#|$)" }]
+
+[[objectives]]
+id = "end"
+title = "Acaba con {{var.count}} almohadillas"
+checks = [{ kind = "file", path = "/srv/signos", matches = "[^#]#{{{var.count}}}$" }]

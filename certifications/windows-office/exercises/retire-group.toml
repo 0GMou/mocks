@@ -1,0 +1,46 @@
+block = "machines"
+title = "Retire a group"
+order = 4
+scenario = "server"
+minutes = 5
+statement = '''
+The group `Retired` and its only user, `olmo`, are not needed any more. Delete both, and create the group `Readers`.
+
+Turning the user off is not enough: it must not exist.
+'''
+solution = '''
+    Remove-LocalUser olmo
+    Remove-LocalGroup Retired
+    New-LocalGroup Readers
+'''
+
+# The first order fails on purpose. Only the last one says how the step has ended, so the rest is made.
+[[prepare]]
+run = '''
+Get-Item C:\Nothing
+New-LocalUser olmo -Password (ConvertTo-SecureString 'Example-2025' -AsPlainText -Force)
+New-LocalGroup Retired
+Add-LocalGroupMember Retired olmo
+'''
+
+[[solve]]
+run = '''
+Remove-LocalUser olmo
+Remove-LocalGroup Retired
+New-LocalGroup Readers
+'''
+
+[[objectives]]
+id = "user"
+title = "The user does not exist"
+checks = [{ kind = "user", name = "olmo", exists = false }]
+
+[[objectives]]
+id = "retired"
+title = "The old group does not exist"
+checks = [{ kind = "group", name = "Retired", exists = false }]
+
+[[objectives]]
+id = "readers"
+title = "The new group exists"
+checks = [{ kind = "group", name = "Readers" }]

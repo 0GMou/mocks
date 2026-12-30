@@ -1,0 +1,23 @@
+block = "ranges"
+title = "Read the range of each network"
+scenario = "offices"
+order = 1
+minutes = 5
+level = "easy"
+statement = """
+The two networks of `front-office-01` change each time that the lab is made. Enter it, look at its cards with `ip address`, and write the range of each network with its length, such as `10.20.30.0/24`.
+
+The first card is that of `back-office`. The second one is that of `hall`.
+"""
+hints = ["If a card says `10.20.30.7/24`, the first three numbers are of the network, and its range is `10.20.30.0/24`."]
+
+[[objectives]]
+id = "back-office"
+title = "Range of back-office"
+accepted = ["10.{{var.site}}.0.0/24"]
+checks = [{ kind = "command", machine = "front-office-01", run = "ip -o -4 address show", output-contains = " {{machine.front-office-01.address}}/24 " }]
+
+[[objectives]]
+id = "hall"
+title = "Range of hall"
+accepted = ["{{var.hall}}"]

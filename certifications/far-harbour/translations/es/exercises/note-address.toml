@@ -1,0 +1,7 @@
+title = "¿Dónde estoy?"
+statement = "Busca en la propia `abroad` su dirección, y escríbela en `/srv/address`. Tiene que ser la que dice el laboratorio: `{{machine.abroad.address}}`."
+hints = ["`hostname -I` dice las direcciones de una máquina."]
+solution = "Ejecuta `hostname -I`, y escribe la dirección del laboratorio con `echo ADDRESS | sudo tee /srv/address`."
+
+[objectives.address]
+title = "La máquina y el laboratorio dicen lo mismo"

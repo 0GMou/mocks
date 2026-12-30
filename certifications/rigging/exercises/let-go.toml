@@ -1,0 +1,18 @@
+block = "ropes"
+title = "Soltarse solo"
+scenario = "ropes"
+order = 11
+minutes = 6
+level = "hard"
+statement = """
+Escribe el guion `/usr/local/bin/soltar`, que se pueda ejecutar. Tiene que acabar porque se envía a sí mismo la señal `TERM`, como si alguien lo hubiera parado.
+"""
+hints = ["En un guion, `$$` es el número de su propio proceso."]
+
+[[solve]]
+run = "printf '%s\\n' '#!/bin/sh' 'kill -TERM $$' > /usr/local/bin/soltar && chmod 755 /usr/local/bin/soltar"
+
+[[objectives]]
+id = "signal"
+title = "Lo para la señal TERM, que es la 15"
+checks = [{ kind = "command", run = "exec /usr/local/bin/soltar", exit-code = 143 }]

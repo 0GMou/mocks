@@ -1,0 +1,14 @@
+title = "The imitated provider and the internet"
+introduction = """
+In this lab, `8.8.8.8` is not the one of the internet: it is the machine `resolver`, which has no way out. `visitor` is in the same network, and also in `street`, which does have internet. `fetch http://<address>:<port>/` writes what a page says.
+"""
+lab = "provider-street"
+variables = ["codes"]
+
+[[prepare]]
+machine = "resolver"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"
+
+[[prepare]]
+machine = "resolver"
+run = "serve 8053 /srv/board"

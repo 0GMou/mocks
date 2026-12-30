@@ -1,0 +1,5 @@
+title = "The two strands"
+introduction = """
+Two cables, `strand-a` and `strand-b`, join `bow` and `stern`. In both, the first card goes to `strand-a` and the second one to `strand-b`. No card has an address.
+"""
+lab = "rope"

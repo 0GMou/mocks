@@ -1,0 +1,33 @@
+standard = "1.0"
+id = "rough-sea"
+version = "1.0.0"
+language = "es"
+title = "Mala mar"
+description = "Lo que sale mal a propósito, o no puede ni empezar. Las lecciones dicen qué se tiene que ver."
+image = "assets/card.svg"
+license = "AGPL-3.0-only"
+
+[[blocks]]
+id = "load"
+title = "La carga"
+description = "Laboratorios que piden más de lo que hay, o una cantidad rara."
+
+[[blocks]]
+id = "supplies"
+title = "Las provisiones"
+description = "Sistemas que llegan mal, que no se dejan instalar o que caducan."
+
+[[blocks]]
+id = "answers"
+title = "La radio"
+description = "Máquinas que arrancan, pero no contestan como se espera."
+
+[[blocks]]
+id = "manoeuvres"
+title = "Las maniobras"
+description = "Preparaciones que fallan o que tardan demasiado."
+
+[[blocks]]
+id = "return"
+title = "La vuelta a puerto"
+description = "Lo que un laboratorio tiene que devolver antes de que se borre."

@@ -1,0 +1,45 @@
+block = "cables"
+title = "Tie two cables into one"
+scenario = "rope"
+order = 6
+minutes = 15
+level = "hard"
+statement = """
+In each machine, join the two cards in one called `bond0`, so that if a cable fails the other one takes its place:
+
+- the mode is `active-backup`, with `miimon 100` and `fail_over_mac active`;
+- `bond0` is on, with `10.100.0.1/24` in `bow` and `10.100.0.2/24` in `stern`.
+
+A card has to be off to go into `bond0`. When you finish, turn off the first card in both machines, as if its cable had been cut, and see that the ping goes on. Turn it on again before checking.
+"""
+hints = [
+  "`sudo ip link add bond0 type bond mode active-backup miimon 100 fail_over_mac active` makes it.",
+  "For each card: `sudo ip link set <card> down`, and then `sudo ip link set <card> master bond0`.",
+  "`cat /proc/net/bonding/bond0` says which cards it has, and which one is working.",
+]
+
+[[solve]]
+machine = "bow"
+run = "cards=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2 }'); ip link add bond0 type bond mode active-backup miimon 100 fail_over_mac active && for card in $cards; do ip link set $card down; ip link set $card master bond0; done; ip link set bond0 up; ip address add 10.100.0.1/24 dev bond0"
+
+[[solve]]
+machine = "stern"
+run = "cards=$(ip -o link show | awk -F ': ' '$2 != \"lo\" { print $2 }'); ip link add bond0 type bond mode active-backup miimon 100 fail_over_mac active && for card in $cards; do ip link set $card down; ip link set $card master bond0; done; ip link set bond0 up; ip address add 10.100.0.2/24 dev bond0"
+
+[[objectives]]
+id = "reach"
+title = "bow and stern reach each other by bond0"
+checks = [
+  { kind = "command", machine = "bow", run = "ping -c 1 -W 2 -I bond0 10.100.0.2", retry-seconds = 10 },
+  { kind = "command", machine = "stern", run = "ping -c 1 -W 2 -I bond0 10.100.0.1", retry-seconds = 10 },
+]
+
+[[objectives]]
+id = "bow"
+title = "bow has its two cables in bond0, and both work"
+checks = [{ kind = "script", machine = "bow", script = "scripts/two-strands.sh" }]
+
+[[objectives]]
+id = "stern"
+title = "stern has its two cables in bond0, and both work"
+checks = [{ kind = "script", machine = "stern", script = "scripts/two-strands.sh" }]

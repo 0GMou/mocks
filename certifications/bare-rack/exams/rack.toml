@@ -1,0 +1,11 @@
+title = "Simulacro del armario"
+instructions = "Dos tareas en dos horas. Cuando empiezas la segunda, `server` ya ofrece el arranque por la red. Una instalación tarda unos diez minutos."
+duration-minutes = 120
+pass = { score = 70, official = false }
+feedback = "full"
+internet = "allowed"
+
+[[sections]]
+id = "tasks"
+title = "Tareas"
+exercises = ["serve-network", "install-blank"]

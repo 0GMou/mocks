@@ -1,0 +1,70 @@
+title = "Two narrow lanes"
+
+# Six addresses for three machines, and two for two.
+[[networks]]
+id = "tight"
+cidr = "192.168.60.8/29"
+
+[[networks]]
+id = "pair"
+cidr = "192.168.61.4/30"
+
+[[machines]]
+id = "one"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "tight" }]
+
+[[machines]]
+id = "two"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "tight" }, { network = "pair" }]
+
+[[machines]]
+id = "three"
+image = "anywhere"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "tight" }, { network = "pair" }]
+
+[[prepare]]
+machine = "one"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "one"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "two"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "two"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"
+
+[[prepare]]
+machine = "three"
+file = "files/serve.sh"
+to = "/usr/local/bin/serve"
+mode = "755"
+
+[[prepare]]
+machine = "three"
+file = "files/fetch.py"
+to = "/usr/local/bin/fetch"
+mode = "755"

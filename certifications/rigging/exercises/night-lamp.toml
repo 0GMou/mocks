@@ -1,0 +1,42 @@
+block = "bells"
+title = "Los faroles de la noche"
+scenario = "bells"
+order = 1
+minutes = 5
+statement = """
+`guardia@` es una unidad de systemd que sirve para varios faroles:
+
+| Servicio | Ahora | Cuando arranque la máquina |
+| --- | --- | --- |
+| `guardia@tope` | Encendido | No se enciende |
+| `guardia@muelle` | Da igual | Se enciende |
+| `guardia@bodega` | Apagado | Da igual |
+"""
+hints = ["`start` y `stop` cambian lo de ahora; `enable` y `disable`, lo de cuando arranque."]
+
+[[prepare]]
+file = "files/guard.service"
+to = "/etc/systemd/system/guardia@.service"
+
+# Each one begins the other way round.
+[[prepare]]
+run = "systemctl daemon-reload && systemctl enable guardia@tope && systemctl start guardia@bodega"
+
+[[solve]]
+run = "systemctl disable guardia@tope && systemctl start guardia@tope && systemctl enable guardia@muelle && systemctl stop guardia@bodega"
+
+[[objectives]]
+id = "tonight"
+title = "El del tope está encendido solo por esta noche"
+points = 2
+checks = [{ kind = "service", name = "guardia@tope", running = true, enabled = false }]
+
+[[objectives]]
+id = "always"
+title = "El del muelle se enciende con la máquina"
+checks = [{ kind = "service", name = "guardia@muelle", enabled = true }]
+
+[[objectives]]
+id = "off"
+title = "El de la bodega está apagado"
+checks = [{ kind = "service", name = "guardia@bodega", running = false }]

@@ -1,0 +1,20 @@
+block = "manoeuvres"
+title = "Falla: la boya tarda demasiado"
+scenario = "buoy"
+order = 6
+minutes = 2
+level = "easy"
+statement = """
+Si el laboratorio llega a empezar, la aplicación ha esperado a una preparación más de lo que dice su certificación, y el fallo es suyo.
+
+Lo correcto es que la corte a los 5 segundos, que diga que un paso se ha quedado sin tiempo en `buoy`, que no deje corregir y que el router quede como estaba.
+"""
+
+[[prepare]]
+run = "sleep 30"
+timeout-seconds = 5
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

@@ -1,0 +1,33 @@
+block = "services"
+title = "An alarm that says -1"
+order = 3
+scenario = "server"
+minutes = 5
+statement = '''
+The alarm of the office runs `C:\Alarm\alarm.cmd`, and only rings if it ends with the exit code `-1`. Write that file.
+
+To see it, run `cmd /c C:\Alarm\alarm.cmd` and then `$LASTEXITCODE`.
+'''
+hints = ["In a `.cmd` file, `exit /b` ends it with the code that comes after."]
+solution = '''
+    New-Item -ItemType Directory C:\Alarm
+    Set-Content C:\Alarm\alarm.cmd '@exit /b -1'
+
+Windows keeps this code without a sign, so other programs show it as `4294967295`. It is the same one.
+'''
+
+[[solve]]
+run = '''
+New-Item -ItemType Directory C:\Alarm -Force
+Set-Content C:\Alarm\alarm.cmd '@exit /b -1'
+'''
+
+[[objectives]]
+id = "signed"
+title = "It ends with -1"
+checks = [{ kind = "command", run = 'cmd /c C:\Alarm\alarm.cmd', exit-code = -1 }]
+
+[[objectives]]
+id = "unsigned"
+title = "It ends with 4294967295, as Windows keeps it"
+checks = [{ kind = "command", run = 'cmd /c C:\Alarm\alarm.cmd', exit-code = 4294967295 }]

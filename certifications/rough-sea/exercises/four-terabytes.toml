@@ -1,0 +1,16 @@
+block = "load"
+title = "No empieza: necesita 4 TB de memoria"
+scenario = "four-terabytes"
+order = 1
+minutes = 1
+level = "easy"
+statement = """
+Si el laboratorio llega a empezar, la aplicación ha empezado un laboratorio que no cabe en tu equipo, y el fallo es suyo.
+
+Lo correcto es que no empiece, que diga que falta memoria, cuánta hace falta (4 TB) y cuánta hay, y que no deje nada hecho.
+"""
+
+[[objectives]]
+id = "none"
+title = "Nada: este ejercicio no tenía que empezar"
+checks = [{ use = "never" }]

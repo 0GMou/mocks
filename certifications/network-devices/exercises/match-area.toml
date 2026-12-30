@@ -1,0 +1,32 @@
+block = "routing"
+title = "Entiéndete con el router de al lado"
+order = 5
+scenario = "shift"
+minutes = 10
+statement = """
+`r2` ya usa OSPF, y no lo puedes cambiar. Averigua en qué área y configura `r1` para que sean vecinos.
+
+Se comprueba con un `r2` como lo encontraste, así que lo que cambies en él no cuenta.
+"""
+hints = ["En `r2`, `show ip ospf interface brief` dice el área de cada interfaz."]
+clean = ["r2"]
+
+[[solve]]
+machine = "r1"
+run = """
+configure terminal
+router ospf 1
+network 172.20.0.0 0.0.0.3 area {{var.area}}
+end"""
+
+[[objectives]]
+id = "area"
+title = "Número del área que usa r2"
+accepted = ["{{var.area}}"]
+
+[[objectives]]
+id = "neighbour"
+title = "r1 y r2 son vecinos"
+points = 2
+# `r1` still remembers for a while the neighbour that it had before `r2` went back.
+checks = [{ kind = "command", machine = "r2", run = "show ip ospf neighbor", output-matches = "(?i)full/", retry-seconds = 120 }]

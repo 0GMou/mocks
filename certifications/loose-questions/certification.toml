@@ -1,0 +1,44 @@
+standard = "1.0"
+id = "loose-questions"
+version = "1.0.0"
+language = "es"
+# Three texts have all the characters that they can have: this title and that of a block, 120, and the description, 200.
+title = "Preguntas sueltas de la Academia Marítimo-Meteorológica del Puerto Viejo y Desembarcadero, sin lecciones ni laboratorios"
+description = "Solo preguntas, de todas las clases y con todas sus rarezas: huecos dentro de un archivo, imágenes que se eligen, zonas que se pisan, números negativos y datos que cambian cada vez. Y no hay nada más."
+image = "assets/card.png"
+license = "AGPL-3.0-only AND (CC-BY-SA-4.0 OR GPL-3.0-only WITH Classpath-exception-2.0)"
+authors = ["Academia del Puerto Viejo", "Faro, Brisa y Compañía", "La guardia de noche"]
+
+# A title is not Markdown: every sign of this one is seen as it is written.
+[[blocks]]
+id = "kinds"
+title = "P & R: a < b, <b>c</b>, *d* y `e`"
+description = "Cómo se responde cada *clase* de pregunta."
+
+[[blocks]]
+id = "values"
+title = "Observaciones-termopluviométricas/barométricas-del-Observatorio-Meteorológico-Provisional-de-la-Escollera-Septentrional."
+
+# Nothing belongs to it yet.
+[[blocks]]
+id = "later"
+title = "Lo que todavía no se ha escrito"
+
+[[syllabus]]
+id = "answer"
+block = "kinds"
+number = "1.1"
+title = "Responder a cada clase de pregunta"
+
+# What works on it is in the other block.
+[[syllabus]]
+id = "write"
+block = "kinds"
+title = "Escribir un número"
+
+# Nothing works on it.
+[[syllabus]]
+id = "sail"
+block = "kinds"
+number = "1.3"
+title = "Navegar de noche"

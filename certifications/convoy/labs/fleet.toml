@@ -1,0 +1,74 @@
+title = "The two ships"
+variables = ["convoy"]
+keep-prepared = true
+
+[[networks]]
+id = "sea"
+cidr = "10.{{var.sea}}.0.0/24"
+internet = true
+
+[[machines]]
+id = "lead"
+image = "debian"
+cpus = { minimum = 1, ideal = 2 }
+memory-mib = { minimum = 512, ideal = 1024 }
+disk-gib = 8
+extra-disks = [{ size-gib = 1 }, { size-gib = 2 }, { size-gib = 3 }]
+interfaces = [{ network = "sea" }]
+
+[[machines]]
+id = "escort"
+image = "debian"
+cpus = { minimum = 1, ideal = 1 }
+memory-mib = { minimum = 512, ideal = 512 }
+disk-gib = 4
+interfaces = [{ network = "sea" }]
+
+[[prepare]]
+machine = "lead"
+file = "files/course/course.py"
+to = "/usr/local/bin/course"
+mode = "755"
+
+[[prepare]]
+machine = "lead"
+file = "files/course/course.service"
+to = "/etc/systemd/system/course.service"
+substitute = true
+
+[[prepare]]
+machine = "lead"
+file = "files/course/course.txt"
+to = "/srv/course/course.txt"
+substitute = true
+owner = "student"
+
+[[prepare]]
+machine = "lead"
+script = "scripts/lead/stores.sh"
+timeout-seconds = 600
+
+[[prepare]]
+machine = "lead"
+run = "chown student /srv/course && systemctl enable course"
+restart = true
+
+[[prepare]]
+machine = "escort"
+script = "scripts/escort/follow.sh"
+restart = true
+
+# The ones that leave say it in this order, and the last one waits so that it can be read.
+[[release]]
+machine = "escort"
+script = "scripts/escort/goodbye.sh"
+timeout-seconds = 30
+
+[[release]]
+machine = "lead"
+script = "scripts/lead/goodbye.sh"
+timeout-seconds = 30
+
+[[release]]
+machine = "lead"
+run = "echo 'The convoy {{var.convoy-code}} is over' >> /var/log/convoy.log; sync; sleep 4"

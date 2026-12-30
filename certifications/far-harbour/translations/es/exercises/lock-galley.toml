@@ -1,0 +1,9 @@
+title = "Una contraseña para el cocinero"
+statement = "En `crane`, crea el usuario `cook` con la contraseña `{{var.seal}}-cook`."
+solution = """
+    useradd -m cook
+    echo 'cook:{{var.seal}}-cook' | chpasswd
+"""
+
+[objectives.password]
+title = "El cocinero entra con esa contraseña"

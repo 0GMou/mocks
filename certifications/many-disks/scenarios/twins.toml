@@ -1,0 +1,12 @@
+title = "Dos ordenadores del mismo disco"
+introduction = "`first` está en `{{machine.first.address}}` y `second` en `{{machine.second.address}}`. Los dos han salido del mismo archivo. `second` publica su identificador, el de `/etc/machine-id`, en `http://{{machine.second.address}}:8000/identificador`."
+lab = "twins"
+
+[[prepare]]
+machine = "second"
+file = "files/publish.service"
+to = "/etc/systemd/system/publish.service"
+
+[[prepare]]
+machine = "second"
+run = "mkdir -p /srv/publico && ln -sf /etc/machine-id /srv/publico/identificador && systemctl enable --now publish"

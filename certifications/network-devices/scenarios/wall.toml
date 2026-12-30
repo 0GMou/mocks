@@ -1,0 +1,3 @@
+title = "La muralla"
+introduction = "`wall` es un cortafuegos con `pc1` dentro (`10.63.1.10`, en `GigabitEthernet0/0`) y `pc2` fuera (`10.63.2.10`, en `GigabitEthernet0/1`). Si pide una contraseña, es `Cisco1@3`. Tarda varios minutos en arrancar."
+lab = "wall"

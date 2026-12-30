@@ -1,0 +1,15 @@
+block = "systems"
+title = "Decir qué procesador tiene"
+scenario = "any-processor"
+order = 9
+minutes = 2
+level = "easy"
+statement = "Este Debian se reparte para procesadores Arm y para x86-64, y el tuyo ha elegido uno de los dos archivos. Escribe en `/etc/procesador` lo que dice `uname -m`."
+
+[[solve]]
+run = "uname -m > /etc/procesador"
+
+[[objectives]]
+id = "processor"
+title = "El archivo dice de qué clase es el procesador"
+checks = [{ use = "processor" }]

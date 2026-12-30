@@ -1,0 +1,39 @@
+block = "routers"
+title = "Preparar el router con un guion"
+scenario = "gateway"
+order = 8
+minutes = 12
+requires = ["reach-router"]
+statement = """
+Escribe en `desk` el guion `/srv/publico/puesta.sh`. Cuando `wrt` lo ejecute, el router tiene que:
+
+- llamarse `{{var.name}}`;
+- tener `{{var.key}}` en la opción `description` de su configuración `system`.
+
+Se comprueba en un `wrt` como lo encontraste, así que lo que hagas en él a mano no cuenta.
+"""
+hints = ["Para probarlo, en `wrt`: `wget -qO /tmp/puesta.sh http://{{machine.desk.address}}:8000/puesta.sh && sh -e /tmp/puesta.sh`."]
+clean = ["wrt"]
+
+[[solve]]
+machine = "desk"
+as-learner = true
+run = "printf 'uci set system.@system[0].hostname={{var.name}}\\nuci set system.@system[0].description={{var.key}}\\nuci commit system\\n' > /srv/publico/puesta.sh"
+
+[[apply]]
+machine = "wrt"
+# A device tells that something goes wrong with what it says, and not with a code.
+run = """
+wget -qO /tmp/puesta.sh http://{{machine.desk.address}}:8000/puesta.sh || echo "puesta.sh: not found"
+sh -e /tmp/puesta.sh
+"""
+
+[[objectives]]
+id = "name"
+title = "El router se llama como se pide"
+checks = [{ kind = "command", machine = "wrt", run = "uci get system.@system[0].hostname", output-equals = "{{var.name}}" }]
+
+[[objectives]]
+id = "description"
+title = "Su descripción es la que se pide"
+checks = [{ kind = "command", machine = "wrt", run = "uci get system.@system[0].description", output-equals = "{{var.key}}" }]

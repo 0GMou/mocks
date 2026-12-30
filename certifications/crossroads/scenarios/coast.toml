@@ -1,0 +1,16 @@
+title = "The coast"
+introduction = """
+`lighthouse` and `boat` are in the same two networks, `sea` and `bay`, and both are only of IPv6. `ip -6 address` shows their addresses. In a web address, one of IPv6 goes between brackets.
+
+In every machine, `sudo serve 8000 /srv/board` publishes the folder `/srv/board` in the port 8000 of all its IPv4 addresses, and `sudo serve 8000 /srv/board <address>` only in that one. `::` means every address, of IPv4 and of IPv6. `sudo serve stop 8000` stops it. `fetch http://<address>:8000/` writes what a page says.
+"""
+lab = "coast"
+variables = ["codes"]
+
+[[prepare]]
+machine = "lighthouse"
+run = "mkdir -p /srv/board && echo '{{var.code}}' > /srv/board/index.html"
+
+[[prepare]]
+machine = "lighthouse"
+run = "mkdir -p /srv/lamp && echo '{{var.second-code}}' > /srv/lamp/index.html"

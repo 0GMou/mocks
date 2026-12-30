@@ -1,0 +1,32 @@
+[ship]
+kind = "choice"
+values = ["Alder", "Rowan", "Willow"]
+
+[seal]
+kind = "string"
+characters = "alphanumeric"
+length = 8
+
+[foreman]
+kind = "choice"
+values = ["finn", "greta", "ida"]
+
+[foreman-id]
+kind = "integer"
+minimum = 1500
+maximum = 1599
+
+[crew-id]
+kind = "integer"
+minimum = 1600
+maximum = 1699
+
+[hatch-port]
+kind = "integer"
+minimum = 7000
+maximum = 7099
+
+[lamp-port]
+kind = "integer"
+minimum = 7100
+maximum = 7199

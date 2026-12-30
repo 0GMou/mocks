@@ -1,0 +1,32 @@
+block = "signals"
+title = "Atar dos nudos"
+scenario = "signals"
+order = 3
+minutes = 4
+level = "easy"
+statement = "En las dos máquinas, `/srv/nudo` tiene que ser un enlace simbólico que lleve a `/etc/hostname`. En `fore` hazlo con `ln`; en `deck`, como prefieras."
+
+[[solve]]
+machine = "deck"
+as-learner = true
+run = "sudo ln -sfn /etc/hostname /srv/nudo"
+
+[[solve]]
+machine = "fore"
+as-learner = true
+run = "sudo ln -sfn /etc/hostname /srv/nudo"
+
+[[objectives]]
+id = "deck"
+title = "El nudo de deck está atado"
+checks = [{ kind = "file", machine = "deck", path = "/srv/nudo", type = "link", target = "/etc/hostname" }]
+
+[[objectives]]
+id = "fore"
+title = "El nudo de fore está atado"
+checks = [{ kind = "file", machine = "fore", path = "/srv/nudo", type = "link", target = "/etc/hostname" }]
+
+[[objectives]]
+id = "way"
+title = "En fore se ha usado ln"
+checks = [{ kind = "procedure", machine = "fore", used = [{ program = "ln" }] }]

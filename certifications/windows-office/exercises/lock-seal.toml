@@ -1,0 +1,56 @@
+block = "files"
+title = "Close a file to yourself"
+order = 5
+scenario = "server"
+variables = ["safe"]
+minutes = 10
+statement = '''
+`C:\Safe\seal.txt` has the seal of the office.
+
+1. Copy it as `seal.txt` to your own folder, the one that `$HOME` says.
+2. Then leave the one of `C:\Safe` only to the system (`SYSTEM`). Nobody else can read it, not even you.
+'''
+hints = [
+  "`icacls` with `/inheritance:r` takes away the permissions that come from the folder.",
+  'With `/grant SYSTEM:F`, the system can do everything.',
+]
+solution = '''
+    Copy-Item C:\Safe\seal.txt $HOME\seal.txt
+    icacls C:\Safe\seal.txt /inheritance:r /grant SYSTEM:F
+'''
+
+[[prepare]]
+run = '''
+New-Item -ItemType Directory C:\Safe -Force
+Set-Content C:\Safe\seal.txt '{{var.seal}}'
+'''
+
+[[solve]]
+as-learner = true
+run = '''
+Copy-Item C:\Safe\seal.txt $HOME\seal.txt
+icacls C:\Safe\seal.txt /inheritance:r /grant SYSTEM:F
+'''
+
+[[objectives]]
+id = "copy"
+title = "The copy is in your folder"
+checks = [{ kind = "script", script = "scripts/copied-seal.ps1", as-learner = true }]
+
+[[objectives]]
+id = "closed"
+title = "You cannot read the seal"
+checks = [
+  { kind = "file", path = 'C:\Safe\seal.txt', contains = "{{var.seal}}" },
+  { kind = "command", as-learner = true, run = 'Get-Content C:\Safe\seal.txt', exit-code = 1 },
+]
+
+# The same order fails in both, and only the first one stops there.
+[[objectives]]
+id = "stops"
+title = "What needs the seal stops without it"
+checks = [
+  { kind = "file", path = 'C:\Safe\seal.txt', type = "file" },
+  { kind = "command", as-learner = true, run = "$ErrorActionPreference = 'Stop'\nGet-Content C:\\Safe\\seal.txt\n'The end'", exit-code = 1 },
+  { kind = "command", as-learner = true, run = "Get-Content C:\\Safe\\seal.txt\n'The end'", output-equals = "The end" },
+]

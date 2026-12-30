@@ -1,0 +1,49 @@
+block = "workgroup"
+title = "Dar direcciones a un cable"
+order = 4
+scenario = "workgroup"
+minutes = 10
+statement = '''
+Un cable une `archive` y `desk`, y nadie ha dado direcciones a sus tarjetas, que se llaman `cable`. Ponles estas:
+
+| Máquina | Dirección |
+| --- | --- |
+| `archive` | `10.50.0.1/24` |
+| `desk` | `10.50.0.2/24` |
+'''
+hints = ["`New-NetIPAddress` necesita la tarjeta (`-InterfaceAlias`), la dirección y `-PrefixLength`."]
+solution = '''
+En `desk`:
+
+    New-NetIPAddress -InterfaceAlias cable -IPAddress 10.50.0.2 -PrefixLength 24
+
+Dentro de `archive`:
+
+    New-NetIPAddress -InterfaceAlias cable -IPAddress 10.50.0.1 -PrefixLength 24
+
+Para probarlo desde `desk`: `Test-NetConnection 10.50.0.1 -Port 5985`.
+'''
+
+[[solve]]
+machine = "archive"
+run = "New-NetIPAddress -InterfaceAlias cable -IPAddress 10.50.0.1 -PrefixLength 24"
+
+[[solve]]
+machine = "desk"
+run = "New-NetIPAddress -InterfaceAlias cable -IPAddress 10.50.0.2 -PrefixLength 24"
+
+[[objectives]]
+id = "archive"
+title = "archive tiene su dirección en el cable"
+checks = [{ kind = "command", machine = "archive", run = "(Get-NetIPAddress -InterfaceAlias cable -AddressFamily IPv4).IPAddress", output-equals = "10.50.0.1" }]
+
+[[objectives]]
+id = "desk"
+title = "desk tiene la suya"
+checks = [{ kind = "command", machine = "desk", run = "(Get-NetIPAddress -InterfaceAlias cable -AddressFamily IPv4).IPAddress", output-equals = "10.50.0.2" }]
+
+# Un `port` con `from` mira la primera red que comparten, y nunca un cable.
+[[objectives]]
+id = "joined"
+title = "desk llega a archive por el cable"
+checks = [{ kind = "command", machine = "desk", run = "(Test-NetConnection 10.50.0.1 -Port 5985 -WarningAction SilentlyContinue).TcpTestSucceeded", output-equals = "True", retry-seconds = 45 }]

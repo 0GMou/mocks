@@ -1,0 +1,4 @@
+title = "Windows y Linux"
+introduction = "`server` tiene Windows y su dirección es `{{machine.server.address}}`. `web` tiene Linux y la suya es `{{machine.web.address}}`."
+lab = "mixed"
+variables = ["notices"]
