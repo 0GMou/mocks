@@ -27,4 +27,7 @@ run = "systemctl enable --now latido.timer"
 [[objectives]]
 id = "pulse"
 title = "La guardia late después de reiniciar"
-checks = [{ kind = "file", path = "/run/latido", type = "file", retry-seconds = 60 }]
+checks = [
+  { kind = "service", name = "latido.timer", running = true, enabled = true },
+  { kind = "file", path = "/run/latido", type = "file", retry-seconds = 60 },
+]

@@ -35,6 +35,11 @@ to = "/etc/systemd/system/door@.service"
 machine = "crane"
 run = "mkdir -p /etc/door && echo ADDRESS=0.0.0.0 | tee /etc/door/{{var.open-port}} > /etc/door/{{var.closed-port}} && systemctl daemon-reload && systemctl enable --now door@{{var.open-port}} door@{{var.closed-port}}"
 
+# A service is on before it listens, and until then both doors look closed.
+[[prepare]]
+machine = "crane"
+run = "for port in {{var.open-port}} {{var.closed-port}}; do curl -sI --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:$port; done"
+
 [[solve]]
 machine = "crane"
 run = "echo ADDRESS=127.0.0.1 > /etc/door/{{var.closed-port}} && systemctl restart door@{{var.closed-port}}"

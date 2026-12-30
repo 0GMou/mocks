@@ -6,12 +6,12 @@ set -eu
 here=$(dirname "$0")
 application=$1
 name=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["identifier"])' "$application/brand/brand.json")
-docker build --quiet --tag proxmox-server "$here" >&2
+image=$("$here/image.sh")
 docker rm --force proxmox-server > /dev/null 2>&1 || true
 # Everything that talks to the server takes some shared memory, and Docker gives very little.
 docker run --detach --name proxmox-server --hostname pve --privileged --cgroupns=host --shm-size 1g \
     --volume /sys/fs/cgroup:/sys/fs/cgroup:rw --volume /lib/modules:/lib/modules:ro \
-    --tmpfs /run --tmpfs /run/lock --tmpfs /tmp:exec --env container=docker proxmox-server >&2
+    --tmpfs /run --tmpfs /run/lock --tmpfs /tmp:exec --env container=docker "$image" >&2
 
 tries=0
 until docker exec proxmox-server pvesh get /version > /dev/null 2>&1; do

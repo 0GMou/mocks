@@ -1042,8 +1042,8 @@
         },
         {
           "path": "exercises/anchor-fleet.toml",
-          "sha256": "45c90512c7c0c1515dddd6f3a7ac3e973ec6bac2b2b8f33f57ad3320fc06e68d",
-          "size": 2133
+          "sha256": "7a2f30912a8164591e127d089b68ace8ef74d46b123bf5ffa6ddd201b2310e00",
+          "size": 2282
         },
         {
           "path": "exercises/answer-upstairs.toml",
@@ -1117,8 +1117,8 @@
         },
         {
           "path": "exercises/know-neighbour.toml",
-          "sha256": "6a6194a785732fb2556b30bbc8431c2e53669dfffea1193fd636d69dec56aa6e",
-          "size": 1285
+          "sha256": "f483a4bd2337a5dd6ee4c9c195c4f9ae6717af1e8a987b7fe533749aa4d8f164",
+          "size": 1400
         },
         {
           "path": "exercises/name-lone-router.toml",
@@ -1477,8 +1477,8 @@
         },
         {
           "path": "scenarios/fleet.toml",
-          "sha256": "ded6599db32f81ebcbfef493f312cc39a70a8c56cd21b6cc46289866e3d205b5",
-          "size": 229
+          "sha256": "6b943611a0e8bbc8dc1392e9fc6a41957f4c2b9629d01e142d3c64622bdb0d12",
+          "size": 203
         },
         {
           "path": "scenarios/inns.toml",
@@ -2414,8 +2414,8 @@
         },
         {
           "path": "exercises/name-depot.toml",
-          "sha256": "3ca4b138ec0a4762b390e03f6a8018832caf4cac4398aa5f11c32e95842a21d4",
-          "size": 565
+          "sha256": "27c1da8f5e0c19dfcd29d3e529e36e700368ebd97e3dff5604e5e63ed637d94b",
+          "size": 584
         },
         {
           "path": "exercises/name-processor.toml",
@@ -8284,13 +8284,13 @@
         },
         {
           "path": "exercises/keep-logbook.toml",
-          "sha256": "f2393edda1436d6dca2f2b592c3e4afeb992739dc19e26d12c1c5caa5bf0ef93",
-          "size": 966
+          "sha256": "b49d989bb0bacec007ca99eadcbf2ca619de221bfb46793fc7abd3796991f4f5",
+          "size": 1137
         },
         {
           "path": "exercises/keep-pulse.toml",
-          "sha256": "ff08cda658a56f42af40e0799a46044985af32881e0213c0f3ebc24a6dbbb0b8",
-          "size": 858
+          "sha256": "108f697d347d32a59f4f8af86d3e9a7650bae64cd1162fa3f651a4e60328ef9c",
+          "size": 942
         },
         {
           "path": "exercises/label-rope.toml",
@@ -8324,8 +8324,8 @@
         },
         {
           "path": "exercises/name-deck.toml",
-          "sha256": "35b00c442cc4916791d5ebe2a5353565361ee77842f8f2da62819935cb22d2c4",
-          "size": 956
+          "sha256": "865bd27af7ae4e29f372b6b98d26e753c884d5818d7fdc650b4661011e408aa6",
+          "size": 975
         },
         {
           "path": "exercises/night-lamp.toml",
@@ -10486,8 +10486,8 @@
         },
         {
           "path": "exercises/shut-door.toml",
-          "sha256": "cf50e6435f5fda67381fbb5533e4a2f5deb7e237485e2ea22eced6548f59d77f",
-          "size": 2553
+          "sha256": "4da59c84e4ba1ada9cd29ecb65746c8807744790f4be7c99d556aeb81d4b6e11",
+          "size": 2820
         },
         {
           "path": "exercises/sign-report.toml",
@@ -11102,8 +11102,8 @@
         },
         {
           "path": "exercises/name-server.toml",
-          "sha256": "cccb42953f0e2558e4acc2339f119bcd37dd94df232a8c4273ce4ecfd0069a34",
-          "size": 727
+          "sha256": "14ca0fb76b1d4d120cda6e049b061dc4bcbf05a3354890ca4707421e0e70f219",
+          "size": 746
         },
         {
           "path": "exercises/point-today.toml",

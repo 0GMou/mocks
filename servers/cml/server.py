@@ -31,10 +31,11 @@ import urllib.parse
 import uuid
 
 USER, PASSWORD, TOKEN = "admin", "a password", "pass-%d"
-# The free edition only turns on these at once.
+KINDS = {"iol-xe": "router", "ioll2-xe": "switch", "alpine": "computer", "unmanaged_switch": "bridge", "external_connector": "outside"}
+# The free edition only turns on five of each of these at once, and what joins them is not counted. The real one
+# says it like this of the computers. Of the devices, it is a guess.
 LICENSED = 5
-DEVICES = {"iol-xe": "router", "ioll2-xe": "switch"}
-KINDS = {**DEVICES, "alpine": "computer", "unmanaged_switch": "bridge", "external_connector": "outside"}
+COUNTED = {"router": "node licenses", "switch": "node licenses", "computer": "auxiliary node slots"}
 START_SECONDS = 1.0
 FRR = pathlib.Path("/usr/lib/frr")
 # What each router runs. The newest versions of `frr` give the addresses with the first one, which others lack.
@@ -535,9 +536,11 @@ class Node:
     def start(self):
         if self.state in ("STARTED", "BOOTED", "QUEUED"):
             return
-        on = [node for lab in self.lab.server.labs.values() for node in lab.nodes.values() if node.definition in DEVICES and node.state in ("STARTED", "BOOTED")]
-        if self.definition in DEVICES and len(on) >= LICENSED:
-            raise Problem(403, f"Your license allows only {LICENSED} running nodes")
+        counted = COUNTED.get(self.kind)
+        nodes = [node for lab in self.lab.server.labs.values() for node in lab.nodes.values()]
+        on = [node for node in nodes if COUNTED.get(node.kind) == counted and node.state in ("STARTED", "BOOTED")]
+        if counted and len(on) >= LICENSED:
+            raise Problem(400, f"{len(on)} of {LICENSED} {counted} are in use")
         self.folder.mkdir(parents=True, exist_ok=True)
         run("ip", "netns", "add", self.space)
         run("ip", "link", "set", "lo", "up", inside=self.space)

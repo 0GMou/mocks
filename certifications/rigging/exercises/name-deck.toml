@@ -19,4 +19,4 @@ checks = [{ kind = "command", machine = "fore", run = "cat /etc/hosts", output-m
 [[objectives]]
 id = "leads"
 title = "El nombre lleva a deck"
-checks = [{ kind = "command", machine = "fore", run = "getent hosts {{var.host}}", output-contains = "{{machine.deck.address}}" }]
+checks = [{ kind = "command", machine = "fore", run = "getent hosts {{var.host}}", output-contains = "{{machine.deck.address}}", retry-seconds = 5 }]

@@ -28,4 +28,8 @@ checks = [{ kind = "file", path = "/srv/bitacora", matches = "^Guardia {{var.shi
 [[objectives]]
 id = "after"
 title = "El reinicio ha sido después de anotar"
-checks = [{ kind = "file", path = "/run/antes-de-anotar", exists = false }]
+# A container keeps what is in `/run` after a restart. An exercise that looks at a service is not done in one.
+checks = [
+  { kind = "file", path = "/run/antes-de-anotar", exists = false },
+  { kind = "service", name = "dbus", running = true },
+]
